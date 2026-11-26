@@ -102,7 +102,7 @@
   /* ---------- Reveal on view ---------- */
   var revealEls = $$('.reveal');
   // small stagger for siblings in grids
-  $$('.svc-grid, .step-list, .pillars, .story-copy, .contact-list, .office-cards').forEach(function (g) {
+  $$('.svc-grid, .step-list, .pillars, .story-copy, .learn-grid, .ft-grid, .gloss, .tax-points, .contact-list, .office-cards').forEach(function (g) {
     Array.prototype.slice.call(g.children).forEach(function (c, i) { c.style.setProperty('--rd', (i % 3) * 0.08 + 's'); });
   });
   if ('IntersectionObserver' in window && !reduceMotion) {
@@ -124,7 +124,27 @@
         }
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['about', 'story', 'values', 'services', 'calculator', 'knowledge', 'contact'].forEach(function (id) { var s = document.getElementById(id); if (s) secIO.observe(s); });
+    ['about', 'story', 'values', 'services', 'calculator', 'contact'].forEach(function (id) { var s = document.getElementById(id); if (s) secIO.observe(s); });
+  }
+
+  /* ---------- Knowledge centre: section nav ---------- */
+  var kcNav = $('#kcNav');
+  if (kcNav && 'IntersectionObserver' in window) {
+    var kcLinks = $$('a', kcNav);
+    var kcIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        kcLinks.forEach(function (a) {
+          var on = a.getAttribute('href') === '#' + e.target.id;
+          a.classList.toggle('active', on);
+          if (on && a.scrollIntoView && kcNav.scrollWidth > kcNav.clientWidth) {
+            var inner = a.parentNode;
+            inner.scrollTo({ left: a.offsetLeft - inner.clientWidth / 2 + a.offsetWidth / 2, behavior: 'smooth' });
+          }
+        });
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    $$('.kc-sec').forEach(function (s) { kcIO.observe(s); });
   }
 
   /* ---------- Scroll-driven scenes ---------- */
@@ -138,6 +158,7 @@
 
   function sizeValues() {
     vh = window.innerHeight;
+    if (!values || !track) return;
     var overflow = Math.max(0, track.scrollWidth - window.innerWidth);
     values.style.height = (vh + overflow + vh * 0.35) + 'px';
   }
@@ -158,6 +179,8 @@
     if (!menu.classList.contains('open')) nav.classList.toggle('hidden', y > vh * 1.2 && y > lastY + 4);
     if (y < lastY - 4) nav.classList.remove('hidden');
     lastY = y;
+
+    if (!hero) return;
 
     if (reduceMotion) {
       heroSecond.style.opacity = 1; heroSecond.classList.add('on');
@@ -320,13 +343,15 @@
     $$('.field[data-show]').forEach(function (f) { f.classList.toggle('hide', f.getAttribute('data-show') !== m); });
     calc();
   }
-  tabs.forEach(function (t) { t.addEventListener('click', function () { setMode(t.getAttribute('data-mode')); }); });
-  [el.sipAmt, el.lumpAmt, el.goalAmt, el.yrs, el.rate].forEach(function (i) { i.addEventListener('input', calc); });
-  setMode('sip');
+  if (el.sipAmt) {
+    tabs.forEach(function (t) { t.addEventListener('click', function () { setMode(t.getAttribute('data-mode')); }); });
+    [el.sipAmt, el.lumpAmt, el.goalAmt, el.yrs, el.rate].forEach(function (i) { i.addEventListener('input', calc); });
+    setMode('sip');
+  }
 
   /* ---------- Contact form -> WhatsApp ---------- */
   var form = $('#contactForm'), err = $('#formErr');
-  form.addEventListener('submit', function (e) {
+  if (form) form.addEventListener('submit', function (e) {
     e.preventDefault();
     var d = new FormData(form);
     var name = (d.get('name') || '').trim();
