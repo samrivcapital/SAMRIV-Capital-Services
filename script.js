@@ -102,7 +102,7 @@
   /* ---------- Reveal on view ---------- */
   var revealEls = $$('.reveal');
   // small stagger for siblings in grids
-  $$('.svc-grid, .step-list, .pillars, .story-copy, .learn-grid, .basics, .ways, .topics, .tax2, .tax-points, .contact-list, .office-cards').forEach(function (g) {
+  $$('.svc-grid, .step-list, .pillars, .story-copy, .learn-grid, .basics, .ways, .topics, .tax2, .tax-points, .rp-how, .contact-list, .office-cards').forEach(function (g) {
     Array.prototype.slice.call(g.children).forEach(function (c, i) { c.style.setProperty('--rd', (i % 3) * 0.08 + 's'); });
   });
   if ('IntersectionObserver' in window && !reduceMotion) {

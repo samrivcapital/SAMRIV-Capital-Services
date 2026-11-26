@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Risk Profile | SAMRIV Capital Services</title>
+<meta name="description" content="Take a 13-question risk profile to understand your risk capacity and risk tolerance, with an indicative asset mix. By SAMRIV Capital Services, AMFI registered Mutual Fund Distributor ARN-327357.">
+<meta property="og:title" content="SAMRIV Capital Services">
+<meta property="og:description" content="Where purpose meets prosperity. AMFI registered Mutual Fund Distributor, ARN-327357.">
+<meta property="og:image" content="assets/logo-light.jpg">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>
+  // Set theme before paint (no flash)
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('samriv-theme'); } catch (e) {}
+    if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-kc page-rp">
+
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a class="brand" href="./#top" aria-label="SAMRIV Capital Services home">
+    <span class="brand-word">SAMRIV</span>
+    <span class="brand-sub">CAPITAL SERVICES</span>
+  </a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="./#about">About</a>
+    <a href="./#story">Our Story</a>
+    <a href="./#values">Values</a>
+    <a href="./#services">Services</a>
+    <a href="./#calculator">Calculators</a>
+    <a href="knowledge.html">Knowledge</a>
+    <a href="risk-profile.html" class="active" aria-current="page">Risk Profile</a>
+    <a href="./#contact">Contact</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="theme-toggle" id="themeToggle" aria-label="Switch light / dark theme" title="Switch theme">
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+    </button>
+    <a class="btn btn-ghost btn-sm hide-sm" href="https://www.fundzbazar.com/" target="_blank" rel="noopener">Login</a>
+    <a class="btn btn-gold btn-sm hide-sm" href="https://www.fundzbazar.com/customisedlinkregistration/7C7723/2364252A74252A742523642521713D2A74252D6721266B7C" target="_blank" rel="noopener">Open Account</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <nav>
+    <a href="./#about">About</a>
+    <a href="./#story">Our Story</a>
+    <a href="./#values">Values</a>
+    <a href="./#services">Services</a>
+    <a href="./#calculator">Calculators</a>
+    <a href="knowledge.html">Knowledge</a>
+    <a href="risk-profile.html" class="active" aria-current="page">Risk Profile</a>
+    <a href="./#contact">Contact</a>
+  </nav>
+  <div class="mm-actions">
+    <a class="btn btn-gold" href="https://www.fundzbazar.com/customisedlinkregistration/7C7723/2364252A74252A742523642521713D2A74252D6721266B7C" target="_blank" rel="noopener">Open Account</a>
+    <a class="btn btn-ghost" href="https://www.fundzbazar.com/" target="_blank" rel="noopener">Investor Login</a>
+  </div>
+</div>
+
+<main class="kc rp">
+
+<!-- ============ HERO ============ -->
+<section class="rp-hero">
+  <div class="container rp-hero-grid">
+    <div>
+      <p class="eyebrow load-in" style="--d:.05s">Risk profile</p>
+      <h1 class="kc-h1 load-in" style="--d:.15s">Know your<br><em>risk profile.</em></h1>
+      <p class="kc-lead load-in" style="--d:.3s">13 simple questions, about 4 minutes. Find out how much risk your finances can handle, and how much you are comfortable with.</p>
+      <div class="kc-hero-cta load-in" style="--d:.45s">
+        <a class="btn btn-gold" href="#rpWizard">Start the questionnaire</a>
+        <a class="btn btn-ghost" href="#how">How it works</a>
+      </div>
+    </div>
+    <ul class="rp-points load-in" style="--d:.4s">
+      <li><span>01</span><div><b>Risk capacity</b><p>Can your finances absorb a fall? Age, income, dependents, loans and time horizon.</p></div></li>
+      <li><span>02</span><div><b>Risk tolerance</b><p>Are you comfortable with ups and downs? Experience, goals and how you react to falls.</p></div></li>
+      <li><span>03</span><div><b>Your profile</b><p>The lower of the two, with an indicative asset mix and suitable fund categories.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ QUESTIONNAIRE ============ -->
+<section class="rp-main">
+  <div class="container">
+
+    <div class="rp-card" id="rpWizard">
+      <div class="rp-top">
+        <p class="rp-steplbl" id="rpStepLbl">Step 1 of 4 · About you</p>
+        <p class="rp-count" id="rpCount">0 of 13 answered</p>
+      </div>
+      <div class="rp-prog" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+      <form id="rpForm" novalidate>
+        <div class="rp-actions">
+          <button type="button" class="btn btn-ghost" id="rpBack" hidden>Back</button>
+          <button type="button" class="btn btn-gold" id="rpNext">Next</button>
+        </div>
+      </form>
+      <noscript><p class="rp-err" style="display:block">Please turn on JavaScript to use the questionnaire.</p></noscript>
+    </div>
+
+    <div class="rp-result" id="rpResult" hidden aria-live="polite">
+      <div class="rp-res-hero">
+        <div class="rp-gauge">
+          <svg viewBox="0 0 220 128" aria-hidden="true">
+            <path class="rpg" style="stroke:#5E9E5A" d="M20.0 107.2 A90 90 0 0 1 35.6 59.4"/>
+            <path class="rpg" style="stroke:#9DBF5A" d="M38.9 54.8 A90 90 0 0 1 79.5 25.3"/>
+            <path class="rpg" style="stroke:#E3C24F" d="M84.9 23.6 A90 90 0 0 1 135.1 23.6"/>
+            <path class="rpg" style="stroke:#E59A45" d="M140.5 25.3 A90 90 0 0 1 181.1 54.8"/>
+            <path class="rpg" style="stroke:#C9503C" d="M184.4 59.4 A90 90 0 0 1 200.0 107.2"/>
+            <g class="rg-needle" id="rpNeedle"><path d="M110 110 L110 36"/><circle cx="110" cy="110" r="7"/></g>
+          </svg>
+          <div class="rp-scale"><span>Conservative</span><span>Aggressive</span></div>
+        </div>
+        <div class="rp-res-copy">
+          <p class="eyebrow">Your risk profile</p>
+          <h2 class="rp-name" id="rpName">Moderate</h2>
+          <p class="rp-desc" id="rpDesc"></p>
+        </div>
+      </div>
+
+      <div class="rp-res-grid">
+        <div class="rp-panel">
+          <h3>How we got here</h3>
+          <div class="rp-meter">
+            <div class="rp-meter-top"><span>Risk capacity <small>what your finances can handle</small></span><b id="rpCapV">0%</b></div>
+            <div class="rp-bar" id="rpCapBar"><i></i></div>
+            <p class="rp-meter-b" id="rpCapB"></p>
+          </div>
+          <div class="rp-meter">
+            <div class="rp-meter-top"><span>Risk tolerance <small>what you are comfortable with</small></span><b id="rpTolV">0%</b></div>
+            <div class="rp-bar" id="rpTolBar"><i></i></div>
+            <p class="rp-meter-b" id="rpTolB"></p>
+          </div>
+          <p class="rp-note" id="rpNote" hidden></p>
+        </div>
+
+        <div class="rp-panel">
+          <h3>Indicative asset mix</h3>
+          <div class="rp-mix">
+            <div class="rp-donut">
+              <svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="54" fill="none" class="rp-donut-bg" stroke-width="18"/><g id="rpDonut"></g></svg>
+              <div class="rp-donut-c"><b id="rpEq">50%</b><small>Equity</small></div>
+            </div>
+            <ul class="rp-legend" id="rpLegend"></ul>
+          </div>
+          <h4>Fund categories to explore</h4>
+          <ul class="rp-cats" id="rpCats"></ul>
+        </div>
+      </div>
+
+      <div class="rp-next">
+        <div>
+          <h3>Turn your profile into a plan</h3>
+          <p>Share your result with us on WhatsApp, and we will suggest funds that match your profile and goals.</p>
+        </div>
+        <div class="rp-next-actions">
+          <label class="rp-name-in"><span>Your name (optional)</span><input id="rpNameIn" autocomplete="name" placeholder="Full name"></label>
+          <a class="btn btn-gold" id="rpShare" href="https://wa.me/918690442078" target="_blank" rel="noopener">Share on WhatsApp</a>
+          <a class="btn btn-ghost" id="rpAccount" href="#" target="_blank" rel="noopener">Open an account</a>
+          <button type="button" class="btn btn-ghost" id="rpRetake">Retake</button>
+        </div>
+      </div>
+
+      <p class="rp-disc">This questionnaire is for awareness only and gives an indicative result. It is not investment advice. Your risk profile is confirmed with you during onboarding. Mutual fund investments are subject to market risks, read all scheme related documents carefully.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="kc-sec alt" id="how">
+  <div class="container">
+    <div class="kc-sec-head">
+      <p class="eyebrow reveal">How it works</p>
+      <h2 class="kc-h2 reveal">Two sides of <em>risk.</em></h2>
+      <p class="kc-sub reveal">A good plan respects both what you can afford and what lets you sleep well at night.</p>
+    </div>
+    <div class="rp-how">
+      <article class="reveal">
+        <h3>Risk capacity</h3>
+        <p>Your financial ability to handle losses. A young earner with no loans, a stable income and a 10-year goal can take more risk than someone retiring next year.</p>
+      </article>
+      <article class="reveal">
+        <h3>Risk tolerance</h3>
+        <p>Your emotional comfort with ups and downs. Two people with the same finances can feel very differently when their portfolio falls 20%.</p>
+      </article>
+      <article class="reveal">
+        <h3>Why the lower one</h3>
+        <p>If you invest beyond either limit, you are more likely to panic and redeem at the worst time. Following the lower of the two keeps your plan steady.</p>
+      </article>
+    </div>
+    <div class="rp-levels reveal">
+      <div><i style="background:#5E9E5A"></i><b>Conservative</b><span>Capital safety first</span></div>
+      <div><i style="background:#9DBF5A"></i><b>Moderately Conservative</b><span>Steady, limited swings</span></div>
+      <div><i style="background:#E3C24F"></i><b>Moderate</b><span>Balance of growth and stability</span></div>
+      <div><i style="background:#E59A45"></i><b>Moderately Aggressive</b><span>Long-term growth focus</span></div>
+      <div><i style="background:#C9503C"></i><b>Aggressive</b><span>Maximum long-term growth</span></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+
+
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <span class="brand-word">SAMRIV</span>
+        <i class="foot-line"></i>
+        <span class="brand-sub">CAPITAL SERVICES</span>
+        <p class="foot-tag">Where purpose meets prosperity.</p>
+      </div>
+      <div class="foot-cols">
+        <div>
+          <h4>Explore</h4>
+          <a href="./#about">About</a><a href="./#story">Our Story</a><a href="./#services">Services</a><a href="./#calculator">Calculators</a><a href="knowledge.html">Knowledge</a><a href="risk-profile.html">Risk Profile</a><a href="./#contact">Contact</a>
+        </div>
+        <div>
+          <h4>Investors</h4>
+          <a href="https://www.fundzbazar.com/customisedlinkregistration/7C7723/2364252A74252A742523642521713D2A74252D6721266B7C" target="_blank" rel="noopener">Open Account</a>
+          <a href="https://www.fundzbazar.com/" target="_blank" rel="noopener">Investor Login</a>
+          <a href="https://scores.sebi.gov.in/" target="_blank" rel="noopener">SEBI SCORES</a>
+          <a href="https://www.amfiindia.com/" target="_blank" rel="noopener">AMFI</a>
+        </div>
+        <div>
+          <h4>Connect</h4>
+          <a href="https://wa.me/918690442078" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="mailto:samrivcapital@gmail.com">Email</a>
+          <a href="https://www.instagram.com/samrivcapital" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.linkedin.com/in/samriv-capital-services-7b9b5b423" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <p><strong>SAMRIV Capital Services</strong> is an AMFI Registered Mutual Fund Distributor. <strong>ARN-327357.</strong> Offices in Mumbai and Pali (Rajasthan).</p>
+      <p><strong>Mutual Fund investments are subject to market risks, read all scheme related documents carefully.</strong> Past performance is not indicative of future returns. The information on this website is for general awareness only and does not constitute investment advice. Calculator results are illustrations based on assumed rates of return and are not guaranteed.</p>
+      <p class="copy">© <span id="year">2026</span> SAMRIV Capital Services. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/918690442078?text=Hi%20SAMRIV%2C%20I%20would%20like%20to%20know%20more%20about%20investing." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c0-.2-.3-.3-.6-.4z"/></svg>
+</a>
+
+<script src="script.js"></script>
+<script src="risk.js"></script>
+</body>
+</html>
