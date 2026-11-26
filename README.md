@@ -8,7 +8,7 @@ Website for SAMRIV Capital Services, an AMFI registered Mutual Fund Distributor 
 - `styles.css` – design, light and dark themes
 - `script.js` – scroll animations, theme switch, calculators, WhatsApp contact form
 - `knowledge.html` – Knowledge Centre page (basics, fund types, ways to invest, tax guide, updates, glossary, FAQs)
-- `risk-profile.html` + `risk.js` – Risk Profile questionnaire (13 questions, risk capacity and tolerance, indicative asset mix)
+- `risk-profile.html` + `risk.js` – Risk Profile assessment (25 questions in 5 steps: risk capacity, risk attitude, knowledge & experience; action points and indicative asset mix)
 - `updates.js` – industry news shown on the Knowledge Centre page (edit this file to add news, newest first)
 - `assets/` – favicon and logo images
 

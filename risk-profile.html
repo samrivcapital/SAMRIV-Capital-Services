@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Risk Profile | SAMRIV Capital Services</title>
-<meta name="description" content="Take a 13-question risk profile to understand your risk capacity and risk tolerance, with an indicative asset mix. By SAMRIV Capital Services, AMFI registered Mutual Fund Distributor ARN-327357.">
+<meta name="description" content="Take a detailed 25-question risk profile to understand your risk capacity and risk tolerance, with an indicative asset mix. By SAMRIV Capital Services, AMFI registered Mutual Fund Distributor ARN-327357.">
 <meta property="og:title" content="SAMRIV Capital Services">
 <meta property="og:description" content="Where purpose meets prosperity. AMFI registered Mutual Fund Distributor, ARN-327357.">
 <meta property="og:image" content="assets/logo-light.jpg">
@@ -79,16 +79,22 @@
     <div>
       <p class="eyebrow load-in" style="--d:.05s">Risk profile</p>
       <h1 class="kc-h1 load-in" style="--d:.15s">Know your<br><em>risk profile.</em></h1>
-      <p class="kc-lead load-in" style="--d:.3s">13 simple questions, about 4 minutes. Find out how much risk your finances can handle, and how much you are comfortable with.</p>
+      <p class="kc-lead load-in" style="--d:.3s">A detailed assessment in 25 questions, about 8 minutes. Understand what your finances can handle, how you react to market swings, and what to fix before you invest.</p>
       <div class="kc-hero-cta load-in" style="--d:.45s">
-        <a class="btn btn-gold" href="#rpWizard">Start the questionnaire</a>
+        <a class="btn btn-gold" href="#rpWizard">Start the assessment</a>
         <a class="btn btn-ghost" href="#how">How it works</a>
       </div>
+      <ul class="rp-facts load-in" style="--d:.55s">
+        <li><b>25</b><span>questions</span></li>
+        <li><b>5</b><span>steps</span></li>
+        <li><b>3</b><span>dimensions</span></li>
+        <li><b>~8</b><span>minutes</span></li>
+      </ul>
     </div>
     <ul class="rp-points load-in" style="--d:.4s">
-      <li><span>01</span><div><b>Risk capacity</b><p>Can your finances absorb a fall? Age, income, dependents, loans and time horizon.</p></div></li>
-      <li><span>02</span><div><b>Risk tolerance</b><p>Are you comfortable with ups and downs? Experience, goals and how you react to falls.</p></div></li>
-      <li><span>03</span><div><b>Your profile</b><p>The lower of the two, with an indicative asset mix and suitable fund categories.</p></div></li>
+      <li><span>01</span><div><b>Risk capacity</b><p>Can your finances absorb a fall? Age, income, savings, loans, insurance and time horizon.</p></div></li>
+      <li><span>02</span><div><b>Risk attitude</b><p>How do you feel and act when markets fall? Your goals, expectations and past behaviour.</p></div></li>
+      <li><span>03</span><div><b>Knowledge &amp; experience</b><p>What you know about investing and what you have invested in before.</p></div></li>
     </ul>
   </div>
 </section>
@@ -98,17 +104,19 @@
   <div class="container">
 
     <div class="rp-card" id="rpWizard">
+      <p class="rp-resume" id="rpResume" hidden>Welcome back. We saved your answers so you can continue where you left off. <button type="button" id="rpStartOver">Start over</button></p>
       <div class="rp-top">
-        <p class="rp-steplbl" id="rpStepLbl">Step 1 of 4 · About you</p>
-        <p class="rp-count" id="rpCount">0 of 13 answered</p>
+        <p class="rp-steplbl" id="rpStepLbl">Step 1 of 5 · About you</p>
+        <p class="rp-count" id="rpCount">0 of 25 answered</p>
       </div>
-      <div class="rp-prog" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+      <div class="rp-prog" id="rpProg" aria-hidden="true"></div>
       <form id="rpForm" novalidate>
         <div class="rp-actions">
           <button type="button" class="btn btn-ghost" id="rpBack" hidden>Back</button>
           <button type="button" class="btn btn-gold" id="rpNext">Next</button>
         </div>
       </form>
+      <p class="rp-privacy">Your answers stay on this device. Nothing is sent to us unless you choose to share your result.</p>
       <noscript><p class="rp-err" style="display:block">Please turn on JavaScript to use the questionnaire.</p></noscript>
     </div>
 
@@ -129,21 +137,30 @@
           <p class="eyebrow">Your risk profile</p>
           <h2 class="rp-name" id="rpName">Moderate</h2>
           <p class="rp-desc" id="rpDesc"></p>
+          <p class="rp-swing"><span>What to expect</span><b id="rpSwing"></b></p>
         </div>
       </div>
 
       <div class="rp-res-grid">
         <div class="rp-panel">
-          <h3>How we got here</h3>
+          <h3>Your scores</h3>
           <div class="rp-meter">
             <div class="rp-meter-top"><span>Risk capacity <small>what your finances can handle</small></span><b id="rpCapV">0%</b></div>
             <div class="rp-bar" id="rpCapBar"><i></i></div>
             <p class="rp-meter-b" id="rpCapB"></p>
           </div>
-          <div class="rp-meter">
-            <div class="rp-meter-top"><span>Risk tolerance <small>what you are comfortable with</small></span><b id="rpTolV">0%</b></div>
-            <div class="rp-bar" id="rpTolBar"><i></i></div>
-            <p class="rp-meter-b" id="rpTolB"></p>
+          <div class="rp-meter sub">
+            <div class="rp-meter-top"><span>Risk attitude <small>how you feel and act in falls</small></span><b id="rpAttV">0%</b></div>
+            <div class="rp-bar" id="rpAttBar"><i></i></div>
+          </div>
+          <div class="rp-meter sub">
+            <div class="rp-meter-top"><span>Knowledge &amp; experience <small>what you know and have done</small></span><b id="rpKnoV">0%</b></div>
+            <div class="rp-bar" id="rpKnoBar"><i></i></div>
+          </div>
+          <div class="rp-will">
+            <span>Willingness to take risk <small>70% attitude + 30% knowledge</small></span>
+            <b id="rpWillV">0%</b>
+            <em id="rpWillB"></em>
           </div>
           <p class="rp-note" id="rpNote" hidden></p>
         </div>
@@ -162,10 +179,21 @@
         </div>
       </div>
 
+      <div class="rp-panel rp-acts-panel">
+        <h3>Your action points</h3>
+        <p class="rp-acts-sub">Based on your answers. A strong foundation matters as much as the right funds.</p>
+        <ul class="rp-acts" id="rpActs"></ul>
+      </div>
+
+      <details class="rp-panel rp-sum">
+        <summary>View all your answers</summary>
+        <div id="rpSummary"></div>
+      </details>
+
       <div class="rp-next">
         <div>
           <h3>Turn your profile into a plan</h3>
-          <p>Share your result with us on WhatsApp, and we will suggest funds that match your profile and goals.</p>
+          <p>Share your result with us on WhatsApp. We will review it with you and suggest funds that match your profile and goals.</p>
         </div>
         <div class="rp-next-actions">
           <label class="rp-name-in"><span>Your name (optional)</span><input id="rpNameIn" autocomplete="name" placeholder="Full name"></label>
@@ -186,22 +214,29 @@
   <div class="container">
     <div class="kc-sec-head">
       <p class="eyebrow reveal">How it works</p>
-      <h2 class="kc-h2 reveal">Two sides of <em>risk.</em></h2>
-      <p class="kc-sub reveal">A good plan respects both what you can afford and what lets you sleep well at night.</p>
+      <h2 class="kc-h2 reveal">Three sides of <em>risk.</em></h2>
+      <p class="kc-sub reveal">A good plan respects what you can afford, what you are comfortable with and what you understand.</p>
     </div>
     <div class="rp-how">
       <article class="reveal">
         <h3>Risk capacity</h3>
-        <p>Your financial ability to handle losses. A young earner with no loans, a stable income and a 10-year goal can take more risk than someone retiring next year.</p>
+        <p>Your financial ability to handle losses. A young earner with no loans, a safety net and a 10-year goal can take more risk than someone retiring next year.</p>
       </article>
       <article class="reveal">
-        <h3>Risk tolerance</h3>
-        <p>Your emotional comfort with ups and downs. Two people with the same finances can feel very differently when their portfolio falls 20%.</p>
+        <h3>Risk attitude</h3>
+        <p>Your emotional comfort with ups and downs, and how you actually behave when markets fall. Two people with the same finances can react very differently.</p>
       </article>
       <article class="reveal">
-        <h3>Why the lower one</h3>
-        <p>If you invest beyond either limit, you are more likely to panic and redeem at the worst time. Following the lower of the two keeps your plan steady.</p>
+        <h3>Knowledge &amp; experience</h3>
+        <p>Investors who understand how funds work, and have seen a market fall before, are more likely to stay invested. This adds to your willingness to take risk.</p>
       </article>
+    </div>
+    <div class="rp-formula reveal">
+      <div><small>Step 1</small><b>Willingness</b><span>70% attitude + 30% knowledge</span></div>
+      <i aria-hidden="true">+</i>
+      <div><small>Step 2</small><b>Capacity</b><span>what your finances can handle</span></div>
+      <i aria-hidden="true">→</i>
+      <div class="gold"><small>Your profile</small><b>The lower of the two</b><span>capped further if you need the money within 3 years</span></div>
     </div>
     <div class="rp-levels reveal">
       <div><i style="background:#5E9E5A"></i><b>Conservative</b><span>Capital safety first</span></div>

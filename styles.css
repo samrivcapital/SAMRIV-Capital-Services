@@ -720,7 +720,7 @@ input[type="range"]:focus-visible::-webkit-slider-thumb { outline: 3px solid var
 .rp-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; }
 .rp-steplbl { margin: 0; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
 .rp-count { margin: 0; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.rp-prog { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 14px 0 34px; }
+.rp-prog { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; margin: 14px 0 34px; }
 .rp-prog i { height: 4px; border-radius: 4px; background: var(--line); transition: background .5s var(--ease); }
 .rp-prog i.on { background: var(--gold); }
 .rp-step { animation: fadeUp .6s var(--ease); }
@@ -818,3 +818,57 @@ input[type="range"]:focus-visible::-webkit-slider-thumb { outline: 3px solid var
 .rp-levels i { width: 28px; height: 6px; border-radius: 6px; margin-bottom: 8px; }
 .rp-levels b { font-family: var(--serif); font-weight: 500; font-size: 20px; line-height: 1.15; }
 .rp-levels span { font-size: 13.5px; color: var(--ink-2); }
+
+/* ---- risk profile v2 additions ---- */
+.rp-facts { list-style: none; margin: 36px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 28px; }
+.rp-facts li { display: grid; }
+.rp-facts b { font-family: var(--serif); font-weight: 500; font-size: 40px; line-height: 1; color: var(--gold); }
+.rp-facts span { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.rp-resume { margin: 0 0 22px; padding: 12px 16px; border-radius: 14px; background: var(--gold-soft); font-size: 14.5px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.rp-resume button { border: 0; background: none; color: var(--gold); font: 600 14.5px var(--sans); cursor: pointer; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+.rp-privacy { margin: 16px 0 0; font-size: 12.5px; color: var(--muted); text-align: center; }
+.rp-swing { margin: 22px 0 0; display: grid; gap: 2px; padding-top: 16px; border-top: 1px solid var(--line); }
+.rp-swing span { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.rp-swing b { font-weight: 500; }
+.rp-meter.sub { padding-left: 16px; border-left: 2px solid var(--line); }
+.rp-meter.sub .rp-meter-top b { font-size: 26px; }
+.rp-meter.sub .rp-bar i { background: color-mix(in srgb, var(--gold) 60%, var(--ink-2)); }
+.rp-will { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: baseline; padding: 16px 0 4px; border-top: 1px solid var(--line); margin-bottom: 14px; }
+.rp-will span { font-weight: 600; }
+.rp-will small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+.rp-will b { font-family: var(--serif); font-size: 32px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.rp-will em { grid-column: 1 / -1; font-style: normal; color: var(--ink-2); font-size: 14px; }
+.rp-acts-sub { margin: -14px 0 22px; color: var(--ink-2); }
+.rp-acts { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+@media (min-width: 760px) { .rp-acts { grid-template-columns: 1fr 1fr; } }
+.rp-acts li { border: 1px solid var(--line); border-left: 4px solid var(--muted); border-radius: 16px; padding: 16px 18px; display: grid; gap: 4px; background: var(--bg); transition: background-color .6s; }
+.rp-acts li.lvl-high { border-left-color: #C9503C; }
+.rp-acts li.lvl-mid { border-left-color: #E3A33F; }
+.rp-acts li.lvl-info { border-left-color: var(--rp-debt); }
+.rp-acts li.lvl-ok { border-left-color: #5E9E5A; grid-column: 1 / -1; }
+.rp-act-tag { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; color: var(--muted); }
+.lvl-high .rp-act-tag { color: #C9503C; }
+.lvl-mid .rp-act-tag { color: #C98A2E; }
+.rp-acts b { font-family: var(--serif); font-weight: 500; font-size: 22px; line-height: 1.2; }
+.rp-acts p { margin: 0; color: var(--ink-2); font-size: 15px; }
+.rp-sum { padding: 0; }
+.rp-sum summary { list-style: none; cursor: pointer; padding: 24px clamp(24px, 3.4vw, 36px); font-family: var(--serif); font-size: 26px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.rp-sum summary::-webkit-details-marker { display: none; }
+.rp-sum summary::after { content: "+"; width: 34px; height: 34px; flex: none; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font: 300 20px var(--sans); color: var(--gold); transition: transform .4s var(--ease); }
+.rp-sum[open] summary::after { transform: rotate(45deg); }
+.rp-sum summary:focus-visible { outline: 2px solid var(--gold); outline-offset: -4px; border-radius: 28px; }
+#rpSummary { padding: 0 clamp(24px, 3.4vw, 36px) 28px; }
+#rpSummary h4 { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin: 18px 0 6px; }
+#rpSummary dl { margin: 0; }
+#rpSummary dl div { display: grid; gap: 2px 24px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+@media (min-width: 760px) { #rpSummary dl div { grid-template-columns: 1.5fr 1fr; } }
+#rpSummary dt { color: var(--ink-2); }
+#rpSummary dd { margin: 0; font-weight: 600; }
+.rp-formula { margin-top: 40px; display: grid; gap: 12px; align-items: center; }
+@media (min-width: 900px) { .rp-formula { grid-template-columns: 1fr auto 1fr auto 1.2fr; } }
+.rp-formula div { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; display: grid; gap: 2px; transition: background-color .6s; }
+.rp-formula div.gold { background: var(--gold-soft); border-color: var(--gold); }
+.rp-formula small { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.rp-formula b { font-family: var(--serif); font-weight: 500; font-size: 24px; }
+.rp-formula span { font-size: 14px; color: var(--ink-2); }
+.rp-formula > i { font-style: normal; font-family: var(--serif); font-size: 30px; color: var(--gold); text-align: center; }
