@@ -115,7 +115,7 @@
   }
 
   /* ---------- Active nav link ---------- */
-  var navLinks = $$('.nav-links a');
+  var navLinks = $$('.nav-links a').filter(function (a) { return (a.getAttribute('href') || '').charAt(0) === '#'; });
   if ('IntersectionObserver' in window) {
     var secIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
@@ -234,13 +234,34 @@
       track.style.transform = 'translate3d(' + (-vOverflow * range(vp, 0.05, 0.95)) + 'px,0,0)';
     }
 
+    // Sunrise scene expands (values page)
+    if (path && pathMedia) {
+      if (reduceMotion) {
+        pathMedia.style.clipPath = 'none'; pathImg.style.transform = 'none'; pathQuote.style.opacity = 1;
+      } else {
+        var pp = sectionProgress(path);
+        var e = range(pp, 0, 0.55);
+        var ease = 1 - Math.pow(1 - e, 3);
+        var iy = 18 * (1 - ease), ix = 22 * (1 - ease), rad = 40 * (1 - ease);
+        pathMedia.style.clipPath = 'inset(' + iy + '% ' + ix + '% round ' + rad + 'px)';
+        pathImg.style.transform = 'scale(' + (1.15 - 0.15 * ease) + ')';
+        var drift = range(pp, 0.55, 1);
+        layers.forEach(function (l) {
+          var d = +l.getAttribute('data-depth') || 0;
+          l.style.transform = 'translateY(' + ((1 - ease) * d - drift * d * 0.25) + 'px)';
+        });
+        var q = range(pp, 0.45, 0.7);
+        pathQuote.style.opacity = q;
+        pathQuote.style.transform = 'translateY(' + ((1 - q) * 40) + 'px)';
+      }
+    }
+
     if (!hero) return;
 
     if (reduceMotion) {
       heroSecond.style.opacity = 1; heroSecond.classList.add('on');
       heroInner.style.opacity = 0;
       words.forEach(function (w) { w.classList.add('lit'); });
-      pathMedia.style.clipPath = 'none'; pathImg.style.transform = 'none'; pathQuote.style.opacity = 1;
       return;
     }
 
@@ -263,22 +284,6 @@
       var n = Math.round(sp * g.list.length);
       for (var i = 0; i < g.list.length; i++) g.list[i].classList.toggle('lit', i < n);
     });
-
-    // Path image expands
-    var pp = sectionProgress(path);
-    var e = range(pp, 0, 0.55);
-    var ease = 1 - Math.pow(1 - e, 3);
-    var iy = 18 * (1 - ease), ix = 22 * (1 - ease), rad = 40 * (1 - ease);
-    pathMedia.style.clipPath = 'inset(' + iy + '% ' + ix + '% round ' + rad + 'px)';
-    pathImg.style.transform = 'scale(' + (1.15 - 0.15 * ease) + ')';
-    var drift = range(pp, 0.55, 1);
-    layers.forEach(function (l) {
-      var d = +l.getAttribute('data-depth') || 0;
-      l.style.transform = 'translateY(' + ((1 - ease) * d - drift * d * 0.25) + 'px)';
-    });
-    var q = range(pp, 0.45, 0.7);
-    pathQuote.style.opacity = q;
-    pathQuote.style.transform = 'translateY(' + ((1 - q) * 40) + 'px)';
   }
 
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
