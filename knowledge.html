@@ -69,14 +69,56 @@
   </div>
 </div>
 
-<main>
+<main class="kc">
 
-<!-- ============ PAGE HERO ============ -->
+<!-- ============ HERO ============ -->
 <section class="kc-hero">
+  <div class="container kc-hero-grid">
+    <div class="kc-hero-copy">
+      <p class="eyebrow load-in" style="--d:.05s">Knowledge centre</p>
+      <h1 class="kc-h1 load-in" style="--d:.15s">Learn before<br>you <em>invest.</em></h1>
+      <p class="kc-lead load-in" style="--d:.3s">Clear, simple guides to mutual funds from a team founded by Chartered Accountants. No jargon, no pressure.</p>
+      <div class="kc-hero-cta load-in" style="--d:.45s">
+        <a class="btn btn-gold" href="#basics">Start learning</a>
+        <a class="btn btn-ghost" href="#faqs">Read FAQs</a>
+      </div>
+    </div>
+
+    <figure class="growth load-in" style="--d:.35s" aria-label="Illustration: ₹10,000 a month at an assumed 12% grows to about ₹23.2 lakh in 10 years and ₹99.9 lakh in 20 years">
+      <figcaption>
+        <span class="growth-k">₹10,000 a month at 12%</span>
+        <span class="growth-v">₹99.9 L <small>in 20 years</small></span>
+      </figcaption>
+      <svg viewBox="0 0 400 230" aria-hidden="true">
+        <defs>
+          <linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" class="g-stop-a"/>
+            <stop offset="1" class="g-stop-b"/>
+          </linearGradient>
+        </defs>
+        <g class="g-grid"><path d="M20 200H380M20 157.5H380M20 115H380M20 72.5H380M20 30H380"/></g>
+        <path class="g-area" d="M20 200L38.0 197.8L56.0 195.4L74.0 192.6L92.0 189.5L110.0 186.0L128.0 182.0L146.0 177.6L164.0 172.5L182.0 166.9L200.0 160.5L218.0 153.3L236.0 145.2L254.0 136.1L272.0 125.8L290.0 114.2L308.0 101.2L326.0 86.5L344.0 69.9L362.0 51.2L380.0 30.1L380 200Z"/>
+        <path class="g-inv" d="M20 200L380 159.2"/>
+        <path class="g-line" pathLength="1" d="M20 200L38.0 197.8L56.0 195.4L74.0 192.6L92.0 189.5L110.0 186.0L128.0 182.0L146.0 177.6L164.0 172.5L182.0 166.9L200.0 160.5L218.0 153.3L236.0 145.2L254.0 136.1L272.0 125.8L290.0 114.2L308.0 101.2L326.0 86.5L344.0 69.9L362.0 51.2L380.0 30.1"/>
+        <g class="g-pt" style="--pd:1.6s"><circle cx="200" cy="160.5" r="5"/><text x="200" y="146" text-anchor="middle">₹23.2 L</text></g>
+        <g class="g-pt" style="--pd:2.2s"><circle cx="380" cy="30.1" r="6"/><text x="372" y="20" text-anchor="end">₹99.9 L</text></g>
+        <g class="g-axis"><text x="20" y="222">0</text><text x="200" y="222" text-anchor="middle">10 yrs</text><text x="380" y="222" text-anchor="end">20 yrs</text></g>
+      </svg>
+      <div class="growth-legend"><span><i class="lg-gold"></i>Estimated value</span><span><i class="lg-muted"></i>Amount invested (₹24 L)</span></div>
+      <p class="growth-note">Illustration at an assumed 12% a year. Returns are not guaranteed.</p>
+    </figure>
+  </div>
+
   <div class="container">
-    <p class="eyebrow load-in" style="--d:.05s">Knowledge centre</p>
-    <h1 class="kc-h1 load-in" style="--d:.15s">Learn before you <em>invest.</em></h1>
-    <p class="kc-lead load-in" style="--d:.3s">Clear, simple guides to mutual funds from a team founded by Chartered Accountants. No jargon, no pressure. Just what you need to make confident decisions.</p>
+    <div class="topics">
+      <a class="topic reveal" href="#basics"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 7h8a3 3 0 0 1 3 3v15a3 3 0 0 0-3-3H6zM26 7h-8a3 3 0 0 0-3 3v15a3 3 0 0 1 3-3h8z"/></svg><b>Basics</b><span>Start here</span></a>
+      <a class="topic reveal" href="#fund-types"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="10"/><path d="M16 6v10l8 6"/></svg><b>Fund types</b><span>Find your fit</span></a>
+      <a class="topic reveal" href="#ways"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 26h22M8 21v5M13 17v9M18 13v13M23 8v18"/></svg><b>Ways to invest</b><span>SIP, STP, SWP</span></a>
+      <a class="topic reveal" href="#tax"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4h11l5 5v19H9z"/><path d="M20 4v5h5M13 15h8M13 20h8M13 25h5"/></svg><b>Tax guide</b><span>Keep more</span></a>
+      <a class="topic reveal" href="#updates"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 8h20v16H6z"/><path d="M10 13h12M10 17h12M10 21h7"/></svg><b>Updates</b><span>AMFI &amp; SEBI</span></a>
+      <a class="topic reveal" href="#glossary"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="8"/><path d="m20 20 7 7"/></svg><b>Glossary</b><span>Words made simple</span></a>
+      <a class="topic reveal" href="#faqs"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M12.5 12.5a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1.2-1.5 2.3M16 22v.5"/></svg><b>FAQs</b><span>Quick answers</span></a>
+    </div>
   </div>
 </section>
 
@@ -98,46 +140,73 @@
   <div class="container">
     <div class="kc-sec-head">
       <p class="eyebrow reveal">Start here</p>
-      <h2 class="kc-h2 reveal">Mutual fund basics</h2>
+      <h2 class="kc-h2 reveal">The basics, <em>in four pictures.</em></h2>
     </div>
-    <div class="learn-grid">
-        <article class="learn reveal">
-          <span class="learn-tag">Start here</span>
-          <h4>What is a mutual fund?</h4>
-          <p>A mutual fund pools money from many investors. A professional fund manager invests it in shares, bonds or both, as per the scheme’s objective. You own units of the fund, and their value moves with the investments.</p>
-        </article>
-        <article class="learn reveal">
-          <span class="learn-tag">Jargon</span>
-          <h4>What is NAV?</h4>
-          <p>NAV (Net Asset Value) is the price of one unit of a fund. It is calculated every business day after markets close. You buy and redeem units at the NAV of the day.</p>
-        </article>
-        <article class="learn reveal">
-          <span class="learn-tag">Habit</span>
-          <h4>How a SIP works</h4>
-          <p>A Systematic Investment Plan invests a fixed amount every month. You buy more units when prices are low and fewer when they are high. Many schemes allow SIPs from ₹500 a month.</p>
-        </article>
-        <article class="learn reveal">
-          <span class="learn-tag">Time</span>
-          <h4>The power of compounding</h4>
-          <p>Returns start earning their own returns. ₹10,000 a month at an assumed 12% grows to about <b>₹23.2 L</b> in 10 years, but about <b>₹99.9 L</b> in 20 years. Starting early matters most.</p>
-          <small>Illustration only. Returns are not guaranteed.</small>
-        </article>
-        <article class="learn reveal">
-          <span class="learn-tag">Choice</span>
-          <h4>Types of funds</h4>
-          <ul>
-            <li><b>Equity:</b> invests in shares, for long-term growth (5+ years)</li>
-            <li><b>Debt:</b> invests in bonds, for stability and short-term goals</li>
-            <li><b>Hybrid:</b> a mix of both, for balance</li>
-            <li><b>Index funds &amp; ETFs:</b> follow a market index at low cost</li>
-          </ul>
-        </article>
-        <article class="learn reveal">
-          <span class="learn-tag">Safety</span>
-          <h4>Reading the Riskometer</h4>
-          <p>Every scheme shows a Riskometer, from <b>Low</b> to <b>Very High</b> risk. Choose funds whose risk level suits your goal, time horizon and comfort with ups and downs.</p>
-        </article>
-      </div>
+    <div class="basics">
+
+      <article class="bx reveal">
+        <div class="bx-vis">
+          <svg viewBox="0 0 320 150" aria-hidden="true" class="v-pool">
+            <g class="vp-people"><circle cx="34" cy="28" r="11"/><circle cx="34" cy="62" r="11"/><circle cx="34" cy="96" r="11"/><circle cx="34" cy="130" r="11"/></g>
+            <g class="vp-flow"><path d="M48 28 C90 28 100 75 126 75M48 62 C90 62 100 75 126 75M48 96 C90 96 100 75 126 75M48 130 C90 130 100 75 126 75"/><path d="M194 75 C220 75 225 35 250 35M194 75H250M194 75 C220 75 225 115 250 115"/></g>
+            <circle class="vp-fund" cx="160" cy="75" r="34"/>
+            <text class="vp-fund-t" x="160" y="80" text-anchor="middle">Fund</text>
+            <g class="vp-assets"><rect x="250" y="22" width="62" height="26" rx="13"/><rect x="250" y="62" width="62" height="26" rx="13"/><rect x="250" y="102" width="62" height="26" rx="13"/></g>
+            <g class="vp-assets-t"><text x="281" y="39" text-anchor="middle">Shares</text><text x="281" y="79" text-anchor="middle">Bonds</text><text x="281" y="119" text-anchor="middle">Cash</text></g>
+          </svg>
+        </div>
+        <div class="bx-copy">
+          <h3>What is a mutual fund?</h3>
+          <p>Many investors pool their money. A professional fund manager invests it in shares, bonds or both, as per the scheme’s objective. You own units, and their value moves with the investments.</p>
+        </div>
+      </article>
+
+      <article class="bx reveal">
+        <div class="bx-vis">
+          <div class="v-nav">
+            <div class="vn-row"><span class="vn-box"><small>Net assets</small>₹100 Cr</span><span class="vn-op">÷</span><span class="vn-box"><small>Units</small>5 Cr</span><span class="vn-op">=</span><span class="vn-box gold"><small>NAV</small>₹20</span></div>
+            <p class="vn-cap">Price of one unit, declared every business day</p>
+          </div>
+        </div>
+        <div class="bx-copy">
+          <h3>What is NAV?</h3>
+          <p>NAV (Net Asset Value) is the price of one unit. It is calculated every business day after markets close, and you buy or redeem units at that day’s NAV. A low NAV does not make a fund “cheaper”.</p>
+        </div>
+      </article>
+
+      <article class="bx reveal">
+        <div class="bx-vis">
+          <svg viewBox="0 0 320 150" aria-hidden="true" class="v-sip">
+            <path class="vs-base" d="M20 128H300"/>
+            <g class="vs-bars">
+              <rect x="30" y="48" width="30" height="80" style="--i:0"/><rect x="76" y="64" width="30" height="64" style="--i:1"/><rect x="122" y="80" width="30" height="48" style="--i:2"/><rect x="168" y="68" width="30" height="60" style="--i:3"/><rect x="214" y="56" width="30" height="72" style="--i:4"/><rect x="260" y="40" width="30" height="88" style="--i:5"/>
+            </g>
+            <g class="vs-price"><text x="45" y="42">₹20</text><text x="91" y="58">₹16</text><text x="137" y="74">₹12</text><text x="183" y="62">₹15</text><text x="229" y="50">₹18</text><text x="275" y="34">₹22</text></g>
+            <g class="vs-units"><text x="45" y="145">50</text><text x="91" y="145">63</text><text x="137" y="145">83</text><text x="183" y="145">67</text><text x="229" y="145">56</text><text x="275" y="145">45</text></g>
+          </svg>
+          <p class="v-cap">₹1,000 a month. Top: NAV · Bottom: units bought</p>
+        </div>
+        <div class="bx-copy">
+          <h3>How a SIP smooths the ride</h3>
+          <p>The same amount buys more units when prices fall and fewer when they rise. In this example your average cost is <b>₹16.51</b>, lower than the average price of <b>₹17.17</b>. Many schemes allow SIPs from ₹500 a month.</p>
+        </div>
+      </article>
+
+      <article class="bx reveal">
+        <div class="bx-vis">
+          <div class="v-comp">
+            <div class="vc-col"><div class="vc-bar" style="--h:23%"><span>₹23.2 L</span></div><small>10 years</small></div>
+            <div class="vc-col"><div class="vc-bar gold" style="--h:100%"><span>₹99.9 L</span></div><small>20 years</small></div>
+          </div>
+          <p class="v-cap">₹10,000 a month at an assumed 12%</p>
+        </div>
+        <div class="bx-copy">
+          <h3>Time is your biggest ally</h3>
+          <p>With compounding, returns start earning their own returns. Doubling the time from 10 to 20 years makes the final value more than four times bigger. Starting early matters more than timing the market.</p>
+        </div>
+      </article>
+
+    </div>
   </div>
 </section>
 
@@ -145,67 +214,70 @@
 <section class="kc-sec alt" id="fund-types">
   <div class="container">
     <div class="kc-sec-head">
-      <p class="eyebrow reveal">Choose wisely</p>
-      <h2 class="kc-h2 reveal">Types of mutual funds</h2>
-      <p class="kc-sub reveal">Each type serves a different goal. The right mix depends on when you need the money and how much ups and downs you can handle.</p>
+      <p class="eyebrow reveal">Find your fit</p>
+      <h2 class="kc-h2 reveal">Explore <em>fund types.</em></h2>
+      <p class="kc-sub reveal">Tap a fund type to see who it suits, how long to stay invested and its typical risk.</p>
     </div>
-    <div class="ft-grid">
-      <article class="ft reveal">
-        <h3>Equity funds</h3>
-        <p>Invest mainly in shares of companies. Includes large cap, mid cap, small cap and flexi cap funds.</p>
-        <dl>
-          <div><dt>Suits</dt><dd>Long-term wealth creation</dd></div>
-          <div><dt>Time horizon</dt><dd>5 years or more</dd></div>
-          <div><dt>Typical risk</dt><dd>High to Very High</dd></div>
-        </dl>
-      </article>
-      <article class="ft reveal">
-        <h3>Debt funds</h3>
-        <p>Invest in bonds, government securities and money market instruments that pay interest.</p>
-        <dl>
-          <div><dt>Suits</dt><dd>Stability and short to medium-term goals</dd></div>
-          <div><dt>Time horizon</dt><dd>1 to 3 years</dd></div>
-          <div><dt>Typical risk</dt><dd>Low to Moderate</dd></div>
-        </dl>
-      </article>
-      <article class="ft reveal">
-        <h3>Hybrid funds</h3>
-        <p>Invest in a mix of shares and bonds, so one cushions the other. Includes balanced advantage and multi-asset funds.</p>
-        <dl>
-          <div><dt>Suits</dt><dd>Balanced growth with fewer swings</dd></div>
-          <div><dt>Time horizon</dt><dd>3 years or more</dd></div>
-          <div><dt>Typical risk</dt><dd>Moderate to High</dd></div>
-        </dl>
-      </article>
-      <article class="ft reveal">
-        <h3>Index funds &amp; ETFs</h3>
-        <p>Copy a market index such as the Nifty 50 or Sensex, instead of picking stocks. Usually lower cost.</p>
-        <dl>
-          <div><dt>Suits</dt><dd>Simple, low-cost market exposure</dd></div>
-          <div><dt>Time horizon</dt><dd>5 years or more</dd></div>
-          <div><dt>Typical risk</dt><dd>Very High (for equity indices)</dd></div>
-        </dl>
-      </article>
-      <article class="ft reveal">
-        <h3>ELSS (tax saving)</h3>
-        <p>Equity funds with a 3-year lock-in. Investments qualify for deduction under Section 80C in the old tax regime.</p>
-        <dl>
-          <div><dt>Suits</dt><dd>Saving tax while building wealth</dd></div>
-          <div><dt>Time horizon</dt><dd>3-year lock-in, ideally 5+ years</dd></div>
-          <div><dt>Typical risk</dt><dd>Very High</dd></div>
-        </dl>
-      </article>
-      <article class="ft reveal">
-        <h3>Liquid funds</h3>
-        <p>Invest in very short-term instruments. Money is usually available within one working day.</p>
-        <dl>
-          <div><dt>Suits</dt><dd>Emergency fund and parking surplus cash</dd></div>
-          <div><dt>Time horizon</dt><dd>A few days to a few months</dd></div>
-          <div><dt>Typical risk</dt><dd>Low to Moderate</dd></div>
-        </dl>
-      </article>
+
+    <div class="fx reveal">
+      <div class="fx-list" role="tablist" aria-label="Fund types">
+        <button class="fx-tab active" role="tab" aria-selected="true" aria-controls="fx-equity" id="fxt-equity" data-level="5">Equity</button>
+        <button class="fx-tab" role="tab" aria-selected="false" aria-controls="fx-debt" id="fxt-debt" data-level="2">Debt</button>
+        <button class="fx-tab" role="tab" aria-selected="false" aria-controls="fx-hybrid" id="fxt-hybrid" data-level="3">Hybrid</button>
+        <button class="fx-tab" role="tab" aria-selected="false" aria-controls="fx-index" id="fxt-index" data-level="5">Index &amp; ETFs</button>
+        <button class="fx-tab" role="tab" aria-selected="false" aria-controls="fx-elss" id="fxt-elss" data-level="5">ELSS</button>
+        <button class="fx-tab" role="tab" aria-selected="false" aria-controls="fx-liquid" id="fxt-liquid" data-level="1">Liquid</button>
+      </div>
+
+      <div class="fx-stage">
+        <div class="fx-gauge" aria-hidden="true">
+          <svg viewBox="0 0 220 128">
+            <g class="rg-segs">
+              <path class="rg rg0" d="M20.0 107.2 A90 90 0 0 1 30.7 67.5"/>
+              <path class="rg rg1" d="M33.5 62.6 A90 90 0 0 1 62.6 33.5"/>
+              <path class="rg rg2" d="M67.5 30.7 A90 90 0 0 1 107.2 20.0"/>
+              <path class="rg rg3" d="M112.8 20.0 A90 90 0 0 1 152.5 30.7"/>
+              <path class="rg rg4" d="M157.4 33.5 A90 90 0 0 1 186.5 62.6"/>
+              <path class="rg rg5" d="M189.3 67.5 A90 90 0 0 1 200.0 107.2"/>
+            </g>
+            <g class="rg-needle" id="rgNeedle"><path d="M110 110 L110 36"/><circle cx="110" cy="110" r="7"/></g>
+          </svg>
+          <p class="rg-label"><small>Typical risk</small><b id="rgLabel">Very High</b></p>
+        </div>
+
+        <article class="fx-panel" id="fx-equity" role="tabpanel" aria-labelledby="fxt-equity">
+          <h3>Equity funds</h3>
+          <p>Invest mainly in shares of companies. Includes large cap, mid cap, small cap and flexi cap funds.</p>
+          <dl><div><dt>Suits</dt><dd>Long-term wealth creation</dd></div><div><dt>Stay invested</dt><dd>5 years or more</dd></div></dl>
+        </article>
+        <article class="fx-panel" id="fx-debt" role="tabpanel" aria-labelledby="fxt-debt" hidden>
+          <h3>Debt funds</h3>
+          <p>Invest in bonds, government securities and money market instruments that pay interest.</p>
+          <dl><div><dt>Suits</dt><dd>Stability and short to medium-term goals</dd></div><div><dt>Stay invested</dt><dd>1 to 3 years</dd></div></dl>
+        </article>
+        <article class="fx-panel" id="fx-hybrid" role="tabpanel" aria-labelledby="fxt-hybrid" hidden>
+          <h3>Hybrid funds</h3>
+          <p>Invest in a mix of shares and bonds, so one cushions the other. Includes balanced advantage and multi-asset funds.</p>
+          <dl><div><dt>Suits</dt><dd>Balanced growth with fewer swings</dd></div><div><dt>Stay invested</dt><dd>3 years or more</dd></div></dl>
+        </article>
+        <article class="fx-panel" id="fx-index" role="tabpanel" aria-labelledby="fxt-index" hidden>
+          <h3>Index funds &amp; ETFs</h3>
+          <p>Copy a market index such as the Nifty 50 or Sensex, instead of picking stocks. Usually lower cost.</p>
+          <dl><div><dt>Suits</dt><dd>Simple, low-cost market exposure</dd></div><div><dt>Stay invested</dt><dd>5 years or more</dd></div></dl>
+        </article>
+        <article class="fx-panel" id="fx-elss" role="tabpanel" aria-labelledby="fxt-elss" hidden>
+          <h3>ELSS (tax saving)</h3>
+          <p>Equity funds with a 3-year lock-in. Investments qualify for deduction under Section 80C in the old tax regime.</p>
+          <dl><div><dt>Suits</dt><dd>Saving tax while building wealth</dd></div><div><dt>Stay invested</dt><dd>3-year lock-in, ideally 5+ years</dd></div></dl>
+        </article>
+        <article class="fx-panel" id="fx-liquid" role="tabpanel" aria-labelledby="fxt-liquid" hidden>
+          <h3>Liquid funds</h3>
+          <p>Invest in very short-term instruments. Money is usually available within one working day.</p>
+          <dl><div><dt>Suits</dt><dd>Emergency fund and parking surplus cash</dd></div><div><dt>Stay invested</dt><dd>A few days to a few months</dd></div></dl>
+        </article>
+      </div>
     </div>
-    <p class="kc-foot reveal">Risk levels are typical ranges. Always check the Riskometer of the specific scheme.</p>
+    <p class="kc-foot reveal">Risk shown is a typical level for the category. Always check the Riskometer of the specific scheme.</p>
   </div>
 </section>
 
@@ -214,54 +286,51 @@
   <div class="container">
     <div class="kc-sec-head">
       <p class="eyebrow reveal">Strategies</p>
-      <h2 class="kc-h2 reveal">Ways to invest</h2>
-      <p class="kc-sub reveal">How you put money in, and take it out, matters as much as where you invest.</p>
+      <h2 class="kc-h2 reveal">Five ways <em>to invest.</em></h2>
+      <p class="kc-sub reveal">How money goes in, and comes out, matters as much as where it is invested.</p>
     </div>
     <div class="ways">
-      <article class="way reveal">
+      <article class="way way-feature reveal">
+        <svg class="mini" viewBox="0 0 160 70" aria-hidden="true"><path class="m-base" d="M4 64H156"/><g class="m-bars"><rect x="10" y="34" width="16" height="30"/><rect x="34" y="34" width="16" height="30"/><rect x="58" y="34" width="16" height="30"/><rect x="82" y="34" width="16" height="30"/><rect x="106" y="34" width="16" height="30"/><rect x="130" y="34" width="16" height="30"/></g></svg>
         <span class="way-k">SIP</span>
-        <div>
-          <h3>Systematic Investment Plan</h3>
-          <p>A fixed amount is invested every month on a chosen date. Builds discipline and averages out market ups and downs.</p>
-          <p class="way-use"><b>Best for:</b> salaried investors building wealth from monthly income.</p>
-        </div>
+        <h3>Systematic Investment Plan</h3>
+        <p>A fixed amount is invested every month on a date you choose. It builds the saving habit and averages out market ups and downs.</p>
+        <p class="way-use">Best for salaried investors building wealth from monthly income.</p>
       </article>
       <article class="way reveal">
+        <svg class="mini" viewBox="0 0 160 70" aria-hidden="true"><path class="m-base" d="M4 64H156"/><g class="m-bars"><rect x="10" y="49" width="16" height="15"/><rect x="34" y="44" width="16" height="20"/><rect x="58" y="38" width="16" height="26"/><rect x="82" y="31" width="16" height="33"/><rect x="106" y="23" width="16" height="41"/><rect x="130" y="14" width="16" height="50"/></g></svg>
         <span class="way-k">Step-up</span>
-        <div>
-          <h3>Step-up SIP</h3>
-          <p>Your SIP amount increases automatically every year, for example by 10%, in line with your income.</p>
-          <p class="way-use"><b>Best for:</b> reaching big goals faster without feeling the pinch today.</p>
-        </div>
+        <h3>Step-up SIP</h3>
+        <p>Your SIP rises every year, for example by 10%, as your income grows.</p>
+        <p class="way-use">Best for reaching big goals faster.</p>
       </article>
       <article class="way reveal">
+        <svg class="mini" viewBox="0 0 160 70" aria-hidden="true"><path class="m-base" d="M4 64H156"/><g class="m-bars"><rect x="10" y="10" width="16" height="54"/></g><g class="m-dots"><circle cx="42" cy="58" r="2"/><circle cx="66" cy="58" r="2"/><circle cx="90" cy="58" r="2"/><circle cx="114" cy="58" r="2"/><circle cx="138" cy="58" r="2"/></g></svg>
         <span class="way-k">Lumpsum</span>
-        <div>
-          <h3>One-time investment</h3>
-          <p>A larger amount is invested at once, such as a bonus, maturity amount or sale proceeds.</p>
-          <p class="way-use"><b>Best for:</b> long-term money that is available today.</p>
-        </div>
+        <h3>One-time investment</h3>
+        <p>A larger amount invested at once, such as a bonus or maturity amount.</p>
+        <p class="way-use">Best for long-term money available today.</p>
       </article>
       <article class="way reveal">
+        <svg class="mini" viewBox="0 0 160 70" aria-hidden="true"><path class="m-base" d="M4 64H156"/><g class="m-muted"><rect x="10" y="14" width="16" height="50"/><rect x="34" y="24" width="16" height="40"/><rect x="58" y="34" width="16" height="30"/><rect x="82" y="44" width="16" height="20"/><rect x="106" y="54" width="16" height="10"/></g><g class="m-bars"><rect x="34" y="14" width="16" height="10"/><rect x="58" y="14" width="16" height="20"/><rect x="82" y="14" width="16" height="30"/><rect x="106" y="14" width="16" height="40"/><rect x="130" y="14" width="16" height="50"/></g></svg>
         <span class="way-k">STP</span>
-        <div>
-          <h3>Systematic Transfer Plan</h3>
-          <p>A lumpsum is parked in a debt or liquid fund and moved into an equity fund in fixed instalments.</p>
-          <p class="way-use"><b>Best for:</b> entering equity gradually with a large amount.</p>
-        </div>
+        <h3>Systematic Transfer Plan</h3>
+        <p>Park a lumpsum in a debt or liquid fund and move it into equity in fixed instalments.</p>
+        <p class="way-use">Best for entering equity gradually.</p>
       </article>
       <article class="way reveal">
+        <svg class="mini" viewBox="0 0 160 70" aria-hidden="true"><path class="m-base" d="M4 46H156"/><g class="m-muted"><rect x="10" y="6" width="16" height="40"/><rect x="34" y="9" width="16" height="37"/><rect x="58" y="12" width="16" height="34"/><rect x="82" y="15" width="16" height="31"/><rect x="106" y="18" width="16" height="28"/><rect x="130" y="21" width="16" height="25"/></g><g class="m-bars"><rect x="14" y="50" width="8" height="14"/><rect x="38" y="50" width="8" height="14"/><rect x="62" y="50" width="8" height="14"/><rect x="86" y="50" width="8" height="14"/><rect x="110" y="50" width="8" height="14"/><rect x="134" y="50" width="8" height="14"/></g></svg>
         <span class="way-k">SWP</span>
-        <div>
-          <h3>Systematic Withdrawal Plan</h3>
-          <p>A fixed amount is withdrawn from your fund every month, while the rest stays invested.</p>
-          <p class="way-use"><b>Best for:</b> regular income in retirement.</p>
-        </div>
+        <h3>Systematic Withdrawal Plan</h3>
+        <p>Withdraw a fixed amount every month while the rest stays invested.</p>
+        <p class="way-use">Best for regular income in retirement.</p>
       </article>
-    </div>
-    <div class="kc-cta-inline reveal">
-      <p>Want to see the numbers for your own goal?</p>
-      <a class="btn btn-gold" href="./#calculator">Try our calculators</a>
+      <a class="way way-link reveal" href="./#calculator">
+        <span class="way-k">Try it</span>
+        <h3>See the numbers for your goal</h3>
+        <p>Use our SIP, Lumpsum and Goal calculators. Results in lakhs and crores.</p>
+        <span class="link-arrow">Open calculators <span aria-hidden="true">→</span></span>
+      </a>
     </div>
   </div>
 </section>
@@ -271,59 +340,49 @@
   <div class="container">
     <div class="kc-sec-head">
       <p class="eyebrow reveal">Keep more of your returns</p>
-      <h2 class="kc-h2 reveal">Mutual fund tax guide</h2>
-      <p class="kc-sub reveal">Capital gains tax applies only when you redeem (sell) your units, not while you stay invested.</p>
+      <h2 class="kc-h2 reveal">Tax, <em>made simple.</em></h2>
+      <p class="kc-sub reveal">Tax applies only when you redeem (sell) your units. Holding them is never taxed.</p>
     </div>
-    <div class="tax-grid">
-      <div class="tax-card reveal">
-        <h3>Equity funds</h3>
-        <p class="tax-note">Funds with at least 65% in Indian equity, including ELSS and most equity-oriented hybrid funds.</p>
-        <div class="tbl-wrap">
-          <table>
-            <thead><tr><th scope="col">Held for</th><th scope="col">Type</th><th scope="col">Tax rate</th></tr></thead>
-            <tbody>
-              <tr><td>Up to 12 months</td><td>Short-term</td><td>20%</td></tr>
-              <tr><td>More than 12 months</td><td>Long-term</td><td>12.5% on gains above ₹1.25 lakh a year</td></tr>
-            </tbody>
-          </table>
+    <div class="tax2">
+      <div class="tx reveal">
+        <div class="tx-head"><h3>Equity funds</h3><p>At least 65% in Indian equity. Includes ELSS and equity-oriented hybrid funds.</p></div>
+        <div class="tx-rates">
+          <div class="tx-rate"><span class="tx-num">20%</span><span class="tx-lbl">Short-term</span><span class="tx-cond">Held up to 12 months</span></div>
+          <div class="tx-rate"><span class="tx-num gold">12.5%</span><span class="tx-lbl">Long-term</span><span class="tx-cond">Held over 12 months. First ₹1.25 lakh of gains a year is tax-free</span></div>
         </div>
       </div>
-      <div class="tax-card reveal">
-        <h3>Debt funds</h3>
-        <p class="tax-note">Units bought on or after 1 April 2023, in funds with 35% or less in equity.</p>
-        <div class="tbl-wrap">
-          <table>
-            <thead><tr><th scope="col">Held for</th><th scope="col">Type</th><th scope="col">Tax rate</th></tr></thead>
-            <tbody>
-              <tr><td>Any period</td><td>Added to income</td><td>As per your income tax slab</td></tr>
-            </tbody>
-          </table>
+      <div class="tx reveal">
+        <div class="tx-head"><h3>Debt funds</h3><p>Units bought on or after 1 April 2023, in funds with 35% or less in equity.</p></div>
+        <div class="tx-rates">
+          <div class="tx-rate"><span class="tx-num">Slab</span><span class="tx-lbl">Any holding period</span><span class="tx-cond">Gains are added to your income and taxed at your slab rate</span></div>
         </div>
       </div>
     </div>
     <div class="tax-points">
-      <div class="reveal"><h4>ELSS deduction</h4><p>Investments up to ₹1.5 lakh a year in ELSS qualify for deduction under Section 80C, only in the old tax regime.</p></div>
-      <div class="reveal"><h4>IDCW (dividends)</h4><p>Payouts under the IDCW option are added to your income and taxed at your slab rate.</p></div>
-      <div class="reveal"><h4>No tax while invested</h4><p>Switching between funds counts as a redemption, but simply holding your units is never taxed.</p></div>
+      <div class="reveal"><h4>ELSS deduction</h4><p>Up to ₹1.5 lakh a year qualifies under Section 80C, in the old tax regime only.</p></div>
+      <div class="reveal"><h4>IDCW payouts</h4><p>Payouts under the IDCW (dividend) option are taxed at your slab rate.</p></div>
+      <div class="reveal"><h4>Switches count</h4><p>Switching from one fund to another is treated as a redemption for tax.</p></div>
     </div>
-    <p class="kc-foot reveal">Based on rules applicable from 23 July 2024. Tax laws change, so please confirm with your tax advisor before acting.</p>
+    <p class="kc-foot reveal">Based on rules applicable from 23 July 2024. Tax laws change, so please confirm with your tax advisor.</p>
   </div>
 </section>
 
 <!-- ============ UPDATES ============ -->
 <section class="kc-sec" id="updates">
   <div class="container">
-    <div class="kc-sec-head">
-      <p class="eyebrow reveal">Industry news</p>
-      <h2 class="kc-h2 reveal">Latest updates</h2>
-      <p class="kc-sub reveal">Key news from AMFI and SEBI, explained simply.</p>
-    </div>
-    <div class="updates" id="updatesList" aria-live="polite"></div>
-    <div class="sources reveal">
-      <span>Official sources</span>
-      <a href="https://www.amfiindia.com/" target="_blank" rel="noopener">AMFI</a>
-      <a href="https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&amp;sid=1&amp;ssid=7&amp;smid=0" target="_blank" rel="noopener">SEBI circulars</a>
-      <a href="https://www.mutualfundssahihai.com/" target="_blank" rel="noopener">Mutual Funds Sahi Hai</a>
+    <div class="kc-split">
+      <div class="kc-split-side">
+        <p class="eyebrow reveal">Industry news</p>
+        <h2 class="kc-h2 reveal">Latest <em>updates.</em></h2>
+        <p class="kc-sub reveal">Key news from AMFI and SEBI, explained simply.</p>
+        <div class="sources reveal">
+          <span>Official sources</span>
+          <a href="https://www.amfiindia.com/" target="_blank" rel="noopener">AMFI</a>
+          <a href="https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&amp;sid=1&amp;ssid=7&amp;smid=0" target="_blank" rel="noopener">SEBI circulars</a>
+          <a href="https://www.mutualfundssahihai.com/" target="_blank" rel="noopener">Mutual Funds Sahi Hai</a>
+        </div>
+      </div>
+      <div class="timeline" id="updatesList" aria-live="polite"></div>
     </div>
   </div>
 </section>
@@ -331,35 +390,48 @@
 <!-- ============ GLOSSARY ============ -->
 <section class="kc-sec alt" id="glossary">
   <div class="container">
-    <div class="kc-sec-head">
-      <p class="eyebrow reveal">Words made simple</p>
-      <h2 class="kc-h2 reveal">Glossary</h2>
+    <div class="gl-head">
+      <div>
+        <p class="eyebrow reveal">Words made simple</p>
+        <h2 class="kc-h2 reveal">Glossary</h2>
+      </div>
+      <label class="gl-search reveal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <input type="search" id="glSearch" placeholder="Search a term, e.g. NAV" autocomplete="off" aria-label="Search the glossary">
+      </label>
     </div>
-    <dl class="gloss">
-      <div class="reveal"><dt>AMC</dt><dd>Asset Management Company. The fund house that runs the mutual fund schemes.</dd></div>
-      <div class="reveal"><dt>AUM</dt><dd>Assets Under Management. The total market value of money a fund manages.</dd></div>
-      <div class="reveal"><dt>Benchmark</dt><dd>An index, like the Nifty 50, used to judge how well a fund has performed.</dd></div>
-      <div class="reveal"><dt>CAGR</dt><dd>Compound Annual Growth Rate. The average yearly growth of a one-time investment.</dd></div>
-      <div class="reveal"><dt>CAS</dt><dd>Consolidated Account Statement. One statement showing all your mutual fund holdings.</dd></div>
-      <div class="reveal"><dt>Exit load</dt><dd>A small fee some funds charge if you redeem before a set period, often 1 year.</dd></div>
-      <div class="reveal"><dt>Expense ratio</dt><dd>The yearly fee a fund charges to manage your money, shown as a % of your investment.</dd></div>
-      <div class="reveal"><dt>Folio</dt><dd>Your account number with a fund house, like a bank account number.</dd></div>
-      <div class="reveal"><dt>IDCW</dt><dd>Income Distribution cum Capital Withdrawal. The option that pays out part of your money periodically.</dd></div>
-      <div class="reveal"><dt>KYC</dt><dd>Know Your Customer. A one-time identity check needed before you invest.</dd></div>
-      <div class="reveal"><dt>Lock-in</dt><dd>A period during which you cannot redeem your units, such as 3 years for ELSS.</dd></div>
-      <div class="reveal"><dt>NAV</dt><dd>Net Asset Value. The price of one unit of a fund, declared every business day.</dd></div>
-      <div class="reveal"><dt>Riskometer</dt><dd>A scale from Low to Very High that shows the risk level of a scheme.</dd></div>
-      <div class="reveal"><dt>XIRR</dt><dd>The annual return on investments made at different times, such as SIPs.</dd></div>
+    <dl class="gloss" id="gloss">
+      <div><dt>AMC</dt><dd>Asset Management Company. The fund house that runs the mutual fund schemes.</dd></div>
+      <div><dt>AUM</dt><dd>Assets Under Management. The total market value of money a fund manages.</dd></div>
+      <div><dt>Benchmark</dt><dd>An index, like the Nifty 50, used to judge how well a fund has performed.</dd></div>
+      <div><dt>CAGR</dt><dd>Compound Annual Growth Rate. The average yearly growth of a one-time investment.</dd></div>
+      <div><dt>CAS</dt><dd>Consolidated Account Statement. One statement showing all your mutual fund holdings.</dd></div>
+      <div><dt>Exit load</dt><dd>A small fee some funds charge if you redeem before a set period, often 1 year.</dd></div>
+      <div><dt>Expense ratio</dt><dd>The yearly fee a fund charges to manage your money, shown as a % of your investment.</dd></div>
+      <div><dt>Folio</dt><dd>Your account number with a fund house, like a bank account number.</dd></div>
+      <div><dt>IDCW</dt><dd>Income Distribution cum Capital Withdrawal. The option that pays out part of your money periodically.</dd></div>
+      <div><dt>KYC</dt><dd>Know Your Customer. A one-time identity check needed before you invest.</dd></div>
+      <div><dt>Lock-in</dt><dd>A period during which you cannot redeem your units, such as 3 years for ELSS.</dd></div>
+      <div><dt>NAV</dt><dd>Net Asset Value. The price of one unit of a fund, declared every business day.</dd></div>
+      <div><dt>Riskometer</dt><dd>A scale from Low to Very High that shows the risk level of a scheme.</dd></div>
+      <div><dt>XIRR</dt><dd>The annual return on investments made at different times, such as SIPs.</dd></div>
     </dl>
+    <p class="gl-empty" id="glEmpty" hidden>No term found. <a href="https://wa.me/918690442078?text=Hi%20SAMRIV%2C%20what%20does%20this%20term%20mean%3F" target="_blank" rel="noopener">Ask us on WhatsApp →</a></p>
   </div>
 </section>
 
 <!-- ============ FAQS ============ -->
 <section class="kc-sec" id="faqs">
-  <div class="container">
-    <div class="kc-sec-head">
+  <div class="container kc-split">
+    <div class="kc-split-side">
       <p class="eyebrow reveal">Your questions</p>
-      <h2 class="kc-h2 reveal">Frequently asked questions</h2>
+      <h2 class="kc-h2 reveal">Frequently asked <em>questions.</em></h2>
+      <div class="ask-card reveal">
+        <h3>Still have a question?</h3>
+        <p>Talk to us directly. We usually reply within a few hours.</p>
+        <a class="btn btn-gold w100" href="https://wa.me/918690442078?text=Hi%20SAMRIV%2C%20I%20have%20a%20question%20about%20mutual%20funds." target="_blank" rel="noopener">Ask on WhatsApp</a>
+        <p class="ask-num">+91 86904 42078 · samrivcapital@gmail.com</p>
+      </div>
     </div>
     <div class="faqs">
         <details class="faq reveal">
@@ -396,23 +468,23 @@
           <a class="link-arrow" href="https://www.fundzbazar.com/" target="_blank" rel="noopener">Investor login <span aria-hidden="true">→</span></a>
         </details>
       </div>
-    <p class="k-ask reveal">Have another question? <a href="https://wa.me/918690442078?text=Hi%20SAMRIV%2C%20I%20have%20a%20question%20about%20mutual%20funds." target="_blank" rel="noopener">Ask us on WhatsApp →</a></p>
   </div>
 </section>
 
 <!-- ============ CTA ============ -->
-<section class="cta">
-  <div class="container cta-inner">
+<section class="kc-cta">
+  <div class="container kc-cta-inner">
     <p class="eyebrow reveal">Ready when you are</p>
-    <h2 class="cta-title reveal">Turn knowledge into<br><em>samriddhi.</em></h2>
+    <h2 class="kc-cta-title reveal">Turn knowledge into <em>samriddhi.</em></h2>
     <div class="hero-cta reveal">
       <a class="btn btn-gold" href="https://www.fundzbazar.com/customisedlinkregistration/7C7723/2364252A74252A742523642521713D2A74252D6721266B7C" target="_blank" rel="noopener">Open your account</a>
-      <a class="btn btn-ghost" href="https://wa.me/918690442078?text=Hi%20SAMRIV%2C%20I%20would%20like%20to%20start%20investing." target="_blank" rel="noopener">Talk to us</a>
+      <a class="btn btn-ghost on-dark" href="https://wa.me/918690442078?text=Hi%20SAMRIV%2C%20I%20would%20like%20to%20start%20investing." target="_blank" rel="noopener">Talk to us</a>
     </div>
   </div>
 </section>
 
 </main>
+
 
 
 <!-- ============ FOOTER ============ -->

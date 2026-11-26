@@ -102,7 +102,7 @@
   /* ---------- Reveal on view ---------- */
   var revealEls = $$('.reveal');
   // small stagger for siblings in grids
-  $$('.svc-grid, .step-list, .pillars, .story-copy, .learn-grid, .ft-grid, .gloss, .tax-points, .contact-list, .office-cards').forEach(function (g) {
+  $$('.svc-grid, .step-list, .pillars, .story-copy, .learn-grid, .basics, .ways, .topics, .tax2, .tax-points, .contact-list, .office-cards').forEach(function (g) {
     Array.prototype.slice.call(g.children).forEach(function (c, i) { c.style.setProperty('--rd', (i % 3) * 0.08 + 's'); });
   });
   if ('IntersectionObserver' in window && !reduceMotion) {
@@ -137,7 +137,7 @@
         kcLinks.forEach(function (a) {
           var on = a.getAttribute('href') === '#' + e.target.id;
           a.classList.toggle('active', on);
-          if (on && a.scrollIntoView && kcNav.scrollWidth > kcNav.clientWidth) {
+          if (on && a.parentNode.scrollWidth > a.parentNode.clientWidth) {
             var inner = a.parentNode;
             inner.scrollTo({ left: a.offsetLeft - inner.clientWidth / 2 + a.offsetWidth / 2, behavior: 'smooth' });
           }
@@ -145,6 +145,53 @@
       });
     }, { rootMargin: '-40% 0px -55% 0px' });
     $$('.kc-sec').forEach(function (s) { kcIO.observe(s); });
+  }
+
+  /* ---------- Knowledge centre: fund explorer ---------- */
+  var fxTabs = $$('.fx-tab');
+  if (fxTabs.length) {
+    var RISK = ['Low', 'Low to Moderate', 'Moderate', 'Moderately High', 'High', 'Very High'];
+    var needle = $('#rgNeedle'), rgLabel = $('#rgLabel'), rgSegs = $$('.rg');
+    var setFx = function (btn, focus) {
+      fxTabs.forEach(function (t) {
+        var on = t === btn;
+        t.classList.toggle('active', on);
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !on;
+      });
+      var L = clamp(+btn.getAttribute('data-level') || 0, 0, 5);
+      if (needle) needle.style.transform = 'rotate(' + (L * 30 + 15 - 90) + 'deg)';
+      if (rgLabel) rgLabel.textContent = RISK[L];
+      rgSegs.forEach(function (s, i) { s.classList.toggle('on', i === L); });
+      if (focus) btn.focus();
+    };
+    fxTabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { setFx(t); });
+      t.addEventListener('keydown', function (e) {
+        var d = (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? 1 : (e.key === 'ArrowUp' || e.key === 'ArrowLeft') ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        setFx(fxTabs[(i + d + fxTabs.length) % fxTabs.length], true);
+      });
+    });
+    setFx(fxTabs[0]);
+  }
+
+  /* ---------- Knowledge centre: glossary search ---------- */
+  var glInput = $('#glSearch');
+  if (glInput) {
+    var glItems = $$('#gloss > div'), glEmpty = $('#glEmpty');
+    glInput.addEventListener('input', function () {
+      var q = glInput.value.trim().toLowerCase(), shown = 0;
+      glItems.forEach(function (it) {
+        var hit = !q || it.textContent.toLowerCase().indexOf(q) !== -1;
+        it.hidden = !hit;
+        if (hit) shown++;
+      });
+      if (glEmpty) glEmpty.hidden = shown !== 0;
+    });
   }
 
   /* ---------- Scroll-driven scenes ---------- */
