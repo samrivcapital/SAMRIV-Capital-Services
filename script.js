@@ -72,6 +72,33 @@
     wordGroups.push({ el: el, list: words.slice(start) });
   });
 
+  /* ---------- Industry updates (from updates.js) ---------- */
+  var updList = $('#updatesList');
+  if (updList && Array.isArray(window.SAMRIV_UPDATES)) {
+    var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    window.SAMRIV_UPDATES.slice().sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); }).forEach(function (u) {
+      var parts = String(u.date || '').split('-');
+      var dateTxt = parts.length === 3 ? (+parts[2]) + ' ' + MONTHS[+parts[1] - 1] + ' ' + parts[0] : (u.date || '');
+      var item = document.createElement('article');
+      item.className = 'update reveal';
+      var meta = document.createElement('div'); meta.className = 'u-meta';
+      var d = document.createElement('time'); d.className = 'u-date'; d.dateTime = u.date || ''; d.textContent = dateTxt;
+      var t = document.createElement('span'); t.className = 'u-tag'; t.textContent = u.tag || 'Update';
+      meta.appendChild(d); meta.appendChild(t);
+      var body = document.createElement('div'); body.className = 'u-body';
+      var h = document.createElement('h4'); h.textContent = u.title || '';
+      var p = document.createElement('p'); p.textContent = u.text || '';
+      body.appendChild(h); body.appendChild(p);
+      if (u.link) {
+        var a = document.createElement('a'); a.className = 'link-arrow'; a.href = u.link; a.target = '_blank'; a.rel = 'noopener';
+        a.textContent = 'Read source →';
+        body.appendChild(a);
+      }
+      item.appendChild(meta); item.appendChild(body);
+      updList.appendChild(item);
+    });
+  }
+
   /* ---------- Reveal on view ---------- */
   var revealEls = $$('.reveal');
   // small stagger for siblings in grids
@@ -97,7 +124,7 @@
         }
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['about', 'story', 'values', 'services', 'calculator', 'contact'].forEach(function (id) { var s = document.getElementById(id); if (s) secIO.observe(s); });
+    ['about', 'story', 'values', 'services', 'calculator', 'knowledge', 'contact'].forEach(function (id) { var s = document.getElementById(id); if (s) secIO.observe(s); });
   }
 
   /* ---------- Scroll-driven scenes ---------- */
