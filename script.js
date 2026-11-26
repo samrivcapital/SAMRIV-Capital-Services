@@ -227,6 +227,13 @@
     if (y < lastY - 4) nav.classList.remove('hidden');
     lastY = y;
 
+    // Values horizontal pin (values page)
+    if (values && track) {
+      var vp = sectionProgress(values);
+      var vOverflow = Math.max(0, track.scrollWidth - window.innerWidth);
+      track.style.transform = 'translate3d(' + (-vOverflow * range(vp, 0.05, 0.95)) + 'px,0,0)';
+    }
+
     if (!hero) return;
 
     if (reduceMotion) {
@@ -234,7 +241,6 @@
       heroInner.style.opacity = 0;
       words.forEach(function (w) { w.classList.add('lit'); });
       pathMedia.style.clipPath = 'none'; pathImg.style.transform = 'none'; pathQuote.style.opacity = 1;
-      track.style.transform = 'translateX(' + (-(track.scrollWidth - window.innerWidth) * sectionProgress(values)) + 'px)';
       return;
     }
 
@@ -257,11 +263,6 @@
       var n = Math.round(sp * g.list.length);
       for (var i = 0; i < g.list.length; i++) g.list[i].classList.toggle('lit', i < n);
     });
-
-    // Values horizontal pin
-    var vp = sectionProgress(values);
-    var overflow = Math.max(0, track.scrollWidth - window.innerWidth);
-    track.style.transform = 'translate3d(' + (-overflow * range(vp, 0.05, 0.95)) + 'px,0,0)';
 
     // Path image expands
     var pp = sectionProgress(path);
