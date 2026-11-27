@@ -57,7 +57,7 @@
       return rows.map(function (r) {
         var low = r[1].toLowerCase();
         return { code: r[0], name: r[1], low: low, cat: r[2], catLow: r[2].toLowerCase(), nav: r[3], date: r[4], stale: r[4] < stale,
-          plan: /\bdirect\b/.test(low) ? 'Direct' : /\bregular\b/.test(low) ? 'Regular' : 'Other',
+          plan: /plan not stated/.test(low) ? 'Unknown' : /\bdirect\b/.test(low) ? 'Direct' : /\bregular\b/.test(low) ? 'Regular' : 'Other',
           option: /idcw|dividend|bonus|payout|reinvest|income distribution/.test(low) ? 'IDCW' : 'Growth' };
       });
     }, function (e) { uniP = null; throw e; });
@@ -81,7 +81,7 @@
         if (ex.some(function (w) { return w && s.low.indexOf(w) >= 0; })) return false;
         return words.every(function (w) { return s.low.indexOf(w) >= 0; });
       }).map(function (s) {
-        return { scheme_code: s.code, scheme_name: s.name, category_sub: s.cat, is_active: true, is_stale: s.stale, relevance: 100 - s.name.split(/\s+/).length };
+        return { scheme_code: s.code, scheme_name: s.name, category_sub: s.cat, is_active: !s.stale, is_stale: s.stale, relevance: 100 - s.name.split(/\s+/).length };
       });
       res.sort(function (a, b) { return b.relevance - a.relevance; });
       return { results: res.slice(0, Number(q.limit) || 25) };

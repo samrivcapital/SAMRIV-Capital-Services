@@ -111,7 +111,17 @@ function parseAmfi(text, wantCategory) {
     var nav = Number(f[col['net asset value']]);
     if (!(nav > 0)) continue;
     var r = { c: f[0].trim(), v: nav, d: toIso(f[col['date']]) };
-    if (wantCategory) { r.n = f[col['scheme name']].trim(); r.k = cat; r.o = open ? 1 : 0; }
+    if (wantCategory) {
+      // AMFI gives the plan and option in their own columns for many schemes; join them into the name
+      var nm = String(f[col['scheme name'] != null ? col['scheme name'] : col['nav name']] || '').trim();
+      var bare = true;
+      ['plan', 'option'].forEach(function (c) {
+        var v = col[c] != null ? String(f[col[c]] || '').trim() : '';
+        if (v) bare = false;
+        if (v && nm.toLowerCase().indexOf(v.toLowerCase()) < 0) nm += ' - ' + v;
+      });
+      r.n = nm; r.k = cat; r.o = open ? 1 : 0; r.b = bare;
+    }
     rows.push(r);
   }
   return rows;
@@ -127,11 +137,19 @@ function fetchText(url) {
 
 // Latest NAV + category of every open-ended scheme. Cached 3 hours.
 function latest() {
-  var hit = cacheGet('latest'); if (hit) return { ok: true, gz: hit };
+  var hit = cacheGet('latest3'); if (hit) return { ok: true, gz: hit };
   var rows = parseAmfi(fetchText(AMFI_LATEST), true).filter(function (r) { return r.o; });
+  // Some rows in the daily file have no plan/option; the history file has their full names
+  try {
+    var to = new Date(), from = new Date(to.getTime() - 4 * 86400000), full = {};
+    parseAmfi(fetchText(AMFI_HISTORY + '?tp=1&frmdt=' + amfiDate(from.toISOString().slice(0, 10)) + '&todt=' + amfiDate(to.toISOString().slice(0, 10))), true)
+      .forEach(function (h) { if (h.n) full[h.c] = h.n; });
+    rows.forEach(function (r) { if (r.b && full[r.c]) r.n = full[r.c]; });
+  } catch (err) {}
+  rows.forEach(function (r) { if (r.b && !/\b(regular|direct)\b/i.test(r.n)) r.n += ' (plan not stated)'; });
   var list = rows.map(function (r) { return [Number(r.c), r.n, r.k, r.v, r.d]; });
   var gz = gzip64(JSON.stringify(list));
-  cachePut('latest', gz, 3 * 3600);
+  cachePut('latest3', gz, 3 * 3600);
   return { ok: true, gz: gz };
 }
 

@@ -5,6 +5,6 @@
  * Until the url is filled in, the review page shows a "coming soon" message.
  */
 window.SAMRIV_CONFIG = {
-  url: 'PASTE_APPS_SCRIPT_WEB_APP_URL',
+  url: 'https://script.google.com/macros/s/AKfycbya7mGk41Yvhxy6H2HTr_4r_EllHMMiYkRRhe0OM8829KE8Q4a43eQkWntJrXzkDKRz/exec',
   key: 'samriv-P4jRqobkd_F8iI0l432rwW69'
 };
