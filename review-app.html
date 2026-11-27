@@ -1,0 +1,1516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<script>
+  // Embedded in portfolio-review.html: follow the site theme, size to content, scroll the parent page.
+  (function () {
+    var de = document.documentElement, P = null;
+    try { P = window.parent !== window ? window.parent.document.documentElement : null; } catch (e) {}
+    var t = null; try { t = localStorage.getItem('samriv-theme'); } catch (e) {}
+    if (P && P.getAttribute('data-theme')) t = P.getAttribute('data-theme');
+    if (t) de.setAttribute('data-theme', t);
+    if (!P) return;
+    de.classList.add('embed');
+    new MutationObserver(function () { de.setAttribute('data-theme', P.getAttribute('data-theme') || 'light'); }).observe(P, { attributes: true, attributeFilter: ['data-theme'] });
+    var fe = window.frameElement;
+    function fit() { if (fe) fe.style.height = Math.ceil(de.scrollHeight) + 'px'; }
+    window.addEventListener('load', function () { fit(); new ResizeObserver(fit).observe(document.body); });
+    window.scrollTo = function () { if (fe) { var y = fe.getBoundingClientRect().top + window.parent.scrollY - 90; window.parent.scrollTo({ top: y, behavior: 'smooth' }); } };
+  })();
+</script>
+<title>SAMRIV Portfolio Review</title>
+<meta name="description" content="Prototype: mutual fund portfolio review with risk profile, document upload and downloadable PDF report.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+/* Layout: single column wizard (4 steps) → report. Brand: SAMRIV ivory & gold, Cormorant + Inter. */
+:root {
+  --bg: #F8F5EF; --bg2: #F1EBE0; --card: #FFFFFF; --ink: #151515; --ink2: #57534D; --muted: #8E887E;
+  --gold: #A27A3A; --gold2: #C6A266; --goldsoft: rgba(162,122,58,.12); --line: rgba(21,21,21,.10);
+  --ok: #4E8A4A; --warn: #C98A2E; --bad: #B9483A; --debt: #5F7591; --metal: #D9C27A;
+  --serif: "Cormorant Garamond", "Times New Roman", serif; --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --shadow: 0 24px 50px -30px rgba(60,40,10,.3);
+  --a-eq: #B5791A; --a-debt: #257de0; --a-gold: #00a383; --a-oth: #6a4ce2;
+  --c1: #257de0; --c2: #f47230; --c3: #00b894; --c4: #f2a600; --c5: #ee7fac; --c6: #008a17; --c-oth: #9A958D;
+  --pos: #257de0; --neg: #ec4647; --q1: #1757ac; --q2: #2370cd; --q3: #519ced; --q4: #84b9f3; --qtxt1: #ffffff; --qtxt3: #0e2a55; --track: #EEE8DD;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0E0E0D; --bg2: #161513; --card: #1A1916; --ink: #F3EFE6; --ink2: #BDB6AA; --muted: #807A70;
+  --gold: #C9A266; --gold2: #E0C28C; --goldsoft: rgba(201,162,102,.14); --line: rgba(255,255,255,.10);
+  --ok: #7FBF77; --warn: #E3A94F; --bad: #E07A6A; --debt: #8FA6C4; --metal: #E6D48F; --shadow: 0 24px 50px -30px rgba(0,0,0,.8);
+  --a-eq: #C08A30; --a-debt: #338ced; --a-gold: #00a888; --a-oth: #9887ef;
+  --c1: #338ced; --c2: #e76624; --c3: #00a888; --c4: #d28e05; --c5: #e24d8b; --c6: #0aac23; --c-oth: #6F6A62;
+  --pos: #338ced; --neg: #eb6263; --q1: #84b9f3; --q2: #519ced; --q3: #2370cd; --q4: #1757ac; --qtxt1: #0e2a55; --qtxt3: #ffffff; --track: #2A2824; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0E0E0D; --bg2: #161513; --card: #1A1916; --ink: #F3EFE6; --ink2: #BDB6AA; --muted: #807A70;
+  --gold: #C9A266; --gold2: #E0C28C; --goldsoft: rgba(201,162,102,.14); --line: rgba(255,255,255,.10);
+  --ok: #7FBF77; --warn: #E3A94F; --bad: #E07A6A; --debt: #8FA6C4; --metal: #E6D48F; --shadow: 0 24px 50px -30px rgba(0,0,0,.8);
+  --a-eq: #C08A30; --a-debt: #338ced; --a-gold: #00a888; --a-oth: #9887ef;
+  --c1: #338ced; --c2: #e76624; --c3: #00a888; --c4: #d28e05; --c5: #e24d8b; --c6: #0aac23; --c-oth: #6F6A62;
+  --pos: #338ced; --neg: #eb6263; --q1: #84b9f3; --q2: #519ced; --q3: #2370cd; --q4: #1757ac; --qtxt1: #0e2a55; --qtxt3: #ffffff; --track: #2A2824; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 920px; margin: 0 auto; padding-block: 28px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 30px; }
+.brand { display: grid; justify-items: center; line-height: 1; }
+.brand b { font-family: var(--serif); font-weight: 500; font-size: 26px; letter-spacing: .22em; padding-left: .22em; }
+.brand span { font-size: 8px; letter-spacing: .5em; color: var(--muted); border-top: 1px solid var(--gold); padding-top: 5px; margin-top: 5px; padding-left: .5em; }
+.proto { font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold); border-radius: 999px; padding: 5px 12px; }
+h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(40px, 7vw, 68px); line-height: 1.02; margin: 0 0 14px; text-wrap: balance; }
+h1 em, h2 em { color: var(--gold); }
+.lead { color: var(--ink2); font-size: 17.5px; max-width: 60ch; margin: 0 0 26px; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0 0 8px; }
+.steps i { height: 4px; border-radius: 4px; background: var(--line); }
+.steps i.on { background: var(--gold); }
+.steplbl { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin: 0 0 18px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 26px; padding: clamp(20px, 4vw, 38px); box-shadow: var(--shadow); }
+h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 4.6vw, 42px); line-height: 1.08; margin: 0 0 6px; }
+.sub { color: var(--ink2); margin: 0 0 22px; }
+label.f { display: grid; gap: 6px; font-size: 13.5px; color: var(--ink2); margin-bottom: 16px; }
+input[type=text], input[type=tel], input[type=email], input[type=password], textarea { font: 16px var(--sans); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; width: 100%; outline: none; }
+input:focus, textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 4px var(--goldsoft); }
+.row2 { display: grid; gap: 0 14px; }
+@media (min-width: 620px) { .row2 { grid-template-columns: 1fr 1fr; } }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; color: var(--ink2); margin: 10px 0; cursor: pointer; }
+.check input { margin-top: 4px; accent-color: var(--gold); width: 18px; height: 18px; flex: none; }
+.note { font-size: 13px; color: var(--muted); }
+.err { color: var(--bad); font-size: 14px; min-height: 1.2em; margin: 8px 0 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 999px; font: 500 15px var(--sans); border: 1px solid transparent; cursor: pointer; background: transparent; color: var(--ink); }
+.btn.gold { background: var(--gold); color: #fff; }
+:root[data-theme="dark"] .btn.gold { color: #14110b; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.gold { color: #14110b; } }
+.btn.ghost { border-color: var(--line); }
+.btn:hover { filter: brightness(1.05); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn:focus-visible, .opt input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+.q { border: 0; margin: 0; padding: 18px 0 6px; border-top: 1px solid var(--line); min-width: 0; }
+.q:first-of-type { border-top: 0; padding-top: 0; }
+.q legend { font-family: var(--serif); font-size: 22px; line-height: 1.25; margin-bottom: 10px; padding: 0; }
+.opts { display: grid; gap: 8px; }
+@media (min-width: 620px) { .opts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.opt { position: relative; cursor: pointer; }
+.opt input { position: absolute; opacity: 0; }
+.opt span { display: block; padding: 11px 14px 11px 40px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); font-size: 14.5px; position: relative; }
+.opt span::before { content: ""; position: absolute; left: 14px; top: 14px; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--muted); }
+.opt input:checked + span { border-color: var(--gold); background: var(--goldsoft); }
+.opt input:checked + span::before { border-color: var(--gold); background: var(--gold); box-shadow: inset 0 0 0 3px var(--bg); }
+.q.bad legend { color: var(--bad); }
+.drop { display: block; border: 2px dashed var(--line); border-radius: 22px; padding: 34px 20px; text-align: center; background: var(--bg); transition: border-color .2s, background .2s; cursor: pointer; }
+.drop.over { border-color: var(--gold); background: var(--goldsoft); }
+.drop b { font-family: var(--serif); font-size: 26px; font-weight: 500; display: block; }
+.drop p { margin: 6px 0 0; color: var(--ink2); font-size: 14.5px; }
+.files { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; }
+.files li { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; font-size: 14.5px; }
+.files .nm { font-weight: 500; overflow-wrap: anywhere; min-width: 0; }
+.files .st { font-size: 12.5px; color: var(--muted); grid-column: 1; }
+.files .st.ok { color: var(--ok); } .files .st.warn { color: var(--warn); }
+.files button { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 13px; grid-row: 1 / span 2; grid-column: 2; }
+.pw { display: flex; gap: 8px; grid-column: 1 / -1; flex-wrap: wrap; }
+.pw input { flex: 1; min-width: 160px; padding: 9px 12px; }
+.pw .btn { min-height: 40px; padding: 0 16px; font-size: 14px; }
+.privacy { display: grid; gap: 6px; background: var(--goldsoft); border-radius: 16px; padding: 14px 16px; margin-top: 18px; font-size: 14px; }
+.privacy b { font-weight: 600; }
+.linkbtn { border: 0; background: none; color: var(--gold); font: 500 14.5px var(--sans); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: 0; }
+.working { text-align: center; padding: 40px 10px; }
+.spin { width: 54px; height: 54px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--gold); margin: 0 auto 18px; animation: sp 1s linear infinite; }
+@keyframes sp { to { transform: rotate(360deg); } }
+.working p { color: var(--ink2); margin: 4px 0; }
+/* report */
+.rep { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); }
+.rep > *, .sc > *, .scs > * { min-width: 0; }
+.scs { grid-template-columns: minmax(0, 1fr); }
+table.perf { min-width: 600px; }
+.rep-head { display: grid; gap: 22px; grid-template-columns: minmax(0, 1fr); }
+.rep-head > * { min-width: 0; }
+@media (min-width: 720px) { .rep-head { grid-template-columns: minmax(0, 1fr) auto; align-items: center; } }
+.eyebrow { font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin: 0 0 6px; }
+.meta { color: var(--ink2); font-size: 14.5px; margin: 6px 0 0; }
+.ring { position: relative; width: 140px; height: 140px; justify-self: center; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring .bg { stroke: var(--line); }
+.ring div { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.ring b { font-family: var(--serif); font-size: 44px; font-weight: 500; line-height: 1; }
+.ring small { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 720px) { .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.kpi { background: var(--bg2); border-radius: 16px; padding: 14px 16px; }
+.kpi small { display: block; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.kpi b { font-family: var(--serif); font-size: 26px; font-weight: 500; font-variant-numeric: tabular-nums; }
+h3 { font-family: var(--serif); font-weight: 500; font-size: 28px; margin: 0 0 14px; }
+.alloc { display: grid; gap: 12px; }
+.al-row { display: grid; grid-template-columns: 70px 1fr 120px; gap: 12px; align-items: center; font-size: 14.5px; }
+.al-bars { display: grid; gap: 4px; }
+.al-bars i { display: block; height: 10px; border-radius: 6px; }
+.al-bars .tg { opacity: .35; }
+.al-num { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink2); font-size: 13.5px; }
+.al-num b { color: var(--ink); }
+.legend { display: flex; gap: 16px; font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+.legend i { display: inline-block; width: 14px; height: 8px; border-radius: 4px; background: var(--gold); margin-right: 6px; vertical-align: middle; }
+.legend i.t { opacity: .35; }
+.tbl { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 500; padding: 0 10px 8px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 10px 10px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ins { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ins li { padding-left: 28px; position: relative; color: var(--ink2); }
+.ins li::before { content: ""; position: absolute; left: 4px; top: 9px; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); }
+.obs { display: grid; gap: 10px; }
+.ob { border: 1px solid var(--line); border-left: 4px solid var(--muted); border-radius: 14px; padding: 12px 16px; display: grid; gap: 2px; }
+.ob.Continue { border-left-color: var(--ok); } .ob.Review, .ob.Reduce { border-left-color: var(--warn); } .ob.Consolidate, .ob.Exit { border-left-color: var(--bad); } .ob.Add { border-left-color: var(--debt); }
+.ob-top { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.ob-top b { font-weight: 600; }
+.tag { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; color: var(--muted); }
+.ob p { margin: 0; color: var(--ink2); font-size: 14.5px; }
+ol.plan { margin: 0; padding-left: 22px; display: grid; gap: 8px; color: var(--ink2); }
+ol.plan li::marker { color: var(--gold); font-weight: 600; }
+.disc { font-size: 12.5px; color: var(--muted); text-align: center; margin: 4px 0 0; }
+.bar-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.toast { font-size: 14px; color: var(--ink2); }
+[hidden] { display: none !important; }
+
+/* performance + scheme cards */
+table.perf td small { display: block; font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+table.perf td b { font-weight: 600; }
+table.perf td small.cat { white-space: normal; }
+table.perf th.n { text-align: right; }
+table.perf td.n { white-space: pre-line; }
+b.up { color: var(--ok); } b.down { color: var(--bad); }
+small.q { font-weight: 600; }
+small.q1 { color: var(--ok) !important; } small.q4 { color: var(--bad) !important; }
+.scs { display: grid; gap: 14px; }
+.sc { border: 1px solid var(--line); border-left: 4px solid var(--muted); border-radius: 18px; padding: 18px 20px; display: grid; gap: 12px; }
+.sc.v-Continue { border-left-color: var(--ok); } .sc.v-Monitor { border-left-color: var(--debt); } .sc.v-Review, .sc.v-Reduce { border-left-color: var(--warn); } .sc.v-Consolidate, .sc.v-Exit { border-left-color: var(--bad); }
+.sc-top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.sc-top h4 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: 23px; line-height: 1.2; }
+.sc-sub { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+.verdict { flex: none; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px; }
+.v-Continue .verdict { color: var(--ok); border-color: var(--ok); } .v-Monitor .verdict { color: var(--debt); border-color: var(--debt); }
+.v-Review .verdict, .v-Reduce .verdict { color: var(--warn); border-color: var(--warn); } .v-Consolidate .verdict, .v-Exit .verdict { color: var(--bad); border-color: var(--bad); }
+.sc-m { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 720px) { .sc-m { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.sc-m .m { background: var(--bg2); border-radius: 12px; padding: 10px 12px; display: grid; gap: 1px; min-width: 0; }
+.sc-m small { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.sc-m b { font-family: var(--serif); font-size: 24px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.sc-m span { font-size: 12px; color: var(--ink2); }
+.sc-facts { margin: 0; font-size: 13px; color: var(--ink2); }
+.sc-txt { display: grid; gap: 6px; font-size: 14.5px; color: var(--ink2); }
+.sc-txt p { margin: 0; }
+.sc-txt b { color: var(--ink); font-weight: 600; }
+.pc { display: grid; gap: 6px 18px; }
+@media (min-width: 720px) { .pc { grid-template-columns: 1fr 1fr; } }
+.pc ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.pc li { padding-left: 20px; position: relative; }
+.pos li::before { content: "+"; position: absolute; left: 2px; color: var(--ok); font-weight: 700; }
+.con li::before { content: "!"; position: absolute; left: 4px; color: var(--bad); font-weight: 700; }
+.sc-txt .view { background: var(--goldsoft); border-radius: 12px; padding: 10px 12px; color: var(--ink); }
+
+/* ---- charts ---- */
+.a-eq { background: var(--a-eq); } .a-debt { background: var(--a-debt); } .a-gold { background: var(--a-gold); } .a-oth { background: var(--a-oth); }
+.c1 { background: var(--c1); } .c2 { background: var(--c2); } .c3 { background: var(--c3); } .c4 { background: var(--c4); } .c5 { background: var(--c5); } .c6 { background: var(--c6); } .c-oth { background: var(--c-oth); }
+.dn.c1 { stroke: var(--c1); } .dn.c2 { stroke: var(--c2); } .dn.c3 { stroke: var(--c3); } .dn.c4 { stroke: var(--c4); } .dn.c5 { stroke: var(--c5); } .dn.c6 { stroke: var(--c6); } .dn.c-oth { stroke: var(--c-oth); }
+.dn { background: none; cursor: pointer; outline: none; } .dn:hover, .dn:focus { stroke-width: 26; }
+.dn-bg { stroke: var(--track); }
+.dn-n { font: 500 30px var(--serif); fill: var(--ink); } .dn-l { font: 500 9.5px var(--sans); letter-spacing: .14em; text-transform: uppercase; fill: var(--muted); }
+.lgd { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--ink2); margin: 0 0 14px; }
+.lgd i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
+.lgd i.pos { background: var(--pos); } .lgd i.neg { background: var(--neg); } .lgd i.q1 { background: var(--q1); } .lgd i.q2 { background: var(--q2); } .lgd i.q3 { background: var(--q3); } .lgd i.q4 { background: var(--q4); }
+.stk-wrap { display: grid; gap: 12px; }
+.stk-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; align-items: center; }
+.stk-lbl { font-size: 14px; font-weight: 600; }
+.stk { display: flex; gap: 2px; height: 34px; }
+.stk span { display: flex; align-items: center; justify-content: center; color: #fff; font: 600 12.5px var(--sans); min-width: 3px; cursor: default; outline: none; }
+.stk span:first-child { border-radius: 4px 0 0 4px; } .stk span:last-child { border-radius: 0 4px 4px 0; } .stk span:only-child { border-radius: 4px; }
+.stk span:hover, .stk span:focus { filter: brightness(1.08); box-shadow: inset 0 0 0 2px rgba(255,255,255,.5); }
+@media (max-width: 520px) { .stk-row { grid-template-columns: 1fr; gap: 4px; } }
+.ch { font: 600 12px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+.comp { display: grid; gap: 28px; }
+@media (min-width: 760px) { .comp { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 36px; } }
+.comp > * { min-width: 0; }
+.donut-box { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; align-items: center; }
+@media (max-width: 420px) { .donut-box { grid-template-columns: 1fr; justify-items: center; } }
+.donut { width: 150px; height: 150px; }
+.dn-lg { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; font-size: 13.5px; width: 100%; }
+.dn-lg li { display: grid; grid-template-columns: 11px minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+.dn-lg i { width: 11px; height: 11px; border-radius: 3px; }
+.dn-lg b { font-variant-numeric: tabular-nums; }
+.wb { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.4fr) 48px; gap: 10px; align-items: center; padding: 5px 0; font-size: 13.5px; outline: none; border-radius: 6px; }
+.wb:hover, .wb:focus { background: var(--bg2); }
+.wb-n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wb-t { height: 12px; background: var(--track); border-radius: 0 4px 4px 0; position: relative; }
+.wb-t i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--a-eq); border-radius: 0 4px 4px 0; }
+.wb-v { text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 520px) { .wb { grid-template-columns: minmax(0, 1fr) 48px; } .wb-n { grid-column: 1 / -1; } }
+.perf-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px; }
+.seg { display: inline-flex; background: var(--bg2); border-radius: 999px; padding: 3px; }
+.seg button { border: 0; background: transparent; color: var(--ink2); font: 600 13px var(--sans); padding: 7px 16px; border-radius: 999px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: 0 2px 8px -4px rgba(0,0,0,.3); }
+.dv { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) 92px; gap: 12px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; outline: none; }
+.dv:not(.dv-axis):hover, .dv:not(.dv-axis):focus { background: var(--bg2); }
+.dv-axis { border-bottom: 0; padding: 0 0 4px; }
+.dv-ax { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+.dv-ax em { font-style: normal; } .dv-ax .m { color: var(--ink2); }
+.dv-n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dv-t { position: relative; height: 18px; }
+.dv-t::before { content: ""; position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--muted); opacity: .6; }
+.dv-t i { position: absolute; top: 3px; bottom: 3px; }
+.dv-t i.pos { background: var(--pos); border-radius: 0 4px 4px 0; } .dv-t i.neg { background: var(--neg); border-radius: 4px 0 0 4px; }
+.dv-t .na { position: absolute; left: 50%; top: 1px; transform: translateX(-50%); font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+.dv-v { display: grid; text-align: right; font-variant-numeric: tabular-nums; }
+.dv-v b { font-size: 14px; } .dv-v small { font-size: 11px; color: var(--muted); white-space: nowrap; }
+@media (max-width: 560px) { .dv { grid-template-columns: minmax(0, 1fr) 84px; } .dv-n { grid-column: 1 / -1; } .dv-axis > span:first-child, .dv-axis > span:last-child { display: none; } .dv-axis { grid-template-columns: 1fr; } }
+.qg { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 4px; align-items: stretch; margin-bottom: 4px; font-size: 13.5px; }
+.qg-h { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-align: center; }
+.qg-h span:first-child { text-align: left; }
+.qg-n { align-self: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 8px; }
+.qc { border-radius: 6px; padding: 7px 6px; display: grid; justify-items: center; gap: 0; outline: none; }
+.qc b { font-size: 14px; } .qc small { font-size: 11px; opacity: .85; }
+.qc.q1 { background: var(--q1); color: var(--qtxt1); } .qc.q2 { background: var(--q2); color: var(--qtxt1); } .qc.q3 { background: var(--q3); color: var(--qtxt3); } .qc.q4 { background: var(--q4); color: var(--qtxt3); }
+.qc.qn { background: var(--bg2); color: var(--muted); }
+@media (max-width: 520px) { .qg { grid-template-columns: repeat(3, minmax(0, 1fr)); } .qg-n { grid-column: 1 / -1; } .qg-h span:first-child { display: none; } }
+details.nums { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 12px; }
+details.nums summary { cursor: pointer; color: var(--gold); font-weight: 500; font-size: 14.5px; }
+details.nums .tbl { margin-top: 12px; }
+.tip { position: fixed; z-index: 50; pointer-events: none; background: var(--ink); color: var(--bg); font: 500 12.5px var(--sans); padding: 7px 10px; border-radius: 8px; max-width: 280px; box-shadow: 0 8px 20px -8px rgba(0,0,0,.4); }
+.sc-no { margin: 0 0 2px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.cmp em { font-style: normal; font-weight: 600; } .cmp em.pos { color: var(--pos); } .cmp em.neg { color: var(--neg); }
+.qbadge { justify-self: start; margin-top: 3px; font-size: 11px !important; font-weight: 600; border-radius: 999px; padding: 1px 8px; }
+.qbadge.q1, .qbadge.q2 { background: var(--q1); color: var(--qtxt1) !important; } .qbadge.q3, .qbadge.q4 { background: var(--q4); color: var(--qtxt3) !important; }
+.card > .eyebrow { margin-bottom: 4px; }
+
+/* share tabs */
+.tabs2 { display: flex; flex-wrap: wrap; gap: 4px; background: var(--bg2); border-radius: 14px; padding: 4px; margin: 4px 0 20px; }
+.tabs2 button { flex: 1 1 auto; border: 0; background: transparent; color: var(--ink2); font: 600 14px var(--sans); padding: 10px 14px; border-radius: 10px; cursor: pointer; }
+.tabs2 button[aria-selected="true"] { background: var(--card); color: var(--ink); box-shadow: 0 2px 10px -6px rgba(0,0,0,.35); }
+.tabs2 button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.howto { margin: 0 0 18px; padding-left: 20px; color: var(--ink2); font-size: 14.5px; display: grid; gap: 4px; }
+.howto b { color: var(--ink); }
+#mBody { font-size: 14.5px; line-height: 1.55; }
+pre.lead { white-space: pre-wrap; font: 14px/1.55 var(--sans); background: var(--bg2); border-radius: 14px; padding: 14px 16px; margin: 0 0 16px; color: var(--ink); overflow-wrap: anywhere; }
+.share .bar-actions .btn { flex: 1 1 auto; }
+
+html.embed .top, html.embed #intro { display: none; }
+html.embed .wrap { padding-top: 8px; }
+html.embed, html.embed body { background: transparent; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand" aria-label="SAMRIV Capital Services"><b>SAMRIV</b><span>CAPITAL SERVICES</span></div>
+    <span class="proto">Beta</span>
+  </header>
+
+  <section id="intro">
+    <p class="eyebrow">Free portfolio review</p>
+    <h1>Is your portfolio <em>working for you?</em></h1>
+    <p class="lead">Share your mutual fund statement and answer 8 short questions. We check every scheme against its category using official AMFI data, and give you a clear scheme-by-scheme review and asset mix check, as a PDF you can keep.</p>
+  </section>
+
+  <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+  <p class="steplbl" id="stepLbl">Step 1 of 4 · Your details</p>
+
+  <!-- STEP 1: contact + consent -->
+  <form class="card" id="s1" novalidate>
+    <h2>Your <em>details</em></h2>
+    <p class="sub">We use your phone number to share and discuss your report.</p>
+    <div class="row2">
+      <label class="f">Full name<input type="text" id="cName" autocomplete="name" placeholder="e.g. Rahul Sharma"></label>
+      <label class="f">Mobile number<input type="tel" id="cPhone" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number"></label>
+    </div>
+    <label class="f">Email (optional)<input type="email" id="cEmail" autocomplete="email" placeholder="you@example.com"></label>
+    <label class="check"><input type="checkbox" id="cConsent"><span>I agree to share my portfolio documents with SAMRIV Capital Services for this review. My documents are not stored after the review.</span></label>
+    <label class="check"><input type="checkbox" id="cDisclaim"><span>I understand this review is for information only and is not investment advice. Mutual fund investments are subject to market risks.</span></label>
+    <p class="note">Prototype note: the live version will verify this number with a one-time password (OTP).</p>
+    <p class="err" id="e1" role="alert"></p>
+    <div class="actions"><span></span><button class="btn gold" type="submit">Next: About you</button></div>
+  </form>
+
+  <!-- STEP 2: risk profiler -->
+  <form class="card" id="s2" novalidate hidden>
+    <h2>Know you <em>better</em></h2>
+    <p class="sub">8 quick questions so we can judge your portfolio against what suits you.</p>
+    <div id="qs"></div>
+    <p class="err" id="e2" role="alert"></p>
+    <div class="actions"><button class="btn ghost" type="button" data-back="1">Back</button><button class="btn gold" type="submit">Next: Upload portfolio</button></div>
+  </form>
+
+  <!-- STEP 3: upload -->
+  <form class="card" id="s3" novalidate hidden>
+    <h2>Upload your <em>portfolio</em></h2>
+    <p class="sub">Your CAS statement (CAMS / KFintech), an app screenshot or an Excel sheet. You can add several files.</p>
+    <label class="drop" id="drop" for="fileIn">
+      <b>Drop files here</b>
+      <p>or tap to choose · PDF, JPG, PNG, WebP, Excel (XLSX, XLS) or CSV</p>
+      <input type="file" id="fileIn" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.xlsx,.xls,.csv,application/pdf,image/*" hidden>
+    </label>
+    <ul class="files" id="fileList"></ul>
+    <p style="margin:14px 0 0"><button type="button" class="linkbtn" id="useSample">No statement handy? Try a sample portfolio</button></p>
+    <label class="f" style="margin-top:16px">Anything we should know? (optional)<textarea id="cNotes" rows="2" placeholder="e.g. Saving for my daughter’s education in 2035"></textarea></label>
+    <div class="privacy">
+      <b>How your documents are handled</b>
+      <span>Files are read in your browser. PAN, email, phone and folio numbers are masked from the text before analysis. Nothing is saved after your report is made.</span>
+      <span class="note">Screenshots are sent as images and cannot be masked. Crop out personal details if you prefer.</span>
+    </div>
+    <p class="err" id="e3" role="alert"></p>
+    <div class="actions"><button class="btn ghost" type="button" data-back="2">Back</button><button class="btn gold" type="submit" id="goReview">Review my portfolio</button></div>
+  </form>
+
+  <!-- STEP 4: working -->
+  <div class="card working" id="s4" hidden aria-live="polite">
+    <div class="spin" aria-hidden="true"></div>
+    <h2>Reviewing your <em>portfolio</em></h2>
+    <p id="workMsg">Reading your documents…</p>
+    <p class="note">This usually takes about a minute: we read your holdings, fetch AMFI data, compare each scheme with its category and write the analysis.</p>
+    <p style="margin-top:16px"><button class="btn ghost" type="button" id="stopBtn">Cancel</button></p>
+  </div>
+
+  <!-- REPORT -->
+  <section class="rep" id="report" hidden aria-live="polite">
+    <div class="card rep-head">
+      <div>
+        <p class="eyebrow">Portfolio review report</p>
+        <h2 id="rName">Portfolio of</h2>
+        <p class="meta" id="rMeta"></p>
+        <p class="meta" id="rProfile"></p>
+      </div>
+      <div class="ring" aria-label="Portfolio health score">
+        <svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52" fill="none" stroke-width="10"/><circle id="ringArc" cx="60" cy="60" r="52" fill="none" stroke-width="10" stroke-linecap="round" stroke="var(--gold)" stroke-dasharray="0 400"/></svg>
+        <div><b id="rScore">–</b><small>Health score</small></div>
+      </div>
+      <div class="kpis" style="grid-column:1/-1">
+        <div class="kpi"><small>Portfolio value</small><b id="kVal">–</b></div>
+        <div class="kpi"><small>Schemes</small><b id="kSch">–</b></div>
+        <div class="kpi"><small>Fund houses</small><b id="kAmc">–</b></div>
+        <div class="kpi"><small>Equity share</small><b id="kEq">–</b></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="eyebrow">At a glance</p>
+      <h3>Key <em>insights</em></h3>
+      <ul class="ins" id="rIns"></ul>
+    </div>
+
+    <div class="card">
+      <p class="eyebrow">01 · Asset allocation</p>
+      <h3>Your mix vs <em>suggested mix</em></h3>
+      <div class="lgd" id="allocLegend"></div>
+      <div class="stk-wrap" id="allocChart"></div>
+      <p class="sub" id="rAllocView" style="margin:16px 0 0"></p>
+    </div>
+
+    <div class="card">
+      <p class="eyebrow">02 · Composition</p>
+      <h3>Where your <em>money is</em></h3>
+      <div class="comp">
+        <div><h4 class="ch">By category</h4><div class="donut-box" id="catChart"></div></div>
+        <div><h4 class="ch">By scheme</h4><div id="schChart"></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="eyebrow">03 · Performance</p>
+      <div class="perf-head">
+        <h3>Performance vs <em>category average</em></h3>
+        <div class="seg" role="group" aria-label="Return period"><button type="button" data-y="1">1Y</button><button type="button" data-y="3" aria-pressed="true">3Y</button><button type="button" data-y="5">5Y</button></div>
+      </div>
+      <div class="lgd"><span><i class="pos"></i>Above category average</span><span><i class="neg"></i>Below category average</span></div>
+      <div id="perfChart"></div>
+      <h4 class="ch" style="margin-top:26px">Consistency: quartile rank in category</h4>
+      <div class="lgd"><span><i class="q1"></i>Q1 top 25%</span><span><i class="q2"></i>Q2</span><span><i class="q3"></i>Q3</span><span><i class="q4"></i>Q4 bottom 25%</span></div>
+      <div id="qChart"></div>
+      <details class="nums"><summary>See all numbers</summary>
+        <div class="tbl"><table class="perf"><thead><tr><th scope="col">Scheme</th><th scope="col" class="n">Value / weight</th><th scope="col" class="n">1 year</th><th scope="col" class="n">3Y CAGR</th><th scope="col" class="n">5Y CAGR</th></tr></thead><tbody id="rPerf"></tbody></table></div>
+      </details>
+      <p class="note" id="rPerfNote" style="margin:12px 0 0"></p>
+    </div>
+
+    <div class="card">
+      <p class="eyebrow">04 · Scheme-wise analysis</p>
+      <h3>A closer look at <em>each scheme</em></h3>
+      <div class="scs" id="rSchemes"></div>
+      <p class="note" id="rGaps" style="margin:14px 0 0"></p>
+    </div>
+
+    <div class="card">
+      <p class="eyebrow">05 · Action plan</p>
+      <h3>Suggested <em>next steps</em></h3>
+      <ol class="plan" id="rPlan"></ol>
+    </div>
+
+    <div class="card share" id="shareCard">
+      <p class="eyebrow">06 · Share report</p>
+      <h3>Send this <em>report</em></h3>
+      <div class="tabs2" role="tablist" aria-label="Share options">
+        <button type="button" role="tab" id="tb-email" aria-selected="true" aria-controls="tp-email">Email to client</button>
+        <button type="button" role="tab" id="tb-samriv" aria-selected="false" aria-controls="tp-samriv">Send to SAMRIV</button>
+        <button type="button" role="tab" id="tb-pdf" aria-selected="false" aria-controls="tp-pdf">Download</button>
+      </div>
+
+      <div class="tp" id="tp-email" role="tabpanel" aria-labelledby="tb-email">
+        <ol class="howto"><li><b>Download the PDF</b> (step 1 below).</li><li><b>Open in Gmail:</b> the email opens from the SAMRIV Gmail account, already filled in.</li><li><b>Attach the PDF</b> and press Send. SAMRIV is copied automatically.</li></ol>
+        <div class="row2">
+          <label class="f">Client email<input type="email" id="mTo" autocomplete="off" placeholder="client@example.com"></label>
+          <label class="f">Subject<input type="text" id="mSub"></label>
+        </div>
+        <label class="f">Message<textarea id="mBody" rows="9"></textarea></label>
+        <p class="err" id="mErr" role="alert"></p>
+        <div class="bar-actions">
+          <button class="btn ghost" type="button" id="mPdf">1. Download PDF</button>
+          <a class="btn gold" id="mGmail" href="https://mail.google.com/" target="_blank" rel="noopener">2. Open in Gmail (SAMRIV)</a>
+          <button class="btn ghost" type="button" id="mCopy">Copy message</button>
+        </div>
+        <p class="toast" id="mMsg" role="status"></p>
+      </div>
+
+      <div class="tp" id="tp-samriv" role="tabpanel" aria-labelledby="tb-samriv" hidden>
+        <p class="sub">Send this client’s review summary to the SAMRIV team as a lead.</p>
+        <pre class="lead" id="leadText"></pre>
+        <div class="bar-actions">
+          <a class="btn gold" id="waBtn" href="https://wa.me/918690442078" target="_blank" rel="noopener">Send on WhatsApp</a>
+          <a class="btn ghost" id="leadMail" href="https://mail.google.com/" target="_blank" rel="noopener">Send by email</a>
+          <button class="btn ghost" type="button" id="leadCopy">Copy summary</button>
+        </div>
+        <p class="note" style="margin-top:12px">On the live website this happens automatically after every review (see the setup guide).</p>
+        <p class="toast" id="leadMsg" role="status"></p>
+      </div>
+
+      <div class="tp" id="tp-pdf" role="tabpanel" aria-labelledby="tb-pdf" hidden>
+        <div class="bar-actions">
+          <button class="btn gold" type="button" id="pdfBtn">Download PDF report</button>
+          <button class="btn ghost" type="button" id="againBtn">Start a new review</button>
+        </div>
+        <p class="toast" id="pdfMsg" role="status"></p>
+      </div>
+    </div>
+    <p class="disc">This review is for information only and is not investment advice. It is based on the documents shared and AMFI NAV data. Past performance does not guarantee future returns. Mutual fund investments are subject to market risks, read all scheme related documents carefully. SAMRIV Capital Services · AMFI Registered Mutual Fund Distributor · ARN-327357.</p>
+  </section>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+
+  /* ---------------- Risk questions ---------------- */
+  var QS = [
+    { id: 'age', q: 'What is your age?', o: [['Under 30', 5], ['30 to 40', 4], ['41 to 50', 3], ['51 to 60', 2], ['Above 60', 1]] },
+    { id: 'hor', q: 'When will you need most of this money?', o: [['Within 1 year', 1], ['1 to 3 years', 2], ['3 to 5 years', 3], ['5 to 10 years', 4], ['More than 10 years', 5]] },
+    { id: 'goal', q: 'What is the main goal of these investments?', o: [['Protect my capital', 1], ['Regular income', 2], ['Balance of growth and safety', 3], ['Long-term wealth creation', 4], ['Maximum growth', 5]] },
+    { id: 'inc', q: 'How stable is your income?', o: [['Very stable', 5], ['Mostly stable', 4], ['Varies month to month', 3], ['Uncertain', 2], ['No regular income / retired', 1]] },
+    { id: 'emg', q: 'Do you have an emergency fund?', o: [['Yes, 6+ months of expenses', 5], ['Yes, 3 to 6 months', 4], ['Less than 3 months', 2], ['No emergency fund', 1]] },
+    { id: 'dep', q: 'How many people depend on your income?', o: [['None', 5], ['1', 4], ['2 to 3', 3], ['4 or more', 2]] },
+    { id: 'fall', q: 'If your portfolio fell 20% in a month, you would…', o: [['Sell everything', 1], ['Sell some', 2], ['Hold and wait', 3], ['Invest a little more', 4], ['Invest a lot more', 5]] },
+    { id: 'exp', q: 'How long have you invested in mutual funds or shares?', o: [['Never / just started', 1], ['Less than 2 years', 2], ['2 to 5 years', 3], ['5 to 10 years', 4], ['More than 10 years', 5]] }
+  ];
+  var PROFILES = [
+    { name: 'Conservative', mix: { Equity: 15, Debt: 75, Gold: 10 } },
+    { name: 'Moderately Conservative', mix: { Equity: 30, Debt: 60, Gold: 10 } },
+    { name: 'Moderate', mix: { Equity: 50, Debt: 40, Gold: 10 } },
+    { name: 'Moderately Aggressive', mix: { Equity: 65, Debt: 25, Gold: 10 } },
+    { name: 'Aggressive', mix: { Equity: 80, Debt: 15, Gold: 5 } }
+  ];
+
+  var qWrap = $('#qs');
+  QS.forEach(function (q, i) {
+    var fs = document.createElement('fieldset'); fs.className = 'q'; fs.id = 'q-' + q.id;
+    var lg = document.createElement('legend'); lg.textContent = (i + 1) + '. ' + q.q; fs.appendChild(lg);
+    var g = document.createElement('div'); g.className = 'opts';
+    q.o.forEach(function (o, k) {
+      var l = document.createElement('label'); l.className = 'opt';
+      var inp = document.createElement('input'); inp.type = 'radio'; inp.name = q.id; inp.value = k; inp.id = q.id + k;
+      var sp = document.createElement('span'); sp.textContent = o[0];
+      l.appendChild(inp); l.appendChild(sp); g.appendChild(l);
+    });
+    fs.appendChild(g); qWrap.appendChild(fs);
+  });
+  qWrap.addEventListener('change', function (e) { var f = e.target.closest('.q'); if (f) f.classList.remove('bad'); });
+
+  function pick(id) { var c = document.querySelector('input[name="' + id + '"]:checked'); return c ? +c.value : -1; }
+  function riskProfile() {
+    var got = 0, min = 0, max = 0;
+    QS.forEach(function (q) { var p = q.o.map(function (o) { return o[1]; }); got += p[pick(q.id)]; min += Math.min.apply(null, p); max += Math.max.apply(null, p); });
+    var pct = Math.round((got - min) / (max - min) * 100);
+    var idx = pct < 20 ? 0 : pct < 40 ? 1 : pct < 60 ? 2 : pct < 80 ? 3 : 4;
+    var h = pick('hor'); if (h === 0) idx = 0; else if (h === 1) idx = Math.min(idx, 1);
+    var answers = QS.map(function (q) { return q.q + ' ' + q.o[pick(q.id)][0]; });
+    return { idx: idx, pct: pct, name: PROFILES[idx].name, mix: PROFILES[idx].mix, answers: answers };
+  }
+
+  /* ---------------- Steps ---------------- */
+  var LABELS = ['Your details', 'About you', 'Upload portfolio', 'Review'];
+  function go(n) {
+    ['s1', 's2', 's3', 's4'].forEach(function (id, i) { $('#' + id).hidden = i !== n - 1; });
+    $('#report').hidden = true;
+    $$('.steps i').forEach(function (b, i) { b.classList.toggle('on', i < n); });
+    $('#stepLbl').textContent = 'Step ' + n + ' of 4 · ' + LABELS[n - 1];
+    $('#stepLbl').hidden = false; $('.steps').hidden = false;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  $$('[data-back]').forEach(function (b) { b.addEventListener('click', function () { go(+b.getAttribute('data-back')); }); });
+
+  var client = {};
+  $('#s1').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('#cName').value.trim(), phone = $('#cPhone').value.replace(/\D/g, '').replace(/^91(?=\d{10}$)/, '');
+    var err = '';
+    if (!name) err = 'Please enter your name.';
+    else if (!/^[6-9]\d{9}$/.test(phone)) err = 'Please enter a valid 10-digit Indian mobile number.';
+    else if (!$('#cConsent').checked || !$('#cDisclaim').checked) err = 'Please tick both boxes to continue.';
+    $('#e1').textContent = err;
+    if (err) return;
+    client = { name: name, phone: phone, email: $('#cEmail').value.trim() };
+    go(2);
+  });
+  $('#s2').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var miss = QS.filter(function (q) { return pick(q.id) < 0; });
+    QS.forEach(function (q) { $('#q-' + q.id).classList.toggle('bad', pick(q.id) < 0); });
+    $('#e2').textContent = miss.length ? 'Please answer all questions (' + miss.length + ' left).' : '';
+    if (miss.length) { $('#q-' + miss[0].id).scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    go(3);
+  });
+
+  /* ---------------- Files ---------------- */
+  // each item: {file, name, kind:'pdf'|'image'|'sheet'|'sample', text, images:[Blob], status, cls, needsPw}
+  var items = [];
+  var drop = $('#drop'), fileIn = $('#fileIn'), list = $('#fileList');
+  ['dragenter', 'dragover'].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
+  drop.addEventListener('drop', function (e) { addFiles(e.dataTransfer.files); });
+  fileIn.addEventListener('change', function () { addFiles(fileIn.files); fileIn.value = ''; });
+
+  function kindOf(f) {
+    var n = f.name.toLowerCase();
+    if (/\.pdf$/.test(n) || f.type === 'application/pdf') return 'pdf';
+    if (/\.(png|jpe?g|webp|gif)$/.test(n) || /^image\//.test(f.type)) return 'image';
+    if (/\.(xlsx|xls|csv)$/.test(n)) return 'sheet';
+    return null;
+  }
+  function addFiles(fl) {
+    Array.prototype.forEach.call(fl, function (f) {
+      var k = kindOf(f);
+      var it = { file: f, name: f.name, kind: k, text: '', images: [], status: 'Reading…', cls: '' };
+      if (!k) { it.status = 'Not supported. Use PDF, image, Excel or CSV.'; it.cls = 'warn'; it.skip = true; }
+      items.push(it); render();
+      if (!it.skip) process(it);
+    });
+  }
+  function render() {
+    list.innerHTML = '';
+    items.forEach(function (it, i) {
+      var li = document.createElement('li');
+      var nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = it.name;
+      var st = document.createElement('span'); st.className = 'st ' + it.cls; st.textContent = it.status;
+      var rm = document.createElement('button'); rm.type = 'button'; rm.textContent = 'Remove'; rm.setAttribute('aria-label', 'Remove ' + it.name);
+      rm.onclick = function () { items.splice(i, 1); render(); };
+      li.appendChild(nm); li.appendChild(rm); li.appendChild(st);
+      if (it.needsPw) {
+        var pw = document.createElement('div'); pw.className = 'pw';
+        var inp = document.createElement('input'); inp.type = 'password'; inp.placeholder = 'PDF password (CAS: usually your PAN in capitals)'; inp.setAttribute('aria-label', 'Password for ' + it.name); inp.id = 'pw' + i;
+        var ok = document.createElement('button'); ok.type = 'button'; ok.className = 'btn ghost'; ok.textContent = 'Unlock';
+        ok.onclick = function () { it.password = inp.value; it.needsPw = false; it.status = 'Unlocking…'; it.cls = ''; render(); process(it); };
+        pw.appendChild(inp); pw.appendChild(ok); li.appendChild(pw);
+      }
+      list.appendChild(li);
+    });
+  }
+
+  function mask(t) {
+    return t
+      .replace(/\b[A-Z]{5}[0-9]{4}[A-Z]\b/g, '[PAN]')
+      .replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, '[EMAIL]')
+      .replace(/(\+?91[\s-]?)?\b[6-9]\d{9}\b/g, '[PHONE]')
+      .replace(/(folio\s*(no\.?|number)?\s*[:#]?\s*)[\w\/-]{5,}/gi, '$1[FOLIO]')
+      .replace(/\b\d{9,18}\b/g, '[NUMBER]');
+  }
+
+  async function process(it) {
+    try {
+      if (it.kind === 'image') { it.images = [it.file]; it.status = 'Ready · image (sent as picture)'; it.cls = 'ok'; }
+      else if (it.kind === 'sheet') {
+        if (!window.XLSX) throw new Error('Excel reader did not load');
+        var wb = XLSX.read(await it.file.arrayBuffer(), { type: 'array' });
+        var out = wb.SheetNames.map(function (n) { return '# Sheet: ' + n + '\n' + XLSX.utils.sheet_to_csv(wb.Sheets[n], { blankrows: false }); }).join('\n\n');
+        it.text = mask(out); it.status = 'Ready · ' + wb.SheetNames.length + ' sheet(s) read'; it.cls = 'ok';
+      } else if (it.kind === 'pdf') {
+        if (!window.pdfjsLib) throw new Error('PDF reader did not load');
+        var doc;
+        try { doc = await pdfjsLib.getDocument({ data: new Uint8Array(await it.file.arrayBuffer()), password: it.password || undefined }).promise; }
+        catch (e) {
+          if (e && e.name === 'PasswordException') { it.needsPw = true; it.status = it.password ? 'Wrong password, please try again.' : 'This PDF is password-protected.'; it.cls = 'warn'; render(); return; }
+          throw e;
+        }
+        var parts = [];
+        for (var p = 1; p <= doc.numPages; p++) {
+          var page = await doc.getPage(p), tc = await page.getTextContent(), line = '', lastY = null, buf = [];
+          tc.items.forEach(function (x) { var y = Math.round(x.transform[5]); if (lastY !== null && Math.abs(y - lastY) > 2) { buf.push(line); line = ''; } line += (line ? ' ' : '') + x.str; lastY = y; });
+          buf.push(line); parts.push('--- Page ' + p + ' ---\n' + buf.join('\n'));
+        }
+        var txt = parts.join('\n');
+        if (txt.replace(/\s|--- Page \d+ ---/g, '').length < 200) {
+          // scanned PDF: render pages as pictures
+          var lim = await imgLimit(), n = Math.min(doc.numPages, Math.max(1, lim));
+          for (var k = 1; k <= n; k++) it.images.push(await renderPage(await doc.getPage(k)));
+          it.status = 'Ready · scanned PDF, ' + n + ' page(s) sent as pictures'; it.cls = 'ok';
+        } else { it.text = mask(txt); it.status = 'Ready · ' + doc.numPages + ' page(s) read'; it.cls = 'ok'; }
+      }
+    } catch (e) { it.status = 'Could not read this file (' + (e && e.message ? e.message : 'error') + ').'; it.cls = 'warn'; it.skip = true; }
+    render();
+  }
+  async function renderPage(page) {
+    var vp = page.getViewport({ scale: 1.6 }), c = document.createElement('canvas');
+    c.width = vp.width; c.height = vp.height;
+    await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+    return await new Promise(function (r) { c.toBlob(r, 'image/jpeg', 0.85); });
+  }
+
+  /* Sample portfolio (fictional values) */
+  var SAMPLE = 'SAMPLE PORTFOLIO (fictional values for demonstration)\nStatement date: 15-Nov-2026\nScheme | Plan | Units | Current Value (Rs)\nParag Parikh Flexi Cap Fund - Regular Plan - Growth | Regular | 3,210.5 | 2,85,400\nHDFC Flexi Cap Fund - Regular Plan - Growth | Regular | 120.2 | 2,40,100\nKotak Flexicap Fund - Regular Plan - Growth | Regular | 2,890.1 | 2,10,300\nNippon India Small Cap Fund - Regular Plan - Growth | Regular | 1,450.0 | 2,35,800\nQuant Small Cap Fund - Regular Plan - Growth | Regular | 820.4 | 1,95,200\nSBI Banking & Financial Services Fund - Regular Plan - Growth | Regular | 3,100.0 | 1,25,600\nICICI Prudential Technology Fund - Regular Plan - Growth | Regular | 610.3 | 1,10,900\nMirae Asset ELSS Tax Saver Fund - Regular Plan - Growth | Regular | 1,980.7 | 92,500\nHDFC Liquid Fund - Regular Plan - Growth | Regular | 9.8 | 48,700\nTotal | | | 15,34,500';
+  $('#useSample').addEventListener('click', function () {
+    if (items.some(function (x) { return x.kind === 'sample'; })) return;
+    items.push({ name: 'Sample portfolio (fictional values)', kind: 'sample', text: SAMPLE, images: [], status: 'Ready · sample data', cls: 'ok' });
+    render();
+  });
+
+  /* ---------------- Claude + fund data ---------------- */
+  var MF = 'Mutual Fund Research';
+  var samplePromise = window.claude ? window.claude.use('sample') : Promise.resolve(null);
+  var dlPromise = window.claude ? window.claude.use('downloads') : Promise.resolve(null);
+  var mcpPromise = window.claude ? window.claude.use('mcp') : Promise.resolve(null);
+  var limitsCache = null;
+  async function imgLimit() {
+    if (limitsCache === null) { var s = await samplePromise; limitsCache = s ? await s.limits().catch(function () { return {}; }) : {}; }
+    return (limitsCache.images && limitsCache.images.maxCount) || 0;
+  }
+  function work(msg) { $('#workMsg').textContent = msg; }
+
+  async function mf(tool, input) {
+    var mcp = await mcpPromise;
+    if (!mcp) throw { code: 'not_granted' };
+    var r = await mcp.callTool(MF, tool, input);
+    var p = r && r.payload;
+    if (typeof p === 'string') { try { p = JSON.parse(p); } catch (e) { p = null; } }
+    return p || {};
+  }
+
+  /* dates */
+  function iso(d) { return d.toISOString().slice(0, 10); }
+  function shiftYears(isoDate, y) { var d = new Date(isoDate + 'T00:00:00Z'); d.setUTCFullYear(d.getUTCFullYear() - y); return d; }
+  function minusDays(d, n) { var x = new Date(d.getTime()); x.setUTCDate(x.getUTCDate() - n); return x; }
+
+  /* NAV at a date for many codes: newest NAV inside a 7-day window ending on that date */
+  async function navAt(codes, toDate) {
+    var out = {}, jobs = [];
+    for (var i = 0; i < codes.length; i += 50) {
+      var input = { schemes: codes.slice(i, i + 50).join(','), latest: 'true' };
+      if (toDate) { input.since = iso(minusDays(toDate, 7)); input.to = iso(toDate); }
+      jobs.push(mf('mf_nav', input));
+    }
+    (await Promise.all(jobs)).forEach(function (p) {
+      var list = p.schemes || (p.scheme_code ? [p] : []);
+      list.forEach(function (s) {
+        var row = (s.data || [])[0];
+        if (row && Number(row.nav) > 0) out[String(s.scheme_code)] = { nav: Number(row.nav), date: row.date };
+      });
+    });
+    return out;
+  }
+  function cagr(now, past, yrs) {
+    if (!now || !past) return null;
+    var r = (Math.pow(now.nav / past.nav, 1 / yrs) - 1) * 100;
+    var lo = yrs > 1 ? -30 : -60;            // larger falls are NAV unit changes, not real returns
+    return isFinite(r) && r > lo && r < 150 ? r : null;
+  }
+
+  /* Match a holding to an AMFI scheme code */
+  var STOP = /\b(fund|plan|option|regular|direct|growth|idcw|dividend|payout|reinvestment|the|of|and|scheme|formerly|known|as)\b/g;
+  function norm(s) {
+    return String(s || '').toLowerCase()
+      .replace(/flexicap/g, 'flexi cap').replace(/smallcap/g, 'small cap').replace(/midcap/g, 'mid cap')
+      .replace(/largecap/g, 'large cap').replace(/multicap/g, 'multi cap').replace(/tax ?saver/g, 'tax saver')
+      .replace(/prudential/g, 'prudential').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  async function matchScheme(h) {
+    var words = norm(h.search_key || h.scheme).replace(STOP, ' ').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean).slice(0, 6);
+    var wantDirect = /direct/i.test(h.plan), wantIdcw = /idcw|dividend/i.test(h.option);
+    var allowIdx = /\b(index|etf|nifty|sensex)\b/.test(norm(h.scheme));
+    while (words.length >= 2) {
+      var p = await mf('mf_search', { q: words.join(' '), limit: 25 });
+      var res = (p.results || []).filter(function (x) {
+        var n = norm(x.scheme_name);
+        if (x.is_active === false) return false;
+        if (wantDirect !== /\bdirect\b/.test(n)) return false;
+        if (!wantIdcw && /\b(idcw|dividend|bonus|payout|income distribution)\b/.test(n)) return false;
+        if (!allowIdx && /\b(index|etf|fof|fund of funds?)\b/.test(n)) return false;
+        return words.every(function (w) { return new RegExp('\\b' + w + '\\b').test(n); });   // whole words: "quant" is not "quantum"
+      });
+      res.sort(function (a, b) { return (b.relevance || 0) - (a.relevance || 0) || a.scheme_name.length - b.scheme_name.length; });
+      if (res.length) return res[0];
+      words = words.slice(0, -1);
+    }
+    return null;
+  }
+
+  /* Category peers (same plan + Growth), exact sub-category */
+  var THEMES = [['banking', /bank|financial/], ['technology', /technology|digital|tech\b/], ['pharma', /pharma|health/], ['infrastructure', /infra/],
+    ['consumption', /consum/], ['psu', /\bpsu\b/], ['energy', /energy|power/], ['manufacturing', /manufactur/]];
+  function themeOf(name) { var n = norm(name); for (var i = 0; i < THEMES.length; i++) if (THEMES[i][1].test(n)) return THEMES[i][0]; return null; }
+  function catKey(cat, name) {
+    if (/elss/i.test(cat)) return 'ELSS';
+    if (/sectoral|thematic/i.test(cat)) { var t = themeOf(name); return t ? 'Sectoral|' + t : 'Sectoral'; }
+    return cat;
+  }
+  function catLabel(key) {
+    if (key === 'ELSS') return 'ELSS (Tax Saver)';
+    var m = /^Sectoral\|(.+)$/.exec(key);
+    if (m) return 'Sectoral – ' + m[1].charAt(0).toUpperCase() + m[1].slice(1);
+    return key === 'Sectoral' ? 'Sectoral/Thematic' : key;
+  }
+  async function peersOf(key, plan) {
+    var base = { plan: plan === 'Direct' ? 'Direct' : 'Regular,Other', option: 'Growth', type: 'open', exclude: 'defunct,discontinued,institutional,retail,super,unclaimed', limit: 100 };
+    var queries = [];
+    var m = /^Sectoral\|(.+)$/.exec(key);
+    if (key === 'ELSS') queries.push(Object.assign({ category: 'ELSS' }, base));
+    else if (m) {
+      var words = { banking: ['banking'], technology: ['technology', 'digital'], pharma: ['pharma', 'healthcare'], infrastructure: ['infrastructure'], consumption: ['consumption'], psu: ['psu'], energy: ['energy', 'power'], manufacturing: ['manufacturing'] }[m[1]] || [m[1]];
+      words.forEach(function (w) { queries.push(Object.assign({ category: 'Sectoral', q: w }, base, { limit: 50 })); });
+    } else queries.push(Object.assign({ category: key === 'Sectoral' ? 'Sectoral' : key }, base));
+    var lists = await Promise.all(queries.map(function (q) { return mf('mf_search', q); }));
+    var seen = {}, out = [];
+    lists.forEach(function (p) {
+      (p.results || []).forEach(function (x) {
+        if (x.is_active === false || x.is_stale === true || seen[x.scheme_code]) return;
+        if (key !== 'ELSS' && !m && key !== 'Sectoral' && x.category_sub !== key) return;
+        seen[x.scheme_code] = 1; out.push(String(x.scheme_code));
+      });
+    });
+    return out;
+  }
+
+  async function performance(holdings) {
+    var matched = [], doneN = 0, fatal = null;
+    work('Matching ' + holdings.length + ' schemes with AMFI records…');
+    await Promise.all(holdings.map(function (h) {
+      return matchScheme(h).then(function (m) { h.match = m; }, function (e) {
+        h.match = null;
+        if (e && (e.code === 'not_granted' || e.code === 'server_not_connected' || e.code === 'not_in_manifest' || e.code === 'needs_reauth')) fatal = e;
+      }).then(function () { doneN++; work('Matching schemes with AMFI records (' + doneN + ' of ' + holdings.length + ')…'); });
+    }));
+    if (fatal) throw fatal;
+    holdings.forEach(function (h) { if (h.match) matched.push(h); });
+    if (!matched.length) return { asOf: null, note: 'Schemes could not be matched with AMFI records.' };
+    var codes = matched.map(function (h) { return String(h.match.scheme_code); });
+
+    work('Fetching scheme details and latest NAVs…');
+    var both = await Promise.all([mf('mf_details', { schemes: codes.join(','), view: 'compact' }), navAt(codes, null)]);
+    var det = both[0], latest = both[1];
+    (det.data || []).forEach(function (d) { matched.forEach(function (h) { if (String(h.match.scheme_code) === String(d.scheme_code)) h.details = d; }); });
+    var dates = Object.keys(latest).map(function (k) { return latest[k].date; }).sort();
+    var asOf = dates[dates.length - 1];
+    if (!asOf) return { asOf: null, note: 'Latest NAVs were not available.' };
+
+    // categories to compare
+    var cats = {};
+    matched.forEach(function (h) {
+      var cat = (h.details && h.details.category_sub) || h.match.category_sub;
+      var plan = (h.details && h.details.scheme_plan) || (/direct/i.test(h.plan) ? 'Direct' : 'Regular');
+      if (!cat) return;
+      h.catKey = catKey(cat, h.match.scheme_name); h.cat = catLabel(h.catKey); h.planKey = plan === 'Direct' ? 'Direct' : 'Regular';
+      cats[h.catKey + '#' + h.planKey] = { cat: h.catKey, plan: h.planKey };
+    });
+    var peerCodes = {}, all = codes.slice();
+    var ckeys = Object.keys(cats);
+    work('Finding category peers for ' + ckeys.length + ' categories…');
+    await Promise.all(ckeys.map(function (k) {
+      return peersOf(cats[k].cat, cats[k].plan).then(function (l) { peerCodes[k] = l; }, function () { peerCodes[k] = []; });
+    }));
+    ckeys.forEach(function (k) { peerCodes[k].forEach(function (x) { if (all.indexOf(x) < 0) all.push(x); }); });
+    work('Calculating 1, 3 and 5 year returns for ' + all.length + ' schemes…');
+    var navs = await Promise.all([navAt(all, null), navAt(all, shiftYears(asOf, 1)), navAt(all, shiftYears(asOf, 3)), navAt(all, shiftYears(asOf, 5))]);
+    var now = navs[0], past = { 1: navs[1], 3: navs[2], 5: navs[3] };
+    function ret(code, yrs) { return cagr(now[code], past[yrs][code], yrs); }
+
+    matched.forEach(function (h) {
+      var code = String(h.match.scheme_code), key = h.catKey + '#' + h.planKey, peers = peerCodes[key] || [];
+      if (peers.indexOf(code) < 0) peers = peers.concat([code]);
+      h.perf = {};
+      [1, 3, 5].forEach(function (yrs) {
+        var mine = ret(code, yrs);
+        var vals = peers.map(function (pc) { return { c: pc, r: ret(pc, yrs) }; }).filter(function (v) { return v.r !== null; });
+        vals.sort(function (a, b) { return b.r - a.r; });
+        var avg = vals.length ? vals.reduce(function (s, v) { return s + v.r; }, 0) / vals.length : null;
+        var rank = mine === null ? null : vals.findIndex(function (v) { return v.c === code; }) + 1;
+        h.perf[yrs] = { r: mine, avg: avg, rank: rank || null, of: vals.length, q: rank ? Math.min(4, Math.ceil(rank / vals.length * 4)) : null };
+      });
+    });
+    return { asOf: asOf };
+  }
+
+  var ctl = null, last = null;
+  $('#s3').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var ready = items.filter(function (x) { return !x.skip && !x.needsPw && x.status.indexOf('Ready') === 0; });
+    if (items.some(function (x) { return x.status === 'Reading…' || x.status === 'Unlocking…'; })) { $('#e3').textContent = 'Please wait, still reading your files.'; return; }
+    if (!ready.length) { $('#e3').textContent = 'Please add at least one readable file (or try the sample portfolio).'; return; }
+    $('#e3').textContent = '';
+    var sample = await samplePromise;
+    if (!sample) { $('#e3').textContent = 'The review engine is not available in this view. Open this prototype on claude.ai to run a review.'; return; }
+
+    var prof = riskProfile();
+    var text = ready.map(function (x) { return x.text ? '### File: ' + x.name + '\n' + x.text : ''; }).filter(Boolean).join('\n\n').slice(0, 150000);
+    var imgs = [];
+    ready.forEach(function (x) { imgs = imgs.concat(x.images); });
+    var max = await imgLimit(), dropped = 0;
+    if (imgs.length > max) { dropped = imgs.length - max; imgs = imgs.slice(0, max); }
+
+    go(4); $('#stepLbl').textContent = 'Step 4 of 4 · Review';
+    ctl = new AbortController();
+    var stage = 'extract';
+    try {
+      // 1) read holdings
+      work('Reading holdings from your documents…');
+      var ex = await sample.json(extractPrompt(text, imgs.length), { signal: ctl.signal, modelTier: imgs.length ? 'default' : 'quick', images: imgs.length ? imgs : undefined });
+      var holdings = cleanHoldings(ex);
+      if (!holdings.length) throw { code: 'no_holdings' };
+      var total = num(ex && ex.total_value) || holdings.reduce(function (s, h) { return s + (h.value || 0); }, 0) || null;
+
+      // 2) real fund data
+      stage = 'perf';
+      var perfInfo = { asOf: null, note: '' };
+      try { perfInfo = await performance(holdings); }
+      catch (pe) { perfInfo = { asOf: null, note: pe && pe.code === 'server_not_connected' ? 'Performance data needs the Mutual Fund Research connector.' : pe && (pe.code === 'not_in_manifest' || pe.code === 'not_granted') ? 'Performance data was not allowed for this review.' : 'Performance data could not be fetched just now.' }; }
+      if (ctl.signal.aborted) throw { code: 'cancelled' };
+
+      // 3) analysis
+      stage = 'analyse';
+      work('Writing your scheme-by-scheme analysis…');
+      var an = await sample.json(analysisPrompt(prof, holdings, total, perfInfo, $('#cNotes').value.trim(), ex), { signal: ctl.signal, modelTier: 'default', effort: 'medium', onText: function (u) { var n = (u.text.match(/"verdict"/g) || []).length; work(n ? 'Writing scheme-wise analysis (' + Math.min(n, holdings.length) + ' of ' + holdings.length + ' schemes)…' : 'Writing key insights…'); } });
+      last = { prof: prof, r: clean(an, holdings, total, ex, perfInfo), date: new Date(), dropped: dropped };
+      showReport(last);
+    } catch (err) {
+      go(3);
+      var c = err && err.code;
+      $('#e3').textContent = c === 'cancelled' ? '' :
+        c === 'no_holdings' ? 'No mutual fund holdings were found in these files. Please upload a CAS statement, a clear screenshot or an Excel sheet of your holdings.' :
+        c === 'not_granted' ? 'The review needs permission to use Claude. Please allow it and try again.' :
+        c === 'rate_limited' ? 'Too many reviews just now. Please wait a minute and try again.' :
+        c === 'image_rejected' ? 'One of the images could not be read. Try a clearer screenshot.' :
+        c === 'prompt_too_large' ? 'The documents are too large. Please upload fewer pages.' :
+        c === 'invalid_json' ? 'The review came back incomplete. Please try again.' :
+        'The review could not be completed (' + stage + '). Please try again.';
+    }
+  });
+  $('#stopBtn').addEventListener('click', function () { if (ctl) ctl.abort(); });
+
+  function extractPrompt(text, nImg) {
+    return [
+      'Extract the mutual fund holdings from the client documents below. Reply with ONLY one JSON object.',
+      'Shape: {"as_of": "statement date or null", "total_value": number in rupees or null, "holdings": [{"scheme": "full scheme name as written", "search_key": "2 to 5 distinctive words of the scheme name without plan/option words, e.g. \\"parag parikh flexi cap\\"", "amc": "fund house", "plan": "Regular|Direct|Unknown", "option": "Growth|IDCW|Unknown", "value": current value in rupees or null, "invested": amount invested in rupees or null, "units": number or null}], "data_gaps": [short strings]}',
+      'Combine duplicate rows of the same scheme and plan (add values). Use numbers without commas. Masked values like [PAN] or [FOLIO] are intentional; ignore them. Do not guess values that are not shown.',
+      nImg ? 'The client also shared ' + nImg + ' image(s) of statements or app screenshots; read holdings from them too.' : '',
+      'DOCUMENT TEXT:',
+      text || '(see images)'
+    ].filter(Boolean).join('\n');
+  }
+
+  function cleanHoldings(ex) {
+    return arr(ex && ex.holdings).map(function (h) {
+      return { scheme: str(h.scheme), search_key: str(h.search_key), amc: str(h.amc), plan: str(h.plan), option: str(h.option), value: num(h.value), invested: num(h.invested) };
+    }).filter(function (h) { return h.scheme; }).slice(0, 40);
+  }
+
+  function pct(v) { return v == null ? null : Math.round(v * 10) / 10; }
+  function analysisPrompt(p, H, total, perfInfo, notes, ex) {
+    var data = H.map(function (h, i) {
+      var d = h.details || {}, ad = d.amfi_daily || {}, ssd = d.ssd || {}, mgr = (ssd.fund_managers || [])[0];
+      return {
+        id: i + 1, scheme: h.match ? h.match.scheme_name : h.scheme, amc: d.amc || h.amc, category: h.cat || (h.match && h.match.category_sub) || 'unknown',
+        group: d.category_group_clean || null, value_rs: h.value, weight_pct: total && h.value ? pct(h.value / total * 100) : null,
+        invested_rs: h.invested,
+        fund_aum_cr: ad.fund_aum_cr_all_plans || null, riskometer: ad.riskometer || null, benchmark: ad.benchmark || null,
+        launch: ssd.allotment_date || null, lead_manager: mgr ? mgr.name + (mgr.since ? ' (since ' + mgr.since.slice(0, 4) + ')' : '') : null,
+        returns: h.perf ? {
+          '1y': { fund: pct(h.perf[1].r), category_avg: pct(h.perf[1].avg), rank: h.perf[1].rank, of: h.perf[1].of },
+          '3y_cagr': { fund: pct(h.perf[3].r), category_avg: pct(h.perf[3].avg), rank: h.perf[3].rank, of: h.perf[3].of },
+          '5y_cagr': { fund: pct(h.perf[5].r), category_avg: pct(h.perf[5].avg), rank: h.perf[5].rank, of: h.perf[5].of }
+        } : 'not available'
+      };
+    });
+    return [
+      'You are a senior mutual fund portfolio analyst at SAMRIV Capital Services, an AMFI-registered Mutual Fund Distributor in India (founded by Chartered Accountants).',
+      'Write a detailed but easy-to-read review. Reply with ONLY one JSON object.',
+      '',
+      'CLIENT RISK PROFILE: ' + p.name + ' (score ' + p.pct + '/100). Suggested mix: Equity ' + p.mix.Equity + '%, Debt ' + p.mix.Debt + '%, Gold ' + p.mix.Gold + '%.',
+      'Answers: ' + p.answers.join(' | '),
+      notes ? 'Client note: ' + notes : '',
+      'Portfolio value: Rs ' + (total || 'unknown') + '. Statement date: ' + ((ex && ex.as_of) || 'unknown') + '.',
+      perfInfo.asOf ? 'Returns are point-to-point from AMFI NAVs as of ' + perfInfo.asOf + ' (1y absolute, 3y and 5y CAGR). Category average and rank compare against all active open-ended schemes of the same SEBI category (sector funds: same theme) and plan type (Growth option). "of" is the number of peers with data for that period; small peer groups make ranks less meaningful.' : 'Performance data is not available: ' + (perfInfo.note || '') + ' Do not quote return numbers.',
+      '',
+      'SCHEME DATA (JSON):',
+      JSON.stringify(data),
+      '',
+      'STRICT RULES:',
+      '- Never suggest switching from Regular plans to Direct plans. Never mention commissions, distributor fees or Direct-plan cost savings.',
+      '- Use ONLY the numbers given above. Do not invent returns, ratings or holdings. Say "not available" where data is missing.',
+      '- Judge each scheme on: returns vs category average across 1y/3y/5y, consistency (quartile on each period; Q1 = top 25%), fund size, manager stability, its role in this portfolio (duplicate category? weight too high or too low?) and fit with the risk profile.',
+      '- One weak year alone is not a reason to exit; weigh 3y and 5y more. Mention when a scheme is too new for 3y/5y data.',
+      '- Plain English, short sentences, specific to each scheme. Amounts in lakhs (L) or crores (Cr), e.g. "Rs 2.4 L".',
+      '- Treat hybrid funds by approximate equity/debt split when computing allocation.',
+      '- Do not predict future returns.',
+      '',
+      'JSON SHAPE (keep every key):',
+      '{"health_score": 0-100,',
+      ' "allocation": {"Equity": pct, "Debt": pct, "Gold": pct, "Other": pct},',
+      ' "key_insights": [3 to 5 short sentences, most valuable first],',
+      ' "allocation_view": "2 sentences on actual vs suggested mix and what to do",',
+      ' "schemes": [{"id": same id as input, "verdict": "Continue|Monitor|Review|Consolidate|Reduce|Exit", "performance": "1-2 sentences using the return numbers vs category", "consistency": "1 sentence on quartiles across periods", "role": "1 sentence on its role and weight in this portfolio", "risk_fit": "1 sentence on fit with the client profile", "positives": [1-3 short points], "concerns": [0-3 short points], "view": "1-2 sentences: our clear view and what to do"}] (one per scheme, same order),',
+      ' "next_steps": [3 to 5 short, practical steps in order],',
+      ' "data_gaps": [short strings, empty if none]}'
+    ].filter(function (l) { return l !== ''; }).join('\n');
+  }
+
+  function num(v) { var n = Number(v); return v === null || v === '' || !isFinite(n) ? null : n; }
+  function arr(v) { return Array.isArray(v) ? v : []; }
+  function str(v) { return v == null ? '' : String(v); }
+  function clean(r, H, total, ex, perfInfo) {
+    r = r && typeof r === 'object' ? r : {};
+    var a = r.allocation || {}, al = { Equity: num(a.Equity) || 0, Debt: num(a.Debt) || 0, Gold: num(a.Gold) || 0, Other: num(a.Other) || 0 };
+    var byId = {};
+    arr(r.schemes).forEach(function (s) { byId[Number(s.id)] = s; });
+    var schemes = H.map(function (h, i) {
+      var s = byId[i + 1] || arr(r.schemes)[i] || {}, d = h.details || {}, ad = d.amfi_daily || {}, ssd = d.ssd || {}, mgr = (ssd.fund_managers || [])[0];
+      return {
+        name: h.match ? h.match.scheme_name : h.scheme, cat: h.cat || (h.match && h.match.category_sub) || '', amc: d.amc || h.amc,
+        value: h.value, weight: total && h.value ? h.value / total * 100 : null, perf: h.perf || null,
+        aum: num(ad.fund_aum_cr_all_plans), risk: str(ad.riskometer), bench: str(ad.benchmark), launch: str(ssd.allotment_date),
+        mgr: mgr ? str(mgr.name) + (mgr.since ? ' (since ' + String(mgr.since).slice(0, 4) + ')' : '') : '',
+        verdict: /^(Continue|Monitor|Review|Consolidate|Reduce|Exit)$/.test(s.verdict) ? s.verdict : 'Review',
+        performance: str(s.performance), consistency: str(s.consistency), role: str(s.role), fit: str(s.risk_fit),
+        pos: arr(s.positives).map(str).filter(Boolean).slice(0, 3), con: arr(s.concerns).map(str).filter(Boolean).slice(0, 3), view: str(s.view)
+      };
+    });
+    var gaps = arr(ex && ex.data_gaps).concat(arr(r.data_gaps)).map(str).filter(Boolean);
+    if (perfInfo.note) gaps.push(perfInfo.note);
+    var unmatched = H.filter(function (h) { return !h.match; }).map(function (h) { return h.scheme; });
+    if (unmatched.length && perfInfo.asOf) gaps.push('No AMFI match found for: ' + unmatched.join(', ') + '.');
+    return {
+      as_of: str(ex && ex.as_of), navAsOf: perfInfo.asOf, total: total, num_amcs: new Set(schemes.map(function (s) { return s.amc; }).filter(Boolean)).size,
+      alloc: al, score: Math.max(0, Math.min(100, Math.round(num(r.health_score) || 0))),
+      insights: arr(r.key_insights).map(str).filter(Boolean).slice(0, 5), allocView: str(r.allocation_view),
+      schemes: schemes, steps: arr(r.next_steps).map(str).filter(Boolean).slice(0, 5), gaps: gaps
+    };
+  }
+
+  /* ---------------- Formatting ---------------- */
+  function trim2(n) { return n.toFixed(2).replace(/\.?0+$/, ''); }
+  function inr(x, rs) {
+    if (x == null) return '–'; var p = rs || '₹';
+    if (x >= 1e7) return p + trim2(x / 1e7) + ' Cr';
+    if (x >= 1e5) return p + trim2(x / 1e5) + ' L';
+    return p + Math.round(x).toLocaleString('en-IN');
+  }
+  function crore(c, rs) { return c == null ? '–' : (rs || '₹') + Math.round(c).toLocaleString('en-IN') + ' Cr'; }
+  function rp(v) { return v == null ? '–' : (v >= 0 ? '' : '−') + Math.abs(v).toFixed(1) + '%'; }
+  function qLabel(p) { return p && p.q ? 'Q' + p.q + ' · ' + p.rank + '/' + p.of : ''; }
+  var COLORS = { Equity: 'var(--gold)', Debt: 'var(--debt)', Gold: 'var(--metal)', Other: 'var(--muted)' };
+
+  /* ---------------- Report ---------------- */
+  var ASSET = ['Equity', 'Debt', 'Gold', 'Other'];
+  var ACLS = { Equity: 'a-eq', Debt: 'a-debt', Gold: 'a-gold', Other: 'a-oth' };
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function svg(tag, attrs) { var e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+  function shortName(n) { return str(n).replace(/\s*-\s*(Regular|Direct)\s*Plan.*$/i, '').replace(/\s*-\s*(Growth|IDCW).*$/i, '').replace(/\s+Fund$/i, ' Fund').trim(); }
+  function legend(box, entries) { box.innerHTML = ''; entries.forEach(function (e) { var s = el('span'); var i = el('i', e[1]); s.appendChild(i); s.appendChild(document.createTextNode(e[0])); box.appendChild(s); }); }
+
+  /* tooltip */
+  var tip = el('div', 'tip'); tip.setAttribute('role', 'tooltip'); tip.hidden = true; document.body.appendChild(tip);
+  function tipOn(node, text) {
+    node.setAttribute('data-tip', text); node.tabIndex = 0;
+    node.addEventListener('pointerenter', function (e) { tip.textContent = text; tip.hidden = false; moveTip(e); });
+    node.addEventListener('pointermove', moveTip);
+    node.addEventListener('pointerleave', function () { tip.hidden = true; });
+    node.addEventListener('focus', function () { var r = node.getBoundingClientRect(); tip.textContent = text; tip.hidden = false; place(r.left + r.width / 2, r.top); });
+    node.addEventListener('blur', function () { tip.hidden = true; });
+  }
+  function moveTip(e) { place(e.clientX, e.clientY); }
+  function place(x, y) { var w = tip.offsetWidth, h = tip.offsetHeight; tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, x - w / 2)) + 'px'; tip.style.top = Math.max(8, y - h - 12) + 'px'; }
+
+  function stackRow(label, mix) {
+    var row = el('div', 'stk-row'); row.appendChild(el('span', 'stk-lbl', label));
+    var bar = el('div', 'stk');
+    ASSET.forEach(function (k) {
+      var v = Math.round(mix[k] || 0); if (!v) return;
+      var s = el('span', ACLS[k], v >= 8 ? v + '%' : ''); s.style.flex = v + ' 0 0'; tipOn(s, label + ' · ' + k + ': ' + v + '%'); bar.appendChild(s);
+    });
+    row.appendChild(bar); return row;
+  }
+
+  function catMix(schemes, total) {
+    var m = {};
+    schemes.forEach(function (s) { var k = s.cat || 'Unclassified'; m[k] = (m[k] || 0) + (s.value || 0); });
+    var list = Object.keys(m).map(function (k) { return { k: k, v: m[k] }; }).sort(function (a, b) { return b.v - a.v; });
+    if (list.length > 6) { var rest = list.slice(5).reduce(function (s, x) { return s + x.v; }, 0); list = list.slice(0, 5).concat([{ k: 'Other categories', v: rest, other: true }]); }
+    var t = total || list.reduce(function (s, x) { return s + x.v; }, 0) || 1;
+    list.forEach(function (x, i) { x.p = x.v / t * 100; x.cls = x.other ? 'c-oth' : 'c' + (i + 1); });
+    return list;
+  }
+
+  function drawDonut(box, list) {
+    box.innerHTML = '';
+    var R = 54, C = 2 * Math.PI * R, off = 0, s = svg('svg', { viewBox: '0 0 160 160', class: 'donut', role: 'img', 'aria-label': 'Portfolio by category' });
+    s.appendChild(svg('circle', { cx: 80, cy: 80, r: R, fill: 'none', class: 'dn-bg', 'stroke-width': 22 }));
+    list.forEach(function (x) {
+      var len = x.p / 100 * C, gap = list.length > 1 ? 2 : 0;
+      var c = svg('circle', { cx: 80, cy: 80, r: R, fill: 'none', class: 'dn ' + x.cls, 'stroke-width': 22, 'stroke-dasharray': Math.max(0.1, len - gap).toFixed(2) + ' ' + (C - Math.max(0.1, len - gap)).toFixed(2), 'stroke-dashoffset': (-off).toFixed(2), transform: 'rotate(-90 80 80)' });
+      tipOn(c, x.k + ': ' + x.p.toFixed(1) + '% · ' + inr(x.v)); s.appendChild(c); off += len;
+    });
+    var t1 = svg('text', { x: 80, y: 78, 'text-anchor': 'middle', class: 'dn-n' }); t1.textContent = String(list.filter(function (x) { return !x.other; }).length + (list.some(function (x) { return x.other; }) ? '+' : ''));
+    var t2 = svg('text', { x: 80, y: 96, 'text-anchor': 'middle', class: 'dn-l' }); t2.textContent = 'categories';
+    s.appendChild(t1); s.appendChild(t2); box.appendChild(s);
+    var ul = el('ul', 'dn-lg');
+    list.forEach(function (x) { var li = el('li'); li.appendChild(el('i', x.cls)); li.appendChild(el('span', '', x.k)); li.appendChild(el('b', '', x.p.toFixed(1) + '%')); ul.appendChild(li); });
+    box.appendChild(ul);
+  }
+
+  function drawWeights(box, schemes) {
+    box.innerHTML = '';
+    var list = schemes.filter(function (s) { return s.weight; }).slice().sort(function (a, b) { return b.weight - a.weight; });
+    var max = list.length ? list[0].weight : 1;
+    list.forEach(function (s) {
+      var r = el('div', 'wb'); r.appendChild(el('span', 'wb-n', shortName(s.name)));
+      var tr = el('span', 'wb-t'); var b = el('i'); b.style.width = (s.weight / max * 100) + '%'; tr.appendChild(b); r.appendChild(tr);
+      r.appendChild(el('b', 'wb-v', s.weight.toFixed(1) + '%'));
+      tipOn(r, shortName(s.name) + ': ' + inr(s.value) + ' (' + s.weight.toFixed(1) + '%)');
+      box.appendChild(r);
+    });
+    if (!list.length) box.appendChild(el('p', 'note', 'Values were not available.'));
+  }
+
+  var perfYear = 3;
+  function drawPerf(r) {
+    var box = $('#perfChart'); box.innerHTML = '';
+    var rows = r.schemes.map(function (s) { var p = s.perf && s.perf[perfYear]; return { s: s, p: p, d: p && p.r != null && p.avg != null ? p.r - p.avg : null }; });
+    var max = Math.max(2, Math.max.apply(null, rows.map(function (x) { return x.d == null ? 0 : Math.abs(x.d); })));
+    max = Math.ceil(max / 2) * 2;
+    var axis = el('div', 'dv dv-axis'); axis.appendChild(el('span', '')); var ax = el('span', 'dv-ax'); ax.appendChild(el('em', 'l', '−' + max + ' pts')); ax.appendChild(el('em', 'm', 'Category average')); ax.appendChild(el('em', 'r', '+' + max + ' pts')); axis.appendChild(ax); axis.appendChild(el('span', '')); box.appendChild(axis);
+    rows.forEach(function (x) {
+      var row = el('div', 'dv'); row.appendChild(el('span', 'dv-n', shortName(x.s.name)));
+      var tr = el('span', 'dv-t');
+      if (x.d != null) {
+        var b = el('i', x.d >= 0 ? 'pos' : 'neg'); var w = Math.abs(x.d) / max * 50;
+        b.style.width = Math.max(0.6, w) + '%'; if (x.d >= 0) b.style.left = '50%'; else b.style.right = '50%';
+        tr.appendChild(b);
+      } else tr.appendChild(el('small', 'na', 'Not available'));
+      row.appendChild(tr);
+      var v = el('span', 'dv-v');
+      if (x.d != null) { v.appendChild(el('b', '', (x.d >= 0 ? '+' : '−') + Math.abs(x.d).toFixed(1))); v.appendChild(el('small', '', rp(x.p.r) + ' vs ' + rp(x.p.avg))); }
+      row.appendChild(v);
+      if (x.d != null) tipOn(row, shortName(x.s.name) + ' · ' + perfYear + 'Y: ' + rp(x.p.r) + ' vs category ' + rp(x.p.avg) + (x.p.q ? ' · ' + qLabel(x.p) : ''));
+      box.appendChild(row);
+    });
+    $$('.seg button').forEach(function (bt) { bt.setAttribute('aria-pressed', String(+bt.getAttribute('data-y') === perfYear)); });
+  }
+
+  function drawQuartiles(r) {
+    var box = $('#qChart'); box.innerHTML = '';
+    var head = el('div', 'qg qg-h'); head.appendChild(el('span', '')); ['1 year', '3 years', '5 years'].forEach(function (t) { head.appendChild(el('span', '', t)); }); box.appendChild(head);
+    r.schemes.forEach(function (s) {
+      var row = el('div', 'qg'); row.appendChild(el('span', 'qg-n', shortName(s.name)));
+      [1, 3, 5].forEach(function (y) {
+        var p = s.perf && s.perf[y], c = el('span', 'qc ' + (p && p.q ? 'q' + p.q : 'qn'));
+        c.appendChild(el('b', '', p && p.q ? 'Q' + p.q : '–'));
+        if (p && p.rank) c.appendChild(el('small', '', p.rank + '/' + p.of));
+        if (p && p.q) tipOn(c, shortName(s.name) + ' · ' + y + 'Y: rank ' + p.rank + ' of ' + p.of + ' in category (Q' + p.q + ')');
+        row.appendChild(c);
+      });
+      box.appendChild(row);
+    });
+  }
+
+  function showReport(L) {
+    var r = L.r, p = L.prof;
+    ['s1', 's2', 's3', 's4'].forEach(function (id) { $('#' + id).hidden = true; });
+    $('#stepLbl').hidden = true; $('.steps').hidden = true; $('#intro').hidden = true;
+    $('#report').hidden = false;
+    $('#rName').textContent = 'Portfolio of ' + client.name;
+    $('#rMeta').textContent = 'Prepared ' + L.date.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) + (r.as_of ? ' · Statement as of ' + r.as_of : '');
+    $('#rProfile').textContent = 'Risk profile: ' + p.name + (r.navAsOf ? ' · Returns as of ' + r.navAsOf : '');
+    $('#rScore').textContent = r.score;
+    var C = 2 * Math.PI * 52; $('#ringArc').setAttribute('stroke-dasharray', (r.score / 100 * C).toFixed(1) + ' ' + C.toFixed(1));
+    $('#kVal').textContent = inr(r.total); $('#kSch').textContent = r.schemes.length || '–'; $('#kAmc').textContent = r.num_amcs || '–'; $('#kEq').textContent = Math.round(r.alloc.Equity) + '%';
+
+    var ins = $('#rIns'); ins.innerHTML = ''; r.insights.forEach(function (t) { ins.appendChild(el('li', '', t)); });
+
+    // allocation
+    legend($('#allocLegend'), ASSET.filter(function (k) { return k !== 'Other' || r.alloc.Other; }).map(function (k) { return [k, ACLS[k]]; }));
+    var ac = $('#allocChart'); ac.innerHTML = '';
+    ac.appendChild(stackRow('Your portfolio', r.alloc)); ac.appendChild(stackRow('Suggested', p.mix));
+    $('#rAllocView').textContent = r.allocView;
+
+    drawDonut($('#catChart'), catMix(r.schemes, r.total));
+    drawWeights($('#schChart'), r.schemes);
+    drawPerf(r); drawQuartiles(r);
+
+    // numbers table
+    var tb = $('#rPerf'); tb.innerHTML = '';
+    r.schemes.forEach(function (s) {
+      var tr = el('tr'); var td0 = el('td'); td0.appendChild(el('b', '', s.name)); td0.appendChild(el('small', 'cat', s.cat)); tr.appendChild(td0);
+      tr.appendChild(el('td', 'n', inr(s.value) + (s.weight ? '\n' + s.weight.toFixed(1) + '%' : '')));
+      [1, 3, 5].forEach(function (y) {
+        var pp = s.perf && s.perf[y], td = el('td', 'n');
+        if (pp && pp.r != null) { td.appendChild(el('b', '', rp(pp.r))); td.appendChild(el('small', '', 'Cat ' + rp(pp.avg))); if (pp.q) td.appendChild(el('small', '', qLabel(pp))); } else td.textContent = '–';
+        tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+    $('#rPerfNote').textContent = r.navAsOf ? 'Returns as of ' + r.navAsOf + ' from AMFI NAVs. 1Y is absolute; 3Y and 5Y are yearly (CAGR). Bars show how many percentage points each scheme is above or below the average of all active schemes in its category and plan. Q1 = top 25%.' : 'Performance data was not available for this review.';
+
+    // detailed scheme cards
+    var box = $('#rSchemes'); box.innerHTML = '';
+    r.schemes.forEach(function (s, i) {
+      var c = el('article', 'sc v-' + s.verdict);
+      var top = el('div', 'sc-top'), t = el('div');
+      t.appendChild(el('p', 'sc-no', 'Scheme ' + (i + 1) + ' of ' + r.schemes.length));
+      t.appendChild(el('h4', '', s.name));
+      t.appendChild(el('p', 'sc-sub', [s.cat, s.amc, s.risk ? 'Riskometer: ' + s.risk : ''].filter(Boolean).join(' · ')));
+      top.appendChild(t); top.appendChild(el('span', 'verdict', s.verdict)); c.appendChild(top);
+      var m = el('div', 'sc-m');
+      var mv = el('div', 'm'); mv.appendChild(el('small', '', 'Your value')); mv.appendChild(el('b', '', inr(s.value))); mv.appendChild(el('span', '', s.weight ? s.weight.toFixed(1) + '% of portfolio' : '')); m.appendChild(mv);
+      [[1, '1 year'], [3, '3Y CAGR'], [5, '5Y CAGR']].forEach(function (yy) {
+        var pp = s.perf && s.perf[yy[0]], b = el('div', 'm');
+        b.appendChild(el('small', '', yy[1]));
+        if (pp && pp.r != null) {
+          b.appendChild(el('b', '', rp(pp.r)));
+          var cmp = el('span', 'cmp'); if (pp.avg != null) { var dd = pp.r - pp.avg; cmp.appendChild(el('em', dd >= 0 ? 'pos' : 'neg', (dd >= 0 ? '▲ ' : '▼ ') + Math.abs(dd).toFixed(1) + ' pts')); cmp.appendChild(document.createTextNode(' vs category')); }
+          b.appendChild(cmp);
+          if (pp.q) b.appendChild(el('span', 'qbadge q' + pp.q, qLabel(pp)));
+        } else { b.appendChild(el('b', '', '–')); b.appendChild(el('span', '', 'Not available')); }
+        m.appendChild(b);
+      });
+      c.appendChild(m);
+      var facts = [s.aum != null ? 'Fund size ' + crore(s.aum) : '', s.mgr ? 'Manager ' + s.mgr : '', s.launch ? 'Launched ' + s.launch.slice(0, 4) : '', s.bench ? 'Benchmark ' + s.bench : ''].filter(Boolean);
+      if (facts.length) c.appendChild(el('p', 'sc-facts', facts.join(' · ')));
+      var txt = el('div', 'sc-txt');
+      [['Performance', s.performance], ['Consistency', s.consistency], ['Role in your portfolio', s.role], ['Fit with your profile', s.fit]].forEach(function (pair) {
+        if (!pair[1]) return; var pp = el('p'); pp.appendChild(el('b', '', pair[0] + ': ')); pp.appendChild(document.createTextNode(pair[1])); txt.appendChild(pp);
+      });
+      if (s.pos.length || s.con.length) {
+        var pc = el('div', 'pc');
+        if (s.pos.length) { var u1 = el('ul', 'pos'); s.pos.forEach(function (x) { u1.appendChild(el('li', '', x)); }); pc.appendChild(u1); }
+        if (s.con.length) { var u2 = el('ul', 'con'); s.con.forEach(function (x) { u2.appendChild(el('li', '', x)); }); pc.appendChild(u2); }
+        txt.appendChild(pc);
+      }
+      if (s.view) { var vw = el('p', 'view'); vw.appendChild(el('b', '', 'Our view: ')); vw.appendChild(document.createTextNode(s.view)); txt.appendChild(vw); }
+      c.appendChild(txt); box.appendChild(c);
+    });
+
+    var gaps = r.gaps.slice(); if (L.dropped) gaps.push(L.dropped + ' image(s) or page(s) were not reviewed because of the upload limit.');
+    $('#rGaps').textContent = gaps.length ? 'Note: ' + gaps.join(' ') : '';
+    var pl = $('#rPlan'); pl.innerHTML = ''; r.steps.forEach(function (s) { pl.appendChild(el('li', '', s)); });
+
+    fillShare(L);
+    $('#pdfMsg').textContent = '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  $$('.seg button').forEach(function (bt) { bt.addEventListener('click', function () { perfYear = +bt.getAttribute('data-y'); if (last) drawPerf(last.r); }); });
+
+  /* ---------------- Share tab ---------------- */
+  var SAMRIV_MAIL = 'samrivcapital@gmail.com';
+  var tabs2 = $$('.tabs2 [role=tab]');
+  function selTab(t) { tabs2.forEach(function (b) { var on = b === t; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; $('#' + b.getAttribute('aria-controls')).hidden = !on; }); }
+  tabs2.forEach(function (b, i) {
+    b.addEventListener('click', function () { selTab(b); });
+    b.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); var n = tabs2[(i + d + tabs2.length) % tabs2.length]; selTab(n); n.focus(); });
+  });
+  function gmailUrl(to, cc, sub, body) {
+    return 'https://mail.google.com/mail/?authuser=' + encodeURIComponent(SAMRIV_MAIL) + '&view=cm&fs=1&to=' + encodeURIComponent(to || '') + (cc ? '&cc=' + encodeURIComponent(cc) : '') + '&su=' + encodeURIComponent(sub) + '&body=' + encodeURIComponent(body);
+  }
+  function leadSummary(L) {
+    var r = L.r, p = L.prof, top = r.schemes.filter(function (s) { return /Consolidate|Reduce|Exit|Review/.test(s.verdict); }).map(function (s) { return '- ' + shortName(s.name) + ': ' + s.verdict; });
+    return 'New portfolio review (' + L.date.toLocaleDateString('en-IN') + ')\n\nName: ' + client.name + '\nMobile: ' + client.phone + (client.email ? '\nEmail: ' + client.email : '') +
+      '\nRisk profile: ' + p.name + '\nPortfolio value: ' + inr(r.total, 'Rs ') + '\nSchemes: ' + r.schemes.length + '\nEquity share: ' + Math.round(r.alloc.Equity) + '% (suggested ' + p.mix.Equity + '%)\nHealth score: ' + r.score + '/100' +
+      (top.length ? '\n\nSchemes needing action:\n' + top.join('\n') : '') + (r.insights[0] ? '\n\nTop insight: ' + r.insights[0] : '');
+  }
+  function clientMail(L) {
+    var r = L.r, first = client.name.split(' ')[0];
+    var lines = ['Dear ' + first + ',', '', 'Thank you for using the SAMRIV portfolio review. Please find your Portfolio Review Report attached.', '', 'Summary:',
+      '- Risk profile: ' + L.prof.name, '- Portfolio value: ' + inr(r.total, 'Rs '), '- Portfolio health score: ' + r.score + '/100'];
+    if (r.insights.length) { lines.push('', 'Key insights:'); r.insights.slice(0, 3).forEach(function (t) { lines.push('- ' + t); }); }
+    lines.push('', 'We would be happy to walk you through the report and help you act on it. Simply reply to this email or WhatsApp us at +91 86904 42078.', '', 'Warm regards,', 'Team SAMRIV Capital Services', 'AMFI Registered Mutual Fund Distributor | ARN-327357', '',
+      'Mutual fund investments are subject to market risks, read all scheme related documents carefully. This review is for information only and is not investment advice.');
+    return lines.join('\n');
+  }
+  function syncMail() { $('#mGmail').href = gmailUrl($('#mTo').value.trim(), SAMRIV_MAIL, $('#mSub').value, $('#mBody').value); }
+  function fillShare(L) {
+    $('#mTo').value = client.email || '';
+    $('#mSub').value = 'Your Portfolio Review Report | SAMRIV Capital Services';
+    $('#mBody').value = clientMail(L);
+    syncMail();
+    var lead = leadSummary(L);
+    $('#leadText').textContent = lead;
+    $('#waBtn').href = 'https://wa.me/918690442078?text=' + encodeURIComponent(lead);
+    $('#leadMail').href = gmailUrl(SAMRIV_MAIL, '', 'New portfolio review: ' + client.name, lead);
+    $('#mMsg').textContent = ''; $('#leadMsg').textContent = ''; $('#mErr').textContent = '';
+    selTab($('#tb-email'));
+  }
+  ['#mTo', '#mSub', '#mBody'].forEach(function (s) { $(s).addEventListener('input', syncMail); });
+  $('#mGmail').addEventListener('click', function (e) {
+    var to = $('#mTo').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) { e.preventDefault(); $('#mErr').textContent = 'Please enter the client’s email address.'; $('#mTo').focus(); return; }
+    $('#mErr').textContent = ''; $('#mMsg').textContent = 'Gmail opened in a new tab. Attach the downloaded PDF and press Send.';
+  });
+  function copyText(text, out) {
+    var done = function () { out.textContent = 'Copied.'; };
+    try { navigator.clipboard.writeText(text).then(done, function () { out.textContent = 'Could not copy. Please select the text and copy it.'; }); }
+    catch (e) { out.textContent = 'Could not copy. Please select the text and copy it.'; }
+  }
+  $('#mCopy').addEventListener('click', function () { copyText($('#mBody').value, $('#mMsg')); });
+  $('#leadCopy').addEventListener('click', function () { copyText($('#leadText').textContent, $('#leadMsg')); });
+  $('#mPdf').addEventListener('click', function () { savePdf($('#mMsg')); });
+
+  $('#againBtn').addEventListener('click', function () {
+    items = []; render(); last = null; $('#cNotes').value = '';
+    $('#intro').hidden = false; go(3);
+  });
+
+  /* ---------------- PDF ---------------- */
+  function ascii(s) { return str(s).replace(/₹/g, 'Rs ').replace(/−/g, '-').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/…/g, '...').replace(/·/g, '|').replace(/[▲▼]/g, '').replace(/[^\x20-\x7E\n]/g, ''); }
+  var PC = { // light palette (validated)
+    Equity: [181, 121, 26], Debt: [37, 125, 224], Gold: [0, 163, 131], Other: [106, 76, 226],
+    cat: [[37, 125, 224], [244, 114, 48], [0, 184, 148], [242, 166, 0], [238, 127, 172], [0, 138, 23]], catOther: [150, 146, 140],
+    pos: [37, 125, 224], neg: [236, 70, 71], q: { 1: [23, 87, 172], 2: [35, 112, 205], 3: [81, 156, 237], 4: [132, 185, 243] }
+  };
+  function buildPdf(L) {
+    var J = window.jspdf.jsPDF, d = new J({ unit: 'pt', format: 'a4', compress: true });
+    var W = d.internal.pageSize.getWidth(), H = d.internal.pageSize.getHeight(), M = 40, y = 0, r = L.r, p = L.prof, section = '';
+    var GOLD = [162, 122, 58], INK = [28, 28, 28], GREY = [112, 108, 102], LINE = [228, 222, 212], SOFT = [246, 242, 235];
+    function fill(c) { d.setFillColor(c[0], c[1], c[2]); } function ink(c) { d.setTextColor(c[0], c[1], c[2]); } function stroke(c) { d.setDrawColor(c[0], c[1], c[2]); }
+    function header() {
+      fill([18, 17, 15]); d.rect(0, 0, W, 58, 'F'); fill(GOLD); d.rect(0, 58, W, 2, 'F');
+      ink([243, 239, 230]); d.setFont('times', 'normal'); d.setFontSize(18); d.text('S A M R I V', M, 30);
+      d.setFont('helvetica', 'normal'); d.setFontSize(6.2); ink([201, 162, 102]); d.text('C A P I T A L   S E R V I C E S', M, 43);
+      ink([243, 239, 230]); d.setFontSize(8.5); d.text('Portfolio Review  |  ' + ascii(client.name), W - M, 30, { align: 'right' });
+      if (section) { ink([201, 162, 102]); d.setFontSize(7.5); d.text(section.toUpperCase(), W - M, 43, { align: 'right' }); }
+      y = 86;
+    }
+    function newPage(sec) { if (sec) section = sec; d.addPage(); header(); }
+    function need(h) { if (y + h > H - 54) newPage(); }
+    function footer() {
+      var n = d.internal.getNumberOfPages();
+      for (var i = 1; i <= n; i++) {
+        d.setPage(i); stroke(LINE); d.setLineWidth(0.5); d.line(M, H - 44, W - M, H - 44);
+        d.setFont('helvetica', 'normal'); d.setFontSize(6.6); ink(GREY);
+        d.text(d.splitTextToSize('For information only, not investment advice. Past performance does not guarantee future returns. Mutual fund investments are subject to market risks, read all scheme related documents carefully. SAMRIV Capital Services | AMFI Registered Mutual Fund Distributor | ARN-327357 | +91 86904 42078', W - 2 * M - 50), M, H - 32);
+        d.text(i + ' / ' + n, W - M, H - 32, { align: 'right' });
+      }
+    }
+    function h2(t, sub) {
+      if (y > 100) y += 8; need(52); d.setFont('times', 'bold'); d.setFontSize(15); ink(INK); d.text(ascii(t), M, y); y += 6;
+      fill(GOLD); d.rect(M, y, 34, 1.4, 'F'); y += 13;
+      if (sub) { d.setFont('helvetica', 'normal'); d.setFontSize(8.2); ink(GREY); d.splitTextToSize(ascii(sub), W - 2 * M).forEach(function (ln) { d.text(ln, M, y); y += 11; }); y += 3; }
+    }
+    function para(t, size, color, x0, wid) { d.setFont('helvetica', 'normal'); d.setFontSize(size || 9.2); ink(color || INK); d.splitTextToSize(ascii(t), wid || (W - 2 * M)).forEach(function (ln) { need(12); d.text(ln, x0 || M, y); y += (size || 9.2) * 1.42; }); }
+    function bullets(list, numbered, color, mark, x0, wid) {
+      x0 = x0 || M; wid = wid || (W - 2 * M);
+      list.forEach(function (t, i) {
+        d.setFont('helvetica', 'normal'); d.setFontSize(9.2);
+        var lines = d.splitTextToSize(ascii(t), wid - 16); need(lines.length * 12.6 + 3);
+        ink(color || GOLD); d.setFont('helvetica', 'bold'); d.text(numbered ? (i + 1) + '.' : (mark || '-'), x0 + 2, y);
+        d.setFont('helvetica', 'normal'); ink(INK); lines.forEach(function (ln) { d.text(ln, x0 + 16, y); y += 12.6; }); y += 2.5;
+      });
+    }
+    function legendRow(entries, x0, yy) {
+      var x = x0; d.setFont('helvetica', 'normal'); d.setFontSize(7.8);
+      entries.forEach(function (e) { fill(e[1]); d.roundedRect(x, yy - 6.5, 8, 8, 1.5, 1.5, 'F'); ink(GREY); d.text(ascii(e[0]), x + 12, yy); x += 18 + d.getTextWidth(ascii(e[0])) + 10; });
+    }
+    function stackBar(label, mix, yy) {
+      var bx = M + 92, bw = W - 2 * M - 92, x = bx, h = 18;
+      d.setFont('helvetica', 'bold'); d.setFontSize(8.5); ink(INK); d.text(label, M, yy + 12);
+      var parts = ['Equity', 'Debt', 'Gold', 'Other'].filter(function (k) { return Math.round(mix[k] || 0) > 0; });
+      parts.forEach(function (k, i) {
+        var v = Math.round(mix[k] || 0), w = bw * v / 100 - (i < parts.length - 1 ? 2 : 0);
+        fill(PC[k]); d.rect(x, yy, Math.max(0.5, w), h, 'F');
+        if (v >= 8) { ink([255, 255, 255]); d.setFont('helvetica', 'bold'); d.setFontSize(8); d.text(v + '%', x + w / 2, yy + 12.3, { align: 'center' }); }
+        x += w + 2;
+      });
+    }
+    function kpi(x, w, label, val, sub) {
+      fill(SOFT); d.roundedRect(x, y, w, 52, 5, 5, 'F');
+      d.setFont('helvetica', 'normal'); d.setFontSize(6.4); ink(GREY); d.text(label.toUpperCase(), x + 9, y + 14);
+      d.setFont('times', 'bold'); var fs = 15; d.setFontSize(fs); while (fs > 8 && d.getTextWidth(ascii(val)) > w - 16) { fs -= 0.5; d.setFontSize(fs); } ink(INK); d.text(ascii(val), x + 9, y + 34);
+      if (sub) { d.setFont('helvetica', 'normal'); d.setFontSize(6.8); ink(GREY); d.text(ascii(sub), x + 9, y + 45); }
+    }
+
+    /* ---- Page 1: summary ---- */
+    section = 'Summary'; header();
+    d.setFont('helvetica', 'bold'); d.setFontSize(7.5); ink(GOLD); d.text('PORTFOLIO REVIEW REPORT', M, y); y += 20;
+    d.setFont('times', 'normal'); d.setFontSize(24); ink(INK); d.text(ascii('Portfolio of ' + client.name), M, y); y += 15;
+    para('Prepared ' + L.date.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) + (r.as_of ? '   |   Statement as of ' + r.as_of : '') + (r.navAsOf ? '   |   Returns as of ' + r.navAsOf : ''), 8.2, GREY);
+    y += 8;
+    // score gauge
+    var gx = W - M - 46, gy = y + 26; d.setLineWidth(7); stroke(LINE); d.circle(gx, gy, 30, 'S');
+    var sc = r.score / 100, steps = Math.max(1, Math.round(sc * 60)); stroke(GOLD); d.setLineCap && d.setLineCap('round');
+    for (var k = 0; k < steps; k++) { var a1 = -Math.PI / 2 + (k / 60) * 2 * Math.PI, a2 = -Math.PI / 2 + ((k + 1) / 60) * 2 * Math.PI; d.line(gx + 30 * Math.cos(a1), gy + 30 * Math.sin(a1), gx + 30 * Math.cos(a2), gy + 30 * Math.sin(a2)); }
+    d.setLineWidth(0.5); d.setFont('times', 'bold'); d.setFontSize(20); ink(INK); d.text(String(r.score), gx, gy + 6, { align: 'center' });
+    d.setFont('helvetica', 'normal'); d.setFontSize(6.2); ink(GREY); d.text('HEALTH SCORE', gx, gy + 46, { align: 'center' });
+    var kw = (W - 2 * M - 110 - 18) / 4;
+    kpi(M, kw, 'Portfolio value', inr(r.total, 'Rs '), ''); kpi(M + (kw + 6), kw, 'Risk profile', p.name, ''); kpi(M + 2 * (kw + 6), kw, 'Schemes', String(r.schemes.length), (r.num_amcs || '-') + ' fund houses'); kpi(M + 3 * (kw + 6), kw, 'Equity share', Math.round(r.alloc.Equity) + '%', 'Suggested ' + p.mix.Equity + '%');
+    y += 78;
+    h2('Key insights'); bullets(r.insights); y += 6;
+    h2('Asset allocation', 'Your current mix compared with the mix suggested for a ' + p.name + ' investor.');
+    legendRow(['Equity', 'Debt', 'Gold'].concat(r.alloc.Other ? ['Other'] : []).map(function (k) { return [k, PC[k]]; }), M + 92, y); y += 12;
+    need(60); stackBar('Your portfolio', r.alloc, y); y += 26; stackBar('Suggested', p.mix, y); y += 32;
+    para(r.allocView, 9); y += 8;
+    // category mix
+    var cm = catMix(r.schemes, r.total);
+    h2('Where your money is', 'Share of your portfolio in each fund category.');
+    need(40 + cm.length * 14);
+    var bx = M, bw = W - 2 * M, x = bx;
+    cm.forEach(function (c, i) { var w = bw * c.p / 100 - (i < cm.length - 1 ? 2 : 0); fill(c.other ? PC.catOther : PC.cat[i]); d.rect(x, y, Math.max(0.5, w), 16, 'F'); if (c.p >= 7) { ink([255, 255, 255]); d.setFont('helvetica', 'bold'); d.setFontSize(7.5); d.text(Math.round(c.p) + '%', x + w / 2, y + 11, { align: 'center' }); } x += w + 2; });
+    y += 28;
+    cm.forEach(function (c, i) {
+      var col = i % 2, xx = M + col * (bw / 2), yy = y + Math.floor(i / 2) * 15;
+      fill(c.other ? PC.catOther : PC.cat[i]); d.roundedRect(xx, yy - 7, 8, 8, 1.5, 1.5, 'F');
+      d.setFont('helvetica', 'normal'); d.setFontSize(8.5); ink(INK); d.text(ascii(c.k), xx + 13, yy);
+      d.setFont('helvetica', 'bold'); d.text(c.p.toFixed(1) + '%  (' + ascii(inr(c.v, 'Rs ')) + ')', xx + bw / 2 - 14, yy, { align: 'right' });
+    });
+    y += Math.ceil(cm.length / 2) * 15 + 6;
+
+    /* ---- Page 2: holdings + performance charts ---- */
+    newPage('Performance');
+    h2('Holdings by scheme', 'Each scheme as a share of your portfolio.');
+    var wl = r.schemes.filter(function (s) { return s.weight; }).slice().sort(function (a, b) { return b.weight - a.weight; });
+    var wmax = wl.length ? wl[0].weight : 1, nameW = 190, barX = M + nameW + 8, barW = W - 2 * M - nameW - 112;
+    wl.forEach(function (s) {
+      need(17); d.setFont('helvetica', 'normal'); d.setFontSize(8.3); ink(INK);
+      d.text(d.splitTextToSize(ascii(shortName(s.name)), nameW)[0], M, y + 8);
+      fill([238, 233, 224]); d.rect(barX, y, barW, 10, 'F'); fill(GOLD); d.rect(barX, y, Math.max(1, barW * s.weight / wmax), 10, 'F');
+      d.setFont('helvetica', 'bold'); d.text(s.weight.toFixed(1) + '%', barX + barW + 6, y + 8); d.setFont('helvetica', 'normal'); ink(GREY); d.setFontSize(7.3); d.text(ascii(inr(s.value, 'Rs ')), W - M, y + 8, { align: 'right' });
+      y += 17;
+    });
+    y += 10;
+    h2('Performance vs category average', 'Percentage points above (blue) or below (red) the average of all active schemes in the same category and plan. ' + (r.navAsOf ? 'Returns as of ' + r.navAsOf + '. 1Y absolute; 3Y and 5Y CAGR.' : ''));
+    var colX = [M + 150, M + 150 + (W - 2 * M - 150) / 3, M + 150 + 2 * (W - 2 * M - 150) / 3], colW = (W - 2 * M - 150) / 3 - 12;
+    var dmax = 2; r.schemes.forEach(function (s) { [1, 3, 5].forEach(function (yy) { var pp = s.perf && s.perf[yy]; if (pp && pp.r != null && pp.avg != null) dmax = Math.max(dmax, Math.abs(pp.r - pp.avg)); }); }); dmax = Math.ceil(dmax / 2) * 2;
+    need(30); d.setFont('helvetica', 'bold'); d.setFontSize(7.5); ink(GREY);
+    ['1 YEAR', '3Y CAGR', '5Y CAGR'].forEach(function (t, i) { d.text(t, colX[i] + colW / 2, y, { align: 'center' }); d.setFont('helvetica', 'normal'); d.setFontSize(6.3); d.text('-' + dmax + '      0      +' + dmax, colX[i] + colW / 2, y + 9, { align: 'center' }); d.setFont('helvetica', 'bold'); d.setFontSize(7.5); });
+    y += 18;
+    r.schemes.forEach(function (s) {
+      need(30); d.setFont('helvetica', 'normal'); d.setFontSize(8.2); ink(INK);
+      var nm = d.splitTextToSize(ascii(shortName(s.name)), 140); d.text(nm.slice(0, 2), M, y + 7);
+      [1, 3, 5].forEach(function (yy, i) {
+        var pp = s.perf && s.perf[yy], cx0 = colX[i] + colW / 2;
+        stroke(LINE); d.setLineWidth(0.6); d.line(cx0, y - 2, cx0, y + 14);
+        if (pp && pp.r != null && pp.avg != null) {
+          var dd = pp.r - pp.avg, w = Math.abs(dd) / dmax * (colW / 2);
+          fill(dd >= 0 ? PC.pos : PC.neg); d.rect(dd >= 0 ? cx0 : cx0 - w, y + 1, Math.max(0.8, w), 9, 'F');
+          d.setFont('helvetica', 'bold'); d.setFontSize(7.2); ink(INK); d.text((dd >= 0 ? '+' : '-') + Math.abs(dd).toFixed(1), dd >= 0 ? cx0 - 3 : cx0 + 3, y + 8, { align: dd >= 0 ? 'right' : 'left' });
+          d.setFont('helvetica', 'normal'); d.setFontSize(6.4); ink(GREY); d.text(ascii(rp(pp.r) + ' vs ' + rp(pp.avg)), cx0, y + 19, { align: 'center' });
+        } else { d.setFont('helvetica', 'normal'); d.setFontSize(7); ink(GREY); d.text('n/a', cx0, y + 8, { align: 'center' }); }
+      });
+      y += 28;
+    });
+    y += 8;
+    need(70 + r.schemes.length * 22);
+    h2('Consistency: rank within category', 'Quartile of each scheme in its category. Q1 = top 25% of funds, Q4 = bottom 25%. Rank shown as position / number of funds.');
+    var qx = [M + 190, M + 190 + 100, M + 190 + 200], qw = 92;
+    need(16); d.setFont('helvetica', 'bold'); d.setFontSize(7.3); ink(GREY); ['1 YEAR', '3Y CAGR', '5Y CAGR'].forEach(function (t, i) { d.text(t, qx[i] + qw / 2, y, { align: 'center' }); }); y += 8;
+    r.schemes.forEach(function (s) {
+      need(22); d.setFont('helvetica', 'normal'); d.setFontSize(8.2); ink(INK); d.text(d.splitTextToSize(ascii(shortName(s.name)), 180)[0], M, y + 12);
+      [1, 3, 5].forEach(function (yy, i) {
+        var pp = s.perf && s.perf[yy];
+        if (pp && pp.q) { fill(PC.q[pp.q]); d.roundedRect(qx[i], y, qw, 18, 3, 3, 'F'); ink(pp.q <= 2 ? [255, 255, 255] : [16, 40, 80]); d.setFont('helvetica', 'bold'); d.setFontSize(8.2); d.text('Q' + pp.q + '   ' + pp.rank + '/' + pp.of, qx[i] + qw / 2, y + 12, { align: 'center' }); }
+        else { fill([240, 236, 230]); d.roundedRect(qx[i], y, qw, 18, 3, 3, 'F'); ink(GREY); d.setFont('helvetica', 'normal'); d.setFontSize(7.5); d.text('n/a', qx[i] + qw / 2, y + 12, { align: 'center' }); }
+      });
+      y += 22;
+    });
+
+    /* ---- Page 3+: scheme-wise analysis ---- */
+    section = 'Scheme-wise analysis'; need(300);
+    h2('Scheme-wise analysis', 'A closer look at each scheme: how it performed, its role in your portfolio, and our view.');
+    function schemeHeight(s) {
+      d.setFont('helvetica', 'normal'); d.setFontSize(8.8);
+      var lines = 0;
+      [s.performance, s.consistency, s.role, s.fit].forEach(function (t) { if (t) lines += d.splitTextToSize(ascii(t), W - 2 * M - 70).length; });
+      var bl = Math.max(s.pos.length, s.con.length) * 1.4, vl = s.view ? d.splitTextToSize(ascii(s.view), W - 2 * M - 80).length : 0;
+      return 44 + 52 + 14 + lines * 12 + bl * 13 + vl * 12 + 40;
+    }
+    r.schemes.forEach(function (s, idx) {
+      var est = schemeHeight(s); need(Math.min(est, H - 160));
+      var top = y;
+      fill(SOFT); d.rect(M, y - 2, W - 2 * M, 36, 'F');
+      var vc = { Continue: [62, 128, 70], Monitor: [37, 125, 224], Review: [201, 138, 46], Reduce: [201, 138, 46], Consolidate: [176, 70, 56], Exit: [176, 70, 56] }[s.verdict] || GREY;
+      fill(vc); d.rect(M, y - 2, 3, 36, 'F');
+      d.setFont('helvetica', 'normal'); d.setFontSize(6.5); ink(GREY); d.text('SCHEME ' + (idx + 1) + ' OF ' + r.schemes.length, M + 10, y + 8);
+      d.setFont('helvetica', 'bold'); d.setFontSize(10.2); ink(INK); d.text(d.splitTextToSize(ascii(s.name), W - 2 * M - 110)[0], M + 10, y + 20);
+      d.setFont('helvetica', 'normal'); d.setFontSize(7.3); ink(GREY); d.text(ascii([s.cat, s.amc, s.risk ? 'Riskometer ' + s.risk : '', s.aum != null ? 'Size ' + crore(s.aum, 'Rs ') : ''].filter(Boolean).join('  |  ')).slice(0, 130), M + 10, y + 30);
+      var vw = d.getTextWidth(s.verdict.toUpperCase()) * 1.1 + 18; stroke(vc); d.setLineWidth(0.8); d.roundedRect(W - M - vw - 8, y + 6, vw, 16, 8, 8, 'S'); d.setFont('helvetica', 'bold'); d.setFontSize(7.5); ink(vc); d.text(s.verdict.toUpperCase(), W - M - 8 - vw / 2, y + 17, { align: 'center' });
+      y += 44;
+      // metric tiles
+      var tw = (W - 2 * M - 18) / 4, tiles = [['Your value', inr(s.value, 'Rs '), s.weight ? s.weight.toFixed(1) + '% of portfolio' : '']];
+      [[1, '1 year'], [3, '3Y CAGR'], [5, '5Y CAGR']].forEach(function (yy) { var pp = s.perf && s.perf[yy[0]]; tiles.push(pp && pp.r != null ? [yy[1], rp(pp.r), 'Cat ' + rp(pp.avg) + (pp.q ? '  |  Q' + pp.q + ' ' + pp.rank + '/' + pp.of : ''), pp.avg != null ? pp.r - pp.avg : null] : [yy[1], '-', 'Not available']); });
+      tiles.forEach(function (t, i) {
+        var xx = M + i * (tw + 6); stroke(LINE); d.setLineWidth(0.6); d.roundedRect(xx, y, tw, 40, 4, 4, 'S');
+        d.setFont('helvetica', 'normal'); d.setFontSize(6.3); ink(GREY); d.text(t[0].toUpperCase(), xx + 8, y + 11);
+        d.setFont('times', 'bold'); d.setFontSize(13); ink(INK); d.text(ascii(t[1]), xx + 8, y + 26);
+        if (t[3] != null) { d.setFont('helvetica', 'bold'); d.setFontSize(7); ink(t[3] >= 0 ? PC.pos : PC.neg); d.text((t[3] >= 0 ? '+' : '-') + Math.abs(t[3]).toFixed(1) + ' pts', xx + tw - 8, y + 26, { align: 'right' }); }
+        d.setFont('helvetica', 'normal'); d.setFontSize(6.5); ink(GREY); d.text(ascii(t[2]), xx + 8, y + 35);
+      });
+      y += 52;
+      if (s.mgr || s.launch || s.bench) { para([s.mgr ? 'Manager ' + s.mgr : '', s.launch ? 'Launched ' + s.launch.slice(0, 4) : '', s.bench ? 'Benchmark ' + s.bench : ''].filter(Boolean).join('   |   '), 7.6, GREY); y += 2; }
+      [['Performance', s.performance], ['Consistency', s.consistency], ['Role', s.role], ['Profile fit', s.fit]].forEach(function (pr) {
+        if (!pr[1]) return; d.setFont('helvetica', 'bold'); d.setFontSize(8.8); var lw = d.getTextWidth(pr[0] + ':') + 6;
+        var lines = d.splitTextToSize(ascii(pr[1]), W - 2 * M - lw); need(lines.length * 12 + 2);
+        ink(INK); d.text(pr[0] + ':', M, y); d.setFont('helvetica', 'normal'); ink([70, 66, 60]); lines.forEach(function (ln) { d.text(ln, M + lw, y); y += 12; });
+      });
+      if (s.pos.length || s.con.length) {
+        y += 3; var colw = (W - 2 * M) / 2 - 8, y0 = y, yA, yB;
+        y = y0; bullets(s.pos, false, [62, 128, 70], '+', M, colw); yA = y;
+        y = y0; bullets(s.con, false, PC.neg, '!', M + colw + 16, colw); yB = y;
+        y = Math.max(yA, yB);
+      }
+      if (s.view) {
+        d.setFont('helvetica', 'normal'); d.setFontSize(8.8); var vl = d.splitTextToSize(ascii(s.view), W - 2 * M - 80); need(vl.length * 12 + 14);
+        fill([248, 240, 222]); d.rect(M, y - 4, W - 2 * M, vl.length * 12 + 10, 'F');
+        d.setFont('helvetica', 'bold'); ink(GOLD); d.text('Our view:', M + 8, y + 5); d.setFont('helvetica', 'normal'); ink(INK); vl.forEach(function (ln, i) { d.text(ln, M + 64, y + 5 + i * 12); });
+        y += vl.length * 12 + 12;
+      }
+      stroke(LINE); d.setLineWidth(0.6); d.line(M, y + 4, W - M, y + 4); y += 20;
+    });
+    h2('Suggested next steps'); bullets(r.steps, true);
+    if (r.gaps.length) { y += 4; para('Note: ' + r.gaps.join(' '), 7.4, GREY); }
+    y += 6; need(30); fill(SOFT); d.rect(M, y, W - 2 * M, 26, 'F'); d.setFont('helvetica', 'bold'); d.setFontSize(9); ink(GOLD); d.text('Questions? WhatsApp or call +91 86904 42078   |   samrivcapital@gmail.com', W / 2, y + 16.5, { align: 'center' });
+    footer();
+    return d;
+  }
+  $('#pdfBtn').addEventListener('click', function () { savePdf($('#pdfMsg')); });
+  async function savePdf(msg) {
+    if (!last) return;
+    msg.textContent = '';
+    if (!window.jspdf) { msg.textContent = 'The PDF maker did not load. Please reload the page.'; return; }
+    var doc = buildPdf(last);
+    var fname = 'SAMRIV-Portfolio-Review-' + client.name.replace(/[^\w]+/g, '-').replace(/^-|-$/g, '') + '.pdf';
+    var dl = await dlPromise;
+    if (dl) {
+      try { await dl.save({ filename: fname, data: doc.output('blob') }); msg.textContent = 'Report saved.'; }
+      catch (e) { msg.textContent = e && e.code === 'declined' ? 'Download cancelled.' : 'The report could not be saved here. Try opening this page in a browser.'; }
+    } else { doc.save(fname); }
+  }
+})();
+</script>
+
+</body>
+</html>
