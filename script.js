@@ -107,7 +107,13 @@
   });
   if ('IntersectionObserver' in window && !reduceMotion) {
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        // cards in a side-scrolling row appear together, so the ones off to the side are never blank
+        var row = e.target.parentElement && e.target.parentElement.closest('.topics');
+        var group = row ? Array.prototype.slice.call(row.querySelectorAll('.reveal')) : [e.target];
+        group.forEach(function (el) { el.classList.add('in'); io.unobserve(el); });
+      });
     }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
     revealEls.forEach(function (el) { io.observe(el); });
   } else {
