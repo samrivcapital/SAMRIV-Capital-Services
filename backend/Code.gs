@@ -1,0 +1,260 @@
+/**
+ * SAMRIV Capital Services – Portfolio Review backend (Google Apps Script)
+ * -----------------------------------------------------------------------
+ * Deploy on the SAMRIV Google account (samrivcapital@gmail.com) as a Web app.
+ * The website (review-app.html) calls it for four things:
+ *
+ *   action "claude"  – runs the review with Claude (API key stays here, never in the website)
+ *   action "latest"  – list of AMFI open-ended schemes with category + latest NAV
+ *   action "navon"   – NAV of every open-ended scheme on a past date (for 1/3/5-year returns)
+ *   action "submit"  – emails the PDF to the client from SAMRIV Gmail, sends a lead alert
+ *                      to SAMRIV, logs the review in a Google Sheet, optional WhatsApp alert
+ *
+ * Script properties (Project Settings → Script properties):
+ *   ANTHROPIC_API_KEY   Claude API key (required)
+ *   SHARED_KEY          any long random text; the website sends the same value (required)
+ *   SHEET_ID            Google Sheet ID where reviews are logged (required)
+ *   NOTIFY_EMAIL        where lead alerts go (default: samrivcapital@gmail.com)
+ *   MAX_REVIEWS_PER_DAY safety cap on Claude calls per day (default 60 → about 30 reviews)
+ *   WA_TOKEN, WA_PHONE_ID, WA_TO, WA_TEMPLATE   (optional) WhatsApp Cloud API alert
+ */
+
+var SENDER_NAME = 'SAMRIV Capital Services';
+var MODEL = 'claude-opus-5-5';
+var AMFI_LATEST = 'https://www.amfiindia.com/spages/NAVAll.txt';
+var AMFI_HISTORY = 'https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx';
+var MAX_PDF_BYTES = 8 * 1024 * 1024;
+var MAX_PROMPT_CHARS = 200000;
+var MAX_IMAGES = 8;
+
+function doPost(e) {
+  try {
+    var props = PropertiesService.getScriptProperties();
+    var data = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    if (!data || !props.getProperty('SHARED_KEY') || data.key !== props.getProperty('SHARED_KEY')) return out({ ok: false, error: 'unauthorised' });
+    switch (data.action) {
+      case 'claude': return out(claude(props, data));
+      case 'latest': return out(latest());
+      case 'navon': return out(navOn(String(data.date || '')));
+      case 'submit': return out(submit(props, data));
+      case 'ping': return out({ ok: true });
+      default: return out({ ok: false, error: 'unknown action' });
+    }
+  } catch (err) {
+    return out({ ok: false, error: String(err && err.message || err) });
+  }
+}
+
+/* ======================= Claude ======================= */
+function claude(props, d) {
+  var key = props.getProperty('ANTHROPIC_API_KEY');
+  if (!key) return { ok: false, error: 'not_configured' };
+  if (!dailyOk(props)) return { ok: false, error: 'rate_limited' };
+  var prompt = String(d.prompt || '');
+  if (!prompt || prompt.length > MAX_PROMPT_CHARS) return { ok: false, error: 'prompt_too_large' };
+  var content = [];
+  (d.images || []).slice(0, MAX_IMAGES).forEach(function (im) {
+    if (im && /^image\/(jpeg|png|webp|gif)$/.test(im.mediaType) && im.data) content.push({ type: 'image', source: { type: 'base64', media_type: im.mediaType, data: im.data } });
+  });
+  content.push({ type: 'text', text: prompt });
+  var effort = { low: 'low', medium: 'medium', high: 'high' }[d.effort] || 'medium';
+  var body = {
+    model: MODEL,
+    max_tokens: 16000,
+    output_config: { effort: effort },
+    fallbacks: 'default',                    // if Claude declines, the API retries on a fallback model
+    system: 'You are the review engine of SAMRIV Capital Services, an AMFI-registered mutual fund distributor in India. Reply with ONLY one valid JSON object, no other text.',
+    messages: [{ role: 'user', content: content }]
+  };
+  var res = UrlFetchApp.fetch('https://api.anthropic.com/v1/messages', {
+    method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+    headers: { 'x-api-key': key, 'anthropic-version': '2026-10-21', 'anthropic-beta': 'server-side-fallback-2026-07-01' },
+    payload: JSON.stringify(body)
+  });
+  var code = res.getResponseCode(), txt = res.getContentText();
+  if (code === 429 || code === 529) return { ok: false, error: 'rate_limited' };
+  if (code >= 400) return { ok: false, error: 'api_error ' + code + ': ' + txt.slice(0, 300) };
+  var msg = JSON.parse(txt);
+  if (msg.stop_reason === 'refusal') return { ok: false, error: 'refusal' };
+  var text = (msg.content || []).filter(function (b) { return b.type === 'text'; }).map(function (b) { return b.text; }).join('');
+  if (msg.stop_reason === 'max_tokens') return { ok: false, error: 'invalid_json' };
+  var a = text.indexOf('{'), b = text.lastIndexOf('}');
+  if (a < 0 || b < a) return { ok: false, error: 'invalid_json' };
+  try { return { ok: true, json: JSON.parse(text.slice(a, b + 1)) }; }
+  catch (err) { return { ok: false, error: 'invalid_json' }; }
+}
+function dailyOk(props) {
+  var cap = Number(props.getProperty('MAX_REVIEWS_PER_DAY') || 60);
+  var cache = CacheService.getScriptCache(), k = 'c_' + Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyyMMdd');
+  var lock = LockService.getScriptLock(); lock.waitLock(5000);
+  try { var n = Number(cache.get(k) || 0); if (n >= cap) return false; cache.put(k, String(n + 1), 21600 * 4); return true; }
+  finally { lock.releaseLock(); }
+}
+
+/* ======================= AMFI data ======================= */
+// Parses AMFI text files. Header line names the columns; category lines look like
+// "Open Ended Schemes(Equity Scheme - Flexi Cap Fund)".
+function parseAmfi(text, wantCategory) {
+  var lines = text.split(/\r?\n/), col = null, cat = '', open = false, rows = [];
+  for (var i = 0; i < lines.length; i++) {
+    var L = lines[i].trim();
+    if (!L) continue;
+    if (L.indexOf(';') < 0) {
+      var m = /^(Open Ended|Close Ended|Closed Ended|Interval Fund)[^(]*\((.*)\)\s*$/i.exec(L);
+      if (m) { open = /^Open/i.test(m[1]); var parts = m[2].split(' - '); cat = (parts.length > 1 ? parts.slice(1).join(' - ') : parts[0]).replace(/\s*\/\s*/g, '/').trim(); }
+      continue;
+    }
+    var f = L.split(';');
+    if (/scheme code/i.test(f[0])) { col = {}; f.forEach(function (h, j) { col[h.trim().toLowerCase()] = j; }); continue; }
+    if (!col || !/^\d+$/.test(f[0].trim())) continue;
+    var nav = Number(f[col['net asset value']]);
+    if (!(nav > 0)) continue;
+    var r = { c: f[0].trim(), v: nav, d: toIso(f[col['date']]) };
+    if (wantCategory) { r.n = f[col['scheme name']].trim(); r.k = cat; r.o = open ? 1 : 0; }
+    rows.push(r);
+  }
+  return rows;
+}
+var MON = { jan: '01', feb: '02', mar: '03', apr: '04', may: '05', jun: '06', jul: '07', aug: '08', sep: '09', oct: '10', nov: '11', dec: '12' };
+function toIso(s) { var m = /(\d{1,2})-([A-Za-z]{3})-(\d{4})/.exec(String(s || '')); return m ? m[3] + '-' + MON[m[2].toLowerCase()] + '-' + ('0' + m[1]).slice(-2) : ''; }
+function amfiDate(iso) { var d = new Date(iso + 'T00:00:00Z'); return Utilities.formatDate(d, 'UTC', 'dd-MMM-yyyy'); }
+function fetchText(url) {
+  var res = UrlFetchApp.fetch(url, { muteHttpExceptions: true, followRedirects: true });
+  if (res.getResponseCode() >= 400) throw new Error('AMFI returned ' + res.getResponseCode());
+  return res.getContentText();
+}
+
+// Latest NAV + category of every open-ended scheme. Cached 3 hours.
+function latest() {
+  var hit = cacheGet('latest'); if (hit) return { ok: true, gz: hit };
+  var rows = parseAmfi(fetchText(AMFI_LATEST), true).filter(function (r) { return r.o; });
+  var list = rows.map(function (r) { return [Number(r.c), r.n, r.k, r.v, r.d]; });
+  var gz = gzip64(JSON.stringify(list));
+  cachePut('latest', gz, 3 * 3600);
+  return { ok: true, gz: gz };
+}
+
+// NAV of every open-ended scheme on a date: newest NAV in the 7 days up to that date. Cached 6 hours.
+function navOn(iso) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return { ok: false, error: 'bad date' };
+  var hit = cacheGet('nav_' + iso); if (hit) return { ok: true, gz: hit };
+  var from = new Date(Date.parse(iso + 'T00:00:00Z') - 7 * 86400000).toISOString().slice(0, 10);
+  var url = AMFI_HISTORY + '?tp=1&frmdt=' + amfiDate(from) + '&todt=' + amfiDate(iso);
+  var rows = parseAmfi(fetchText(url), false), best = {};
+  rows.forEach(function (r) { if (r.d && r.d <= iso && (!best[r.c] || r.d > best[r.c][1])) best[r.c] = [r.v, r.d]; });
+  var gz = gzip64(JSON.stringify(best));
+  cachePut('nav_' + iso, gz, 6 * 3600);
+  return { ok: true, gz: gz };
+}
+
+function gzip64(s) { return Utilities.base64Encode(Utilities.gzip(Utilities.newBlob(s, 'application/json')).getBytes()); }
+// CacheService holds 100 KB per key, so large values are stored in pieces.
+function cachePut(k, v, ttl) {
+  var c = CacheService.getScriptCache(), size = 90000, n = Math.ceil(v.length / size), obj = {};
+  if (n > 30) return;
+  for (var i = 0; i < n; i++) obj[k + '_' + i] = v.slice(i * size, (i + 1) * size);
+  obj[k + '_n'] = String(n);
+  c.putAll(obj, ttl);
+}
+function cacheGet(k) {
+  var c = CacheService.getScriptCache(), n = Number(c.get(k + '_n') || 0);
+  if (!n) return null;
+  var keys = []; for (var i = 0; i < n; i++) keys.push(k + '_' + i);
+  var got = c.getAll(keys), s = '';
+  for (var j = 0; j < n; j++) { if (got[keys[j]] == null) return null; s += got[keys[j]]; }
+  return s;
+}
+
+/* ======================= Email + lead ======================= */
+function submit(props, data) {
+  var c = data.client || {};
+  var name = clean(c.name, 80), phone = String(c.phone || '').replace(/\D/g, '').slice(-10), email = clean(c.email, 120);
+  if (!name || !/^[6-9]\d{9}$/.test(phone)) return { ok: false, error: 'invalid client details' };
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: 'invalid email' };
+  if (!rateOk(phone)) return { ok: false, error: 'too many requests' };
+
+  var pdf = null;
+  if (data.pdfBase64) {
+    var bytes = Utilities.base64Decode(String(data.pdfBase64));
+    if (bytes.length > MAX_PDF_BYTES) return { ok: false, error: 'pdf too large' };
+    pdf = Utilities.newBlob(bytes, 'application/pdf', clean(data.filename, 120) || 'SAMRIV-Portfolio-Review.pdf');
+  }
+  var s = data.summary || {};
+  var notify = props.getProperty('NOTIFY_EMAIL') || 'samrivcapital@gmail.com';
+
+  var clientMailed = false;
+  if (email && data.sendToClient === true && pdf) {
+    GmailApp.sendEmail(email, 'Your Portfolio Review Report | SAMRIV Capital Services', defaultBody(name), {
+      name: SENDER_NAME, replyTo: notify, htmlBody: htmlBody(name), attachments: [pdf.copyBlob()]
+    });
+    clientMailed = true;
+  }
+  // Lead alert to SAMRIV: only once per review (the website sends the lead first, then any email request)
+  if (data.notifySamriv !== false) {
+    GmailApp.sendEmail(notify, 'New portfolio review: ' + name + ' (' + phone + ')' + (clientMailed ? ' – report emailed' : ''),
+      clean(data.leadText, 4000) || ('Name: ' + name + '\nMobile: ' + phone), { name: 'SAMRIV Website', attachments: pdf ? [pdf.copyBlob()] : [] });
+    var sid = props.getProperty('SHEET_ID');
+    if (sid) sheet(sid).appendRow([new Date(), name, "'" + phone, email, clean(s.riskProfile, 40), num(s.portfolioValue), num(s.schemes),
+      num(s.equityPct), num(s.healthScore), clean(s.actions, 500), clean(s.topInsight, 500), clientMailed ? 'Yes' : 'No']);
+    try { whatsapp(props, name, phone, s); } catch (err) {}
+  } else if (clientMailed) {
+    GmailApp.sendEmail(notify, 'Report emailed to ' + name + ' (' + phone + ')', 'The portfolio review report was emailed to ' + email + '.', { name: 'SAMRIV Website' });
+  }
+  return { ok: true, clientMailed: clientMailed };
+}
+
+function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+function clean(v, max) { return v == null ? '' : String(v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').slice(0, max || 500); }
+function num(v) { var n = Number(v); return isFinite(n) ? n : ''; }
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function defaultBody(name) {
+  return 'Dear ' + name.split(' ')[0] + ',\n\nThank you for using the SAMRIV portfolio review. Your report is attached.\n\n' +
+    'We would be happy to walk you through it. Reply to this email or WhatsApp us on +91 86904 42078.\n\n' +
+    'Warm regards,\nTeam SAMRIV Capital Services\nAMFI Registered Mutual Fund Distributor | ARN-327357\n\n' +
+    'Mutual fund investments are subject to market risks, read all scheme related documents carefully. This report is for information only and is not investment advice.';
+}
+function htmlBody(name) {
+  return '<div style="font-family:Arial,sans-serif;color:#1d1d1f;max-width:560px;line-height:1.55">' +
+    '<p style="font-family:Georgia,serif;font-size:22px;letter-spacing:4px;margin:0">SAMRIV</p><p style="font-size:10px;letter-spacing:3px;color:#A27A3A;margin:0 0 18px">CAPITAL SERVICES</p>' +
+    '<p>Dear ' + esc(name.split(' ')[0]) + ',</p><p>Thank you for using the SAMRIV portfolio review. <b>Your report is attached as a PDF.</b></p>' +
+    '<p>We would be happy to walk you through it. Reply to this email or <a href="https://wa.me/918690442078">WhatsApp us on +91 86904 42078</a>.</p>' +
+    '<p>Warm regards,<br>Team SAMRIV Capital Services<br><span style="color:#6e6e73">AMFI Registered Mutual Fund Distributor | ARN-327357</span></p>' +
+    '<p style="font-size:11px;color:#8e887e">Mutual fund investments are subject to market risks, read all scheme related documents carefully. This report is for information only and is not investment advice.</p></div>';
+}
+function rateOk(phone) {
+  var cache = CacheService.getScriptCache(), k = 'r_' + phone, n = Number(cache.get(k) || 0);
+  if (n >= 6) return false;
+  cache.put(k, String(n + 1), 3600);
+  return true;
+}
+function sheet(id) {
+  var ss = SpreadsheetApp.openById(id), sh = ss.getSheetByName('Reviews');
+  if (!sh) {
+    sh = ss.insertSheet('Reviews');
+    sh.appendRow(['Date', 'Name', 'Mobile', 'Email', 'Risk profile', 'Portfolio value (Rs)', 'Schemes', 'Equity %', 'Health score', 'Schemes needing action', 'Top insight', 'Report emailed to client']);
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+function whatsapp(props, name, phone, s) {
+  var token = props.getProperty('WA_TOKEN'), pid = props.getProperty('WA_PHONE_ID'), to = props.getProperty('WA_TO'), tpl = props.getProperty('WA_TEMPLATE');
+  if (!token || !pid || !to || !tpl) return 'skipped';
+  var res = UrlFetchApp.fetch('https://graph.facebook.com/v20.0/' + pid + '/messages', {
+    method: 'post', contentType: 'application/json', muteHttpExceptions: true, headers: { Authorization: 'Bearer ' + token },
+    payload: JSON.stringify({ messaging_product: 'whatsapp', to: to, type: 'template', template: { name: tpl, language: { code: 'en' }, components: [{ type: 'body', parameters: [
+      { type: 'text', text: name }, { type: 'text', text: phone }, { type: 'text', text: String(s.riskProfile || '-') }, { type: 'text', text: String(s.healthScore || '-') }] }] } })
+  });
+  return res.getResponseCode() < 300 ? 'sent' : 'failed: ' + res.getResponseCode();
+}
+
+/* ======================= Setup checks (run from the editor) ======================= */
+// 1) Run testSetup once: it asks for Gmail / Sheets / external-request permission and checks everything.
+function testSetup() {
+  var p = PropertiesService.getScriptProperties();
+  ['ANTHROPIC_API_KEY', 'SHARED_KEY', 'SHEET_ID'].forEach(function (k) { Logger.log(k + ': ' + (p.getProperty(k) ? 'set' : 'MISSING')); });
+  var L = latest(); Logger.log('AMFI latest: ' + (L.ok ? JSON.parse(Utilities.ungzip(Utilities.newBlob(Utilities.base64Decode(L.gz), 'application/x-gzip')).getDataAsString()).length + ' open-ended schemes' : L.error));
+  var y = new Date(Date.now() - 365 * 86400000).toISOString().slice(0, 10), N = navOn(y);
+  Logger.log('AMFI history ' + y + ': ' + (N.ok ? Object.keys(JSON.parse(Utilities.ungzip(Utilities.newBlob(Utilities.base64Decode(N.gz), 'application/x-gzip')).getDataAsString())).length + ' schemes' : N.error));
+  var C = claude(p, { prompt: 'Reply with {"ok": true}', effort: 'low' }); Logger.log('Claude: ' + JSON.stringify(C));
+  Logger.log('Submit: ' + JSON.stringify(submit(p, { client: { name: 'Setup Test', phone: '9999999999', email: Session.getEffectiveUser().getEmail() }, sendToClient: false, leadText: 'Setup test lead – you can ignore this.', summary: { riskProfile: 'Moderate', healthScore: 70 } })));
+}

@@ -30,6 +30,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="review-config.js?v=20261127a"></script>
+<script src="review-backend.js?v=20261127a"></script>
 <style>
 /* Layout: single column wizard (4 steps) → report. Brand: SAMRIV ivory & gold, Cormorant + Inter. */
 :root {
@@ -453,23 +455,24 @@ html.embed, html.embed body { background: transparent; }
       <p class="eyebrow">06 · Share report</p>
       <h3>Send this <em>report</em></h3>
       <div class="tabs2" role="tablist" aria-label="Share options">
-        <button type="button" role="tab" id="tb-email" aria-selected="true" aria-controls="tp-email">Email to client</button>
-        <button type="button" role="tab" id="tb-samriv" aria-selected="false" aria-controls="tp-samriv">Send to SAMRIV</button>
+        <button type="button" role="tab" id="tb-email" aria-selected="true" aria-controls="tp-email">Email report</button>
+        <button type="button" role="tab" id="tb-samriv" aria-selected="false" aria-controls="tp-samriv" hidden>Send to SAMRIV</button>
         <button type="button" role="tab" id="tb-pdf" aria-selected="false" aria-controls="tp-pdf">Download</button>
       </div>
 
       <div class="tp" id="tp-email" role="tabpanel" aria-labelledby="tb-email">
-        <ol class="howto"><li><b>Download the PDF</b> (step 1 below).</li><li><b>Open in Gmail:</b> the email opens from the SAMRIV Gmail account, already filled in.</li><li><b>Attach the PDF</b> and press Send. SAMRIV is copied automatically.</li></ol>
+        <p class="sub" id="mStatus">Get this report as a PDF in your inbox, sent by SAMRIV Capital Services.</p>
         <div class="row2">
-          <label class="f">Client email<input type="email" id="mTo" autocomplete="off" placeholder="client@example.com"></label>
-          <label class="f">Subject<input type="text" id="mSub"></label>
+          <label class="f">Your email<input type="email" id="mTo" autocomplete="email" placeholder="you@example.com"></label>
+          <label class="f" hidden>Subject<input type="text" id="mSub"></label>
         </div>
-        <label class="f">Message<textarea id="mBody" rows="9"></textarea></label>
+        <label class="f" hidden>Message<textarea id="mBody" rows="9"></textarea></label>
         <p class="err" id="mErr" role="alert"></p>
         <div class="bar-actions">
-          <button class="btn ghost" type="button" id="mPdf">1. Download PDF</button>
-          <a class="btn gold" id="mGmail" href="https://mail.google.com/" target="_blank" rel="noopener">2. Open in Gmail (SAMRIV)</a>
-          <button class="btn ghost" type="button" id="mCopy">Copy message</button>
+          <button class="btn gold" type="button" id="mSend">Email me this report</button>
+          <button class="btn ghost" type="button" id="mPdf">Download PDF</button>
+          <a class="btn ghost" id="mGmail" href="https://mail.google.com/" hidden>Gmail</a>
+          <button class="btn ghost" type="button" id="mCopy" hidden>Copy message</button>
         </div>
         <p class="toast" id="mMsg" role="status"></p>
       </div>
@@ -867,7 +870,7 @@ html.embed, html.embed body { background: transparent; }
     if (!ready.length) { $('#e3').textContent = 'Please add at least one readable file (or try the sample portfolio).'; return; }
     $('#e3').textContent = '';
     var sample = await samplePromise;
-    if (!sample) { $('#e3').textContent = 'The review engine is not available in this view. Open this prototype on claude.ai to run a review.'; return; }
+    if (!sample) { $('#e3').textContent = 'Online review is starting soon. Meanwhile, WhatsApp your statement to +91 86904 42078 and we will share your report.'; return; }
 
     var prof = riskProfile();
     var text = ready.map(function (x) { return x.text ? '### File: ' + x.name + '\n' + x.text : ''; }).filter(Boolean).join('\n\n').slice(0, 150000);
@@ -906,7 +909,8 @@ html.embed, html.embed body { background: transparent; }
       $('#e3').textContent = c === 'cancelled' ? '' :
         c === 'no_holdings' ? 'No mutual fund holdings were found in these files. Please upload a CAS statement, a clear screenshot or an Excel sheet of your holdings.' :
         c === 'not_granted' ? 'The review needs permission to use Claude. Please allow it and try again.' :
-        c === 'rate_limited' ? 'Too many reviews just now. Please wait a minute and try again.' :
+        c === 'rate_limited' ? 'Too many reviews just now. Please try again later, or WhatsApp us on +91 86904 42078.' :
+        c === 'network' ? 'Could not reach the review service. Please check your internet connection and try again.' :
         c === 'image_rejected' ? 'One of the images could not be read. Try a clearer screenshot.' :
         c === 'prompt_too_large' ? 'The documents are too large. Please upload fewer pages.' :
         c === 'invalid_json' ? 'The review came back incomplete. Please try again.' :
@@ -1222,6 +1226,7 @@ html.embed, html.embed body { background: transparent; }
     var pl = $('#rPlan'); pl.innerHTML = ''; r.steps.forEach(function (s) { pl.appendChild(el('li', '', s)); });
 
     fillShare(L);
+    autoSend(L);
     $('#pdfMsg').textContent = '';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -1267,6 +1272,41 @@ html.embed, html.embed body { background: transparent; }
     selTab($('#tb-email'));
   }
   ['#mTo', '#mSub', '#mBody'].forEach(function (s) { $(s).addEventListener('input', syncMail); });
+
+  /* Website: email the PDF from SAMRIV and send the lead to SAMRIV (Apps Script backend) */
+  function reviewSummary(L) {
+    var r = L.r;
+    return { riskProfile: L.prof.name, portfolioValue: r.total, schemes: r.schemes.length, equityPct: Math.round(r.alloc.Equity), healthScore: r.score,
+      actions: r.schemes.filter(function (s) { return /Consolidate|Reduce|Exit|Review/.test(s.verdict); }).map(function (s) { return shortName(s.name) + ': ' + s.verdict; }).join('; '),
+      topInsight: r.insights[0] || '' };
+  }
+  function pdfPayload(L) {
+    var u = buildPdf(L).output('datauristring');
+    return { filename: 'SAMRIV-Portfolio-Review-' + client.name.replace(/[^A-Za-z0-9]+/g, '-') + '.pdf', pdfBase64: u.slice(u.indexOf(',') + 1) };
+  }
+  async function sendReport(L, to, first) {
+    if (!window.SAMRIV_API) return null;
+    var p = pdfPayload(L);
+    return window.SAMRIV_API.submit({ client: { name: client.name, phone: client.phone, email: to || '' }, sendToClient: !!to, notifySamriv: !!first,
+      leadText: leadSummary(L), summary: reviewSummary(L), filename: p.filename, pdfBase64: p.pdfBase64 });
+  }
+  function autoSend(L) {
+    if (!window.SAMRIV_API) { $('#mSend').hidden = true; $('#mStatus').textContent = 'Download your report as a PDF below.'; return; }
+    var to = client.email;
+    $('#mStatus').textContent = to ? 'Emailing your report to ' + to + '…' : 'Enter your email to get this report as a PDF in your inbox.';
+    sendReport(L, to, true).then(function (res) {
+      if (to) $('#mStatus').textContent = res && res.clientMailed ? 'Your report has been emailed to ' + to + '. Please check your inbox (and spam folder).' : 'We could not email the report just now. Please try the button below.';
+    }, function () { if (to) $('#mStatus').textContent = 'We could not email the report just now. Please try the button below.'; });
+  }
+  $('#mSend').addEventListener('click', function () {
+    var to = $('#mTo').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) { $('#mErr').textContent = 'Please enter a valid email address.'; return; }
+    $('#mErr').textContent = ''; $('#mMsg').textContent = 'Sending…'; $('#mSend').disabled = true;
+    sendReport(last, to, false).then(function (res) {
+      $('#mMsg').textContent = res && res.clientMailed ? 'Report emailed to ' + to + '.' : 'Could not send just now. Please try again.';
+    }, function (e) { $('#mMsg').textContent = e && /too many/.test(e.code) ? 'Too many emails for this number. Please try again later.' : 'Could not send just now. Please try again.'; })
+      .then(function () { $('#mSend').disabled = false; });
+  });
   $('#mGmail').addEventListener('click', function (e) {
     var to = $('#mTo').value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) { e.preventDefault(); $('#mErr').textContent = 'Please enter the client’s email address.'; $('#mTo').focus(); return; }
