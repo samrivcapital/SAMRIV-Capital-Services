@@ -1,55 +1,34 @@
-# Portfolio Review – go-live setup (about 15 minutes)
+# Portfolio Review – switch it on (about 10 minutes)
 
-The website does the screens. This small Google script (on the SAMRIV Google account) does the work:
-runs the review with Claude, reads AMFI NAV data, emails the PDF to the client and alerts SAMRIV.
+The website is ready. It needs one small Google script on the SAMRIV Google account to
+run the review, read AMFI NAV data and send the emails. Only you can do these steps,
+because they need your logins.
 
-## You need
-- The SAMRIV Google account (samrivcapital@gmail.com)
-- A Claude API key: sign up at console.anthropic.com → API keys → Create key. Add some credit (roughly ₹20–30 per review).
+## 1. Get a Claude API key (3 min)
+1. Go to **console.anthropic.com** and sign up / log in.
+2. **Billing** → add a card and some credit (a review costs roughly ₹20–30).
+3. **API keys** → **Create key** → copy it.
 
-## Step 1 – Google Sheet for leads
-1. Open sheets.google.com → Blank sheet → name it **SAMRIV Reviews**.
-2. Copy its ID from the address bar: the long text between `/d/` and `/edit`.
+## 2. Create the Google script (5 min) – logged in as samrivcapital@gmail.com
+1. Open **script.google.com** → **New project**. Rename it **SAMRIV Review Backend**.
+2. Delete everything in `Code.gs`. Paste the whole of **backend/Code.gs** from the website files. Press **Save**.
+3. Left menu **⚙ Project Settings** → scroll to **Script properties** → **Add script property**:
+   - Property: `ANTHROPIC_API_KEY`  Value: the key from step 1 → **Save**.
+4. Back to the **‹› Editor**. In the top bar choose the function **testSetup** → **Run**.
+   Google asks for permission → choose the SAMRIV account → **Advanced** → **Go to SAMRIV Review Backend** → **Allow**.
+5. The log at the bottom should show AMFI scheme counts, `Claude: {"ok":true…}` and a test lead email arrives in your inbox.
+   A Google Sheet **SAMRIV Portfolio Reviews** is created in your Drive for the leads.
 
-## Step 2 – Create the script
-1. Go to script.google.com → **New project** → name it **SAMRIV Review Backend**.
-2. Delete what is in `Code.gs` and paste the whole of `backend/Code.gs`. Save.
-3. Left menu **Project Settings** (gear) → **Script properties** → add:
+## 3. Publish it (1 min)
+1. **Deploy** → **New deployment** → gear icon → **Web app**.
+2. Execute as: **Me**. Who has access: **Anyone**. → **Deploy**.
+3. Copy the **Web app URL** (ends with `/exec`) and send it to me.
 
-| Property | Value |
-|---|---|
-| `ANTHROPIC_API_KEY` | your Claude API key |
-| `SHARED_KEY` | any long random text, e.g. `samriv-7Kq2xP9w-review` |
-| `SHEET_ID` | the Sheet ID from Step 1 |
-| `NOTIFY_EMAIL` | samrivcapital@gmail.com |
-| `MAX_REVIEWS_PER_DAY` | 60 (Claude calls per day; 2 per review) |
-
-## Step 3 – Check it
-1. Back in the editor, choose the function **testSetup** at the top → **Run**.
-2. Google asks for permission (Gmail, Sheets, external requests) → Allow.
-3. Open **Execution log**. You should see: keys "set", AMFI scheme counts, Claude `ok: true`, and a test lead email in your inbox.
-
-## Step 4 – Publish it
-1. **Deploy → New deployment** → type **Web app**.
-2. Execute as: **Me**. Who has access: **Anyone**. → Deploy.
-3. Copy the **Web app URL** (ends with `/exec`).
-
-## Step 5 – Connect the website
-Open `review-config.js` and paste the two values:
-```
-url: 'https://script.google.com/macros/s/....../exec',
-key: 'the same SHARED_KEY text'
-```
-Send me the URL and key, or edit the file on GitHub yourself. The review page goes live as soon as it is saved.
-
-## What happens on every review
-- The client's report appears on screen and can be downloaded.
-- If the client gave an email, the PDF is emailed to them **from samrivcapital@gmail.com**.
-- SAMRIV gets a lead email with the client's details and the PDF.
-- A row is added to the **Reviews** tab of the Sheet.
-- Optional WhatsApp alert: add `WA_TOKEN`, `WA_PHONE_ID`, `WA_TO`, `WA_TEMPLATE` (WhatsApp Cloud API).
+I put the URL in the website and push. The review goes live right away.
 
 ## Good to know
-- Gmail sends up to about 100 emails a day from a free account.
-- `MAX_REVIEWS_PER_DAY` protects your Claude credit. Raise it when traffic grows.
-- If you change `Code.gs` later: **Deploy → Manage deployments → Edit → New version**. The URL stays the same.
+- Every review: the client sees the report, gets the PDF by email (if they gave one) from samrivcapital@gmail.com, and you get a lead email with the PDF plus a row in the Sheet.
+- Safety cap: 60 Claude calls a day (2 per review). Change it with a script property `MAX_REVIEWS_PER_DAY`.
+- Gmail sends about 100 emails a day from a free account.
+- If the script code changes later: **Deploy → Manage deployments → ✎ Edit → Version: New version → Deploy**. The URL stays the same.
+- Optional WhatsApp alert: script properties `WA_TOKEN`, `WA_PHONE_ID`, `WA_TO`, `WA_TEMPLATE` (WhatsApp Cloud API).

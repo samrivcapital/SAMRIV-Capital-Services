@@ -119,6 +119,10 @@ input:focus, textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 4px v
 .pw { display: flex; gap: 8px; grid-column: 1 / -1; flex-wrap: wrap; }
 .pw input { flex: 1; min-width: 160px; padding: 9px 12px; }
 .pw .btn { min-height: 40px; padding: 0 16px; font-size: 14px; }
+.pwall { margin-top: 16px; }
+.pwall small { display: block; margin-top: 6px; color: var(--muted); font-size: 12.5px; }
+.pwrow { display: flex; gap: 10px; align-items: center; margin-top: 6px; }
+.pwrow input { flex: 1; min-width: 0; }
 .privacy { display: grid; gap: 6px; background: var(--goldsoft); border-radius: 16px; padding: 14px 16px; margin-top: 18px; font-size: 14px; }
 .privacy b { font-weight: 600; }
 .linkbtn { border: 0; background: none; color: var(--gold); font: 500 14.5px var(--sans); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: 0; }
@@ -333,8 +337,7 @@ html.embed, html.embed body { background: transparent; }
     <label class="f">Email (optional)<input type="email" id="cEmail" autocomplete="email" placeholder="you@example.com"></label>
     <label class="check"><input type="checkbox" id="cConsent"><span>I agree to share my portfolio documents with SAMRIV Capital Services for this review. My documents are not stored after the review.</span></label>
     <label class="check"><input type="checkbox" id="cDisclaim"><span>I understand this review is for information only and is not investment advice. Mutual fund investments are subject to market risks.</span></label>
-    <p class="note">Prototype note: the live version will verify this number with a one-time password (OTP).</p>
-    <p class="err" id="e1" role="alert"></p>
+        <p class="err" id="e1" role="alert"></p>
     <div class="actions"><span></span><button class="btn gold" type="submit">Next: About you</button></div>
   </form>
 
@@ -355,6 +358,10 @@ html.embed, html.embed body { background: transparent; }
       <b>Drop files here</b>
       <p>or tap to choose · PDF, JPG, PNG, WebP, Excel (XLSX, XLS) or CSV</p>
       <input type="file" id="fileIn" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.xlsx,.xls,.csv,application/pdf,image/*" hidden>
+    </label>
+    <label class="f pwall">Password for locked files (optional)
+      <span class="pwrow"><input type="password" id="pwAll" autocomplete="off" placeholder="e.g. your PAN in capitals for a CAS PDF"><button type="button" class="linkbtn" id="pwShow" aria-pressed="false">Show</button></span>
+      <small>CAS statements from CAMS / KFintech are usually locked with your PAN in capital letters. Works for locked PDF and Excel files.</small>
     </label>
     <ul class="files" id="fileList"></ul>
     <p style="margin:14px 0 0"><button type="button" class="linkbtn" id="useSample">No statement handy? Try a sample portfolio</button></p>
@@ -622,9 +629,10 @@ html.embed, html.embed body { background: transparent; }
       li.appendChild(nm); li.appendChild(rm); li.appendChild(st);
       if (it.needsPw) {
         var pw = document.createElement('div'); pw.className = 'pw';
-        var inp = document.createElement('input'); inp.type = 'password'; inp.placeholder = 'PDF password (CAS: usually your PAN in capitals)'; inp.setAttribute('aria-label', 'Password for ' + it.name); inp.id = 'pw' + i;
+        var inp = document.createElement('input'); inp.type = 'password'; inp.placeholder = it.kind === 'sheet' ? 'Excel file password' : 'PDF password (CAS: usually your PAN in capitals)'; inp.setAttribute('aria-label', 'Password for ' + it.name); inp.id = 'pw' + i;
         var ok = document.createElement('button'); ok.type = 'button'; ok.className = 'btn ghost'; ok.textContent = 'Unlock';
         ok.onclick = function () { it.password = inp.value; it.needsPw = false; it.status = 'Unlocking…'; it.cls = ''; render(); process(it); };
+        inp.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); ok.click(); } };
         pw.appendChild(inp); pw.appendChild(ok); li.appendChild(pw);
       }
       list.appendChild(li);
@@ -640,17 +648,76 @@ html.embed, html.embed body { background: transparent; }
       .replace(/\b\d{9,18}\b/g, '[NUMBER]');
   }
 
+  /* Locked Excel files (Office "Encrypt with password", agile encryption, Excel 2010 and later) */
+  function isLockedOffice(u) {
+    if (!(u[0] === 0xD0 && u[1] === 0xCF && u[2] === 0x11 && u[3] === 0xE0)) return false;
+    try { var cfb = XLSX.CFB.read(u, { type: 'array' }); return !!XLSX.CFB.find(cfb, 'EncryptedPackage'); } catch (e) { return false; }
+  }
+  async function decryptOffice(u, password) {
+    var S = crypto.subtle, cfb = XLSX.CFB.read(u, { type: 'array' });
+    var info = new Uint8Array(XLSX.CFB.find(cfb, 'EncryptionInfo').content), pkg = new Uint8Array(XLSX.CFB.find(cfb, 'EncryptedPackage').content);
+    if (!(info[0] === 4 && info[2] === 4)) throw { code: 'unsupported' };
+    var xml = new DOMParser().parseFromString(new TextDecoder().decode(info.slice(8)), 'application/xml');
+    var kd = xml.getElementsByTagName('keyData')[0], ke = xml.getElementsByTagNameNS('*', 'encryptedKey')[0];
+    if (!kd || !ke) throw { code: 'unsupported' };
+    var b64 = function (s) { var b = atob(s), o = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) o[i] = b.charCodeAt(i); return o; };
+    var alg = function (n) { return { SHA512: 'SHA-512', SHA384: 'SHA-384', SHA256: 'SHA-256', SHA1: 'SHA-1' }[String(n).replace('-', '').toUpperCase()]; };
+    var cat = function () { var n = 0, i; for (i = 0; i < arguments.length; i++) n += arguments[i].length; var o = new Uint8Array(n), p = 0; for (i = 0; i < arguments.length; i++) { o.set(arguments[i], p); p += arguments[i].length; } return o; };
+    var u32 = function (i) { return new Uint8Array([i & 255, (i >>> 8) & 255, (i >>> 16) & 255, (i >>> 24) & 255]); };
+    var fit = function (b, n, pad) { if (b.length >= n) return b.slice(0, n); var o = new Uint8Array(n).fill(pad); o.set(b); return o; };
+    var H = alg(ke.getAttribute('hashAlgorithm')), KH = alg(kd.getAttribute('hashAlgorithm'));
+    if (!H || !KH || !/AES/i.test(ke.getAttribute('cipherAlgorithm') || 'AES')) throw { code: 'unsupported' };
+    var dig = async function (a, d) { return new Uint8Array(await S.digest(a, d)); };
+    // AES-CBC without padding (Web Crypto only does PKCS#7, so add one extra padding block first)
+    async function aesDec(keyBytes, iv, data) {
+      var k = await S.importKey('raw', keyBytes, 'AES-CBC', false, ['encrypt', 'decrypt']);
+      var last = data.slice(data.length - 16), pad = new Uint8Array(16).fill(16);
+      var extra = new Uint8Array(await S.encrypt({ name: 'AES-CBC', iv: last }, k, pad)).slice(0, 16);
+      return new Uint8Array(await S.decrypt({ name: 'AES-CBC', iv: iv }, k, cat(data, extra)));
+    }
+    var salt = b64(ke.getAttribute('saltValue')), spin = Number(ke.getAttribute('spinCount')), kb = Number(ke.getAttribute('keyBits')) / 8;
+    var pw = new Uint8Array(password.length * 2); for (var i = 0; i < password.length; i++) { var c = password.charCodeAt(i); pw[2 * i] = c & 255; pw[2 * i + 1] = c >> 8; }
+    var h = await dig(H, cat(salt, pw));
+    for (i = 0; i < spin; i++) h = await dig(H, cat(u32(i), h));
+    var keyFor = async function (block) { return fit(await dig(H, cat(h, new Uint8Array(block))), kb, 0x36); };
+    var vIn = await aesDec(await keyFor([0xfe, 0xa7, 0xd2, 0x76, 0x3b, 0x4b, 0x9e, 0x79]), salt, b64(ke.getAttribute('encryptedVerifierHashInput')));
+    var vHash = await aesDec(await keyFor([0xd7, 0xaa, 0x0f, 0x6d, 0x30, 0x61, 0x34, 0x4e]), salt, b64(ke.getAttribute('encryptedVerifierHashValue')));
+    var want = await dig(H, vIn.slice(0, Number(ke.getAttribute('saltSize')) || 16));
+    for (i = 0; i < want.length; i++) if (want[i] !== vHash[i]) throw { code: 'bad_password' };
+    var key = (await aesDec(await keyFor([0x14, 0x6e, 0x0b, 0xe7, 0xab, 0xac, 0xd0, 0xd6]), salt, b64(ke.getAttribute('encryptedKeyValue')))).slice(0, Number(kd.getAttribute('keyBits')) / 8);
+    var ksalt = b64(kd.getAttribute('saltValue')), bs = Number(kd.getAttribute('blockSize')) || 16;
+    var size = pkg[0] + pkg[1] * 256 + pkg[2] * 65536 + pkg[3] * 16777216 + (pkg[4] + pkg[5] * 256) * 4294967296;
+    var parts = [], body = pkg.slice(8);
+    for (var s = 0, seg = 0; s < body.length; s += 4096, seg++) {
+      var chunk = body.slice(s, Math.min(s + 4096, body.length)); chunk = chunk.slice(0, chunk.length - chunk.length % 16);
+      if (!chunk.length) break;
+      parts.push(await aesDec(key, fit(await dig(KH, cat(ksalt, u32(seg))), bs, 0x36), chunk));
+    }
+    return cat.apply(null, parts).slice(0, size);
+  }
+
   async function process(it) {
     try {
       if (it.kind === 'image') { it.images = [it.file]; it.status = 'Ready · image (sent as picture)'; it.cls = 'ok'; }
       else if (it.kind === 'sheet') {
         if (!window.XLSX) throw new Error('Excel reader did not load');
-        var wb = XLSX.read(await it.file.arrayBuffer(), { type: 'array' });
+        var raw = new Uint8Array(await it.file.arrayBuffer());
+        if (isLockedOffice(raw)) {
+          if (!it.password && !it.triedAll && $('#pwAll').value) { it.password = $('#pwAll').value; it.triedAll = true; }
+          if (!it.password) { it.needsPw = true; it.status = 'This Excel file is password-protected.'; it.cls = 'warn'; render(); return; }
+          try { raw = await decryptOffice(raw, it.password); }
+          catch (de) {
+            if (de && de.code === 'bad_password') { it.needsPw = true; it.status = 'Wrong password, please try again.'; it.cls = 'warn'; render(); return; }
+            it.status = 'This locked Excel file uses an old format we cannot open. Please remove the password in Excel, or save it as PDF, and upload again.'; it.cls = 'warn'; it.skip = true; render(); return;
+          }
+        }
+        var wb = XLSX.read(raw, { type: 'array' });
         var out = wb.SheetNames.map(function (n) { return '# Sheet: ' + n + '\n' + XLSX.utils.sheet_to_csv(wb.Sheets[n], { blankrows: false }); }).join('\n\n');
         it.text = mask(out); it.status = 'Ready · ' + wb.SheetNames.length + ' sheet(s) read'; it.cls = 'ok';
       } else if (it.kind === 'pdf') {
         if (!window.pdfjsLib) throw new Error('PDF reader did not load');
         var doc;
+        if (!it.password && !it.triedAll && $('#pwAll').value) { it.password = $('#pwAll').value; it.triedAll = true; }
         try { doc = await pdfjsLib.getDocument({ data: new Uint8Array(await it.file.arrayBuffer()), password: it.password || undefined }).promise; }
         catch (e) {
           if (e && e.name === 'PasswordException') { it.needsPw = true; it.status = it.password ? 'Wrong password, please try again.' : 'This PDF is password-protected.'; it.cls = 'warn'; render(); return; }
@@ -682,6 +749,12 @@ html.embed, html.embed body { background: transparent; }
 
   /* Sample portfolio (fictional values) */
   var SAMPLE = 'SAMPLE PORTFOLIO (fictional values for demonstration)\nStatement date: 15-Nov-2026\nScheme | Plan | Units | Current Value (Rs)\nParag Parikh Flexi Cap Fund - Regular Plan - Growth | Regular | 3,210.5 | 2,85,400\nHDFC Flexi Cap Fund - Regular Plan - Growth | Regular | 120.2 | 2,40,100\nKotak Flexicap Fund - Regular Plan - Growth | Regular | 2,890.1 | 2,10,300\nNippon India Small Cap Fund - Regular Plan - Growth | Regular | 1,450.0 | 2,35,800\nQuant Small Cap Fund - Regular Plan - Growth | Regular | 820.4 | 1,95,200\nSBI Banking & Financial Services Fund - Regular Plan - Growth | Regular | 3,100.0 | 1,25,600\nICICI Prudential Technology Fund - Regular Plan - Growth | Regular | 610.3 | 1,10,900\nMirae Asset ELSS Tax Saver Fund - Regular Plan - Growth | Regular | 1,980.7 | 92,500\nHDFC Liquid Fund - Regular Plan - Growth | Regular | 9.8 | 48,700\nTotal | | | 15,34,500';
+  $('#pwShow').addEventListener('click', function () { var i = $('#pwAll'), on = i.type === 'password'; i.type = on ? 'text' : 'password'; this.textContent = on ? 'Hide' : 'Show'; this.setAttribute('aria-pressed', String(on)); });
+  $('#pwAll').addEventListener('change', function () {
+    var v = this.value; if (!v) return;
+    items.forEach(function (it) { if (it.needsPw && !it.triedAll) { it.password = v; it.triedAll = true; it.needsPw = false; it.status = 'Unlocking…'; it.cls = ''; process(it); } });
+    render();
+  });
   $('#useSample').addEventListener('click', function () {
     if (items.some(function (x) { return x.kind === 'sample'; })) return;
     items.push({ name: 'Sample portfolio (fictional values)', kind: 'sample', text: SAMPLE, images: [], status: 'Ready · sample data', cls: 'ok' });

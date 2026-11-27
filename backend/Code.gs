@@ -12,14 +12,15 @@
  *
  * Script properties (Project Settings → Script properties):
  *   ANTHROPIC_API_KEY   Claude API key (required)
- *   SHARED_KEY          any long random text; the website sends the same value (required)
- *   SHEET_ID            Google Sheet ID where reviews are logged (required)
+ *   SHARED_KEY          (optional) overrides the built-in website key below
+ *   SHEET_ID            (optional) a Google Sheet ID; if empty, a sheet "SAMRIV Portfolio Reviews" is created
  *   NOTIFY_EMAIL        where lead alerts go (default: samrivcapital@gmail.com)
  *   MAX_REVIEWS_PER_DAY safety cap on Claude calls per day (default 60 → about 30 reviews)
  *   WA_TOKEN, WA_PHONE_ID, WA_TO, WA_TEMPLATE   (optional) WhatsApp Cloud API alert
  */
 
 var SENDER_NAME = 'SAMRIV Capital Services';
+var WEBSITE_KEY = 'samriv-P4jRqobkd_F8iI0l432rwW69';   // same value as review-config.js on the website
 var MODEL = 'claude-opus-5-5';
 var AMFI_LATEST = 'https://www.amfiindia.com/spages/NAVAll.txt';
 var AMFI_HISTORY = 'https://portal.amfiindia.com/DownloadNAVHistoryReport_Po.aspx';
@@ -31,7 +32,7 @@ function doPost(e) {
   try {
     var props = PropertiesService.getScriptProperties();
     var data = JSON.parse((e && e.postData && e.postData.contents) || '{}');
-    if (!data || !props.getProperty('SHARED_KEY') || data.key !== props.getProperty('SHARED_KEY')) return out({ ok: false, error: 'unauthorised' });
+    if (!data || data.key !== (props.getProperty('SHARED_KEY') || WEBSITE_KEY)) return out({ ok: false, error: 'unauthorised' });
     switch (data.action) {
       case 'claude': return out(claude(props, data));
       case 'latest': return out(latest());
@@ -193,8 +194,7 @@ function submit(props, data) {
   if (data.notifySamriv !== false) {
     GmailApp.sendEmail(notify, 'New portfolio review: ' + name + ' (' + phone + ')' + (clientMailed ? ' – report emailed' : ''),
       clean(data.leadText, 4000) || ('Name: ' + name + '\nMobile: ' + phone), { name: 'SAMRIV Website', attachments: pdf ? [pdf.copyBlob()] : [] });
-    var sid = props.getProperty('SHEET_ID');
-    if (sid) sheet(sid).appendRow([new Date(), name, "'" + phone, email, clean(s.riskProfile, 40), num(s.portfolioValue), num(s.schemes),
+    sheet(props).appendRow([new Date(), name, "'" + phone, email, clean(s.riskProfile, 40), num(s.portfolioValue), num(s.schemes),
       num(s.equityPct), num(s.healthScore), clean(s.actions, 500), clean(s.topInsight, 500), clientMailed ? 'Yes' : 'No']);
     try { whatsapp(props, name, phone, s); } catch (err) {}
   } else if (clientMailed) {
@@ -227,8 +227,11 @@ function rateOk(phone) {
   cache.put(k, String(n + 1), 3600);
   return true;
 }
-function sheet(id) {
-  var ss = SpreadsheetApp.openById(id), sh = ss.getSheetByName('Reviews');
+function sheet(props) {
+  var id = props.getProperty('SHEET_ID'), ss;
+  if (id) ss = SpreadsheetApp.openById(id);
+  else { ss = SpreadsheetApp.create('SAMRIV Portfolio Reviews'); props.setProperty('SHEET_ID', ss.getId()); }
+  var sh = ss.getSheetByName('Reviews');
   if (!sh) {
     sh = ss.insertSheet('Reviews');
     sh.appendRow(['Date', 'Name', 'Mobile', 'Email', 'Risk profile', 'Portfolio value (Rs)', 'Schemes', 'Equity %', 'Health score', 'Schemes needing action', 'Top insight', 'Report emailed to client']);
@@ -251,10 +254,10 @@ function whatsapp(props, name, phone, s) {
 // 1) Run testSetup once: it asks for Gmail / Sheets / external-request permission and checks everything.
 function testSetup() {
   var p = PropertiesService.getScriptProperties();
-  ['ANTHROPIC_API_KEY', 'SHARED_KEY', 'SHEET_ID'].forEach(function (k) { Logger.log(k + ': ' + (p.getProperty(k) ? 'set' : 'MISSING')); });
+  Logger.log('ANTHROPIC_API_KEY: ' + (p.getProperty('ANTHROPIC_API_KEY') ? 'set' : 'MISSING – add it in Project Settings → Script properties'));
   var L = latest(); Logger.log('AMFI latest: ' + (L.ok ? JSON.parse(Utilities.ungzip(Utilities.newBlob(Utilities.base64Decode(L.gz), 'application/x-gzip')).getDataAsString()).length + ' open-ended schemes' : L.error));
   var y = new Date(Date.now() - 365 * 86400000).toISOString().slice(0, 10), N = navOn(y);
   Logger.log('AMFI history ' + y + ': ' + (N.ok ? Object.keys(JSON.parse(Utilities.ungzip(Utilities.newBlob(Utilities.base64Decode(N.gz), 'application/x-gzip')).getDataAsString())).length + ' schemes' : N.error));
   var C = claude(p, { prompt: 'Reply with {"ok": true}', effort: 'low' }); Logger.log('Claude: ' + JSON.stringify(C));
-  Logger.log('Submit: ' + JSON.stringify(submit(p, { client: { name: 'Setup Test', phone: '9999999999', email: Session.getEffectiveUser().getEmail() }, sendToClient: false, leadText: 'Setup test lead – you can ignore this.', summary: { riskProfile: 'Moderate', healthScore: 70 } })));
+  Logger.log('Lead email + sheet: ' + JSON.stringify(submit(p, { client: { name: 'Setup Test', phone: '9999999999', email: Session.getEffectiveUser().getEmail() }, sendToClient: false, leadText: 'Setup test lead – you can ignore this.', summary: { riskProfile: 'Moderate', healthScore: 70 } })));
 }
