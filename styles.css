@@ -1022,6 +1022,15 @@ input[type="range"]:focus-visible::-webkit-slider-thumb { outline: 3px solid var
 .cx-table th:first-child, .cx-table td:first-child { text-align: left; }
 .cx-table th { color: var(--muted); font-weight: 500; font-size: 12px; letter-spacing: .04em; }
 .cx-more { text-align: center; margin: 18px 0 0; }
+/* Numbers in calculators: Manrope with lining, same-width digits so figures line up and are easy to read */
+:root { --num: "Manrope", "Inter", system-ui, sans-serif; }
+.res-big, .field output, .num-in input, .res-rows b, .res-full, .cx-tip em, .cx-table td, .goal-row b, #calcSvg .tick, #calcSvg .goal-txt {
+  font-family: var(--num); font-variant-numeric: lining-nums tabular-nums; font-feature-settings: "lnum" 1, "tnum" 1; }
+.res-big { font-weight: 700; letter-spacing: -0.02em; font-size: clamp(40px, 5vw, 58px); }
+.field output, .num-in input { font-weight: 600; font-size: 20px; letter-spacing: -0.01em; }
+.res-rows b { font-weight: 700; }
+.cx-foot { margin: 14px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+.cx-foot:empty { display: none; }
 .cx-pick { display: grid; gap: 6px; font-size: 13px; color: var(--muted); letter-spacing: .04em; }
 .cx-pick select { font: 500 17px var(--sans); color: var(--ink); background: var(--card); border: 1px solid var(--gold); border-radius: 14px; padding: 12px 14px; width: 100%; }
 .cx-pick select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }

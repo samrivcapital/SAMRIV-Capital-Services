@@ -42,7 +42,7 @@
   /* ---------- the calculators ---------- */
   var R = { key: 'rate', label: 'Expected return (p.a.)', min: 1, max: 30, step: 0.5, def: 12, unit: '%' };
   var Y = { key: 'years', label: 'Time period', min: 1, max: 40, step: 1, def: 15, unit: 'yr' };
-  function money(key, label, min, max, step, def) { return { key: key, label: label, min: min, max: max, step: step, def: def, unit: '₹' }; }
+  function money(key, label, min, max, step, def, show) { return { key: key, label: label, min: min, max: max, step: step, def: def, unit: '₹', show: show }; }
 
   var CALCS = [
     { id: 'sip', group: 'grow', name: 'SIP', blurb: 'What a fixed monthly investment can grow to.',
@@ -152,25 +152,68 @@
           rows: [['Tax saved over ' + v.years + ' years', save * v.years], ['Amount invested', e.inv, 'inv'], ['Estimated gains', e.val - e.inv, 'gain'], ['Estimated value', e.val]],
           words: 'Only in the old tax regime. Each instalment is locked in for 3 years. The ₹1.5 lakh limit under Section 80C is shared with PPF, EPF, insurance and others.' };
       } },
-    { id: 'capgain', group: 'tax', name: 'Capital gains tax', blurb: 'Tax when you redeem mutual fund units (FY 2026-27 rules).',
-      inputs: [{ key: 'kind', label: 'Type of fund', options: [['eq', 'Equity'], ['hy', 'Hybrid / gold / intl'], ['dt', 'Debt']], def: 'eq' },
+    { id: 'capgain', group: 'tax', name: 'Capital gains tax', blurb: 'Tax when you redeem mutual fund units, as per current income tax rules.',
+      inputs: [{ key: 'kind', label: 'Type of fund', options: [['eq', 'Equity'], ['debt', 'Debt'], ['hy', 'Hybrid / FoF / gold fund'], ['etf', 'Gold / silver / intl ETF']], def: 'eq' },
+        { key: 'when', label: 'When did you buy the debt fund units?', options: [['new', 'On or after 1 Apr 2023'], ['old', 'Before 1 Apr 2023']], def: 'new', show: function (v) { return v.kind === 'debt'; } },
         money('inv', 'Amount you invested', 1000, 100000000, 1000, 500000), money('cur', 'Value when you redeem', 1000, 200000000, 1000, 800000),
         { key: 'hold', label: 'Held for', min: 1, max: 120, step: 1, def: 18, unit: 'mo' },
-        { key: 'slab', label: 'Your income tax slab', options: [[0, '0%'], [5, '5%'], [10, '10%'], [15, '15%'], [20, '20%'], [30, '30%']], def: 30 },
-        money('used', 'Equity LTCG already used this year', 0, 125000, 5000, 0)],
+        { key: 'slab', label: 'Your income tax slab', options: [[0, '0%'], [5, '5%'], [10, '10%'], [15, '15%'], [20, '20%'], [25, '25%'], [30, '30%']], def: 30,
+          show: function (v) { return v.kind !== 'eq'; } },
+        money('used', 'Equity LTCG already booked this year', 0, 125000, 5000, 0, function (v) { return v.kind === 'eq'; })],
       run: function (v) {
-        var gain = v.cur - v.inv, kind, rate, taxable = Math.max(0, gain), note;
+        var gain = v.cur - v.inv, kind, rate, taxable = Math.max(0, gain), note, rule;
         if (v.kind === 'eq') {
-          if (v.hold > 12) { kind = 'Long-term (LTCG)'; rate = 12.5; taxable = Math.max(0, gain - Math.max(0, 125000 - v.used)); note = 'Equity gains up to ₹1.25 lakh a year are tax-free when held over 12 months; the rest is taxed at 12.5%.'; }
-          else { kind = 'Short-term (STCG)'; rate = 20; note = 'Equity funds sold within 12 months are taxed at 20%.'; }
+          rule = 'Equity-oriented fund (65% or more in Indian equity, incl. ELSS, index funds, equity ETFs and arbitrage funds)';
+          if (v.hold > 12) { kind = 'Long-term (Sec 112A)'; rate = 12.5; taxable = Math.max(0, gain - Math.max(0, 125000 - v.used)); note = 'Held over 12 months: gains up to ₹1.25 lakh a year (all equity gains together) are tax-free, the rest is taxed at 12.5%. Units bought before 1 Feb 2018 get grandfathering on gains till that date.'; }
+          else { kind = 'Short-term (Sec 111A)'; rate = 20; note = 'Held 12 months or less: taxed at 20%.'; }
+        } else if (v.kind === 'debt') {
+          rule = 'Debt fund (more than 65% in debt and money market)';
+          if (v.when === 'new') { kind = 'Short-term, at slab (Sec 50AA)'; rate = v.slab; note = 'Debt fund units bought on or after 1 April 2023 are always treated as short-term and taxed at your slab rate, however long you hold them. No indexation.'; }
+          else if (v.hold > 24) { kind = 'Long-term'; rate = 12.5; note = 'Bought before 1 April 2023 and held over 24 months: taxed at 12.5% without indexation.'; }
+          else { kind = 'Short-term, at slab'; rate = v.slab; note = 'Held 24 months or less: taxed at your slab rate.'; }
         } else if (v.kind === 'hy') {
-          if (v.hold > 24) { kind = 'Long-term (LTCG)'; rate = 12.5; note = 'Held over 24 months: taxed at 12.5% without indexation.'; }
-          else { kind = 'Short-term'; rate = v.slab; note = 'Held 24 months or less: taxed at your slab rate.'; }
-        } else { kind = 'Taxed as income'; rate = v.slab; note = 'Debt funds bought on or after 1 April 2023 are taxed at your slab rate, however long you hold them.'; }
+          rule = 'Hybrid fund with 35% to 65% equity, gold / silver fund of funds, international fund of funds';
+          if (v.hold > 24) { kind = 'Long-term'; rate = 12.5; note = 'Held over 24 months: taxed at 12.5% without indexation. The ₹1.25 lakh exemption does not apply.'; }
+          else { kind = 'Short-term, at slab'; rate = v.slab; note = 'Held 24 months or less: taxed at your slab rate.'; }
+        } else {
+          rule = 'Listed gold, silver or international ETF';
+          if (v.hold > 12) { kind = 'Long-term'; rate = 12.5; note = 'Listed ETF held over 12 months: taxed at 12.5% without indexation. The ₹1.25 lakh exemption does not apply.'; }
+          else { kind = 'Short-term, at slab'; rate = v.slab; note = 'Held 12 months or less: taxed at your slab rate.'; }
+        }
         var tax = gain > 0 ? taxable * rate / 100 * 1.04 : 0;
         return { big: tax, bigLabel: 'Estimated tax (incl. 4% cess)', split: gain > 0 ? [['Amount invested', v.inv, 'inv'], ['Gain after tax', gain - tax, 'gain'], ['Tax', tax, 'warm']] : null,
-          rows: [['Total gain', gain, gain >= 0 ? 'gain' : null], ['Type of gain', null, null, gain > 0 ? kind : 'Loss, no tax'], ['Taxable gain', gain > 0 ? taxable : 0], ['Tax rate', null, null, gain > 0 ? rate + '%' : '–'], ['In hand after tax', v.cur - tax]],
-          words: gain > 0 ? note + ' Surcharge and the section 87A rebate are not included. Please confirm with your tax advisor.' : 'There is no tax on a loss. A capital loss can be set off against other capital gains.', warn: false };
+          rows: [['Total gain', gain, gain >= 0 ? 'gain' : null], ['Type of gain', null, null, gain > 0 ? kind : 'Loss, no tax'], ['Taxable gain', gain > 0 ? taxable : 0], ['Tax rate', null, null, gain > 0 ? rate + '% + 4% cess' : '–'], ['In hand after tax', v.cur - tax]],
+          words: gain > 0 ? note : 'There is no tax on a loss. A short-term loss can be set off against short- or long-term gains; a long-term loss only against long-term gains, and both can be carried forward for 8 years.',
+          foot: 'Rule used: ' + rule + '. Surcharge (up to 15% on these gains for income above ₹50 lakh) is not included. The section 87A rebate does not apply to gains taxed at 20% or 12.5%. SIP instalments are each treated as a separate purchase (first in, first out). This is a guide only; please confirm with your tax advisor.' };
+      } },
+    { id: 'exitload', group: 'tax', name: 'Exit load', blurb: 'The charge for redeeming before the exit load period ends.',
+      inputs: [{ key: 'mode', label: 'How did you invest?', options: [['lump', 'Lumpsum'], ['sip', 'SIP']], def: 'sip' },
+        money('val', 'Value you want to redeem', 1000, 100000000, 1000, 300000, function (v) { return v.mode === 'lump'; }),
+        { key: 'held', label: 'Held for', min: 0, max: 60, step: 1, def: 8, unit: 'mo', show: function (v) { return v.mode === 'lump'; } },
+        money('p', 'Monthly SIP', 500, 1000000, 500, 10000, function (v) { return v.mode === 'sip'; }),
+        { key: 'n', label: 'SIP running for', min: 1, max: 120, step: 1, def: 18, unit: 'mo', show: function (v) { return v.mode === 'sip'; } },
+        { key: 'rate', label: 'Expected return (p.a.)', min: 0, max: 20, step: 0.5, def: 12, unit: '%', show: function (v) { return v.mode === 'sip'; } },
+        { key: 'load', label: 'Exit load', min: 0.1, max: 3, step: 0.05, def: 1, unit: '%' },
+        { key: 'per', label: 'Exit load applies if redeemed within', min: 1, max: 36, step: 1, def: 12, unit: 'mo' }],
+      run: function (v) {
+        var total, inLoad, wait, n = 0;
+        if (v.mode === 'lump') { total = v.val; inLoad = v.held < v.per ? v.val : 0; wait = Math.max(0, v.per - v.held); n = inLoad ? 1 : 0; }
+        else {
+          var i = v.rate / 1200; total = 0; inLoad = 0;
+          for (var k = 0; k < v.n; k++) {                    // k = months since this instalment was invested
+            var val = v.p * Math.pow(1 + i, k); total += val;
+            if (k < v.per) { inLoad += val; n++; }
+          }
+          wait = 0;
+        }
+        var load = inLoad * v.load / 100;
+        var words = !load ? 'No exit load: everything has been invested for longer than ' + v.per + ' months.' :
+          v.mode === 'lump' ? 'Wait about ' + wait + ' more month' + (wait === 1 ? '' : 's') + ' to redeem without exit load.' :
+          n + ' of your ' + v.n + ' SIP instalments are less than ' + v.per + ' months old. Each instalment has its own exit load period, and units are redeemed oldest first. Redeeming only the older units avoids the load.';
+        return { big: load, bigLabel: 'Exit load you pay', split: [['You receive', total - load, 'inv'], ['Exit load', load, 'warm']],
+          rows: [['Value redeemed', total], ['Value still in exit load period', inLoad], ['Exit load', load, 'warm'], ['You receive (before tax)', total - load, 'inv']],
+          words: words,
+          foot: 'Exit load is a percentage of the redemption value, for units redeemed within the period in the scheme document. It is deducted from what you receive and is not a tax. Liquid funds use a small graded load for the first 6 days instead. Check your scheme’s current exit load in its factsheet.' };
       } },
     { id: 'xirr', group: 'check', name: 'SIP returns (XIRR)', blurb: 'The yearly return your SIP has actually earned.',
       inputs: [money('p', 'Monthly SIP', 500, 1000000, 500, 10000), { key: 'n', label: 'SIP running for', min: 3, max: 360, step: 1, def: 60, unit: 'mo' }, money('cur', 'Current value', 1000, 500000000, 1000, 850000)],
@@ -246,8 +289,8 @@
   ];
 
   /* ---------- UI ---------- */
-  var list = $('#calcList'), form = $('#calcForm'), cur = null, vals = {};
-  var GROUPS = [['grow', 'Grow wealth'], ['goals', 'Plan for goals'], ['income', 'Income & transfers'], ['tax', 'Tax'], ['check', 'Check & compare']];
+  var list = $('#calcList'), form = $('#calcForm'), cur = null, vals = {}, showers = [];
+  var GROUPS = [['grow', 'Grow wealth'], ['goals', 'Plan for goals'], ['income', 'Income & transfers'], ['tax', 'Tax & charges'], ['check', 'Check & compare']];
   CALCS.sort(function (a, b) { return GROUPS.map(function (g) { return g[0]; }).indexOf(a.group) - GROUPS.map(function (g) { return g[0]; }).indexOf(b.group); });
   var pick = $('#calcPick'), og = null;
   var lastGroup = null;
@@ -275,10 +318,10 @@
     pick.value = c.id;
     $('#calcTitle').textContent = c.name + ' calculator';
     $('#calcBlurb').textContent = c.blurb;
-    form.innerHTML = '';
+    form.innerHTML = ''; showers = [];
     c.inputs.forEach(function (inp) {
       var v = vals[c.id][inp.key] != null ? vals[c.id][inp.key] : inp.def; vals[c.id][inp.key] = v;
-      var f = document.createElement('div'); f.className = 'field';
+      var f = document.createElement('div'); f.className = 'field'; if (inp.show) { f.dataset.show = inp.key; showers.push([f, inp.show]); }
       if (inp.options) {
         f.classList.add('field-opts');
         var ol = document.createElement('p'); ol.className = 'opt-label'; ol.id = 'lbl-' + inp.key; ol.textContent = inp.label; f.appendChild(ol);
@@ -326,6 +369,7 @@
 
   function calc() {
     var v = vals[cur.id], err = cur.check && cur.check(v);
+    showers.forEach(function (s) { s[0].hidden = !s[1](v); });
     $('#calcErr').textContent = err || '';
     $('#calcOut').classList.toggle('dim', !!err);
     if (err) return;
@@ -333,6 +377,7 @@
     $('#resLabel2').textContent = o.bigLabel;
     var big = $('#resBig2'); big.textContent = o.bigText || short(o.big); big.className = 'res-big' + (o.bigTone === 'neg' ? ' neg' : '');
     $('#resFull').textContent = o.big != null && Math.abs(o.big) >= 1e5 ? inr(o.big) : '';
+    $('#calcFoot').textContent = o.foot || '';
     var w = $('#resWords2'); w.textContent = o.words; w.classList.toggle('warn', !!o.warn);
     var rows = $('#resRows2'); rows.innerHTML = '';
     o.rows.forEach(function (r) {
