@@ -1478,3 +1478,8 @@ a.svc-link:hover .svc-go span { margin-left: 4px; }
 /* Home: Knowledge Centre shortcuts (same cards as Free tools, 3 per row) */
 .kshort { padding-top: 0; }
 @media (min-width: 900px) { .kshort-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Category picker: selected categories clearly filled, with a tick */
+.cc-row .chip[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #fff; }
+.cc-row .chip[aria-pressed="true"]::before { content: "✓ "; }
+:root[data-theme="dark"] .cc-row .chip[aria-pressed="true"] { color: #14110b; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cc-row .chip[aria-pressed="true"] { color: #14110b; } }
