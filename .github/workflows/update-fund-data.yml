@@ -12,7 +12,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: fund-data
+  group: site-data
   cancel-in-progress: false
 
 jobs:
@@ -35,5 +35,5 @@ jobs:
             echo "No change in fund data"
           else
             git commit -m "Fund data: NAVs as of $(python3 -c "import json;print(json.load(open('data/funds.json'))['asOf'])")"
-            git push
+            git pull --rebase && git push
           fi

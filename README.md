@@ -14,7 +14,7 @@ Website for SAMRIV Capital Services, an AMFI registered Mutual Fund Distributor 
 - `assets/` – favicon and logo images
 - `tools.html` – all free tools in one place (the menu's Tools dropdown links here)
 - `fund.html` + `compare.html` + `funds.js` – Fund lookup and Compare funds (Regular plans, Growth option)
-- `calculators.html` + `calculators.js` – 18 calculators
+- `calculators.html` + `calculators.js` – 20 calculators
 - `portfolio-review.html` + `review-app.html` + `review-backend.js` – Portfolio Review (beta); backend in `backend/` (Google Apps Script)
 - `privacy.html`, `terms.html`, `commission-disclosure.html`, `grievance.html` – policies
 

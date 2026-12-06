@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Compare funds | SAMRIV Capital Services</title>
+<title>Compare funds and categories | SAMRIV Capital Services</title>
 <meta name="description" content="Compare up to 4 mutual funds (Regular plans) side by side: returns, category rank, SIP returns, biggest fall and calendar-year returns. Updated every night from AMFI.">
 <meta property="og:title" content="SAMRIV Capital Services">
 <meta property="og:description" content="Where purpose meets prosperity. AMFI registered Mutual Fund Distributor, ARN-327357.">
@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261206a">
+<link rel="stylesheet" href="styles.css?v=20261206c">
 </head>
 <body class="page-kc page-compare" data-page="compare">
 
@@ -42,8 +42,9 @@
       <button type="button" class="nav-drop-btn active" aria-expanded="false" aria-controls="toolsMenu">Tools <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
       <div class="nav-drop-panel" id="toolsMenu">
         <a href="fund.html"><b>Fund lookup</b><span>Returns, rank and history of any fund</span></a>
-        <a href="compare.html" aria-current="page"><b>Compare funds</b><span>Up to 4 funds side by side</span></a>
-        <a href="calculators.html"><b>Calculators</b><span>18 calculators for SIP, goals, tax and more</span></a>
+        <a href="compare.html" aria-current="page"><b>Compare funds</b><span>Up to 8 funds, categories and screener</span></a>
+        <a href="backtest.html"><b>SIP backtest</b><span>What a past SIP would be worth today</span></a>
+        <a href="calculators.html"><b>Calculators</b><span>20 calculators for SIP, goals, tax and more</span></a>
         <a href="risk-profile.html"><b>Risk profile</b><span>Know your risk in 25 questions</span></a>
         <a href="portfolio-review.html"><b>Portfolio review</b><span>Free AI review of your funds (beta)</span></a>
         <a class="nav-drop-all" href="tools.html">All tools <span aria-hidden="true">→</span></a>
@@ -70,7 +71,7 @@
     <a href="values.html">Values</a>
     <a href="./#services">Services</a>
     <a href="tools.html">Tools</a>
-    <div class="mm-tools"><a href="fund.html">Fund lookup</a><a href="compare.html">Compare funds</a><a href="calculators.html">Calculators</a><a href="risk-profile.html">Risk profile</a><a href="portfolio-review.html">Portfolio review</a></div>
+    <div class="mm-tools"><a href="fund.html">Fund lookup</a><a href="compare.html">Compare funds</a><a href="backtest.html">SIP backtest</a><a href="calculators.html">Calculators</a><a href="risk-profile.html">Risk profile</a><a href="portfolio-review.html">Portfolio review</a></div>
     <a href="knowledge.html">Knowledge</a>
     <a href="./#contact">Contact</a>
   </nav>
@@ -83,38 +84,79 @@
 <main class="fl">
   <section class="kc-hero fl-hero">
     <div class="container">
-      <p class="eyebrow load-in" style="--d:.05s">Compare funds</p>
+      <p class="eyebrow load-in" style="--d:.05s">Compare</p>
       <h1 class="kc-h1 fl-h1 load-in" style="--d:.15s">Side by <em>side.</em></h1>
-      <p class="kc-lead load-in" style="--d:.3s">Pick up to 4 funds and compare their returns, consistency and falls on the same dates.</p>
-      <div class="fl-search load-in" style="--d:.4s">
-        <label class="sr-only" for="cpSearch">Add a fund</label>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="cpSearch" type="search" autocomplete="off" placeholder="Search a fund, e.g. “parag flexi”" role="combobox" aria-expanded="false" aria-controls="cpList" aria-autocomplete="list">
-        <ul id="cpList" class="fl-list" role="listbox" hidden></ul>
+      <p class="kc-lead load-in" style="--d:.3s">Compare funds, compare whole categories, or see every fund in a category ranked on the same dates.</p>
+      <div class="cp-tabs load-in" style="--d:.4s" role="tablist" aria-label="What to compare">
+        <button type="button" role="tab" id="tab-funds" aria-controls="pan-funds" aria-selected="true">Funds</button>
+        <button type="button" role="tab" id="tab-cats" aria-controls="pan-cats" aria-selected="false">Categories</button>
+        <button type="button" role="tab" id="tab-within" aria-controls="pan-within" aria-selected="false">Funds in a category</button>
       </div>
-      <div class="cp-chips" id="cpChips"></div>
       <p class="fl-asof" id="cpAsOf">Loading fund data…</p>
     </div>
   </section>
   <section class="fl-body">
     <div class="container">
-      <p class="fl-intro" id="cpHint">Add at least two funds to compare. The link updates as you add funds, so you can share it.</p>
-      <article class="fl-card" id="cpOut" hidden>
-        <section class="fl-sec" id="cpChartWrap">
-          <div class="fl-sec-head"><h3>Growth of ₹10,000</h3>
-            <div class="seg" id="cpRange" role="group" aria-label="Period"><button type="button" data-r="1">1Y</button><button type="button" data-r="3">3Y</button><button type="button" data-r="5">5Y</button><button type="button" data-r="max">Max</button></div></div>
-          <p class="fl-note" id="cpChartTxt"></p>
-          <div class="cp-legend" id="cpLegend"></div>
-          <div class="fl-chart" id="cpChart"><svg width="100%" role="img" aria-label="Growth of ten thousand rupees in each fund"></svg><div class="fl-tip" hidden></div></div>
-        </section>
-        <section class="fl-sec">
-          <h3>Side by side</h3>
-          <p class="fl-note">★ marks the best figure in each row.</p>
-          <div class="fl-scroll"><table class="fl-table cp-table" id="cpTable"></table></div>
-        </section>
-        <div class="fl-actions"><a class="btn btn-gold" id="cpWa" href="https://wa.me/918690442078" target="_blank" rel="noopener">Ask SAMRIV which suits you</a></div>
-        <p class="fl-foot">Returns are for Regular plans (Growth option), from NAVs published by AMFI. Returns over 1 year are yearly averages (CAGR). Past performance is not indicative of future returns. This is information, not a recommendation. Mutual fund investments are subject to market risks, read all scheme related documents carefully.</p>
-      </article>
+
+      <div role="tabpanel" id="pan-funds" aria-labelledby="tab-funds">
+        <div class="fl-search">
+          <label class="sr-only" for="cpSearch">Add a fund</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="cpSearch" type="search" autocomplete="off" placeholder="Search a fund, e.g. “parag flexi”" role="combobox" aria-expanded="false" aria-controls="cpList" aria-autocomplete="list">
+          <ul id="cpList" class="fl-list" role="listbox" hidden></ul>
+        </div>
+        <div class="cp-chips" id="cpChips"></div>
+        <p class="fl-intro cp-hint" id="cpHint">Add up to 8 funds. The link updates as you add funds, so you can share it.</p>
+        <article class="fl-card" id="cpOut" hidden>
+          <section class="fl-sec" id="cpChartWrap">
+            <div class="fl-sec-head"><h3>Growth of ₹10,000</h3>
+              <div class="seg" id="cpRange" role="group" aria-label="Period"><button type="button" data-r="1">1Y</button><button type="button" data-r="3">3Y</button><button type="button" data-r="5">5Y</button><button type="button" data-r="max">Max</button></div></div>
+            <p class="fl-note" id="cpChartTxt"></p>
+            <div class="cp-legend" id="cpLegend"></div>
+            <div class="fl-chart" id="cpChart"><svg width="100%" role="img" aria-label="Growth of ten thousand rupees in each fund"></svg><div class="fl-tip" hidden></div></div>
+          </section>
+          <section class="fl-sec">
+            <h3>Side by side</h3>
+            <p class="fl-note">★ marks the best figure in each row.</p>
+            <div class="fl-scroll"><table class="fl-table cp-table" id="cpTable"></table></div>
+          </section>
+          <div class="fl-actions"><a class="btn btn-gold" id="cpWa" href="https://wa.me/918690442078" target="_blank" rel="noopener">Ask SAMRIV which suits you</a></div>
+        </article>
+      </div>
+
+      <div role="tabpanel" id="pan-cats" aria-labelledby="tab-cats" hidden>
+        <p class="fl-intro">Pick up to 8 categories. Each category’s figure is the average of its Regular-plan funds.</p>
+        <div class="cc-pick" id="ccPick"></div>
+        <article class="fl-card" id="ccOut" hidden>
+          <section class="fl-sec" id="ccChartWrap">
+            <div class="fl-sec-head"><h3>Growth of ₹10,000 in the category average</h3>
+              <div class="seg" id="ccRange" role="group" aria-label="Period"><button type="button" data-r="1">1Y</button><button type="button" data-r="3">3Y</button><button type="button" data-r="5">5Y</button><button type="button" data-r="max">Max</button></div></div>
+            <p class="fl-note" id="ccChartTxt"></p>
+            <div class="cp-legend" id="ccLegend"></div>
+            <div class="fl-chart" id="ccChart"><svg width="100%" role="img" aria-label="Growth of ten thousand rupees in each category average"></svg><div class="fl-tip" hidden></div></div>
+          </section>
+          <section class="fl-sec">
+            <h3>Category returns</h3>
+            <p class="fl-note">Average of all Regular-plan funds in the category. ★ marks the best figure in each row.</p>
+            <div class="fl-scroll"><table class="fl-table cp-table" id="ccTable"></table></div>
+          </section>
+        </article>
+      </div>
+
+      <div role="tabpanel" id="pan-within" aria-labelledby="tab-within" hidden>
+        <div class="sc-bar">
+          <label class="sc-field">Category<select id="scCat"></select></label>
+          <label class="sc-field">Find a fund<input id="scFind" type="search" placeholder="Filter by name or fund house"></label>
+          <label class="sc-check"><input id="scOld" type="checkbox"> Only funds with a 5-year record</label>
+        </div>
+        <p class="fl-note" id="scInfo"></p>
+        <article class="fl-card sc-card">
+          <div class="fl-scroll"><table class="fl-table sc-table" id="scTable"></table></div>
+        </article>
+        <div class="sc-go" id="scGo" hidden><span id="scCount"></span><button type="button" class="btn btn-gold btn-sm" id="scCompare">Compare selected</button><button type="button" class="linkbtn" id="scClear">Clear</button></div>
+      </div>
+
+      <p class="fl-foot">Returns are for Regular plans (Growth option), from NAVs published by AMFI. Returns over 1 year are yearly averages (CAGR). Past performance is not indicative of future returns. This is information, not a recommendation. Mutual fund investments are subject to market risks, read all scheme related documents carefully.</p>
     </div>
   </section>
 </main>
@@ -136,7 +178,7 @@
       <div class="foot-cols">
         <div>
           <h4>Explore</h4>
-          <a href="./#about">About</a><a href="./#story">Our Story</a><a href="values.html">Values</a><a href="./#services">Services</a><a href="tools.html">Tools</a><a href="fund.html">Fund lookup</a><a href="compare.html">Compare funds</a><a href="calculators.html">Calculators</a><a href="knowledge.html">Knowledge</a><a href="risk-profile.html">Risk Profile</a><a href="portfolio-review.html">Portfolio Review</a><a href="./#contact">Contact</a>
+          <a href="./#about">About</a><a href="./#story">Our Story</a><a href="values.html">Values</a><a href="./#services">Services</a><a href="tools.html">Tools</a><a href="fund.html">Fund lookup</a><a href="compare.html">Compare funds</a><a href="backtest.html">SIP backtest</a><a href="calculators.html">Calculators</a><a href="knowledge.html">Knowledge</a><a href="risk-profile.html">Risk Profile</a><a href="portfolio-review.html">Portfolio Review</a><a href="./#contact">Contact</a>
         </div>
         <div>
           <h4>Investors</h4>
@@ -167,7 +209,7 @@
   <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c0-.2-.3-.3-.6-.4z"/></svg>
 </a>
 
-<script src="funds.js?v=20261206a"></script>
-<script src="script.js?v=20261206a"></script>
+<script src="funds.js?v=20261206c"></script>
+<script src="script.js?v=20261206c"></script>
 </body>
 </html>

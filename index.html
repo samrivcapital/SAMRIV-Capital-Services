@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Manrope:wght@500;600;700&family=Noto+Serif+Devanagari:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261206a">
+<link rel="stylesheet" href="styles.css?v=20261206c">
 </head>
 <body>
 
@@ -42,8 +42,9 @@
       <button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="toolsMenu">Tools <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
       <div class="nav-drop-panel" id="toolsMenu">
         <a href="fund.html"><b>Fund lookup</b><span>Returns, rank and history of any fund</span></a>
-        <a href="compare.html"><b>Compare funds</b><span>Up to 4 funds side by side</span></a>
-        <a href="calculators.html"><b>Calculators</b><span>18 calculators for SIP, goals, tax and more</span></a>
+        <a href="compare.html"><b>Compare funds</b><span>Up to 8 funds, categories and screener</span></a>
+        <a href="backtest.html"><b>SIP backtest</b><span>What a past SIP would be worth today</span></a>
+        <a href="calculators.html"><b>Calculators</b><span>20 calculators for SIP, goals, tax and more</span></a>
         <a href="risk-profile.html"><b>Risk profile</b><span>Know your risk in 25 questions</span></a>
         <a href="portfolio-review.html"><b>Portfolio review</b><span>Free AI review of your funds (beta)</span></a>
         <a class="nav-drop-all" href="tools.html">All tools <span aria-hidden="true">→</span></a>
@@ -70,7 +71,7 @@
     <a href="values.html">Values</a>
     <a href="#services">Services</a>
     <a href="tools.html">Tools</a>
-    <div class="mm-tools"><a href="fund.html">Fund lookup</a><a href="compare.html">Compare funds</a><a href="calculators.html">Calculators</a><a href="risk-profile.html">Risk profile</a><a href="portfolio-review.html">Portfolio review</a></div>
+    <div class="mm-tools"><a href="fund.html">Fund lookup</a><a href="compare.html">Compare funds</a><a href="backtest.html">SIP backtest</a><a href="calculators.html">Calculators</a><a href="risk-profile.html">Risk profile</a><a href="portfolio-review.html">Portfolio review</a></div>
     <a href="knowledge.html">Knowledge</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -350,7 +351,7 @@
         </div>
       </div>
       <p class="calc-note">Figures are for illustration only and assume a constant rate of return. Mutual fund returns are not guaranteed and may vary.</p>
-      <p class="cx-more"><a class="btn btn-ghost" href="calculators.html">See all 18 calculators</a></p>
+      <p class="cx-more"><a class="btn btn-ghost" href="calculators.html">See all 20 calculators</a></p>
     </div>
   </div>
 </section>
@@ -360,10 +361,58 @@
   <div class="container cta-inner">
     <p class="eyebrow reveal">Begin today</p>
     <h2 class="cta-title reveal">Your journey to <em>samriddhi</em><br>starts with one step.</h2>
-    <div class="hero-cta reveal">
-      <a class="btn btn-gold" href="https://www.fundzbazar.com/customisedlinkregistration/7C7723/2364252A74252A742523642521713D2A74252D6721266B7C" target="_blank" rel="noopener">Open your account</a>
-      <a class="btn btn-ghost" href="https://www.fundzbazar.com/" target="_blank" rel="noopener">Investor login</a>
+    <p class="jq-lead reveal">Answer 4 quick questions and we will get you started.</p>
+    <div class="jq reveal" id="journey" aria-live="polite">
+      <div class="jq-bar" aria-hidden="true"><i id="jqBar"></i></div>
+      <p class="jq-step" id="jqStep">Question 1 of 4</p>
+      <div class="jq-q" data-q="goal">
+        <h3>Why do you want to invest?</h3>
+        <div class="jq-opts" role="radiogroup" aria-label="Why do you want to invest?">
+          <button type="button" data-v="Grow my wealth">Grow my wealth</button><button type="button" data-v="Child’s education">Child’s education</button>
+          <button type="button" data-v="Retirement">Retirement</button><button type="button" data-v="Buy a home">Buy a home</button>
+          <button type="button" data-v="Save tax">Save tax</button><button type="button" data-v="Emergency fund">Emergency fund</button>
+          <button type="button" data-v="Something else">Something else</button>
+        </div>
+      </div>
+      <div class="jq-q" data-q="mode" hidden>
+        <h3>How would you like to invest?</h3>
+        <div class="jq-opts" role="radiogroup" aria-label="How would you like to invest?">
+          <button type="button" data-v="Monthly SIP">Monthly SIP</button><button type="button" data-v="One-time lumpsum">One-time lumpsum</button><button type="button" data-v="Both">Both</button>
+        </div>
+      </div>
+      <div class="jq-q" data-q="amount" hidden>
+        <h3>How much would you like to invest?</h3>
+        <p class="jq-sub" data-for="sip">Monthly SIP</p>
+        <div class="jq-opts" data-for="sip" data-key="sip" role="radiogroup" aria-label="Monthly SIP amount">
+          <button type="button" data-v="Up to ₹5,000 a month">Up to ₹5,000</button><button type="button" data-v="₹5,000–10,000 a month">₹5,000–10,000</button>
+          <button type="button" data-v="₹10,000–25,000 a month">₹10,000–25,000</button><button type="button" data-v="Over ₹25,000 a month">Over ₹25,000</button>
+        </div>
+        <p class="jq-sub" data-for="lump">One-time lumpsum</p>
+        <div class="jq-opts" data-for="lump" data-key="lump" role="radiogroup" aria-label="Lumpsum amount">
+          <button type="button" data-v="Up to ₹1 lakh one-time">Up to ₹1 L</button><button type="button" data-v="₹1–5 lakh one-time">₹1–5 L</button>
+          <button type="button" data-v="₹5–25 lakh one-time">₹5–25 L</button><button type="button" data-v="Over ₹25 lakh one-time">Over ₹25 L</button>
+        </div>
+      </div>
+      <div class="jq-q" data-q="time" hidden>
+        <h3>When will you need this money?</h3>
+        <div class="jq-opts" role="radiogroup" aria-label="When will you need this money?">
+          <button type="button" data-v="Within 3 years">Within 3 years</button><button type="button" data-v="In 3 to 5 years">3 to 5 years</button>
+          <button type="button" data-v="In 5 to 10 years">5 to 10 years</button><button type="button" data-v="After 10 years">After 10 years</button>
+        </div>
+      </div>
+      <div class="jq-done" id="jqDone" hidden>
+        <h3>You are all set to begin.</h3>
+        <ul class="jq-sum" id="jqSum"></ul>
+        <p class="jq-hint" id="jqHint"></p>
+        <div class="hero-cta">
+          <a class="btn btn-gold" id="jqOpen" href="https://www.fundzbazar.com/customisedlinkregistration/7C7723/2364252A74252A742523642521713D2A74252D6721266B7C" target="_blank" rel="noopener">Open your free account</a>
+          <a class="btn btn-ghost" id="jqWa" href="https://wa.me/918690442078" target="_blank" rel="noopener">Send this to SAMRIV on WhatsApp</a>
+        </div>
+        <p class="jq-note">Opening an account takes about 10 minutes with your PAN, Aadhaar and bank details. Tap WhatsApp and we will guide you through it.</p>
+      </div>
+      <div class="jq-nav"><button type="button" class="linkbtn" id="jqBack" hidden>← Back</button><button type="button" class="linkbtn" id="jqRestart" hidden>Start again</button></div>
     </div>
+    <p class="jq-login reveal">Already investing with us? <a href="https://www.fundzbazar.com/" target="_blank" rel="noopener">Investor login</a></p>
   </div>
 </section>
 
@@ -432,7 +481,7 @@
       <div class="foot-cols">
         <div>
           <h4>Explore</h4>
-          <a href="#about">About</a><a href="#story">Our Story</a><a href="values.html">Values</a><a href="#services">Services</a><a href="tools.html">Tools</a><a href="fund.html">Fund lookup</a><a href="compare.html">Compare funds</a><a href="calculators.html">Calculators</a><a href="knowledge.html">Knowledge</a><a href="risk-profile.html">Risk Profile</a><a href="portfolio-review.html">Portfolio Review</a><a href="#contact">Contact</a>
+          <a href="#about">About</a><a href="#story">Our Story</a><a href="values.html">Values</a><a href="#services">Services</a><a href="tools.html">Tools</a><a href="fund.html">Fund lookup</a><a href="compare.html">Compare funds</a><a href="backtest.html">SIP backtest</a><a href="calculators.html">Calculators</a><a href="knowledge.html">Knowledge</a><a href="risk-profile.html">Risk Profile</a><a href="portfolio-review.html">Portfolio Review</a><a href="#contact">Contact</a>
         </div>
         <div>
           <h4>Investors</h4>
@@ -463,6 +512,6 @@
   <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c0-.2-.3-.3-.6-.4z"/></svg>
 </a>
 
-<script src="script.js?v=20261206a"></script>
+<script src="script.js?v=20261206c"></script>
 </body>
 </html>

@@ -215,6 +215,38 @@
           words: words,
           foot: 'Exit load is a percentage of the redemption value, for units redeemed within the period in the scheme document. It is deducted from what you receive and is not a tax. Liquid funds use a small graded load for the first 6 days instead. Check your scheme’s current exit load in its factsheet.' };
       } },
+    { id: 'emi', group: 'protect', name: 'Loan EMI', blurb: 'Your EMI for a home, car or personal loan, and the interest you pay.',
+      inputs: [money('l', 'Loan amount', 50000, 100000000, 50000, 5000000), { key: 'rate', label: 'Interest rate (p.a.)', min: 5, max: 24, step: 0.05, def: 8.5, unit: '%' },
+        { key: 'years', label: 'Loan tenure', min: 1, max: 30, step: 1, def: 20, unit: 'yr' }, money('pre', 'Extra payment every year (optional)', 0, 5000000, 10000, 0)],
+      run: function (v) {
+        var i = v.rate / 1200, n = v.years * 12, emi = i ? v.l * i * Math.pow(1 + i, n) / (Math.pow(1 + i, n) - 1) : v.l / n;
+        var bal = v.l, paid = 0, prin = 0, rows = [{ y: 0, inv: 0, val: 0 }], m = 0;
+        while (bal > 0.5 && m < n) {
+          m++; var int = bal * i, p = Math.min(emi - int, bal); bal -= p; prin += p; paid += p + int;
+          if (m % 12 === 0 && v.pre && bal > 0) { var x = Math.min(v.pre, bal); bal -= x; prin += x; paid += x; }
+          if (m % 12 === 0 || bal <= 0.5) rows.push({ y: +(m / 12).toFixed(2), inv: prin, val: paid });
+        }
+        var base = emi * n, saved = base - paid;
+        var out = { big: emi, bigLabel: 'Monthly EMI', series: rows, chartTitle: 'How you repay the loan', invName: 'Principal repaid', gainName: 'Interest paid', gainTone: 'warm', valName: 'Total paid',
+          rows: [['Loan amount', v.l, 'inv'], ['Total interest', paid - v.l, 'warm'], ['Total you pay', paid]],
+          words: 'You pay about ' + short(paid - v.l) + ' as interest, ' + (((paid - v.l) / v.l) * 100).toFixed(0) + '% of the loan.' };
+        if (v.pre) { out.rows.push(['Interest saved by extra payments', saved, 'gain']); out.words = 'Paying ' + short(v.pre) + ' extra each year clears the loan in about ' + (m / 12).toFixed(1) + ' years instead of ' + v.years + ', saving ' + short(saved) + ' interest.'; }
+        return out;
+      } },
+    { id: 'life', group: 'protect', name: 'Life cover', blurb: 'How much term insurance your family needs if you are not around.',
+      inputs: [money('exp', 'Family’s monthly expenses', 5000, 1000000, 5000, 50000), { key: 'yrs', label: 'Support the family for', min: 5, max: 40, step: 1, def: 25, unit: 'yr' },
+        money('loans', 'Loans outstanding', 0, 100000000, 50000, 2000000), money('goals', 'Future goals (education, wedding)', 0, 100000000, 100000, 3000000),
+        money('have', 'Savings and investments', 0, 100000000, 50000, 1000000), money('cover', 'Life cover you already have', 0, 200000000, 500000, 5000000),
+        { key: 'inf', label: 'Inflation (p.a.)', min: 0, max: 12, step: 0.5, def: 6, unit: '%' }, { key: 'rate', label: 'Return on the money (p.a.)', min: 3, max: 12, step: 0.5, def: 7, unit: '%' }],
+      run: function (v) {
+        var g = v.inf / 100, r = v.rate / 100, yearly = v.exp * 12, pv = 0;
+        for (var y = 0; y < v.yrs; y++) pv += yearly * Math.pow(1 + g, y) / Math.pow(1 + r, y);
+        var need = pv + v.loans + v.goals, gap = Math.max(0, need - v.have - v.cover);
+        return { big: gap, bigLabel: gap > 0 ? 'More life cover needed' : 'Your cover looks enough', bigTone: gap > 0 ? 'neg' : null,
+          split: [['Family expenses', pv, 'inv'], ['Loans', v.loans, 'warm'], ['Goals', v.goals, 'gain']].filter(function (x) { return x[1] > 0; }),
+          rows: [['Total need', need], ['Already covered (savings + cover)', v.have + v.cover, 'gain'], ['Gap', gap, gap > 0 ? 'warm' : null]],
+          words: (gap > 0 ? 'Consider about ' + short(Math.ceil(gap / 2500000) * 2500000) + ' more term cover. A pure term plan is the cheapest way to get it.' : 'Your savings and cover meet the estimated need. Review it when your income, loans or family change.') + ' This is an estimate, not insurance advice.' };
+      } },
     { id: 'xirr', group: 'check', name: 'SIP returns (XIRR)', blurb: 'The yearly return your SIP has actually earned.',
       inputs: [money('p', 'Monthly SIP', 500, 1000000, 500, 10000), { key: 'n', label: 'SIP running for', min: 3, max: 360, step: 1, def: 60, unit: 'mo' }, money('cur', 'Current value', 1000, 500000000, 1000, 850000)],
       run: function (v) {
@@ -290,7 +322,7 @@
 
   /* ---------- UI ---------- */
   var list = $('#calcList'), form = $('#calcForm'), cur = null, vals = {}, showers = [];
-  var GROUPS = [['grow', 'Grow wealth'], ['goals', 'Plan for goals'], ['income', 'Income & transfers'], ['tax', 'Tax & charges'], ['check', 'Check & compare']];
+  var GROUPS = [['grow', 'Grow wealth'], ['goals', 'Plan for goals'], ['income', 'Income & transfers'], ['tax', 'Tax & charges'], ['check', 'Check & compare'], ['protect', 'Loans & protection']];
   CALCS.sort(function (a, b) { return GROUPS.map(function (g) { return g[0]; }).indexOf(a.group) - GROUPS.map(function (g) { return g[0]; }).indexOf(b.group); });
   var pick = $('#calcPick'), og = null;
   var lastGroup = null;
@@ -431,7 +463,7 @@
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('height', H); svg.innerHTML = '';
     var S = o.series, n = S.length, x0 = S[0].y, x1 = S[n - 1].y;
     var maxV = o.target > 0 ? o.target : 0; S.forEach(function (r, k) { maxV = Math.max(maxV, r.val, r.inv, o.compare ? o.compare.vals[k] : 0); });
-    $('#cxChartTitle').textContent = 'Growth of your money'; $('#calcTable').closest('details').hidden = false;
+    $('#cxChartTitle').textContent = o.chartTitle || 'Growth of your money'; $('#calcTable').closest('details').hidden = false;
     var top = niceMax(maxV * 1.04);
     var X = function (y) { return M.l + (x1 === x0 ? 0 : (y - x0) / (x1 - x0) * iw); }, Yp = function (v) { return M.t + ih - v / top * ih; };
     // grid + y axis

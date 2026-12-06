@@ -45,6 +45,58 @@
   burger.addEventListener('click', function () { setMenu(burger.getAttribute('aria-expanded') !== 'true'); });
   $$('a', menu).forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
 
+  /* ---------- Start your journey questionnaire (home page) ---------- */
+  var jq = $('#journey');
+  if (jq) {
+    var steps = $$('.jq-q', jq), ans = {}, cur = 0;
+    var HINT = { 'Within 3 years': 'For money needed within 3 years, steadier options such as debt or hybrid funds are usually considered.',
+      'In 3 to 5 years': 'For 3 to 5 years, a balanced mix of equity and debt is usually considered.',
+      'In 5 to 10 years': 'For 5 to 10 years, equity-oriented funds with some debt are usually considered.',
+      'After 10 years': 'For 10 years or more, equity funds have historically had time to ride out market falls.' };
+    function show(i) {
+      cur = i;
+      steps.forEach(function (s, k) { s.hidden = k !== i; });
+      $('#jqDone').hidden = i < steps.length;
+      $('#jqStep').hidden = i >= steps.length;
+      $('#jqStep').textContent = 'Question ' + (i + 1) + ' of ' + steps.length;
+      $('#jqBar').style.width = Math.min(100, i / steps.length * 100) + '%';
+      $('#jqBack').hidden = i === 0 || i >= steps.length;
+      $('#jqRestart').hidden = i < steps.length;
+      if (steps[i] && steps[i].getAttribute('data-q') === 'amount') {
+        var m = ans.mode || 'Monthly SIP';
+        $$('[data-for="sip"]', jq).forEach(function (e) { e.hidden = m === 'One-time lumpsum'; });
+        $$('[data-for="lump"]', jq).forEach(function (e) { e.hidden = m === 'Monthly SIP'; });
+      }
+      if (i >= steps.length) finish();
+    }
+    function finish() {
+      var rows = [['Goal', ans.goal], ['Invest by', ans.mode], ['Monthly SIP', ans.sip], ['One-time lumpsum', ans.lump], ['Money needed', ans.time]].filter(function (r) { return r[1]; });
+      var ul = $('#jqSum'); ul.innerHTML = '';
+      rows.forEach(function (r) { var li = document.createElement('li'); var a = document.createElement('span'); a.textContent = r[0]; var b = document.createElement('b'); b.textContent = r[1]; li.appendChild(a); li.appendChild(b); ul.appendChild(li); });
+      $('#jqHint').textContent = (HINT[ans.time] || '') + ' We will help you choose funds that suit you.';
+      var msg = 'Hi SAMRIV, I want to start investing.\n' + rows.map(function (r) { return r[0] + ': ' + r[1]; }).join('\n') + '\nPlease help me get started.';
+      $('#jqWa').href = 'https://wa.me/918690442078?text=' + encodeURIComponent(msg);
+    }
+    $$('.jq-opts', jq).forEach(function (g) {
+      g.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        $$('button', g).forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-checked', String(on)); });
+        var q = g.closest('.jq-q').getAttribute('data-q'), key = g.getAttribute('data-key') || q;
+        ans[key] = b.getAttribute('data-v');
+        if (q === 'mode') { if (ans.mode === 'Monthly SIP') delete ans.lump; if (ans.mode === 'One-time lumpsum') delete ans.sip; }
+        if (q === 'amount') {                       // move on once every amount asked has an answer
+          var needSip = ans.mode !== 'One-time lumpsum', needLump = ans.mode !== 'Monthly SIP';
+          if ((needSip && !ans.sip) || (needLump && !ans.lump)) return;
+        }
+        setTimeout(function () { show(cur + 1); }, 180);
+      });
+      $$('button', g).forEach(function (x) { x.setAttribute('role', 'radio'); x.setAttribute('aria-checked', 'false'); });
+    });
+    $('#jqBack').addEventListener('click', function () { show(Math.max(0, cur - 1)); });
+    $('#jqRestart').addEventListener('click', function () { ans = {}; $$('.jq-opts button', jq).forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-checked', 'false'); }); show(0); });
+    show(0);
+  }
+
   /* ---------- Tools menu (desktop) ---------- */
   $$('.nav-drop').forEach(function (d) {
     var btn = $('.nav-drop-btn', d), closeT;
@@ -219,25 +271,37 @@
   var values = $('.values'), track = $('#valuesTrack');
   var path = $('.path'), pathMedia = $('#pathMedia'), pathImg = $('#pathMedia .scene'), layers = $$('#pathMedia .layer'), pathQuote = $('#pathQuote');
   var vh = window.innerHeight, lastY = window.scrollY, ticking = false;
+  // Geometry is measured once (and on resize / load), never inside the scroll frame, so scrolling
+  // does not force the browser to recalculate the layout on every frame.
+  var geo = { docH: 1, sec: new Map(), groups: [] };
+  function absTop(el) { var t = 0; while (el) { t += el.offsetTop; el = el.offsetParent; } return t; }
+  function measure() {
+    vh = window.innerHeight;
+    geo.docH = Math.max(1, document.documentElement.scrollHeight - vh);
+    [values, path, hero].forEach(function (el) { if (el) geo.sec.set(el, { top: absTop(el), h: el.offsetHeight }); });
+    geo.groups = wordGroups.map(function (g) { return { top: absTop(g.el), h: g.el.offsetHeight, n: -1 }; });
+    geo.trackOverflow = track ? Math.max(0, track.scrollWidth - window.innerWidth) : 0;
+  }
 
   function sizeValues() {
     vh = window.innerHeight;
-    if (!values || !track) return;
-    var overflow = Math.max(0, track.scrollWidth - window.innerWidth);
-    values.style.height = (vh + overflow + vh * 0.35) + 'px';
+    if (values && track) {
+      var overflow = Math.max(0, track.scrollWidth - window.innerWidth);
+      values.style.height = (vh + overflow + vh * 0.35) + 'px';
+    }
+    measure();
   }
 
   function sectionProgress(el) {
-    var r = el.getBoundingClientRect();
-    var total = el.offsetHeight - vh;
-    return total > 0 ? clamp(-r.top / total, 0, 1) : 0;
+    var g = geo.sec.get(el); if (!g) return 0;
+    var total = g.h - vh;
+    return total > 0 ? clamp((window.scrollY - g.top) / total, 0, 1) : 0;
   }
 
   function update() {
     ticking = false;
     var y = window.scrollY;
-    var docH = document.documentElement.scrollHeight - vh;
-    bar.style.transform = 'scaleX(' + (docH > 0 ? y / docH : 0) + ')';
+    bar.style.transform = 'scaleX(' + Math.min(1, y / geo.docH) + ')';
 
     nav.classList.toggle('scrolled', y > 30);
     if (!menu.classList.contains('open')) nav.classList.toggle('hidden', y > vh * 1.2 && y > lastY + 4);
@@ -247,7 +311,7 @@
     // Values horizontal pin (values page)
     if (values && track) {
       var vp = sectionProgress(values);
-      var vOverflow = Math.max(0, track.scrollWidth - window.innerWidth);
+      var vOverflow = geo.trackOverflow;
       track.style.transform = 'translate3d(' + (-vOverflow * range(vp, 0.05, 0.95)) + 'px,0,0)';
     }
 
@@ -287,7 +351,6 @@
     var out = range(hp, 0.05, 0.42);
     heroInner.style.transform = 'translateY(' + (-out * 60) + 'px) scale(' + (1 - out * 0.22) + ')';
     heroInner.style.opacity = 1 - out;
-    heroInner.style.filter = 'blur(' + (out * 8) + 'px)';
     cue.style.opacity = 1 - range(hp, 0, 0.12);
     var inn = range(hp, 0.42, 0.72);
     heroSecond.style.opacity = inn;
@@ -295,17 +358,22 @@
     heroSecond.classList.toggle('on', inn > 0.5);
 
     // Statement words light up
-    wordGroups.forEach(function (g) {
-      var r = g.el.getBoundingClientRect();
-      var sp = clamp((vh * 0.85 - r.top) / (r.height + vh * 0.35), 0, 1);
+    wordGroups.forEach(function (g, k) {
+      var m = geo.groups[k]; if (!m) return;
+      var top = m.top - y;
+      var sp = clamp((vh * 0.85 - top) / (m.h + vh * 0.35), 0, 1);
       var n = Math.round(sp * g.list.length);
-      for (var i = 0; i < g.list.length; i++) g.list[i].classList.toggle('lit', i < n);
+      if (n === m.n) return;                                   // only touch words that change
+      var a = Math.min(n, m.n < 0 ? 0 : m.n), b = Math.max(n, m.n < 0 ? g.list.length : m.n);
+      for (var i = a; i < b; i++) g.list[i].classList.toggle('lit', i < n);
+      m.n = n;
     });
   }
 
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', function () { sizeValues(); onScroll(); });
+  var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { sizeValues(); onScroll(); }, 120); });
+  if ('ResizeObserver' in window) { var ro, roT; ro = new ResizeObserver(function () { clearTimeout(roT); roT = setTimeout(function () { measure(); onScroll(); }, 200); }); ro.observe(document.body); }
   window.addEventListener('load', function () { sizeValues(); update(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { sizeValues(); update(); });
   sizeValues(); update();

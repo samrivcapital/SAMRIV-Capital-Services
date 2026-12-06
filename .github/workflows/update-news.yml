@@ -1,0 +1,34 @@
+# Fetches the day's mutual fund, economy and SEBI / RBI headlines at about midnight IST.
+# The commit to main is picked up by Hostinger, so the Knowledge Centre on samriv.in updates by itself.
+name: Update news
+
+on:
+  schedule:
+    - cron: '35 18 * * *'   # 12:05 am IST
+    - cron: '35 6 * * *'    # 12:05 pm IST, a midday refresh
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-data
+  cancel-in-progress: false
+
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch headlines
+        run: python3 scripts/update_news.py
+      - name: Commit if anything changed
+        run: |
+          git config user.name "SAMRIV news bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/news.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "No news change"; else git commit -m "News: $(date -u +%Y-%m-%d)"; git pull --rebase; git push; fi

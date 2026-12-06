@@ -8,7 +8,7 @@
   var V = '?v=' + new Date().toISOString().slice(0, 10);          // refresh the data at least daily
   var IDX = null, BY = {}, CATS = {}, COL = {};
   var PER = [['1m', '1 month'], ['3m', '3 months'], ['6m', '6 months'], ['1y', '1 year'], ['3y', '3 years'], ['5y', '5 years'], ['10y', '10 years']];
-  var COLORS = ['c1', 'c2', 'c3', 'c4'];
+  var COLORS = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8'];
 
   /* ---------- formatting ---------- */
   function inr(n, d) { return '₹' + Number(n).toLocaleString('en-IN', { maximumFractionDigits: d == null ? 0 : d, minimumFractionDigits: d || 0 }); }
@@ -91,14 +91,15 @@
   var NS = 'http://www.w3.org/2000/svg';
   function sv(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
   function nice(lo, hi) { var span = hi - lo, step = Math.pow(10, Math.floor(Math.log10(span / 4))); [1, 2, 2.5, 5, 10].some(function (m) { if (span / (step * m) <= 5) { step *= m; return true; } }); return { lo: Math.floor(lo / step) * step, hi: Math.ceil(hi / step) * step, step: step }; }
-  function growthChart(box, list) {
+  function growthChart(box, list, opts) {
+    opts = opts || {};
     // list: [{name, cls, pts:[[ym, value]]}] – all series start at ₹10,000 on the same month
     var svg = box.querySelector('svg'), tip = box.querySelector('.fl-tip'), W = box.clientWidth || 640, H = innerWidth < 600 ? 230 : 290;
     var M = { l: 58, r: 14, t: 12, b: 28 }, iw = W - M.l - M.r, ih = H - M.t - M.b;
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('height', H); svg.innerHTML = '';
     var months = list[0].pts.map(function (p) { return p[0]; }), n = months.length;
     var lo = Infinity, hi = -Infinity; list.forEach(function (s) { s.pts.forEach(function (p) { lo = Math.min(lo, p[1]); hi = Math.max(hi, p[1]); }); });
-    var sc = nice(Math.min(lo, 10000), hi);
+    var sc = nice(opts.noRef ? Math.max(0, lo) : Math.min(lo, 10000), hi);
     var X = function (i) { return M.l + (n > 1 ? i / (n - 1) * iw : 0); }, Y = function (v) { return M.t + ih - (v - sc.lo) / (sc.hi - sc.lo) * ih; };
     for (var g = sc.lo; g <= sc.hi + 1; g += sc.step) {
       sv('line', { x1: M.l, x2: W - M.r, y1: Y(g), y2: Y(g), class: g === sc.lo ? 'base' : 'grid' }, svg);
@@ -106,7 +107,7 @@
     }
     var every = Math.max(1, Math.round(n / (innerWidth < 600 ? 4 : 6)));
     for (var i = 0; i < n; i += every) sv('text', { x: X(i), y: H - 8, 'text-anchor': 'middle', class: 'tick' }, svg).textContent = mon(months[i]);
-    sv('line', { x1: M.l, x2: W - M.r, y1: Y(10000), y2: Y(10000), class: 'ref' }, svg);
+    if (!opts.noRef) sv('line', { x1: M.l, x2: W - M.r, y1: Y(10000), y2: Y(10000), class: 'ref' }, svg);
     list.forEach(function (s) {
       sv('polyline', { points: s.pts.map(function (p, i) { return X(i) + ',' + Y(p[1]); }).join(' '), class: 'ln ' + s.cls }, svg);
       var e = s.pts[n - 1]; sv('circle', { cx: X(n - 1), cy: Y(e[1]), r: 4.5, class: 'dot ' + s.cls }, svg);
@@ -274,25 +275,48 @@
   }
 
   /* ================================================= COMPARE ================================================= */
+  var MAXF = 8;
   function comparePage() {
-    var picked = [], range = '5';
+    var picked = [], range = '5', cats = [], crange = '5', sortKey = '3y', sortDir = -1, sel = [];
+    var tabs = ['funds', 'cats', 'within'];
+    function tab(name, push) {
+      tabs.forEach(function (t) { var on = t === name; $('#tab-' + t).setAttribute('aria-selected', String(on)); $('#tab-' + t).tabIndex = on ? 0 : -1; $('#pan-' + t).hidden = !on; });
+      if (push) setParam('tab', name === 'funds' ? '' : name);
+      if (name === 'within') screener();
+      if (name === 'cats') renderCats();
+    }
+    tabs.forEach(function (t, i) {
+      var b = $('#tab-' + t);
+      b.addEventListener('click', function () { tab(t, true); });
+      b.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; var n = tabs[(i + d + 3) % 3]; tab(n, true); $('#tab-' + n).focus(); });
+    });
     loadIndex().then(function () {
-      $('#cpAsOf').textContent = 'NAVs as of ' + dateTxt(IDX.asOf) + ' · Regular plans · updated every night from AMFI';
-      searchBox($('#cpSearch'), $('#cpList'), function (f) { if (picked.indexOf(f.code) < 0 && picked.length < 4) { picked.push(f.code); sync(true); } });
-      var q = (new URLSearchParams(location.search).get('f') || '').split(',').map(Number).filter(function (c) { return BY[c]; });
-      picked = q.slice(0, 4); sync(false);
+      $('#cpAsOf').textContent = 'NAVs as of ' + dateTxt(IDX.asOf) + ' · ' + IDX.list.length.toLocaleString('en-IN') + ' Regular-plan funds · updated every night from AMFI';
+      var qs = new URLSearchParams(location.search);
+      searchBox($('#cpSearch'), $('#cpList'), function (f) { if (picked.indexOf(f.code) < 0 && picked.length < MAXF) { picked.push(f.code); sync(true); } });
+      picked = (qs.get('f') || '').split(',').map(Number).filter(function (c) { return BY[c]; }).slice(0, MAXF);
+      cats = (qs.get('c') || '').split('|').filter(function (c) { return CATS[c]; }).slice(0, MAXF);
+      buildCatPicker(); buildScreener(qs.get('cat'));
+      sync(false);
+      tab(tabs.indexOf(qs.get('tab')) >= 0 ? qs.get('tab') : 'funds', false);
     }, function () { fail($('#cpOut')); });
 
+    function setParam(k, v) {
+      var qs = new URLSearchParams(location.search); if (v) qs.set(k, v); else qs.delete(k);
+      try { history.replaceState(null, '', location.pathname + (qs.toString() ? '?' + qs.toString().replace(/%2C/g, ',').replace(/%7C/g, '|') : '')); } catch (e) {}
+    }
+
+    /* ----- Funds tab ----- */
     function sync(push) {
-      if (push) try { history.replaceState(null, '', picked.length ? '?f=' + picked.join(',') : location.pathname); } catch (e) {}
+      if (push) setParam('f', picked.join(','));
       var chips = $('#cpChips'); chips.innerHTML = '';
       picked.forEach(function (code, i) {
         var f = BY[code], c = el('span', 'cp-chip'); c.appendChild(el('i', 'sw ' + COLORS[i])); c.appendChild(el('span', '', f.name));
         var x = el('button', '', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Remove ' + f.name); x.addEventListener('click', function () { picked.splice(i, 1); sync(true); });
         c.appendChild(x); chips.appendChild(c);
       });
-      $('#cpSearch').disabled = picked.length >= 4;
-      $('#cpSearch').placeholder = picked.length >= 4 ? 'Up to 4 funds. Remove one to add another.' : picked.length ? 'Add another fund to compare' : 'Search a fund, e.g. “parag flexi”';
+      $('#cpSearch').disabled = picked.length >= MAXF;
+      $('#cpSearch').placeholder = picked.length >= MAXF ? 'Up to 8 funds. Remove one to add another.' : picked.length ? 'Add another fund to compare' : 'Search a fund, e.g. “parag flexi”';
       $('#cpOut').hidden = picked.length < 1;
       $('#cpHint').hidden = picked.length >= 2;
       if (!picked.length) return;
@@ -300,46 +324,21 @@
     }
     function render(series) {
       var funds = picked.map(function (c) { return BY[c]; });
-      // chart from the latest common start month
       var common = series.reduce(function (m, s) { return s.length && s[0][0] > m ? s[0][0] : m; }, '0000-00');
       var last = series.reduce(function (m, s) { return s.length && s[s.length - 1][0] < m ? s[s.length - 1][0] : m; }, '9999-99');
-      Array.prototype.forEach.call(document.querySelectorAll('#cpRange button'), function (b) {
-        var r = b.getAttribute('data-r'); b.classList.toggle('on', r === range);
-        b.onclick = function () { range = r; render(series); };
-      });
+      segs('#cpRange', range, function (r) { range = r; render(series); });
       var start = startFor(range, last, common), list = [];
-      series.forEach(function (s, i) {
-        var pts = rebase(s.filter(function (p) { return p[0] <= last; }), start);
-        list.push({ name: funds[i].name, cls: COLORS[i], pts: pts });
-      });
+      series.forEach(function (s, i) { list.push({ name: funds[i].name, cls: COLORS[i], pts: rebase(s.filter(function (p) { return p[0] <= last; }), start) }); });
       var ok = list.every(function (s) { return s.pts.length === list[0].pts.length && s.pts.length > 1; });
       $('#cpChartWrap').hidden = !ok;
       if (ok) {
         growthChart($('#cpChart'), list);
-        $('#cpChartTxt').textContent = 'Value of ₹10,000 invested in ' + mon(list[0].pts[0][0]) + ', using month-end NAVs.' + (common > start ? '' : '');
-        var lg = $('#cpLegend'); lg.innerHTML = '';
-        list.forEach(function (s) { var x = el('span'); x.appendChild(el('i', 'sw ' + s.cls)); x.appendChild(document.createTextNode(s.name + ' · ' + short(s.pts[s.pts.length - 1][1]))); lg.appendChild(x); });
+        $('#cpChartTxt').textContent = 'Value of ₹10,000 invested in ' + mon(list[0].pts[0][0]) + ', using month-end NAVs.' + (common > '2013-01' && range === 'max' ? ' Starts when the youngest fund began.' : '');
+        legend('#cpLegend', list);
       }
-      // table
       var t = $('#cpTable'); t.innerHTML = '';
-      var head = el('tr'); head.appendChild(el('th', '', ''));
-      funds.forEach(function (f, i) { var th = el('th'); var a = el('a', '', f.name); a.href = 'fund.html?code=' + f.code; th.appendChild(el('i', 'sw ' + COLORS[i])); th.appendChild(a); head.appendChild(th); });
-      var thead = el('thead'); thead.appendChild(head); t.appendChild(thead);
-      var tb = el('tbody'); t.appendChild(tb);
-      function row(label, vals, opt) {
-        opt = opt || {};
-        var tr = el('tr', opt.cls); tr.appendChild(el('th', '', label));
-        var nums = vals.map(function (v) { return typeof v === 'object' && v ? v.n : v; });
-        var best = opt.best ? Math.max.apply(null, nums.filter(function (v) { return v != null && isFinite(v); })) : null;
-        vals.forEach(function (v) {
-          var n = typeof v === 'object' && v ? v.n : v, txt = typeof v === 'object' && v ? v.t : opt.fmt ? opt.fmt(v) : v;
-          var td = el('td', opt.color && n != null ? (n >= 0 ? 'pos' : 'neg') : '', txt == null ? '–' : txt);
-          if (opt.best && n != null && n === best && funds.length > 1) { td.classList.add('best'); td.title = 'Best in this row'; }
-          tr.appendChild(td);
-        });
-        tb.appendChild(tr);
-      }
-      function sec(label) { var tr = el('tr', 'sec'); var th = el('th', '', label); th.colSpan = funds.length + 1; tr.appendChild(th); tb.appendChild(tr); }
+      var tb = tableHead(t, funds.map(function (f, i) { return { name: f.name, href: 'fund.html?code=' + f.code, cls: COLORS[i] }; }));
+      var row = rowMaker(tb, funds.length), sec = secMaker(tb, funds.length);
       sec('About the fund');
       row('Category', funds.map(function (f) { return f.cat; }));
       row('Fund house', funds.map(function (f) { return f.amc; }));
@@ -354,15 +353,211 @@
       row('Biggest fall from a high', series.map(function (s) { var d = drawdown(s); return d ? { n: d.fall, t: pct(d.fall) + ' (' + mon(d.to) + ')' } : null; }), { best: true, color: true });
       var years = {}; series.forEach(function (s) { calendarYears(s).forEach(function (x) { years[x.y] = 1; }); });
       var ys = Object.keys(years).sort().slice(-5).reverse();
-      if (ys.length) {
-        sec('Calendar year returns');
-        ys.forEach(function (y) { row(y, series.map(function (s) { var x = calendarYears(s).filter(function (z) { return z.y === y; })[0]; return x ? x.r : null; }), { fmt: function (v) { return pct(v, true); }, best: true, color: true }); });
-      }
+      if (ys.length) { sec('Calendar year returns'); ys.forEach(function (y) { row(y, series.map(function (s) { var x = calendarYears(s).filter(function (z) { return z.y === y; })[0]; return x ? x.r : null; }), { fmt: function (v) { return pct(v, true); }, best: true, color: true }); }); }
       $('#cpWa').href = waLink('Hi SAMRIV, I compared ' + funds.map(function (f) { return f.name; }).join(', ') + ' on your website. Can you help me choose?');
     }
-    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (picked.length) Promise.all(picked.map(loadSeries)).then(render); }, 200); });
+
+    /* ----- shared table / chart bits ----- */
+    function segs(sel, cur, on) { Array.prototype.forEach.call(document.querySelectorAll(sel + ' button'), function (b) { var r = b.getAttribute('data-r'); b.classList.toggle('on', r === cur); b.onclick = function () { on(r); }; }); }
+    function legend(sel, list) { var lg = $(sel); lg.innerHTML = ''; list.forEach(function (s) { var x = el('span'); x.appendChild(el('i', 'sw ' + s.cls)); x.appendChild(document.createTextNode(s.name + ' · ' + short(s.pts[s.pts.length - 1][1]))); lg.appendChild(x); }); }
+    function tableHead(t, cols) {
+      var head = el('tr'); head.appendChild(el('th', '', ''));
+      cols.forEach(function (c) { var th = el('th'); th.appendChild(el('i', 'sw ' + c.cls)); var a = el(c.href ? 'a' : 'span', '', c.name); if (c.href) a.href = c.href; th.appendChild(a); head.appendChild(th); });
+      var thead = el('thead'); thead.appendChild(head); t.appendChild(thead); var tb = el('tbody'); t.appendChild(tb); return tb;
+    }
+    function secMaker(tb, n) { return function (label) { var tr = el('tr', 'sec'); var th = el('th', '', label); th.colSpan = n + 1; tr.appendChild(th); tb.appendChild(tr); }; }
+    function rowMaker(tb, n) {
+      return function (label, vals, opt) {
+        opt = opt || {};
+        var tr = el('tr'); tr.appendChild(el('th', '', label));
+        var nums = vals.map(function (v) { return typeof v === 'object' && v ? v.n : v; });
+        var ok = nums.filter(function (v) { return v != null && isFinite(v); }), best = opt.best && ok.length ? Math.max.apply(null, ok) : null;
+        vals.forEach(function (v) {
+          var num = typeof v === 'object' && v ? v.n : v, txt = typeof v === 'object' && v ? v.t : opt.fmt ? opt.fmt(v) : v;
+          var td = el('td', opt.color && num != null ? (num >= 0 ? 'pos' : 'neg') : '', txt == null ? '–' : txt);
+          if (opt.best && num != null && num === best && n > 1) { td.classList.add('best'); td.title = 'Best in this row'; }
+          tr.appendChild(td);
+        });
+        tb.appendChild(tr);
+      };
+    }
+
+    /* ----- Categories tab ----- */
+    var GORDER = ['Equity', 'Hybrid', 'Debt', 'Solution Oriented', 'Index & Passive', 'Fund of Funds', 'Other'];
+    function buildCatPicker() {
+      var box = $('#ccPick'); box.innerHTML = '';
+      GORDER.forEach(function (g) {
+        var names = Object.keys(CATS).filter(function (k) { return CATS[k].group === g; }).sort(); if (!names.length) return;
+        var wrap = el('div', 'cc-group'); wrap.appendChild(el('p', 'cc-g', g));
+        var row = el('div', 'cc-row');
+        names.forEach(function (n) {
+          var b = el('button', 'chip', n + ' · ' + CATS[n].n); b.type = 'button'; b.setAttribute('aria-pressed', String(cats.indexOf(n) >= 0));
+          b.addEventListener('click', function () {
+            var i = cats.indexOf(n);
+            if (i >= 0) cats.splice(i, 1); else if (cats.length < MAXF) cats.push(n); else return;
+            b.setAttribute('aria-pressed', String(cats.indexOf(n) >= 0)); setParam('c', cats.join('|')); renderCats();
+          });
+          row.appendChild(b);
+        });
+        wrap.appendChild(row); box.appendChild(wrap);
+      });
+      if (!cats.length) cats = ['Large Cap', 'Mid Cap', 'Small Cap', 'Flexi Cap'].filter(function (c) { return CATS[c]; });
+      Array.prototype.forEach.call(box.querySelectorAll('.chip'), function (b) { var n = b.textContent.replace(/ · \d+$/, ''); b.setAttribute('aria-pressed', String(cats.indexOf(n) >= 0)); });
+    }
+    function renderCats() {
+      $('#ccOut').hidden = !cats.length; if (!cats.length) return;
+      var lists = cats.map(function (c) { return (CATS[c].idx || []).map(function (p) { return [p[0], p[1]]; }); });
+      var common = lists.reduce(function (m, s) { return s.length && s[0][0] > m ? s[0][0] : m; }, '0000-00');
+      var last = lists.reduce(function (m, s) { return s.length && s[s.length - 1][0] < m ? s[s.length - 1][0] : m; }, '9999-99');
+      segs('#ccRange', crange, function (r) { crange = r; renderCats(); });
+      var start = startFor(crange, last, common);
+      var list = lists.map(function (s, i) { return { name: cats[i], cls: COLORS[i], pts: rebase(s.filter(function (p) { return p[0] <= last; }), start) }; });
+      var ok = list.length && list.every(function (s) { return s.pts.length === list[0].pts.length && s.pts.length > 1; });
+      $('#ccChartWrap').hidden = !ok;
+      if (ok) { growthChart($('#ccChart'), list); $('#ccChartTxt').textContent = 'Average of the funds in each category, from ' + mon(list[0].pts[0][0]) + ', using month-end NAVs.'; legend('#ccLegend', list); }
+      var t = $('#ccTable'); t.innerHTML = '';
+      var tb = tableHead(t, cats.map(function (c, i) { return { name: c, href: 'compare.html?tab=within&cat=' + encodeURIComponent(c), cls: COLORS[i] }; }));
+      var row = rowMaker(tb, cats.length), sec = secMaker(tb, cats.length);
+      sec('About');
+      row('Type', cats.map(function (c) { return CATS[c].group; }));
+      row('Regular-plan funds', cats.map(function (c) { return String(CATS[c].n); }));
+      sec('Average return (over 1 year: yearly average)');
+      PER.forEach(function (p) { if (cats.some(function (c) { return CATS[c].avg[p[0]] != null; })) row(p[1], cats.map(function (c) { return CATS[c].avg[p[0]]; }), { fmt: pct, best: true, color: true }); });
+      sec('Spread between funds (3 years, yearly)');
+      function members(c) { return IDX.list.filter(function (f) { return f.cat === c && f.r['3y'] != null; }).sort(function (a, b) { return b.r['3y'] - a.r['3y']; }); }
+      row('Best fund', cats.map(function (c) { var m = members(c); return m.length ? { n: m[0].r['3y'], t: pct(m[0].r['3y']) + ' · ' + m[0].name } : null; }));
+      row('Weakest fund', cats.map(function (c) { var m = members(c); return m.length ? { n: m[m.length - 1].r['3y'], t: pct(m[m.length - 1].r['3y']) + ' · ' + m[m.length - 1].name } : null; }));
+      sec('Category average, by calendar year');
+      var ys = {}; lists.forEach(function (s) { calendarYears(s).forEach(function (x) { ys[x.y] = 1; }); });
+      Object.keys(ys).sort().slice(-5).reverse().forEach(function (y) { row(y, lists.map(function (s) { var x = calendarYears(s).filter(function (z) { return z.y === y; })[0]; return x ? x.r : null; }), { fmt: function (v) { return pct(v, true); }, best: true, color: true }); });
+      row('Biggest fall', lists.map(function (s) { var d = drawdown(s); return d ? { n: d.fall, t: pct(d.fall) + ' (' + mon(d.to) + ')' } : null; }), { best: true, color: true });
+    }
+
+    /* ----- Funds in a category (screener) ----- */
+    function buildScreener(initial) {
+      var s = $('#scCat'); s.innerHTML = '';
+      GORDER.forEach(function (g) {
+        var names = Object.keys(CATS).filter(function (k) { return CATS[k].group === g; }).sort(); if (!names.length) return;
+        var og = document.createElement('optgroup'); og.label = g;
+        names.forEach(function (n) { og.appendChild(Object.assign(document.createElement('option'), { value: n, textContent: n + ' (' + CATS[n].n + ')' })); });
+        s.appendChild(og);
+      });
+      s.value = CATS[initial] ? initial : 'Flexi Cap';
+      s.addEventListener('change', function () { sel = []; setParam('cat', s.value); screener(); });
+      $('#scFind').addEventListener('input', screener);
+      $('#scOld').addEventListener('change', screener);
+      $('#scClear').addEventListener('click', function () { sel = []; screener(); });
+      $('#scCompare').addEventListener('click', function () { picked = sel.slice(0, MAXF); sel = []; sync(true); tab('funds', true); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    }
+    function screener() {
+      if (!IDX) return;
+      var cat = $('#scCat').value, q = $('#scFind').value.toLowerCase().trim(), old = $('#scOld').checked, c = CATS[cat];
+      var rows = IDX.list.filter(function (f) { return f.cat === cat && (!old || f.r['5y'] != null) && (!q || f.key.indexOf(q) >= 0); });
+      rows.sort(function (a, b) {
+        var x = sortKey === 'name' ? a.name : a.r[sortKey], y = sortKey === 'name' ? b.name : b.r[sortKey];
+        if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1;
+        return sortKey === 'name' ? x.localeCompare(y) * -sortDir : (x - y) * sortDir;
+      });
+      $('#scInfo').textContent = rows.length + ' Regular-plan funds in ' + cat + (c.ranked ? '. Q1 = top 25% of the category.' : '. Funds here follow different themes or indices, so they are not ranked.') + ' Tick up to 8 to compare.';
+      var t = $('#scTable'); t.innerHTML = '';
+      var cols = [['name', 'Fund'], ['1y', '1Y'], ['3y', '3Y'], ['5y', '5Y'], ['10y', '10Y']];
+      var tr = el('tr'); tr.appendChild(el('th', 'sc-tick', ''));
+      cols.forEach(function (col) {
+        var th = el('th'); var b = el('button', 'sc-sort', col[1] + (sortKey === col[0] ? (sortDir < 0 ? ' ↓' : ' ↑') : '')); b.type = 'button';
+        th.setAttribute('aria-sort', sortKey === col[0] ? (sortDir < 0 ? 'descending' : 'ascending') : 'none');
+        b.addEventListener('click', function () { if (sortKey === col[0]) sortDir = -sortDir; else { sortKey = col[0]; sortDir = col[0] === 'name' ? 1 : -1; } screener(); });
+        th.appendChild(b); tr.appendChild(th);
+      });
+      if (c.ranked) tr.appendChild(el('th', '', 'Rank 3Y'));
+      var thead = el('thead'); thead.appendChild(tr); t.appendChild(thead);
+      var tb = el('tbody'); t.appendChild(tb);
+      var avg = el('tr', 'sc-avg'); avg.appendChild(el('td', '', '')); avg.appendChild(el('th', '', 'Category average'));
+      ['1y', '3y', '5y', '10y'].forEach(function (k) { avg.appendChild(el('td', '', pct(c.avg[k]))); }); if (c.ranked) avg.appendChild(el('td', '', ''));
+      tb.appendChild(avg);
+      rows.forEach(function (f) {
+        var r = el('tr'); var td = el('td', 'sc-tick'); var cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = sel.indexOf(f.code) >= 0; cb.setAttribute('aria-label', 'Select ' + f.name);
+        cb.disabled = !cb.checked && sel.length >= MAXF;
+        cb.addEventListener('change', function () { var i = sel.indexOf(f.code); if (cb.checked && i < 0) sel.push(f.code); if (!cb.checked && i >= 0) sel.splice(i, 1); screener(); });
+        td.appendChild(cb); r.appendChild(td);
+        var th = el('th'); var a = el('a', '', f.name); a.href = 'fund.html?code=' + f.code; th.appendChild(a); th.appendChild(el('span', 'sc-amc', f.amc)); r.appendChild(th);
+        ['1y', '3y', '5y', '10y'].forEach(function (k) { var v = f.r[k]; var cl = v == null ? '' : c.avg[k] != null && v >= c.avg[k] ? 'pos' : 'neg'; r.appendChild(el('td', cl, pct(v))); });
+        if (c.ranked) { var rk = f.rank['3y'], q2 = quartile(rk), tdq = el('td'); if (rk) { tdq.appendChild(el('span', 'qchip q' + q2, 'Q' + q2)); tdq.appendChild(document.createTextNode(' ' + rankTxt(rk))); } else tdq.textContent = '–'; r.appendChild(tdq); }
+        tb.appendChild(r);
+      });
+      $('#scGo').hidden = !sel.length;
+      $('#scCount').textContent = sel.length + ' selected';
+    }
+    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (!$('#pan-funds').hidden && picked.length) Promise.all(picked.map(loadSeries)).then(render); if (!$('#pan-cats').hidden) renderCats(); }, 200); });
+  }
+
+
+  /* ================================================= SIP BACKTEST ================================================= */
+  function backtestPage() {
+    var fund = null, s = null;
+    loadIndex().then(function () {
+      $('#btAsOf').textContent = 'NAVs as of ' + dateTxt(IDX.asOf) + ' · Regular plans · month-end NAVs from AMFI';
+      searchBox($('#btSearch'), $('#btList'), function (f) { pick(f.code); });
+      var code = +(new URLSearchParams(location.search).get('code') || 0);
+      pick(BY[code] ? code : (search('parag parikh flexi', 1)[0] || IDX.list[0]).code);
+    }, function () { fail($('#btOut')); });
+    ['#btAmt', '#btStep', '#btStart'].forEach(function (id) { $(id).addEventListener('change', run); $(id).addEventListener('input', function () { if (id !== '#btStart') run(); }); });
+    function pick(code) {
+      fund = BY[code];
+      try { history.replaceState(null, '', '?code=' + code); } catch (e) {}
+      $('#btFund').textContent = fund.name; $('#btFundMeta').textContent = fund.amc + ' · ' + fund.cat + ' · Regular plan · Growth';
+      loadSeries(code).then(function (ser) {
+        s = ser;
+        var sel = $('#btStart'), old = sel.value; sel.innerHTML = '';
+        for (var i = 0; i < s.length - 12; i++) sel.appendChild(Object.assign(document.createElement('option'), { value: s[i][0], textContent: mon(s[i][0]) }));
+        var want = old && s.some(function (p) { return p[0] === old; }) ? old : (s.length > 61 ? s[s.length - 61][0] : (s[0] || [''])[0]);
+        sel.value = want; $('#btShort').hidden = s.length > 13; run();
+      });
+    }
+    function simulate(series, startYm, amt, step) {
+      var i0 = series.findIndex(function (p) { return p[0] >= startYm; }); if (i0 < 0) return null;
+      var units = 0, inv = 0, flows = [], pts = [], worst = { gap: 0 }, a = amt;
+      for (var k = i0; k < series.length; k++) {
+        var m = k - i0; if (m && m % 12 === 0) a = a * (1 + step / 100);
+        if (k < series.length - 1 || series.length - i0 === 1) { units += a / series[k][1]; inv += a; flows.push([m, -a]); }
+        var val = units * series[k][1]; pts.push([series[k][0], val, inv]);
+        var gap = inv ? (val - inv) / inv : 0; if (gap < worst.gap) worst = { gap: gap, at: series[k][0], val: val, inv: inv };
+      }
+      var last = pts[pts.length - 1]; flows.push([series.length - 1 - i0, last[1]]);
+      var lo = -0.95, hi = 1.5;
+      function npv(r) { return flows.reduce(function (t, f) { return t + f[1] / Math.pow(1 + r / 12, f[0]); }, 0); }
+      for (var j = 0; j < 200; j++) { var mid = (lo + hi) / 2; if (npv(mid) > 0) lo = mid; else hi = mid; }
+      return { pts: pts, invested: last[2], value: last[1], xirr: (Math.pow(1 + (lo + hi) / 2 / 12, 12) - 1) * 100, worst: worst };
+    }
+    function run() {
+      if (!s || s.length < 13) { $('#btOut').hidden = true; return; }
+      var amt = Math.max(500, +$('#btAmt').value || 10000), step = Math.max(0, Math.min(50, +$('#btStep').value || 0)), start = $('#btStart').value;
+      var r = simulate(s, start, amt, step); if (!r) return;
+      $('#btOut').hidden = false;
+      var cat = CATS[fund.cat], cidx = cat && cat.idx ? cat.idx.filter(function (p) { return p[0] <= s[s.length - 1][0]; }) : [];
+      if (cidx.length && cidx[cidx.length - 1][0] < s[s.length - 1][0]) cidx.push([s[s.length - 1][0], cidx[cidx.length - 1][1] * (s[s.length - 1][1] / s[s.length - 2][1])]);
+      var rc = cidx.length && cidx[0][0] <= start ? simulate(cidx, start, amt, step) : null;
+      var tiles = $('#btTiles'); tiles.innerHTML = '';
+      [['You invested', short(r.invested), ''], ['Value now', short(r.value), r.value >= r.invested ? 'pos' : 'neg'], ['Yearly return (XIRR)', pct(r.xirr), r.xirr >= 0 ? 'pos' : 'neg']].forEach(function (t) {
+        var d = el('div', 'fl-tile'); d.appendChild(el('small', '', t[0])); d.appendChild(el('b', t[2], t[1])); tiles.appendChild(d);
+      });
+      $('#btCat').textContent = rc ? 'The same SIP in the ' + fund.cat + ' category average would be about ' + short(rc.value) + ' (' + pct(rc.xirr) + ' a year).' : '';
+      var list = [{ name: 'Value of your SIP', cls: 'c1', pts: r.pts.map(function (p) { return [p[0], p[1]]; }) }];
+      if (rc && rc.pts.length === r.pts.length) list.push({ name: 'Category average SIP', cls: 'c2', pts: rc.pts.map(function (p) { return [p[0], p[1]]; }) });
+      list.push({ name: 'Amount invested', cls: 'inv', pts: r.pts.map(function (p) { return [p[0], p[2]]; }) });
+      growthChart($('#btChart'), list, { noRef: true });
+      var lg = $('#btLegend'); lg.innerHTML = ''; list.forEach(function (x) { var sp = el('span'); sp.appendChild(el('i', 'sw ' + x.cls)); sp.appendChild(document.createTextNode(x.name)); lg.appendChild(sp); });
+      var w = r.worst, hard = $('#btHard');
+      hard.innerHTML = '';
+      if (w.gap < -0.005) {
+        hard.appendChild(el('b', 'neg', pct(w.gap * 100)));
+        hard.appendChild(el('p', '', 'In ' + mon(w.at) + ', ' + short(w.inv) + ' invested was worth ' + short(w.val) + '. This is the moment many investors stop their SIP. Staying invested took it to ' + short(r.value) + ' today.'));
+      } else hard.appendChild(el('p', '', 'The value of this SIP never fell below the money invested over this period.'));
+      $('#btWa').href = waLink('Hi SAMRIV, I backtested a ₹' + amt.toLocaleString('en-IN') + ' monthly SIP in ' + fund.name + ' from ' + mon(start) + '. Can you help me start a SIP?');
+    }
+    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(run, 200); });
   }
 
   if (PAGE === 'fund') fundPage();
+  if (PAGE === 'backtest') backtestPage();
   if (PAGE === 'compare') comparePage();
 })();

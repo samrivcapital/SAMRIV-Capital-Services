@@ -230,6 +230,11 @@ def month_points(y, m, codes):
     return '%04d-%02d' % (y, m), nav_on(rows, codes, e)
 
 
+def prev_month(ym):
+    y, m = int(ym[:4]), int(ym[5:])
+    return '%04d-%02d' % ((y, m - 1) if m > 1 else (y - 1, 12))
+
+
 def load_series(code):
     p = os.path.join(NAVDIR, '%d.json' % code)
     if os.path.exists(p):
@@ -339,6 +344,21 @@ def main():
             if c['ranked'] and key in ('1y', '3y', '5y'):
                 for i, f in enumerate(vals):
                     f.setdefault('rank', {})[key] = [i + 1, len(vals)]
+        # category average growth: equal-weight average of the funds' month-on-month returns, chained from 100
+        rets = {}
+        for f in c['funds']:
+            ser = load_series(f['code'])['s']
+            for (m0, v0), (m1, v1) in zip(ser, ser[1:]):
+                if v0 > 0 and 0.5 < v1 / v0 < 2:
+                    rets.setdefault(m1, []).append(v1 / v0 - 1)
+        idx, level = [], 100.0
+        for m in sorted(rets):
+            if len(rets[m]) >= 3:
+                if not idx:
+                    idx.append([prev_month(m), 100.0])
+                level *= 1 + sum(rets[m]) / len(rets[m])
+                idx.append([m, round(level, 3)])
+        c['idx'] = idx
         del c['funds']
 
     out = {'asOf': newest.isoformat(), 'built': dt.datetime.now(dt.timezone.utc).replace(microsecond=0).strftime('%Y-%m-%dT%H:%M:%SZ'), 'source': 'AMFI',
