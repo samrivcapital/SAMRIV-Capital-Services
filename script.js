@@ -84,9 +84,35 @@
         var m = ans.mode || 'Monthly SIP';
         $$('[data-for="sip"]', jq).forEach(function (e) { e.hidden = m === 'One-time lumpsum'; });
         $$('[data-for="lump"]', jq).forEach(function (e) { e.hidden = m === 'Monthly SIP'; });
+        amtState();
       }
       if (i >= steps.length) finish();
     }
+    // amount step: cards or a typed amount; "Next" once every amount asked has an answer
+    function needAmts() { return { sip: ans.mode !== 'One-time lumpsum', lump: ans.mode !== 'Monthly SIP' }; }
+    function amtState() {
+      var n = needAmts(), ready = (!n.sip || ans.sip) && (!n.lump || ans.lump);
+      $('#jqNext').disabled = !ready;
+      $('#jqNext').hidden = !(n.sip && n.lump);          // with one amount, picking it moves on by itself
+      $$('[data-pick]', jq).forEach(function (e) { var k = e.getAttribute('data-pick'); e.textContent = ans[k] ? '✓ ' + ans[k] : ''; });
+    }
+    function inr(n) { return '₹' + Math.round(n).toLocaleString('en-IN'); }
+    function setOwn(k) {
+      var inp = $('[data-own="' + k + '"]', jq), v = +inp.value;
+      if (!v || v < (k === 'sip' ? 100 : 1000)) { inp.focus(); inp.classList.add('bad'); return; }
+      inp.classList.remove('bad');
+      $$('[data-key="' + k + '"] button', jq).forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-checked', 'false'); });
+      ans[k] = inr(v) + ' ' + inp.getAttribute('data-unit');
+      afterAmount();
+    }
+    function afterAmount() {
+      amtState();
+      var n = needAmts();
+      if (!(n.sip && n.lump) && ((n.sip && ans.sip) || (n.lump && ans.lump))) setTimeout(function () { show(cur + 1); }, 220);
+    }
+    $$('[data-own-go]', jq).forEach(function (b) { b.addEventListener('click', function () { setOwn(b.getAttribute('data-own-go')); }); });
+    $$('[data-own]', jq).forEach(function (i) { i.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); setOwn(i.getAttribute('data-own')); } }); });
+    $('#jqNext').addEventListener('click', function () { show(cur + 1); });
     function finish() {
       var rows = [['Goal', ans.goal], ['Invest by', ans.mode], ['Monthly SIP', ans.sip], ['One-time lumpsum', ans.lump], ['Money needed', ans.time]].filter(function (r) { return r[1]; });
       var ul = $('#jqSum'); ul.innerHTML = '';
@@ -102,16 +128,13 @@
         var q = g.closest('.jq-q').getAttribute('data-q'), key = g.getAttribute('data-key') || q;
         ans[key] = b.getAttribute('data-v');
         if (q === 'mode') { if (ans.mode === 'Monthly SIP') delete ans.lump; if (ans.mode === 'One-time lumpsum') delete ans.sip; }
-        if (q === 'amount') {                       // move on once every amount asked has an answer
-          var needSip = ans.mode !== 'One-time lumpsum', needLump = ans.mode !== 'Monthly SIP';
-          if ((needSip && !ans.sip) || (needLump && !ans.lump)) return;
-        }
+        if (q === 'amount') { var own = $('[data-own="' + key + '"]', jq); if (own) own.value = ''; return afterAmount(); }
         setTimeout(function () { show(cur + 1); }, 180);
       });
       $$('button', g).forEach(function (x) { x.setAttribute('role', 'radio'); x.setAttribute('aria-checked', 'false'); });
     });
     $('#jqBack').addEventListener('click', function () { show(Math.max(0, cur - 1)); });
-    $('#jqRestart').addEventListener('click', function () { ans = {}; $$('.jq-opts button', jq).forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-checked', 'false'); }); show(0); });
+    $('#jqRestart').addEventListener('click', function () { ans = {}; $$('[data-own]', jq).forEach(function (i) { i.value = ''; }); $$('.jq-opts button', jq).forEach(function (x) { x.classList.remove('on'); x.setAttribute('aria-checked', 'false'); }); show(0); });
     show(0);
   }
 

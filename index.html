@@ -410,16 +410,23 @@
       </div>
       <div class="jq-q" data-q="amount" hidden>
         <h3>How much would you like to invest?</h3>
-        <p class="jq-sub" data-for="sip">Monthly SIP</p>
-        <div class="jq-opts" data-for="sip" data-key="sip" role="radiogroup" aria-label="Monthly SIP amount">
-          <button type="button" data-v="Up to ₹5,000 a month">Up to ₹5,000</button><button type="button" data-v="₹5,000–10,000 a month">₹5,000–10,000</button>
-          <button type="button" data-v="₹10,000–25,000 a month">₹10,000–25,000</button><button type="button" data-v="Over ₹25,000 a month">Over ₹25,000</button>
+        <div class="jq-amt" data-for="sip">
+          <p class="jq-sub">Monthly SIP <span class="jq-pick" data-pick="sip"></span></p>
+          <div class="jq-opts jq-cards" data-key="sip" role="radiogroup" aria-label="Monthly SIP amount">
+            <button type="button" data-v="Up to ₹5,000 a month"><b>Up to ₹5,000</b><small>a month</small></button><button type="button" data-v="₹5,000–10,000 a month"><b>₹5,000 – 10,000</b><small>a month</small></button>
+            <button type="button" data-v="₹10,000–25,000 a month"><b>₹10,000 – 25,000</b><small>a month</small></button><button type="button" data-v="Over ₹25,000 a month"><b>Over ₹25,000</b><small>a month</small></button>
+          </div>
+          <div class="jq-own"><label for="jqOwnSip">Or type your amount</label><span class="jq-own-in">₹<input id="jqOwnSip" type="number" inputmode="numeric" min="500" step="500" placeholder="e.g. 7,500" data-own="sip" data-unit="a month"></span><button type="button" class="jq-own-go" data-own-go="sip">Use</button></div>
         </div>
-        <p class="jq-sub" data-for="lump">One-time lumpsum</p>
-        <div class="jq-opts" data-for="lump" data-key="lump" role="radiogroup" aria-label="Lumpsum amount">
-          <button type="button" data-v="Up to ₹1 lakh one-time">Up to ₹1 L</button><button type="button" data-v="₹1–5 lakh one-time">₹1–5 L</button>
-          <button type="button" data-v="₹5–25 lakh one-time">₹5–25 L</button><button type="button" data-v="Over ₹25 lakh one-time">Over ₹25 L</button>
+        <div class="jq-amt" data-for="lump">
+          <p class="jq-sub">One-time lumpsum <span class="jq-pick" data-pick="lump"></span></p>
+          <div class="jq-opts jq-cards" data-key="lump" role="radiogroup" aria-label="Lumpsum amount">
+            <button type="button" data-v="Up to ₹1 lakh one-time"><b>Up to ₹1 L</b><small>one-time</small></button><button type="button" data-v="₹1–5 lakh one-time"><b>₹1 – 5 L</b><small>one-time</small></button>
+            <button type="button" data-v="₹5–25 lakh one-time"><b>₹5 – 25 L</b><small>one-time</small></button><button type="button" data-v="Over ₹25 lakh one-time"><b>Over ₹25 L</b><small>one-time</small></button>
+          </div>
+          <div class="jq-own"><label for="jqOwnLump">Or type your amount</label><span class="jq-own-in">₹<input id="jqOwnLump" type="number" inputmode="numeric" min="1000" step="1000" placeholder="e.g. 2,00,000" data-own="lump" data-unit="one-time"></span><button type="button" class="jq-own-go" data-own-go="lump">Use</button></div>
         </div>
+        <button type="button" class="btn btn-gold jq-next" id="jqNext" disabled>Next <span aria-hidden="true">→</span></button>
       </div>
       <div class="jq-q" data-q="time" hidden>
         <h3>When will you need this money?</h3>
