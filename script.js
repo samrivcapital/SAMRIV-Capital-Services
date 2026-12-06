@@ -63,6 +63,35 @@
     }).catch(function () {});
   }
 
+
+  /* ---------- Story & Values: five pillars rise with the scroll, then the roof settles ---------- */
+  var pl = $('.pl');
+  if (pl) {
+    pl.classList.add('js');
+    var plCols = $$('.bld-col', pl), plItems = $$('.pl-item', pl), plDots = $$('.pl-dots i', pl), plOn = -1, plTick = false;
+    var plStill = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var plClamp = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
+    var plUpdate = function () {
+      plTick = false;
+      var r = pl.getBoundingClientRect(), run = r.height - innerHeight;
+      var p = run > 0 ? plClamp(-r.top / run) : 1;
+      var STEP = 0.15, START = 0.03;                         // each pillar rises over 15% of the scroll
+      plCols.forEach(function (c, i) { c.style.setProperty('--r', plStill ? 1 : plClamp((p - START - i * STEP) / (STEP * 0.85)).toFixed(3)); });
+      pl.style.setProperty('--roof', plStill ? 1 : plClamp((p - (START + 5 * STEP)) / 0.12).toFixed(3));
+      var on = Math.max(0, Math.min(4, Math.floor((p - START) / STEP)));
+      if (on !== plOn) {
+        plOn = on;
+        plItems.forEach(function (x, i) { x.classList.toggle('is-on', i === on); });
+        plDots.forEach(function (x, i) { x.classList.toggle('on', i <= on); });
+        plCols.forEach(function (x, i) { x.classList.toggle('is-on', i === on); });
+      }
+    };
+    var plReq = function () { if (!plTick) { plTick = true; requestAnimationFrame(plUpdate); } };
+    window.addEventListener('scroll', plReq, { passive: true });
+    window.addEventListener('resize', plReq);
+    plUpdate();
+  }
+
   /* ---------- Start your journey questionnaire (home page) ---------- */
   var jq = $('#journey');
   if (jq) {

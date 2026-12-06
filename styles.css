@@ -1563,3 +1563,68 @@ body { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
 .duo-card .prt-vis { justify-items: stretch; width: 100%; max-width: 340px; }
 .page-home .story .pillars { margin-top: 72px; }
 @media (max-width: 760px) { .page-home .story .pillars { margin-top: 48px; } }
+/* ================= Story & Values page ================= */
+.vp-jump a { text-decoration: none; color: var(--ink-2); }
+.vp-jump a:hover { border-color: var(--gold); color: var(--gold); }
+.vp-story { padding: 90px 0 100px; }
+/* ---------- Five pillars: a building that rises with the scroll ---------- */
+.pl { position: relative; height: 430vh; background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.pl-sticky { position: sticky; top: 0; height: 100vh; display: grid; align-items: center; overflow: hidden; }
+.pl:not(.js) { height: auto; padding: 100px 0; }
+.pl:not(.js) .pl-sticky { position: static; height: auto; }
+.pl-grid { display: grid; gap: 28px; align-items: center; padding-top: 70px; }
+@media (min-width: 960px) { .pl-grid { grid-template-columns: .9fr 1.1fr; gap: 64px; padding-top: 40px; } }
+.pl-lead { color: var(--ink-2); font-size: 17px; max-width: 44ch; margin: 18px 0 0; }
+.pl-detail { position: relative; min-height: 170px; margin-top: 30px; }
+.pl-item { margin-bottom: 18px; }
+.pl.js .pl-item { position: absolute; left: 0; top: 0; right: 0; margin: 0; opacity: 0; transform: translateY(14px); transition: opacity .45s var(--ease), transform .45s var(--ease); }
+.pl.js .pl-item.is-on { opacity: 1; transform: none; }
+.pl-n { font: 600 12px var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
+.pl-item h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 3.2vw, 42px); line-height: 1.1; margin: 8px 0 10px; }
+.pl-item p { margin: 0; color: var(--ink-2); font-size: 17px; max-width: 44ch; }
+.pl-dots { display: flex; gap: 8px; margin-top: 8px; }
+.pl-dots i { width: 28px; height: 3px; border-radius: 3px; background: var(--line); transition: background-color .3s; }
+.pl-dots i.on { background: var(--gold); }
+.pl:not(.js) .pl-dots { display: none; }
+/* the building (stone colours follow light / dark theme) */
+.bld { --stone: #F4ECDD; --stone-2: #E6D8BF; --edge: rgba(120, 88, 38, .28); --glow: #EBCF92; width: min(100%, 560px); margin: 0 auto; display: grid; filter: drop-shadow(0 30px 40px rgba(80, 55, 15, .14)); }
+:root[data-theme="dark"] .bld { --stone: #2B2721; --stone-2: #221F1A; --edge: rgba(201, 162, 102, .3); --glow: #5A4626; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .5)); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bld { --stone: #2B2721; --stone-2: #221F1A; --edge: rgba(201, 162, 102, .3); --glow: #5A4626; } }
+.bld-roof { position: relative; height: clamp(64px, 10vh, 96px); margin: 0 -2%; background: linear-gradient(var(--stone), var(--stone-2)); clip-path: polygon(50% 0, 100% 100%, 0 100%); display: grid; place-items: end center; padding-bottom: 12px;
+  opacity: var(--roof, 1); transform: translateY(calc((1 - var(--roof, 1)) * -40px)); }
+.bld-roof span { font-family: var(--serif); font-size: clamp(14px, 1.5vw, 19px); letter-spacing: .4em; padding-left: .4em; color: var(--gold); }
+.bld-beam { height: 32px; margin: 0 -2%; background: var(--stone-2); border: 1px solid var(--edge); display: grid; place-items: center; font: 500 11px var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--ink-2);
+  opacity: var(--roof, 1); transform: translateY(calc((1 - var(--roof, 1)) * -20px)); }
+.bld-cols { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(10px, 3.2%, 24px); padding: 0 5%; height: clamp(230px, 42vh, 380px); }
+.bld-col { display: grid; grid-template-rows: 16px 1fr 14px; clip-path: inset(calc((1 - var(--r, 1)) * 100%) -12px 0 -12px); }
+.bld-col .cap, .bld-col .cbase { background: var(--stone-2); border: 1px solid var(--edge); border-radius: 2px; }
+.bld-col .cap { margin: 0 -9px; }
+.bld-col .cbase { margin: 0 -6px; }
+.bld-col .shaft { display: grid; place-items: center; border-inline: 1px solid var(--edge); background: repeating-linear-gradient(90deg, var(--stone) 0 7px, var(--stone-2) 7px 9px); transition: background .4s; }
+.bld-col .shaft b { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; font-family: var(--serif); font-weight: 500; font-size: clamp(13px, 1.45vw, 19px); letter-spacing: .06em; color: var(--ink); transition: color .4s; }
+.bld-col.is-on .shaft { background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--glow) 55%, var(--stone)) 0 7px, var(--glow) 7px 9px); }
+.bld-col.is-on .shaft b { color: var(--gold); }
+.bld-floor { height: 30px; margin: 0 -3%; background: var(--stone-2); border: 1px solid var(--edge); display: grid; place-items: center; font: 500 10.5px var(--sans); letter-spacing: .26em; text-transform: uppercase; color: var(--muted); }
+.bld-steps i { display: block; height: 13px; background: var(--stone); border: 1px solid var(--edge); border-top: 0; }
+.bld-steps i:nth-child(1) { margin: 0 -6%; }
+.bld-steps i:nth-child(2) { margin: 0 -9%; }
+@media (max-width: 959px) {
+  .pl { height: 380vh; }
+  .pl-stage { order: -1; }
+  .bld { width: min(100%, 380px); }
+  .bld-cols { height: clamp(170px, 30vh, 260px); }
+  .bld-beam { height: 26px; font-size: 9.5px; letter-spacing: .22em; }
+  .bld-floor { height: 24px; font-size: 8.5px; letter-spacing: .16em; }
+  .pl-detail { min-height: 150px; margin-top: 16px; }
+  .pl-item p, .pl-lead { font-size: 15.5px; }
+  .pl-copy .h2 { font-size: clamp(30px, 8vw, 40px); }
+  .pl-lead { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .pl.js .pl-item { transition: none; } }
+@media (min-width: 960px) { .bld { width: min(100%, 620px); } .bld-cols { height: clamp(260px, 47vh, 430px); } }
+.vp-jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.vp-jump a { border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-size: 13.5px; background: var(--card); }
+.vp-story .pillars { margin-top: 64px; }
+.bld-col.is-on .shaft b { color: #6E4B16; }
+:root[data-theme="dark"] .bld-col.is-on .shaft b { color: #F3DDB0; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bld-col.is-on .shaft b { color: #F3DDB0; } }
