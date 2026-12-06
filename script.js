@@ -121,6 +121,13 @@
     });
   }
 
+
+  /* ---------- Pause looping animations when they are off screen (smoother scrolling on phones) ---------- */
+  if ('IntersectionObserver' in window) {
+    var animIO = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('anim-off', !e.isIntersecting); }); }, { rootMargin: '80px 0px' });
+    $$('.hero, .scroll-cue, .rpt-vis').forEach(function (el) { animIO.observe(el); });
+  }
+
   /* ---------- Start your journey questionnaire (home page) ---------- */
   var jq = $('#journey');
   if (jq) {
@@ -370,6 +377,10 @@
   }
 
   /* ---------- Scroll-driven scenes ---------- */
+  // Where the browser supports CSS scroll-driven animations, the hero transition runs on the GPU
+  // (styles.css, .sda) and stays in step with the finger; the script then only flips the button state.
+  var sda = !reduceMotion && window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()');
+  if (sda) document.documentElement.classList.add('sda');
   var nav = $('#nav');
   var bar = $('.progress span');
   var hero = $('.hero'), heroInner = $('#heroInner'), heroSecond = $('#heroSecond'), cue = $('.scroll-cue');
@@ -454,14 +465,16 @@
 
     // Hero: logo shrinks & fades, tagline rises in
     var hp = sectionProgress(hero);
-    var out = range(hp, 0.05, 0.42);
-    heroInner.style.transform = 'translateY(' + (-out * 60) + 'px) scale(' + (1 - out * 0.22) + ')';
-    heroInner.style.opacity = 1 - out;
-    cue.style.opacity = 1 - range(hp, 0, 0.12);
-    var inn = range(hp, 0.42, 0.72);
-    heroSecond.style.opacity = inn;
-    heroSecond.style.transform = 'translateY(' + ((1 - inn) * 50) + 'px) scale(' + (0.96 + inn * 0.04) + ')';
-    heroSecond.classList.toggle('on', inn > 0.5);
+    var out = range(hp, 0.05, 0.42), inn = range(hp, 0.42, 0.72);
+    if (!sda) {
+      heroInner.style.transform = 'translateY(' + (-out * 60) + 'px) scale(' + (1 - out * 0.22) + ')';
+      heroInner.style.opacity = 1 - out;
+      heroSecond.style.opacity = inn;
+      heroSecond.style.transform = 'translateY(' + ((1 - inn) * 50) + 'px) scale(' + (0.96 + inn * 0.04) + ')';
+    }
+    var cueO = 1 - range(hp, 0, 0.12);
+    if (cueO !== cue._o) { cue.style.opacity = cueO; cue._o = cueO; }
+    if ((inn > 0.5) !== heroSecond.classList.contains('on')) heroSecond.classList.toggle('on', inn > 0.5);
 
     // Statement words light up
     wordGroups.forEach(function (g, k) {

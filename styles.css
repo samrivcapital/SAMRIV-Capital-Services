@@ -1679,3 +1679,40 @@ body { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
   .sx-stat svg { grid-row: span 2; margin: 0; }
   .sx-cta .btn { flex: 1 1 auto; justify-content: center; }
 }
+
+/* ================= Smoother scrolling on phones ================= */
+/* Looping animations pause whenever they are off screen (script.js adds .anim-off) */
+.anim-off, .anim-off * { animation-play-state: paused !important; }
+/* The risk dial needle sweeps once to its resting point instead of looping (the loop re-laid out the page ~8 times a second) */
+.rpt-needle { animation: rptOnce 2.4s ease-in-out 1 forwards; }
+@keyframes rptOnce { 0% { transform: rotate(-54deg); } 55% { transform: rotate(40deg); } 100% { transform: rotate(18deg); } }
+@media (max-width: 900px), (hover: none) {
+  /* phones and tablets: no breathing glow behind the hero (a large layer animating all the time) */
+  .hero-glow { animation: none; will-change: auto; }
+  /* card hover lifts are for mouse users only */
+  .svc:hover, .tl-card:hover, .km-card:hover { transform: none; }
+  /* big soft shadows are costly to repaint while cards fade in on scroll */
+  .reveal { will-change: auto; }
+}
+
+/* hero text and tagline move every scroll frame: keep them on their own GPU layer */
+.hero-inner, #heroSecond { will-change: transform, opacity; }
+
+/* Touch devices of any size (iPad, large phones): no frosted-glass blur under the menu bars while scrolling */
+@media (hover: none) {
+  .nav.scrolled, .kc-nav { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .nav.scrolled { background: color-mix(in srgb, var(--bg) 94%, transparent); }
+  .kc-nav { background: var(--bg); }
+}
+@media (hover: none), (max-width: 900px) { .rpt-needle { animation: none; transform: rotate(18deg); } }
+
+/* ================= Hero transition on the GPU (CSS scroll-driven animations) =================
+   Same look as before: the SAMRIV logo shrinks and fades, then "Where purpose meets prosperity" rises.
+   The hero is 230vh tall, so it scrolls for 130vh: the old script mapped 5-42% of that to the logo
+   (6.5vh-54.6vh) and 42-72% to the tagline (54.6vh-93.6vh). Browsers without support keep the script. */
+@supports (animation-timeline: scroll()) {
+  .sda .hero-inner { animation: sdaHeroOut linear both; animation-timeline: scroll(root block); animation-range: 6.5vh 54.6vh; }
+  .sda #heroSecond { animation: sdaHeroIn linear both; animation-timeline: scroll(root block); animation-range: 54.6vh 93.6vh; }
+}
+@keyframes sdaHeroOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-60px) scale(.78); } }
+@keyframes sdaHeroIn { from { opacity: 0; transform: translateY(50px) scale(.96); } to { opacity: 1; transform: none; } }
