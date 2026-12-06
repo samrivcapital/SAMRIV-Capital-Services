@@ -1561,3 +1561,5 @@ body { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
 .duo-card { align-items: stretch !important; }
 .duo-card .rpt-vis, .duo-card .prt-vis { align-self: flex-start; }
 .duo-card .prt-vis { justify-items: stretch; width: 100%; max-width: 340px; }
+.page-home .story .pillars { margin-top: 72px; }
+@media (max-width: 760px) { .page-home .story .pillars { margin-top: 48px; } }
