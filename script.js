@@ -45,6 +45,17 @@
   burger.addEventListener('click', function () { setMenu(burger.getAttribute('aria-expanded') !== 'true'); });
   $$('a', menu).forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
 
+  /* ---------- Tools menu (desktop) ---------- */
+  $$('.nav-drop').forEach(function (d) {
+    var btn = $('.nav-drop-btn', d), closeT;
+    function set(open) { d.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); }
+    btn.addEventListener('click', function (e) { e.stopPropagation(); set(!d.classList.contains('open')); });
+    d.addEventListener('mouseenter', function () { if (matchMedia('(hover: hover)').matches) { clearTimeout(closeT); set(true); } });
+    d.addEventListener('mouseleave', function () { if (matchMedia('(hover: hover)').matches) closeT = setTimeout(function () { set(false); }, 180); });
+    document.addEventListener('click', function (e) { if (!d.contains(e.target)) set(false); });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape') { set(false); btn.focus(); } });
+  });
+
   /* ---------- Word split for statement ---------- */
   var words = [], wordGroups = [];
   $$('[data-words]').forEach(function (el) {

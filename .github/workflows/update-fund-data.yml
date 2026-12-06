@@ -1,0 +1,39 @@
+# Refreshes fund NAVs and returns from AMFI every night.
+# The commit to main is picked up by Hostinger, so samriv.in shows the new data automatically.
+name: Update fund data
+
+on:
+  schedule:
+    - cron: '15 18 * * *'   # 11:45 pm IST, after AMFI publishes the day's NAVs
+    - cron: '15 2 * * *'    # 7:45 am IST, catches NAVs published late
+  workflow_dispatch: {}      # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fund-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build fund data from AMFI
+        run: python3 scripts/update_fund_data.py
+      - name: Commit if anything changed
+        run: |
+          git config user.name "SAMRIV fund data bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "No change in fund data"
+          else
+            git commit -m "Fund data: NAVs as of $(python3 -c "import json;print(json.load(open('data/funds.json'))['asOf'])")"
+            git push
+          fi
