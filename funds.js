@@ -351,6 +351,22 @@
       $('#cpSearch').placeholder = picked.length >= MAXF ? 'Up to 8 funds. Remove one to add another.' : picked.length ? 'Add another fund to compare' : 'Search a fund, e.g. “parag flexi”';
       $('#cpOut').hidden = picked.length < 1;
       $('#cpHint').hidden = picked.length >= 2;
+      var ex = $('#cpExamples');
+      if (ex) {
+        ex.hidden = picked.length > 0;
+        if (!picked.length && !ex.children.length) {
+          ex.appendChild(el('p', 'fl-label', 'Try an example'));
+          [['Popular flexi cap funds', ['parag parikh flexi', 'hdfc flexi cap', 'kotak flexi cap']],
+           ['Small cap funds', ['nippon india small cap', 'sbi small cap', 'axis small cap']],
+           ['Large cap fund vs Nifty 50 index fund', ['erstwhile bluechip', 'uti nifty 50 index']]].forEach(function (e) {
+            var codes = e[1].map(function (q) { var r = search(q, 1)[0]; return r && r.code; }).filter(Boolean);
+            if (codes.length < 2) return;
+            var bt = el('button', 'chip', e[0]); bt.type = 'button';
+            bt.addEventListener('click', function () { picked = codes.slice(0, MAXF); sync(true); });
+            ex.appendChild(bt);
+          });
+        }
+      }
       if (!picked.length) return;
       Promise.all(picked.map(loadSeries)).then(render);
     }
