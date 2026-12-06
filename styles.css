@@ -1475,3 +1475,6 @@ a.svc-link:hover .svc-go span { margin-left: 4px; }
 .nav-drop-panel a { padding: 12px 14px; border: 1px solid transparent; }
 .nav-drop-panel a:hover, .nav-drop-panel a:focus-visible { border-color: var(--line); }
 .nav-drop-panel .nav-drop-all { grid-column: 1 / -1; padding: 12px 14px; }
+/* Home: Knowledge Centre shortcuts (same cards as Free tools, 3 per row) */
+.kshort { padding-top: 0; }
+@media (min-width: 900px) { .kshort-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
