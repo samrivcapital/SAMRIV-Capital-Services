@@ -138,16 +138,23 @@
     show(0);
   }
 
-  /* ---------- Tools menu (desktop) ---------- */
-  $$('.nav-drop').forEach(function (d) {
+  /* ---------- Tools / Knowledge menus (desktop): only one open at a time ---------- */
+  var drops = $$('.nav-drop');
+  drops.forEach(function (d) {
     var btn = $('.nav-drop-btn', d), closeT;
-    function set(open) { d.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); }
-    btn.addEventListener('click', function (e) { e.stopPropagation(); set(!d.classList.contains('open')); });
-    d.addEventListener('mouseenter', function () { if (matchMedia('(hover: hover)').matches) { clearTimeout(closeT); set(true); } });
-    d.addEventListener('mouseleave', function () { if (matchMedia('(hover: hover)').matches) closeT = setTimeout(function () { set(false); }, 180); });
-    document.addEventListener('click', function (e) { if (!d.contains(e.target)) set(false); });
-    d.addEventListener('keydown', function (e) { if (e.key === 'Escape') { set(false); btn.focus(); } });
+    d._set = function (open) {
+      clearTimeout(closeT);
+      if (open) drops.forEach(function (o) { if (o !== d && o._set) o._set(false); });   // opening one closes the others
+      d.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open));
+    };
+    btn.addEventListener('click', function (e) { e.stopPropagation(); d._set(!d.classList.contains('open')); });
+    // hover only for a real mouse; a tap on a touch screen (iPad, phone) uses the click above
+    d.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') d._set(true); });
+    d.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { clearTimeout(closeT); closeT = setTimeout(function () { d._set(false); }, 160); } });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape') { d._set(false); btn.focus(); } });
   });
+  document.addEventListener('click', function (e) { drops.forEach(function (d) { if (!d.contains(e.target)) d._set(false); }); });
+  window.addEventListener('scroll', function () { drops.forEach(function (d) { if (d.classList.contains('open')) d._set(false); }); }, { passive: true });
 
   /* ---------- Word split for statement ---------- */
   var words = [], wordGroups = [];
