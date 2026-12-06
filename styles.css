@@ -1512,3 +1512,52 @@ body { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
   .cta { padding: 96px 0 90px; }
 }
 @media (min-width: 1100px) { .mstrip-list { mask-image: none; -webkit-mask-image: none; } }
+/* ================= Home: cleaner, shorter layout ================= */
+/* Big quote sections: same animation, less empty scrolling */
+.page-home .statement { min-height: 72vh; padding: 90px 0; }
+.page-home .vision { min-height: 70vh; padding: 80px 0; }
+/* Section titles a little calmer */
+.page-home .h2 { font-size: clamp(36px, 5vw, 64px); }
+.page-home .sec-head { margin-bottom: 48px; }
+/* Risk profile + Portfolio review: two compact cards side by side */
+.duo { padding: 20px 0 110px; }
+.duo-grid { display: grid; gap: 24px; }
+@media (min-width: 1000px) { .duo-grid { grid-template-columns: 1fr 1fr; } }
+.duo-card { grid-template-columns: 1fr !important; gap: 26px !important; padding: clamp(26px, 3.4vw, 44px) !important; align-content: start; scroll-margin-top: 100px; }
+.duo-card .duo-h { font-size: clamp(32px, 3.2vw, 44px); line-height: 1.08; }
+.duo-card .rpt-copy p:not(.eyebrow) { font-size: 16px; }
+.duo-card .rpt-vis, .duo-card .prt-vis { order: -1; max-width: 360px; width: 100%; }
+.duo-card .rpt-vis svg { max-height: 120px; }
+.duo-card .rpt-dims { display: none; }
+.duo-card .prt-row:nth-child(n+3) { display: none; }
+.duo-card .rpt-copy { gap: 14px; }
+/* Free tools: tidier, shorter cards */
+.page-home .ftools .tl-card { padding: 22px 22px 20px; gap: 6px; }
+.page-home .ftools .tl-card svg { width: 34px; height: 34px; margin-bottom: 4px; }
+.page-home .ftools .tl-card h3 { font-size: 23px; }
+.page-home .ftools .tl-card p { font-size: 14px; }
+/* Knowledge Centre: slim link rows instead of tall cards */
+.page-home .kshort .kshort-grid { gap: 12px; }
+.page-home .kshort .tl-card { grid-template-columns: 40px minmax(0, 1fr) 18px; align-items: center; column-gap: 16px; row-gap: 0; padding: 16px 18px; border-radius: 18px; }
+.page-home .kshort .tl-card svg { grid-row: span 2; width: 30px; height: 30px; margin: 0; }
+.page-home .kshort .tl-card h3 { font-size: 20px; grid-column: 2; }
+.page-home .kshort .tl-card p { grid-column: 2; font-size: 13.5px; color: var(--muted); }
+.page-home .kshort .tl-card .link-arrow { grid-column: 3; grid-row: 1 / span 2; font-size: 0; }
+.page-home .kshort .tl-card .link-arrow span { font-size: 18px; color: var(--gold); }
+@media (max-width: 760px) {
+  .duo { padding-bottom: 70px; }
+  .page-home .statement, .page-home .vision { min-height: 60vh; padding: 70px 0; }
+}
+/* Twin cards: same-height visual at top-left, buttons line up at the bottom */
+.duo-card { display: flex !important; flex-direction: column; }
+.duo-card .rpt-vis, .duo-card .prt-vis { height: 130px; max-width: 300px; display: grid; align-content: center; justify-items: start; margin: 0; padding: 0; }
+.duo-card .rpt-vis svg { width: 210px; height: auto; max-height: 112px; }
+.duo-card .rpt-vis .rp-scale { width: 210px; margin-top: 4px; }
+.duo-card .prt-vis { width: 100%; gap: 12px; }
+.duo-card .rpt-copy { display: flex; flex-direction: column; align-items: flex-start; flex: 1; }
+.duo-card .rpt-copy .btn { margin-top: auto; }
+.duo-card .rpt-facts { margin-bottom: 18px; }
+.duo-card .rpt-vis svg, .duo-card .rpt-vis .rp-scale { margin-left: 0; margin-right: 0; }
+.duo-card { align-items: stretch !important; }
+.duo-card .rpt-vis, .duo-card .prt-vis { align-self: flex-start; }
+.duo-card .prt-vis { justify-items: stretch; width: 100%; max-width: 340px; }
