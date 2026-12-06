@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261207d">
+<link rel="stylesheet" href="styles.css?v=20261207e">
 </head>
 <body class="page-kc">
 
@@ -51,7 +51,20 @@
         <a class="nav-drop-all" href="tools.html">All tools <span aria-hidden="true">→</span></a>
       </div>
     </div>
-    <a href="knowledge.html" class="active" aria-current="page">Knowledge</a>
+    <div class="nav-drop">
+      <button type="button" class="nav-drop-btn active" aria-expanded="false" aria-controls="knowMenu">Knowledge <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
+      <div class="nav-drop-panel" id="knowMenu">
+        <a href="market-update.html"><b>Market update</b><span>Today’s market and sector spotlight</span></a>
+        <a href="knowledge.html#news"><b>Today’s news</b><span>Mutual funds, economy, SEBI and RBI</span></a>
+        <a href="knowledge.html#basics"><b>Mutual fund basics</b><span>Start here, in four pictures</span></a>
+        <a href="knowledge.html#fund-types"><b>Fund types</b><span>Equity, debt, hybrid, index</span></a>
+        <a href="knowledge.html#ways"><b>Ways to invest</b><span>SIP, lumpsum, STP and SWP</span></a>
+        <a href="knowledge.html#tax"><b>Tax guide</b><span>How mutual fund gains are taxed</span></a>
+        <a href="knowledge.html#faqs"><b>FAQs & glossary</b><span>Quick answers, words made simple</span></a>
+        <a href="knowledge.html#newsletter"><b>Newsletter</b><span>The market in your inbox</span></a>
+        <a class="nav-drop-all" href="knowledge.html">Knowledge Centre <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
     <a href="./#contact">Contact</a>
   </nav>
   <div class="nav-actions">
@@ -74,6 +87,7 @@
     <a href="tools.html">Tools</a>
     <div class="mm-tools"><a href="fund.html">Fund lookup</a><a href="compare.html">Compare funds</a><a href="backtest.html">SIP backtest</a><a href="market-update.html">Market update</a><a href="calculators.html">Calculators</a><a href="risk-profile.html">Risk profile</a><a href="portfolio-review.html">Portfolio review</a></div>
     <a href="knowledge.html" class="active" aria-current="page">Knowledge</a>
+    <div class="mm-tools"><a href="market-update.html">Market update</a><a href="knowledge.html#news">News</a><a href="knowledge.html#basics">Basics</a><a href="knowledge.html#fund-types">Fund types</a><a href="knowledge.html#tax">Tax guide</a><a href="knowledge.html#faqs">FAQs</a><a href="knowledge.html#newsletter">Newsletter</a></div>
     <a href="./#contact">Contact</a>
   </nav>
   <div class="mm-actions">
