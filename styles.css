@@ -1470,3 +1470,8 @@ a.svc-link:hover .svc-go span { margin-left: 4px; }
 .mk-table th a { display: inline-block; padding-block: 7px; }
 .mstrip-go, .fl-intro .link-arrow { padding-block: 8px; }
 .cp-examples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 4px; } .cp-examples .fl-label { flex-basis: 100%; margin: 0 0 2px; }
+/* Tools menu: two-column grid so it fits on any screen */
+.nav-drop-panel { width: min(580px, calc(100vw - 32px)); grid-template-columns: 1fr 1fr; gap: 4px; padding: 10px; max-height: calc(100vh - 110px); overflow-y: auto; }
+.nav-drop-panel a { padding: 12px 14px; border: 1px solid transparent; }
+.nav-drop-panel a:hover, .nav-drop-panel a:focus-visible { border-color: var(--line); }
+.nav-drop-panel .nav-drop-all { grid-column: 1 / -1; padding: 12px 14px; }
