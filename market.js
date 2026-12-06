@@ -146,7 +146,7 @@
       ctx.fillStyle = C.ink; ctx.font = font(24, 400);
       wrap(ctx, 'Sector funds can rise fast and fall fast. Keep them to a small part of your portfolio, for 5 years or more. Talk to SAMRIV before you invest.', 96, y + 48, W - 192, 34, Math.max(1, Math.floor((bh - 30) / 34)));
     }
-    footer(ctx, 'Returns are averages of Regular-plan funds; not a recommendation.');
+    footer(ctx, 'Averages of Regular-plan funds.');
   }
 
   /* ---------------- page ---------------- */

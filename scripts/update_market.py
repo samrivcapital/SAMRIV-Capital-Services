@@ -122,7 +122,7 @@ def build(j, funds, recent_spot=()):
     pool = [f for f in today if f['cat'] in ('Sectoral & Thematic', 'Index Funds')]
     sectors = []
     for name, pat, what, drivers in SECTORS:
-        grp = [f for f in pool if re.search(pat, f['name'], re.I)]
+        grp = [f for f in pool if re.search(pat, re.sub(r'^bank of india ', '', f['name'], flags=re.I), re.I)]
         if len(grp) < 3:
             continue
         top = sorted([f for f in grp if f['3y'] is not None and f['cat'] == 'Sectoral & Thematic'], key=lambda f: -f['3y'])[:3]
