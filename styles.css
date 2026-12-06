@@ -1244,3 +1244,5 @@ a.svc-link:hover .svc-go span { margin-left: 4px; }
 .cp-table tr.sec th { text-align: left; padding-top: 22px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); border-bottom: 0; }
 .cp-table td { white-space: normal; }
 .cp-table td.best::after { content: " ★"; color: var(--gold); }
+.cp-table tbody th, .cp-table thead th:first-child { position: sticky; left: 0; background: var(--card); z-index: 1; min-width: 120px; }
+.fl-table#fReturns { min-width: 480px; }

@@ -178,7 +178,7 @@ PERIODS = [('1m', 1, 0), ('3m', 3, 0), ('6m', 6, 0), ('1y', 0, 1), ('3y', 0, 3),
 
 
 def shift(d, months=0, years=0):
-    y, m = d.year + years, d.month - months
+    y, m = d.year - years, d.month - months
     while m <= 0:
         m += 12
         y -= 1
@@ -281,6 +281,31 @@ def main():
     start = tuple(int(x) for x in backfill.split('-')) if backfill else (shift(newest, months=3).year, shift(newest, months=3).month)
     add_months(list(months_between(start, (last_done.year, last_done.month))), codes)
 
+    # unit resets: a month-end NAV that more than halves or doubles in a month is a change of unit value,
+    # not a real return. Adjust the earlier history so charts stay continuous, and remember the month.
+    breaks = {}
+    for c in codes:
+        obj = load_series(c)
+        s, last_break = obj['s'], None
+        for i in range(len(s) - 1, 0, -1):
+            r = s[i][1] / s[i - 1][1]
+            if r > 2 or r < 0.5:
+                for j in range(i):
+                    s[j][1] = round(s[j][1] * r, 4)
+                last_break = last_break or s[i][0]
+        if last_break:
+            breaks[c] = last_break
+            obj['adj'] = sorted(set(obj.get('adj', []) + [last_break]))
+            save_series(obj)
+        elif obj.get('adj'):
+            breaks[c] = max(obj['adj'])
+    # anything in the latest NAV itself (e.g. a reset this month) is caught by comparing with last month-end
+    for c in codes:
+        s = load_series(c)['s']
+        if s and (funds[c]['nav'] / s[-1][1] > 2 or funds[c]['nav'] / s[-1][1] < 0.5):
+            breaks[c] = funds[c]['date'].strftime('%Y-%m')
+    print('unit resets found in %d schemes' % len(breaks), flush=True)
+
     # point-to-point returns on exact dates (nearest earlier NAV)
     anchors = {}
     for key, mo, yr in PERIODS:
@@ -291,7 +316,15 @@ def main():
     for c, f in funds.items():
         f['r'] = {}
         for key, mo, yr in PERIODS:
-            f['r'][key] = ret(f['nav'], anchors[key].get(c), yr if yr else mo / 12)
+            d = shift(newest, months=mo, years=yr)
+            if c in breaks and breaks[c] > d.strftime('%Y-%m'):
+                f['r'][key] = None          # a unit reset falls inside this period
+            else:
+                f['r'][key] = ret(f['nav'], anchors[key].get(c), yr if yr else mo / 12)
+    # plans whose NAV has not moved for 3 months are dormant (e.g. closed legacy plans)
+    for c in [c for c, f in funds.items() if f['r'].get('3m') == 0 and f['r'].get('1m') == 0]:
+        del funds[c]
+    codes = set(funds)
 
     # category averages and ranks
     cats = {}
@@ -308,7 +341,7 @@ def main():
                     f.setdefault('rank', {})[key] = [i + 1, len(vals)]
         del c['funds']
 
-    out = {'asOf': newest.isoformat(), 'built': dt.datetime.utcnow().replace(microsecond=0).isoformat() + 'Z', 'source': 'AMFI',
+    out = {'asOf': newest.isoformat(), 'built': dt.datetime.now(dt.timezone.utc).replace(microsecond=0).strftime('%Y-%m-%dT%H:%M:%SZ'), 'source': 'AMFI',
            'plan': 'Regular', 'option': 'Growth', 'periods': [p[0] for p in PERIODS], 'categories': cats,
            'funds': [[f['code'], f['name'], f['amc'], f['cat'], f['nav'], f['date'].isoformat()] + [f['r'][k] for k, _, _ in PERIODS] +
                      [f.get('rank', {}).get(k) for k in ('1y', '3y', '5y')] for f in sorted(funds.values(), key=lambda f: f['name'].lower())],
