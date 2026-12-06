@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Manrope:wght@500;600;700&family=Noto+Serif+Devanagari:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261207j">
+<link rel="stylesheet" href="styles.css?v=20261207k">
 </head>
 <body class="page-home">
 
@@ -158,40 +158,79 @@
       <h2 class="h2 reveal">Investing, made <em>clear</em>.</h2>
       <p class="sec-sub reveal">Mutual fund solutions for every goal and every stage of life.</p>
     </div>
-    <div class="svc-grid">
-      <article class="svc reveal">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 32h28M10 26v6M16 22v10M22 18v14M28 12v20"/></svg>
-        <h3>SIP Investing</h3>
-        <p>Build wealth step by step with Systematic Investment Plans. Start small, stay consistent, and let compounding work.</p>
-      </article>
-      <article class="svc reveal">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="11" width="28" height="19" rx="3"/><circle cx="20" cy="20.5" r="4.5"/><path d="M6 16h4M30 25h4"/></svg>
-        <h3>Lumpsum &amp; STP</h3>
-        <p>Put a lumpsum to work in one go, or move it into equity gradually through a Systematic Transfer Plan.</p>
-      </article>
-      <article class="svc reveal">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M11 6h14l6 6v22H11z"/><path d="M25 6v6h6M16 19h10M16 24h10M16 29h6"/></svg>
-        <h3>Tax Saving (ELSS)</h3>
-        <p>Equity Linked Savings Schemes offer tax benefits under Section 80C (old tax regime), with a 3-year lock-in.</p>
-      </article>
-      <article class="svc reveal">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13"/><path d="M20 12v8l5 4"/></svg>
-        <h3>Retirement &amp; SWP</h3>
-        <p>Build a retirement corpus, then draw a steady monthly income through a Systematic Withdrawal Plan.</p>
-      </article>
-      <a class="svc svc-link reveal" href="calculators.html#goal">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 18 20 8l15 10"/><path d="M9 16v16h22V16"/><path d="M17 32v-8h6v8"/></svg>
-        <h3>Goal Planning</h3>
-        <p>Your child’s education, marriage, a new home or a dream trip. Every goal gets its own plan and timeline.</p>
-        <span class="svc-go">Plan your goal <span aria-hidden="true">→</span></span>
-      </a>
-      <a class="svc svc-link reveal" href="portfolio-review.html">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="18" cy="18" r="10"/><path d="m26 26 8 8M14 18h8M18 14v8"/></svg>
-        <h3>Portfolio Review</h3>
-        <p>A clear look at your existing funds: what is working, what overlaps, and what needs attention.</p>
-        <span class="svc-go">Review my portfolio <span aria-hidden="true">→</span></span>
-      </a>
+    <div class="sx">
+      <div class="sx-tabs" role="tablist" aria-label="Our services">
+        <button type="button" class="sx-tab" role="tab" id="sx-t-sip" aria-controls="sx-p-sip" aria-selected="true" tabindex="0"><span class="sx-n">01</span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 32h28M10 26v6M16 22v10M22 18v14M28 12v20"/></svg><span class="sx-tt">SIP Investing<small>Build wealth every month</small></span></button>
+        <button type="button" class="sx-tab" role="tab" id="sx-t-stp" aria-controls="sx-p-stp" aria-selected="false" tabindex="-1"><span class="sx-n">02</span><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="11" width="28" height="19" rx="3"/><circle cx="20" cy="20.5" r="4.5"/><path d="M6 16h4M30 25h4"/></svg><span class="sx-tt">Lumpsum &amp; STP<small>Put a large amount to work</small></span></button>
+        <button type="button" class="sx-tab" role="tab" id="sx-t-elss" aria-controls="sx-p-elss" aria-selected="false" tabindex="-1"><span class="sx-n">03</span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M11 6h14l6 6v22H11z"/><path d="M25 6v6h6M16 19h10M16 24h10M16 29h6"/></svg><span class="sx-tt">Tax Saving (ELSS)<small>Save tax, grow wealth</small></span></button>
+        <button type="button" class="sx-tab" role="tab" id="sx-t-retire" aria-controls="sx-p-retire" aria-selected="false" tabindex="-1"><span class="sx-n">04</span><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13"/><path d="M20 12v8l5 4"/></svg><span class="sx-tt">Retirement &amp; SWP<small>Income for life after work</small></span></button>
+        <button type="button" class="sx-tab" role="tab" id="sx-t-goal" aria-controls="sx-p-goal" aria-selected="false" tabindex="-1"><span class="sx-n">05</span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 18 20 8l15 10"/><path d="M9 16v16h22V16"/><path d="M17 32v-8h6v8"/></svg><span class="sx-tt">Goal Planning<small>A plan for every dream</small></span></button>
+        <button type="button" class="sx-tab" role="tab" id="sx-t-review" aria-controls="sx-p-review" aria-selected="false" tabindex="-1"><span class="sx-n">06</span><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="18" cy="18" r="10"/><path d="m26 26 8 8M14 18h8M18 14v8"/></svg><span class="sx-tt">Portfolio Review<small>A second opinion on your funds</small></span></button>
+      </div>
+      <div class="sx-panels">
+        <article class="sx-panel is-on" role="tabpanel" id="sx-p-sip" aria-labelledby="sx-t-sip">
+          <div class="sx-main">
+            <p class="sx-for"><span>Best for</span>Salaried professionals and first-time investors</p>
+            <h3>SIP Investing</h3>
+            <p class="sx-desc">Build wealth step by step with a Systematic Investment Plan. Start small, stay consistent and let compounding do the heavy lifting.</p>
+            <ul class="sx-pts"><li>Start from ₹500 a month, change or pause any time</li><li>Buy more units when markets fall (rupee-cost averaging)</li><li>Step up your SIP every year as your income grows</li></ul>
+            <div class="sx-cta"><a class="btn btn-gold" href="calculators.html#sip">Try the SIP calculator</a><a class="btn btn-ghost" href="https://wa.me/918690442078?text=Hi%20SAMRIV%2C%20I%20would%20like%20to%20know%20more%20about%20SIP%20Investing." target="_blank" rel="noopener">Talk to SAMRIV</a></div>
+          </div>
+          <aside class="sx-stat"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 32h28M10 26v6M16 22v10M22 18v14M28 12v20"/></svg><b>₹50.5 L</b><span>₹10,000 a month for 15 years, at an assumed 12% a year</span></aside>
+        </article>
+        <article class="sx-panel" role="tabpanel" id="sx-p-stp" aria-labelledby="sx-t-stp" hidden>
+          <div class="sx-main">
+            <p class="sx-for"><span>Best for</span>A bonus, a maturing FD or the sale of a property</p>
+            <h3>Lumpsum &amp; STP</h3>
+            <p class="sx-desc">Invest a lumpsum in one go, or park it in a liquid fund and move it into equity gradually through a Systematic Transfer Plan.</p>
+            <ul class="sx-pts"><li>Your money starts earning from day one</li><li>STP spreads your entry into equity over 6 to 12 months</li><li>Lowers the risk of investing everything at a market high</li></ul>
+            <div class="sx-cta"><a class="btn btn-gold" href="calculators.html#stp">Try the STP calculator</a><a class="btn btn-ghost" href="https://wa.me/918690442078?text=Hi%20SAMRIV%2C%20I%20would%20like%20to%20know%20more%20about%20Lumpsum%20%26%20STP." target="_blank" rel="noopener">Talk to SAMRIV</a></div>
+          </div>
+          <aside class="sx-stat"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="11" width="28" height="19" rx="3"/><circle cx="20" cy="20.5" r="4.5"/><path d="M6 16h4M30 25h4"/></svg><b>6–12</b><span>months is a common STP period to move into equity</span></aside>
+        </article>
+        <article class="sx-panel" role="tabpanel" id="sx-p-elss" aria-labelledby="sx-t-elss" hidden>
+          <div class="sx-main">
+            <p class="sx-for"><span>Best for</span>Taxpayers under the old tax regime</p>
+            <h3>Tax Saving (ELSS)</h3>
+            <p class="sx-desc">Equity Linked Savings Schemes give a deduction under Section 80C of up to ₹1.5 lakh a year, with the shortest lock-in among 80C options.</p>
+            <ul class="sx-pts"><li>Only a 3-year lock-in for each instalment</li><li>Invested in equity, so it can grow over the long term</li><li>Can be done as a monthly SIP, not just in March</li></ul>
+            <div class="sx-cta"><a class="btn btn-gold" href="calculators.html#elss">Try the ELSS calculator</a><a class="btn btn-ghost" href="https://wa.me/918690442078?text=Hi%20SAMRIV%2C%20I%20would%20like%20to%20know%20more%20about%20Tax%20Saving%20%28ELSS%29." target="_blank" rel="noopener">Talk to SAMRIV</a></div>
+          </div>
+          <aside class="sx-stat"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M11 6h14l6 6v22H11z"/><path d="M25 6v6h6M16 19h10M16 24h10M16 29h6"/></svg><b>₹46,800</b><span>tax saved a year at the 30% slab on ₹1.5 lakh (old regime, incl. cess)</span></aside>
+        </article>
+        <article class="sx-panel" role="tabpanel" id="sx-p-retire" aria-labelledby="sx-t-retire" hidden>
+          <div class="sx-main">
+            <p class="sx-for"><span>Best for</span>Anyone planning for, or already in, retirement</p>
+            <h3>Retirement &amp; SWP</h3>
+            <p class="sx-desc">Build a retirement corpus while you earn, then draw a steady monthly income from it through a Systematic Withdrawal Plan.</p>
+            <ul class="sx-pts"><li>Find the corpus you need, adjusted for inflation</li><li>A monthly SWP income, on the date you choose</li><li>The balance stays invested and keeps growing</li></ul>
+            <div class="sx-cta"><a class="btn btn-gold" href="calculators.html#retire">Try the retirement calculator</a><a class="btn btn-ghost" href="https://wa.me/918690442078?text=Hi%20SAMRIV%2C%20I%20would%20like%20to%20know%20more%20about%20Retirement%20%26%20SWP." target="_blank" rel="noopener">Talk to SAMRIV</a></div>
+          </div>
+          <aside class="sx-stat"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13"/><path d="M20 12v8l5 4"/></svg><b>₹30,000</b><span>a month from ₹50 lakh, lasting 20+ years at an assumed 8% a year</span></aside>
+        </article>
+        <article class="sx-panel" role="tabpanel" id="sx-p-goal" aria-labelledby="sx-t-goal" hidden>
+          <div class="sx-main">
+            <p class="sx-for"><span>Best for</span>Parents, young couples and anyone saving for something big</p>
+            <h3>Goal Planning</h3>
+            <p class="sx-desc">Your child’s education, a wedding, a new home or a dream trip. Every goal gets its own plan, amount and timeline.</p>
+            <ul class="sx-pts"><li>Targets adjusted for inflation, so the money is enough</li><li>The right mix of funds for how far away the goal is</li><li>Shift to safer funds as the goal gets closer</li></ul>
+            <div class="sx-cta"><a class="btn btn-gold" href="calculators.html#goal">Try the goal planner</a><a class="btn btn-ghost" href="https://wa.me/918690442078?text=Hi%20SAMRIV%2C%20I%20would%20like%20to%20know%20more%20about%20Goal%20Planning." target="_blank" rel="noopener">Talk to SAMRIV</a></div>
+          </div>
+          <aside class="sx-stat"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 18 20 8l15 10"/><path d="M9 16v16h22V16"/><path d="M17 32v-8h6v8"/></svg><b>₹47.5 L</b><span>is what ₹25 lakh of education costs today becomes in 12 years at 5.5% inflation</span></aside>
+        </article>
+        <article class="sx-panel" role="tabpanel" id="sx-p-review" aria-labelledby="sx-t-review" hidden>
+          <div class="sx-main">
+            <p class="sx-for"><span>Best for</span>Investors who already hold mutual funds</p>
+            <h3>Portfolio Review</h3>
+            <p class="sx-desc">A clear look at your existing funds: what is working, what overlaps and what needs attention, based on official AMFI data.</p>
+            <ul class="sx-pts"><li>Each fund compared with others in its category</li><li>Your asset mix checked against your risk profile</li><li>A short PDF report, free</li></ul>
+            <div class="sx-cta"><a class="btn btn-gold" href="portfolio-review.html">Review my portfolio</a><a class="btn btn-ghost" href="https://wa.me/918690442078?text=Hi%20SAMRIV%2C%20I%20would%20like%20to%20know%20more%20about%20Portfolio%20Review." target="_blank" rel="noopener">Talk to SAMRIV</a></div>
+          </div>
+          <aside class="sx-stat"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="18" cy="18" r="10"/><path d="m26 26 8 8M14 18h8M18 14v8"/></svg><b>Free</b><span>review with a PDF report, in about 5 minutes</span></aside>
+        </article>
+      </div>
     </div>
+    <p class="sx-note reveal">Figures are illustrations at assumed rates and are not guaranteed. Mutual fund investments are subject to market risks, read all scheme related documents carefully.</p>
   </div>
 </section>
 
@@ -541,6 +580,6 @@
   <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c0-.2-.3-.3-.6-.4z"/></svg>
 </a>
 
-<script src="script.js?v=20261207j"></script>
+<script src="script.js?v=20261207k"></script>
 </body>
 </html>

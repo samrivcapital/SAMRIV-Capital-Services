@@ -92,6 +92,35 @@
     plUpdate();
   }
 
+
+  /* ---------- Services explorer (home): tabs with keyboard support ---------- */
+  var sx = $('.sx');
+  if (sx) {
+    var sxTabs = $$('.sx-tab', sx);
+    var sxShow = function (t, focus) {
+      sxTabs.forEach(function (x) {
+        var on = x === t, panel = document.getElementById(x.getAttribute('aria-controls'));
+        x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1;
+        if (panel) { panel.hidden = !on; panel.classList.toggle('is-on', on); }
+      });
+      if (focus) t.focus();
+      if (window.matchMedia('(max-width: 959px)').matches) {
+        var bar = t.parentNode; bar.scrollTo({ left: t.offsetLeft - (bar.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' });
+      }
+    };
+    sxTabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { sxShow(t); });
+      t.addEventListener('keydown', function (e) {
+        var k = e.key, n = null;
+        if (k === 'ArrowDown' || k === 'ArrowRight') n = sxTabs[(i + 1) % sxTabs.length];
+        if (k === 'ArrowUp' || k === 'ArrowLeft') n = sxTabs[(i - 1 + sxTabs.length) % sxTabs.length];
+        if (k === 'Home') n = sxTabs[0];
+        if (k === 'End') n = sxTabs[sxTabs.length - 1];
+        if (n) { e.preventDefault(); sxShow(n, true); }
+      });
+    });
+  }
+
   /* ---------- Start your journey questionnaire (home page) ---------- */
   var jq = $('#journey');
   if (jq) {
