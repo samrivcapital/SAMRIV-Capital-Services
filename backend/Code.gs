@@ -9,6 +9,10 @@
  *   action "navon"   – NAV of every open-ended scheme on a past date (for 1/3/5-year returns)
  *   action "submit"  – emails the PDF to the client from SAMRIV Gmail, sends a lead alert
  *                      to SAMRIV, logs the review in a Google Sheet, optional WhatsApp alert
+ *   action "subscribe" – newsletter sign-up from the Knowledge Centre (sheet tab "Subscribers")
+ *
+ * Newsletter: sendNewsletter() emails the latest Market update from samriv.in to every subscriber.
+ * Run setupNewsletterTrigger() once to send it automatically every morning (weekly subscribers: Saturdays).
  *
  * Script properties (Project Settings → Script properties):
  *   ANTHROPIC_API_KEY   Claude API key (required)
@@ -38,6 +42,7 @@ function doPost(e) {
       case 'latest': return out(latest());
       case 'navon': return out(navOn(String(data.date || '')));
       case 'submit': return out(submit(props, data));
+      case 'subscribe': return out(subscribe(props, data));
       case 'ping': return out({ ok: true });
       default: return out({ ok: false, error: 'unknown action' });
     }
@@ -266,6 +271,63 @@ function whatsapp(props, name, phone, s) {
       { type: 'text', text: name }, { type: 'text', text: phone }, { type: 'text', text: String(s.riskProfile || '-') }, { type: 'text', text: String(s.healthScore || '-') }] }] } })
   });
   return res.getResponseCode() < 300 ? 'sent' : 'failed: ' + res.getResponseCode();
+}
+
+/* ======================= Newsletter ======================= */
+var SITE = 'https://samriv.in';
+function subscribe(props, d) {
+  var name = clean(d.name, 80), email = clean(d.email, 120).toLowerCase().trim(), freq = d.freq === 'daily' ? 'Daily' : 'Weekly';
+  var topics = clean((d.topics || []).join(', '), 200);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, error: 'invalid email' };
+  if (!rateOk('nl_' + email)) return { ok: false, error: 'too many requests' };
+  var sh = subscribers(props), rows = sh.getDataRange().getValues();
+  for (var i = 1; i < rows.length; i++) {
+    if (String(rows[i][2]).toLowerCase() === email) {
+      sh.getRange(i + 1, 4, 1, 3).setValues([[freq, topics, 'Active']]);
+      return { ok: true, already: true };
+    }
+  }
+  sh.appendRow([new Date(), name, email, freq, topics, 'Active']);
+  var notify = props.getProperty('NOTIFY_EMAIL') || 'samrivcapital@gmail.com';
+  GmailApp.sendEmail(email, 'Welcome to the SAMRIV newsletter', 'Hi ' + (name || 'there') + ',\n\nThank you for subscribing. You will get the SAMRIV market update ' + freq.toLowerCase() + ', in plain words.\n\nRead today\'s update: ' + SITE + '/market-update.html\n\nTo stop, just reply "unsubscribe".\n\nTeam SAMRIV Capital Services\nAMFI Registered Mutual Fund Distributor | ARN-327357', { name: SENDER_NAME, replyTo: notify });
+  GmailApp.sendEmail(notify, 'New newsletter subscriber: ' + (name || email), 'Name: ' + name + '\nEmail: ' + email + '\nFrequency: ' + freq + '\nTopics: ' + topics, { name: 'SAMRIV Website' });
+  return { ok: true };
+}
+function subscribers(props) {
+  sheet(props);  // makes sure the spreadsheet exists
+  var ss = SpreadsheetApp.openById(props.getProperty('SHEET_ID')), sh = ss.getSheetByName('Subscribers');
+  if (!sh) { sh = ss.insertSheet('Subscribers'); sh.appendRow(['Date', 'Name', 'Email', 'Frequency', 'Topics', 'Status (Active / Stopped)']); sh.setFrozenRows(1); }
+  return sh;
+}
+// Emails the latest market update to subscribers. Weekly subscribers get it on Saturdays; daily subscribers every run.
+function sendNewsletter() {
+  var props = PropertiesService.getScriptProperties();
+  var d = JSON.parse(UrlFetchApp.fetch(SITE + '/data/daily/latest.json?t=' + Date.now()).getContentText());
+  if (props.getProperty('NL_LAST') === d.date) return 'already sent for ' + d.date;
+  var sat = Utilities.formatDate(new Date(), 'Asia/Kolkata', 'u') === '6';
+  var pc = function (v) { return v == null ? '–' : (v > 0 ? '+' : '') + v.toFixed(2) + '%'; };
+  var col = function (v) { return v == null ? '#8e887e' : v >= 0 ? '#1e7b34' : '#c0392b'; };
+  var rows = d.pulse.map(function (p) { return '<tr><td style="padding:6px 0;border-bottom:1px solid #eee">' + esc(p.n) + '</td><td align="right" style="color:' + col(p['1d']) + '">' + pc(p['1d']) + '</td><td align="right" style="color:' + col(p['1m']) + '">' + pc(p['1m']) + '</td><td align="right" style="color:' + col(p['1y']) + '">' + pc(p['1y']) + '</td></tr>'; }).join('');
+  var s = d.spot;
+  var html = '<div style="font-family:Arial,sans-serif;color:#1d1d1f;max-width:600px;line-height:1.55">' +
+    '<p style="font-family:Georgia,serif;font-size:22px;letter-spacing:4px;margin:0">SAMRIV</p><p style="font-size:10px;letter-spacing:3px;color:#A27A3A;margin:0 0 18px">CAPITAL SERVICES · MARKET UPDATE · ' + esc(d.date) + '</p>' +
+    '<h2 style="font-family:Georgia,serif;font-weight:normal;margin:0 0 6px">' + esc(d.head) + '.</h2><p style="color:#57534d">' + esc(d.lines.join(' ')) + '</p>' +
+    '<table width="100%" style="border-collapse:collapse;font-size:14px"><tr style="color:#8e887e;font-size:12px"><td>Index</td><td align="right">1 day</td><td align="right">1 month</td><td align="right">1 year</td></tr>' + rows + '</table>' +
+    (s ? '<h3 style="font-family:Georgia,serif;font-weight:normal;margin:22px 0 4px">Sector spotlight: ' + esc(s.n) + '</h3><p style="color:#57534d;margin:0">' + esc(s.what) + ' What moves it: ' + esc(s.drivers) + '</p><p>1 month <b style="color:' + col(s['1m']) + '">' + pc(s['1m']) + '</b> · 1 year <b style="color:' + col(s['1y']) + '">' + pc(s['1y']) + '</b></p>' : '') +
+    '<p style="background:#f4ede1;padding:12px 14px;border-radius:10px"><b style="color:#A27A3A">SAMRIV tip:</b> ' + esc(d.tip) + '</p>' +
+    '<p><a href="' + SITE + '/market-update.html?d=' + d.date + '" style="color:#A27A3A">Read the full update on samriv.in</a> · <a href="https://wa.me/918690442078" style="color:#A27A3A">WhatsApp SAMRIV</a></p>' +
+    '<p style="font-size:11px;color:#8e887e">You get this because you subscribed on samriv.in. Reply "unsubscribe" to stop. AMFI Registered Mutual Fund Distributor, ARN-327357. Mutual fund investments are subject to market risks, read all scheme related documents carefully. Past performance is not indicative of future returns.</p></div>';
+  var list = subscribers(props).getDataRange().getValues().slice(1).filter(function (r) { return /active/i.test(r[5]) && (r[3] === 'Daily' || sat); });
+  var left = MailApp.getRemainingDailyQuota(), sent = 0;
+  list.forEach(function (r) { if (sent < left - 5) { GmailApp.sendEmail(r[2], 'SAMRIV market update: ' + d.head, d.caption, { name: SENDER_NAME, htmlBody: html }); sent++; } });
+  props.setProperty('NL_LAST', d.date);
+  return 'sent to ' + sent + ' of ' + list.length;
+}
+// Run once from the editor: sends the newsletter every morning at about 8 am IST (weekly subscribers only on Saturdays).
+function setupNewsletterTrigger() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'sendNewsletter') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('sendNewsletter').timeBased().everyDays(1).atHour(8).inTimezone('Asia/Kolkata').create();
+  return 'newsletter trigger set';
 }
 
 /* ======================= Setup checks (run from the editor) ======================= */

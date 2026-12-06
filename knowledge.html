@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261206c">
+<link rel="stylesheet" href="styles.css?v=20261207a">
 </head>
 <body class="page-kc">
 
@@ -44,6 +44,7 @@
         <a href="fund.html"><b>Fund lookup</b><span>Returns, rank and history of any fund</span></a>
         <a href="compare.html"><b>Compare funds</b><span>Up to 8 funds, categories and screener</span></a>
         <a href="backtest.html"><b>SIP backtest</b><span>What a past SIP would be worth today</span></a>
+        <a href="market-update.html"><b>Market update</b><span>Daily market and sector spotlight</span></a>
         <a href="calculators.html"><b>Calculators</b><span>20 calculators for SIP, goals, tax and more</span></a>
         <a href="risk-profile.html"><b>Risk profile</b><span>Know your risk in 25 questions</span></a>
         <a href="portfolio-review.html"><b>Portfolio review</b><span>Free AI review of your funds (beta)</span></a>
@@ -71,7 +72,7 @@
     <a href="values.html">Values</a>
     <a href="./#services">Services</a>
     <a href="tools.html">Tools</a>
-    <div class="mm-tools"><a href="fund.html">Fund lookup</a><a href="compare.html">Compare funds</a><a href="backtest.html">SIP backtest</a><a href="calculators.html">Calculators</a><a href="risk-profile.html">Risk profile</a><a href="portfolio-review.html">Portfolio review</a></div>
+    <div class="mm-tools"><a href="fund.html">Fund lookup</a><a href="compare.html">Compare funds</a><a href="backtest.html">SIP backtest</a><a href="market-update.html">Market update</a><a href="calculators.html">Calculators</a><a href="risk-profile.html">Risk profile</a><a href="portfolio-review.html">Portfolio review</a></div>
     <a href="knowledge.html" class="active" aria-current="page">Knowledge</a>
     <a href="./#contact">Contact</a>
   </nav>
@@ -92,7 +93,7 @@
       <p class="kc-lead load-in" style="--d:.3s">Clear, simple guides to mutual funds from a team founded by Chartered Accountants. No jargon, no pressure.</p>
       <div class="kc-hero-cta load-in" style="--d:.45s">
         <a class="btn btn-gold" href="#basics">Start learning</a>
-        <a class="btn btn-ghost" href="#faqs">Read FAQs</a>
+        <a class="btn btn-ghost" href="#market">Today’s market</a>
       </div>
     </div>
 
@@ -122,14 +123,34 @@
   </div>
 
   <div class="container">
-    <div class="topics">
+    <div class="kc-groups">
+      <div class="kc-group-row">
+        <p class="kc-group-label reveal"><span>01</span>Stay updated <small>Refreshed every night</small></p>
+        <div class="topics">
+      <a class="topic reveal" href="#market"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 25h22"/><path d="M7 20l6-6 5 4 8-9"/><path d="M21 9h5v5"/></svg><b>Market update</b><span>Today + sector spotlight</span></a>
+      <a class="topic reveal" href="#news"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 7h17v18H8a2 2 0 0 1-2-2z"/><path d="M23 12h3v11a2 2 0 0 1-2 2"/><path d="M10 12h9M10 16h9M10 20h6"/></svg><b>Today’s news</b><span>MF, economy, SEBI</span></a>
+      <a class="topic reveal" href="#markets"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26V14M12 26V8M18 26V17M24 26V11"/></svg><b>Categories</b><span>How they have done</span></a>
+      <a class="topic reveal" href="#updates"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 8h20v16H6z"/><path d="M10 13h12M10 17h12M10 21h7"/></svg><b>Industry updates</b><span>AMFI &amp; SEBI</span></a>
+      <a class="topic reveal" href="#newsletter"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="8" width="22" height="16" rx="2"/><path d="m6 10 10 7 10-7"/></svg><b>Newsletter</b><span>In your inbox</span></a>
+        </div>
+      </div>
+      <div class="kc-group-row">
+        <p class="kc-group-label reveal"><span>02</span>Learn <small>Mutual funds, step by step</small></p>
+        <div class="topics">
       <a class="topic reveal" href="#basics"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 7h8a3 3 0 0 1 3 3v15a3 3 0 0 0-3-3H6zM26 7h-8a3 3 0 0 0-3 3v15a3 3 0 0 1 3-3h8z"/></svg><b>Basics</b><span>Start here</span></a>
       <a class="topic reveal" href="#fund-types"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="10"/><path d="M16 6v10l8 6"/></svg><b>Fund types</b><span>Find your fit</span></a>
       <a class="topic reveal" href="#ways"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 26h22M8 21v5M13 17v9M18 13v13M23 8v18"/></svg><b>Ways to invest</b><span>SIP, STP, SWP</span></a>
       <a class="topic reveal" href="#tax"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4h11l5 5v19H9z"/><path d="M20 4v5h5M13 15h8M13 20h8M13 25h5"/></svg><b>Tax guide</b><span>Keep more</span></a>
-      <a class="topic reveal" href="#updates"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 8h20v16H6z"/><path d="M10 13h12M10 17h12M10 21h7"/></svg><b>Updates</b><span>AMFI &amp; SEBI</span></a>
+        </div>
+      </div>
+      <div class="kc-group-row">
+        <p class="kc-group-label reveal"><span>03</span>Quick help <small>Look things up</small></p>
+        <div class="topics">
       <a class="topic reveal" href="#glossary"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="8"/><path d="m20 20 7 7"/></svg><b>Glossary</b><span>Words made simple</span></a>
       <a class="topic reveal" href="#faqs"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M12.5 12.5a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1.2-1.5 2.3M16 22v.5"/></svg><b>FAQs</b><span>Quick answers</span></a>
+      <a class="topic reveal" href="tools.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="5" width="16" height="22" rx="3"/><path d="M12 10h8M12 15h2M18 15h2M12 20h2M18 20h2"/></svg><b>Tools</b><span>Calculators &amp; more</span></a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -137,20 +158,43 @@
 <!-- ============ SECTION NAV ============ -->
 <nav class="kc-nav" id="kcNav" aria-label="Knowledge centre sections">
   <div class="kc-nav-inner">
-    <a href="#news">Today’s news</a>
-    <a href="#markets">Markets</a>
+    <span class="kc-nav-g">Stay updated</span>
+    <a href="#market">Market update</a>
+    <a href="#news">News</a>
+    <a href="#markets">Categories</a>
+    <a href="#updates">Industry</a>
+    <a href="#newsletter">Newsletter</a>
+    <span class="kc-nav-g">Learn</span>
     <a href="#basics">Basics</a>
     <a href="#fund-types">Fund types</a>
     <a href="#ways">Ways to invest</a>
     <a href="#tax">Tax guide</a>
-    <a href="#updates">Updates</a>
+    <span class="kc-nav-g">Help</span>
     <a href="#glossary">Glossary</a>
     <a href="#faqs">FAQs</a>
   </div>
 </nav>
 
+<div class="kc-band" id="stay"><div class="container"><p class="kc-band-n">01</p><h2 class="kc-band-t">Stay updated</h2><p class="kc-band-s">What is happening in markets and the fund industry, refreshed every night.</p></div></div>
+
+<!-- ============ MARKET UPDATE (built every night from AMFI NAVs) ============ -->
+<section class="kc-sec" id="market">
+  <div class="container">
+    <div class="kc-split mk-teaser">
+      <div class="kc-split-side">
+        <p class="eyebrow reveal">Market update · <span id="kmDate">updated every night</span></p>
+        <h2 class="kc-h2 reveal" id="kmHead">Today in the <em>market.</em></h2>
+        <p class="kc-sub reveal" id="kmLines">How indices, fund categories and sectors moved, with a new sector in the spotlight every day.</p>
+        <div class="km-spot reveal" id="kmSpot" hidden><small>Sector spotlight</small><b id="kmSpotName"></b><span id="kmSpotTxt"></span></div>
+        <div class="kc-hero-cta reveal"><a class="btn btn-gold" href="market-update.html">See today’s update</a><a class="btn btn-ghost" href="#newsletter">Get it by email</a></div>
+      </div>
+      <a class="km-card reveal" href="market-update.html" aria-label="Open today’s market update"><canvas id="kmCanvas" width="1080" height="1350"></canvas></a>
+    </div>
+  </div>
+</section>
+
 <!-- ============ TODAY'S NEWS (updated every night) ============ -->
-<section class="kc-sec" id="news">
+<section class="kc-sec alt" id="news">
   <div class="container">
     <div class="kc-split">
       <div class="kc-split-side">
@@ -175,7 +219,7 @@
 </section>
 
 <!-- ============ MARKETS SNAPSHOT (from AMFI NAVs, updated every night) ============ -->
-<section class="kc-sec alt" id="markets">
+<section class="kc-sec" id="markets">
   <div class="container">
     <div class="sec-head">
       <p class="eyebrow reveal">Markets snapshot</p>
@@ -189,6 +233,57 @@
     </div>
   </div>
 </section>
+
+<!-- ============ UPDATES ============ -->
+<section class="kc-sec alt" id="updates">
+  <div class="container">
+    <div class="kc-split">
+      <div class="kc-split-side">
+        <p class="eyebrow reveal">Industry news</p>
+        <h2 class="kc-h2 reveal">Latest <em>updates.</em></h2>
+        <p class="kc-sub reveal">Key news from AMFI and SEBI, explained simply.</p>
+        <div class="sources reveal">
+          <span>Official sources</span>
+          <a href="https://www.amfiindia.com/" target="_blank" rel="noopener">AMFI</a>
+          <a href="https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&amp;sid=1&amp;ssid=7&amp;smid=0" target="_blank" rel="noopener">SEBI circulars</a>
+          <a href="https://www.mutualfundssahihai.com/" target="_blank" rel="noopener">Mutual Funds Sahi Hai</a>
+        </div>
+      </div>
+      <div class="timeline" id="updatesList" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEWSLETTER ============ -->
+<section class="kc-sec" id="newsletter">
+  <div class="container">
+    <div class="nl-card reveal">
+      <div class="nl-copy">
+        <p class="eyebrow">The SAMRIV newsletter</p>
+        <h2 class="kc-h2">The market, in <em>two minutes.</em></h2>
+        <p class="kc-sub">How markets moved, one sector explained simply and one practical money tip. Free, in plain words, no spam.</p>
+        <ul class="nl-points"><li>Daily or once a week, you choose</li><li>Stop any time with one reply</li><li>Written by a team of Chartered Accountants</li></ul>
+      </div>
+      <form class="nl-form" id="nlForm" novalidate>
+        <label class="sc-field">Your name<input id="nlName" type="text" autocomplete="name" maxlength="80" placeholder="Optional"></label>
+        <label class="sc-field">Email<input id="nlEmail" type="email" autocomplete="email" required maxlength="120" placeholder="you@example.com"></label>
+        <fieldset class="nl-freq"><legend>How often?</legend>
+          <label><input type="radio" name="nlFreq" value="weekly" checked> Weekly (Saturday)</label>
+          <label><input type="radio" name="nlFreq" value="daily"> Daily</label>
+        </fieldset>
+        <button class="btn btn-gold" type="submit" id="nlBtn">Subscribe free</button>
+        <p class="nl-msg" id="nlMsg" role="status"></p>
+        <p class="nl-alt">Prefer WhatsApp? <a id="nlWa" href="https://wa.me/918690442078?text=Hi%20SAMRIV%2C%20please%20send%20me%20the%20daily%20market%20update%20on%20WhatsApp." target="_blank" rel="noopener">Get the daily card on WhatsApp</a></p>
+      </form>
+      <div class="nl-issues">
+        <p class="fl-label">Recent issues</p>
+        <ol id="nlIssues"><li class="nl-empty">The first issue goes out after the first nightly update.</li></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="kc-band" id="learn"><div class="container"><p class="kc-band-n">02</p><h2 class="kc-band-t">Learn</h2><p class="kc-band-s">Mutual funds explained step by step, from the basics to tax.</p></div></div>
 
 <!-- ============ BASICS ============ -->
 <section class="kc-sec" id="basics">
@@ -422,28 +517,10 @@
   </div>
 </section>
 
-<!-- ============ UPDATES ============ -->
-<section class="kc-sec" id="updates">
-  <div class="container">
-    <div class="kc-split">
-      <div class="kc-split-side">
-        <p class="eyebrow reveal">Industry news</p>
-        <h2 class="kc-h2 reveal">Latest <em>updates.</em></h2>
-        <p class="kc-sub reveal">Key news from AMFI and SEBI, explained simply.</p>
-        <div class="sources reveal">
-          <span>Official sources</span>
-          <a href="https://www.amfiindia.com/" target="_blank" rel="noopener">AMFI</a>
-          <a href="https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&amp;sid=1&amp;ssid=7&amp;smid=0" target="_blank" rel="noopener">SEBI circulars</a>
-          <a href="https://www.mutualfundssahihai.com/" target="_blank" rel="noopener">Mutual Funds Sahi Hai</a>
-        </div>
-      </div>
-      <div class="timeline" id="updatesList" aria-live="polite"></div>
-    </div>
-  </div>
-</section>
+<div class="kc-band" id="help"><div class="container"><p class="kc-band-n">03</p><h2 class="kc-band-t">Quick help</h2><p class="kc-band-s">Look up a word or find a quick answer.</p></div></div>
 
 <!-- ============ GLOSSARY ============ -->
-<section class="kc-sec alt" id="glossary">
+<section class="kc-sec" id="glossary">
   <div class="container">
     <div class="gl-head">
       <div>
@@ -476,7 +553,7 @@
 </section>
 
 <!-- ============ FAQS ============ -->
-<section class="kc-sec" id="faqs">
+<section class="kc-sec alt" id="faqs">
   <div class="container kc-split">
     <div class="kc-split-side">
       <p class="eyebrow reveal">Your questions</p>
@@ -555,7 +632,11 @@
       <div class="foot-cols">
         <div>
           <h4>Explore</h4>
-          <a href="./#about">About</a><a href="./#story">Our Story</a><a href="values.html">Values</a><a href="./#services">Services</a><a href="tools.html">Tools</a><a href="fund.html">Fund lookup</a><a href="compare.html">Compare funds</a><a href="backtest.html">SIP backtest</a><a href="calculators.html">Calculators</a><a href="knowledge.html">Knowledge</a><a href="risk-profile.html">Risk Profile</a><a href="portfolio-review.html">Portfolio Review</a><a href="./#contact">Contact</a>
+          <a href="./#about">About</a><a href="./#story">Our Story</a><a href="values.html">Values</a><a href="./#services">Services</a><a href="knowledge.html">Knowledge</a><a href="./#contact">Contact</a>
+        </div>
+        <div>
+          <h4>Free tools</h4>
+          <a href="fund.html">Fund lookup</a><a href="compare.html">Compare funds</a><a href="backtest.html">SIP backtest</a><a href="market-update.html">Market update</a><a href="calculators.html">Calculators</a><a href="risk-profile.html">Risk Profile</a><a href="portfolio-review.html">Portfolio Review</a><a href="tools.html">All tools</a>
         </div>
         <div>
           <h4>Investors</h4>
@@ -587,7 +668,9 @@
 </a>
 
 <script src="updates.js?v=20261126b"></script>
-<script src="knowledge-live.js?v=20261206c"></script>
-<script src="script.js?v=20261206c"></script>
+<script src="review-config.js?v=20261207a"></script>
+<script src="market.js?v=20261207a"></script>
+<script src="knowledge-live.js?v=20261207a"></script>
+<script src="script.js?v=20261207a"></script>
 </body>
 </html>

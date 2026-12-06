@@ -7,6 +7,24 @@
   var PAGE = document.body.getAttribute('data-page');
   var V = '?v=' + new Date().toISOString().slice(0, 10);          // refresh the data at least daily
   var IDX = null, BY = {}, CATS = {}, COL = {};
+  // costs and risk ratios (3 years of monthly returns, measured against the category average)
+  var RATIOS = [
+    { k: 'ter', name: 'Expense ratio (TER)', low: true, fmt: function (v) { return v == null ? '–' : v.toFixed(2) + '%'; }, help: 'Yearly cost of the Regular plan, already taken out of the NAV. Lower is better.' },
+    { k: 'sd', name: 'Volatility (std. deviation)', low: true, fmt: function (v) { return v == null ? '–' : v.toFixed(1) + '%'; }, help: 'How much returns swing up and down in a year. Lower means a smoother ride.' },
+    { k: 'sharpe', name: 'Sharpe ratio', fmt: function (v) { return v == null ? '–' : v.toFixed(2); }, help: 'Extra return earned for each unit of risk taken. Higher is better.' },
+    { k: 'sortino', name: 'Sortino ratio', fmt: function (v) { return v == null ? '–' : v.toFixed(2); }, help: 'Like Sharpe, but counts only the falls. Higher is better.' },
+    { k: 'beta', name: 'Beta', none: true, fmt: function (v) { return v == null ? '–' : v.toFixed(2); }, help: 'How much the fund moves when its category moves. 1 = same; below 1 = moves less.' },
+    { k: 'alpha', name: 'Alpha (yearly)', color: true, fmt: function (v) { return v == null ? '–' : (v > 0 ? '+' : '') + v.toFixed(2) + '%'; }, help: 'Return above what its risk level would suggest, against the category average. Higher is better.' },
+    { k: 'mdd', name: 'Worst fall (3 years)', color: true, fmt: function (v) { return v == null ? '–' : v.toFixed(1) + '%'; }, help: 'The biggest drop from a high, using month-end NAVs. Smaller fall is better.' },
+    { k: 'upc', name: 'Up-market capture', fmt: function (v) { return v == null ? '–' : v + '%'; }, help: 'Share of the category’s gains the fund captured in rising months. Higher is better.' },
+    { k: 'dnc', name: 'Down-market capture', low: true, fmt: function (v) { return v == null ? '–' : v + '%'; }, help: 'Share of the category’s losses the fund suffered in falling months. Lower is better.' }
+  ];
+  var CATX = {};
+  function catRatio(cat, k) {
+    var key = cat + '|' + k; if (key in CATX) return CATX[key];
+    var v = IDX.list.filter(function (f) { return f.cat === cat && f.x[k] != null; }).map(function (f) { return f.x[k]; });
+    return (CATX[key] = v.length >= 3 ? v.reduce(function (a, b) { return a + b; }, 0) / v.length : null);
+  }
   var PER = [['1m', '1 month'], ['3m', '3 months'], ['6m', '6 months'], ['1y', '1 year'], ['3y', '3 years'], ['5y', '5 years'], ['10y', '10 years']];
   var COLORS = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'c8'];
 
@@ -29,6 +47,7 @@
         var f = { code: a[COL.code], name: a[COL.name], amc: a[COL.amc], cat: a[COL.cat], nav: a[COL.nav], date: a[COL.date], r: {}, rank: {} };
         PER.forEach(function (p) { f.r[p[0]] = a[COL[p[0]]]; });
         ['1y', '3y', '5y'].forEach(function (k) { f.rank[k] = a[COL['rank' + k]]; });
+        f.x = {}; ['1d', '1w', 'ter', 'sd', 'sharpe', 'sortino', 'beta', 'alpha', 'mdd', 'upc', 'dnc'].forEach(function (k) { f.x[k] = COL[k] == null ? null : a[COL[k]]; });
         f.key = (f.name + ' ' + f.amc + ' ' + f.cat).toLowerCase().replace(/[^a-z0-9& ]+/g, ' ');
         BY[f.code] = f;
         return f;
@@ -220,6 +239,19 @@
         if (rk) { var q = quartile(rk); td.appendChild(el('span', 'qchip q' + q, 'Q' + q)); td.appendChild(document.createTextNode(' ' + rankTxt(rk))); } else td.textContent = ['1y', '3y', '5y'].indexOf(p[0]) < 0 ? '' : c.ranked ? '–' : 'Not ranked';
         tr.appendChild(td); tb.appendChild(tr);
       });
+      var rt = $('#fRatios tbody');
+      if (rt) {
+        rt.innerHTML = '';
+        RATIOS.forEach(function (m) {
+          var v = f.x[m.k], av = catRatio(f.cat, m.k);
+          if (v == null && av == null) return;
+          var tr = el('tr'); var th = el('th', '', m.name); th.appendChild(el('span', 'fl-help', m.help)); tr.appendChild(th);
+          var better = v == null || av == null || m.none ? '' : (m.low ? v <= av : v >= av) ? 'pos' : 'neg';
+          tr.appendChild(el('td', better, m.fmt(v))); tr.appendChild(el('td', '', m.fmt(av == null ? null : m.k === 'upc' || m.k === 'dnc' ? Math.round(av) : av)));
+          rt.appendChild(tr);
+        });
+        $('#fRatiosWrap').hidden = !rt.children.length;
+      }
       $('#fRankNote').textContent = c.ranked ? 'Rank compares Regular-plan funds in the same category. Q1 = top 25%.' : 'Funds in “' + f.cat + '” follow different themes or indices, so they are not ranked against each other.';
       // history-based sections
       $('#fChart').classList.add('loading');
@@ -349,7 +381,12 @@
       ['1y', '3y', '5y'].forEach(function (k) { row(k.replace('y', ' year' + (k === '1y' ? '' : 's')), funds.map(function (f) { var rk = f.rank[k]; return rk ? 'Q' + quartile(rk) + ' · ' + rankTxt(rk) : (CATS[f.cat] && CATS[f.cat].ranked ? '–' : 'Not ranked'); })); });
       sec('Monthly SIP of ₹10,000 (yearly return, XIRR)');
       [3, 5, 10].forEach(function (y) { row(y + ' years', series.map(function (s) { var r = sip(s, y); return r ? { n: r.xirr, t: pct(r.xirr) + ' · ' + short(r.value) } : null; }), { best: true, color: true }); });
-      sec('Risk');
+      sec('Costs and risk ratios (3 years, against the category average)');
+      RATIOS.forEach(function (m) {
+        if (!funds.some(function (f) { return f.x[m.k] != null; })) return;
+        row(m.name, funds.map(function (f) { var v = f.x[m.k]; return v == null ? null : { n: v, t: m.fmt(v) }; }), { best: !m.none, low: m.low, help: m.help });
+      });
+      sec('Risk over the full history');
       row('Biggest fall from a high', series.map(function (s) { var d = drawdown(s); return d ? { n: d.fall, t: pct(d.fall) + ' (' + mon(d.to) + ')' } : null; }), { best: true, color: true });
       var years = {}; series.forEach(function (s) { calendarYears(s).forEach(function (x) { years[x.y] = 1; }); });
       var ys = Object.keys(years).sort().slice(-5).reverse();
@@ -369,9 +406,9 @@
     function rowMaker(tb, n) {
       return function (label, vals, opt) {
         opt = opt || {};
-        var tr = el('tr'); tr.appendChild(el('th', '', label));
+        var tr = el('tr'), lab = el('th', '', label); if (opt.help) { lab.appendChild(el('span', 'fl-help', opt.help)); } tr.appendChild(lab);
         var nums = vals.map(function (v) { return typeof v === 'object' && v ? v.n : v; });
-        var ok = nums.filter(function (v) { return v != null && isFinite(v); }), best = opt.best && ok.length ? Math.max.apply(null, ok) : null;
+        var ok = nums.filter(function (v) { return v != null && isFinite(v); }), best = opt.best && ok.length ? (opt.low ? Math.min : Math.max).apply(null, ok) : null;
         vals.forEach(function (v) {
           var num = typeof v === 'object' && v ? v.n : v, txt = typeof v === 'object' && v ? v.t : opt.fmt ? opt.fmt(v) : v;
           var td = el('td', opt.color && num != null ? (num >= 0 ? 'pos' : 'neg') : '', txt == null ? '–' : txt);
@@ -454,25 +491,28 @@
       var cat = $('#scCat').value, q = $('#scFind').value.toLowerCase().trim(), old = $('#scOld').checked, c = CATS[cat];
       var rows = IDX.list.filter(function (f) { return f.cat === cat && (!old || f.r['5y'] != null) && (!q || f.key.indexOf(q) >= 0); });
       rows.sort(function (a, b) {
-        var x = sortKey === 'name' ? a.name : a.r[sortKey], y = sortKey === 'name' ? b.name : b.r[sortKey];
+        var val = function (f) { return sortKey === 'name' ? f.name : sortKey in f.r ? f.r[sortKey] : f.x[sortKey]; };
+        var x = val(a), y = val(b);
         if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1;
         return sortKey === 'name' ? x.localeCompare(y) * -sortDir : (x - y) * sortDir;
       });
       $('#scInfo').textContent = rows.length + ' Regular-plan funds in ' + cat + (c.ranked ? '. Q1 = top 25% of the category.' : '. Funds here follow different themes or indices, so they are not ranked.') + ' Tick up to 8 to compare.';
       var t = $('#scTable'); t.innerHTML = '';
-      var cols = [['name', 'Fund'], ['1y', '1Y'], ['3y', '3Y'], ['5y', '5Y'], ['10y', '10Y']];
+      var cols = [['name', 'Fund'], ['1y', '1Y'], ['3y', '3Y'], ['5y', '5Y'], ['10y', '10Y'], ['ter', 'Expense'], ['sharpe', 'Sharpe'], ['sd', 'Volatility']];
       var tr = el('tr'); tr.appendChild(el('th', 'sc-tick', ''));
       cols.forEach(function (col) {
         var th = el('th'); var b = el('button', 'sc-sort', col[1] + (sortKey === col[0] ? (sortDir < 0 ? ' ↓' : ' ↑') : '')); b.type = 'button';
         th.setAttribute('aria-sort', sortKey === col[0] ? (sortDir < 0 ? 'descending' : 'ascending') : 'none');
-        b.addEventListener('click', function () { if (sortKey === col[0]) sortDir = -sortDir; else { sortKey = col[0]; sortDir = col[0] === 'name' ? 1 : -1; } screener(); });
+        b.addEventListener('click', function () { if (sortKey === col[0]) sortDir = -sortDir; else { sortKey = col[0]; sortDir = col[0] === 'name' || col[0] === 'ter' || col[0] === 'sd' ? 1 : -1; } screener(); });
         th.appendChild(b); tr.appendChild(th);
       });
       if (c.ranked) tr.appendChild(el('th', '', 'Rank 3Y'));
       var thead = el('thead'); thead.appendChild(tr); t.appendChild(thead);
       var tb = el('tbody'); t.appendChild(tb);
       var avg = el('tr', 'sc-avg'); avg.appendChild(el('td', '', '')); avg.appendChild(el('th', '', 'Category average'));
-      ['1y', '3y', '5y', '10y'].forEach(function (k) { avg.appendChild(el('td', '', pct(c.avg[k]))); }); if (c.ranked) avg.appendChild(el('td', '', ''));
+      ['1y', '3y', '5y', '10y'].forEach(function (k) { avg.appendChild(el('td', '', pct(c.avg[k]))); });
+      [['ter', 2, '%'], ['sharpe', 2, ''], ['sd', 1, '%']].forEach(function (k) { var v = catRatio(cat, k[0]); avg.appendChild(el('td', '', v == null ? '–' : v.toFixed(k[1]) + k[2])); });
+      if (c.ranked) avg.appendChild(el('td', '', ''));
       tb.appendChild(avg);
       rows.forEach(function (f) {
         var r = el('tr'); var td = el('td', 'sc-tick'); var cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = sel.indexOf(f.code) >= 0; cb.setAttribute('aria-label', 'Select ' + f.name);
@@ -481,6 +521,10 @@
         td.appendChild(cb); r.appendChild(td);
         var th = el('th'); var a = el('a', '', f.name); a.href = 'fund.html?code=' + f.code; th.appendChild(a); th.appendChild(el('span', 'sc-amc', f.amc)); r.appendChild(th);
         ['1y', '3y', '5y', '10y'].forEach(function (k) { var v = f.r[k]; var cl = v == null ? '' : c.avg[k] != null && v >= c.avg[k] ? 'pos' : 'neg'; r.appendChild(el('td', cl, pct(v))); });
+        [['ter', 2, '%', true], ['sharpe', 2, '', false], ['sd', 1, '%', true]].forEach(function (k) {
+          var v = f.x[k[0]], av = catRatio(cat, k[0]); var cl = v == null || av == null ? '' : (k[3] ? v <= av : v >= av) ? 'pos' : 'neg';
+          r.appendChild(el('td', cl, v == null ? '–' : v.toFixed(k[1]) + k[2]));
+        });
         if (c.ranked) { var rk = f.rank['3y'], q2 = quartile(rk), tdq = el('td'); if (rk) { tdq.appendChild(el('span', 'qchip q' + q2, 'Q' + q2)); tdq.appendChild(document.createTextNode(' ' + rankTxt(rk))); } else tdq.textContent = '–'; r.appendChild(tdq); }
         tb.appendChild(r);
       });

@@ -265,6 +265,113 @@ def add_months(months, codes, workers=6):
         save_series(series[c])
 
 
+# ---------------------------------------------------------------- expense ratio (TER) from AMFI
+TER_URL = 'https://www.amfiindia.com/api/populate-te-rdata-revised?MF_ID=All&Month={m}&strCat=-1&strType=-1&page={p}&pageSize=100'
+
+
+def ter_norm(s):
+    s = s.lower().replace('&', ' and ')
+    s = re.sub(r'\b(fund|the|scheme|plan|regular|growth|option)\b', ' ', s)
+    return re.sub(r'[^a-z0-9]', '', s)
+
+
+def ter_month(month):
+    """Latest Regular-plan TER of every scheme filed in one month ('MM-YYYY'). {normalised name: (ter %, date)}"""
+    get = lambda pg: json.loads(fetch(TER_URL.format(m=month, p=pg)))
+    first = get(1)
+    rows = list(first.get('data', []))
+    with cf.ThreadPoolExecutor(10) as ex:
+        for d in ex.map(get, range(2, first.get('meta', {}).get('pageCount', 1) + 1)):
+            rows += d.get('data', [])
+    out = {}
+    for r in rows:
+        try:
+            ter, when = float(r['R_TER']), r['TER_Date'][:10]
+        except (KeyError, TypeError, ValueError):
+            continue
+        k = ter_norm(r.get('Scheme_Name', ''))
+        if k and ter > 0 and (k not in out or when > out[k][1]):
+            out[k] = (ter, when)
+    return out
+
+
+def ter_all(today):
+    """Regular-plan TER by scheme. AMFI publishes a row per scheme per day, so a full month is ~600 pages:
+    keep data/ter.json and refresh it once a week (this month's filings, plus last month's on the first build)."""
+    path = os.path.join(DATA, 'ter.json')
+    cache = {}
+    if os.path.exists(path):
+        with open(path) as f:
+            cache = json.load(f)
+    fresh = cache.get('_built') and (today - dt.date.fromisoformat(cache['_built'])).days < 7
+    if fresh:
+        return cache.get('ter', {})
+    ter = dict(cache.get('ter', {}))
+    months = [today] if ter else [today.replace(day=1) - dt.timedelta(days=1), today]
+    for d in months:
+        try:
+            t0 = time.time()
+            got = ter_month(d.strftime('%m-%Y'))
+            ter.update({k: list(v) for k, v in got.items() if k not in ter or v[1] >= ter[k][1]})
+            print('  TER %s: %d schemes in %ds' % (d.strftime('%m-%Y'), len(got), time.time() - t0), flush=True)
+        except Exception as e:  # TER is a nice-to-have; never fail the whole job for it
+            print('  TER %s skipped: %s' % (d.strftime('%m-%Y'), e), flush=True)
+            return ter
+    with open(path, 'w') as f:
+        json.dump({'_built': today.isoformat(), 'ter': ter}, f, separators=(',', ':'))
+    return ter
+
+
+# ---------------------------------------------------------------- risk ratios (3 years, monthly)
+RATIO_KEYS = ['sd', 'sharpe', 'sortino', 'beta', 'alpha', 'mdd', 'upc', 'dnc']
+
+
+def ratios(fund_s, bench, rf, end_ym):
+    """Volatility, Sharpe, Sortino, beta, alpha, worst fall and up/down capture over the 36 months to end_ym.
+    bench = category-average index {ym: level}; rf = liquid-category index {ym: level}, used as the risk-free return."""
+    fm = dict(fund_s)
+    months, ym = [], end_ym
+    for _ in range(37):
+        months.append(ym)
+        ym = prev_month(ym)
+    months.reverse()
+    if not all(m in fm and m in bench and m in rf for m in months):
+        return None
+    R = lambda d: [d[b] / d[a] - 1 for a, b in zip(months, months[1:])]
+    f, b, r = R(fm), R(bench), R(rf)
+    n = len(f)
+    mean = lambda x: sum(x) / len(x)
+    ex = [x - y for x, y in zip(f, r)]
+    sd = (sum((x - mean(f)) ** 2 for x in f) / (n - 1)) ** 0.5
+    vb = sum((x - mean(b)) ** 2 for x in b) / (n - 1)
+    cov = sum((x - mean(f)) * (y - mean(b)) for x, y in zip(f, b)) / (n - 1)
+    down = (sum(min(0, x) ** 2 for x in ex) / n) ** 0.5
+    beta = cov / vb if vb else None
+    level, peak, mdd = 1.0, 1.0, 0.0
+    for x in f:
+        level *= 1 + x
+        peak = max(peak, level)
+        mdd = min(mdd, level / peak - 1)
+    up = [(x, y) for x, y in zip(f, b) if y > 0]
+    dn = [(x, y) for x, y in zip(f, b) if y < 0]
+
+    def cap(pairs):
+        if len(pairs) < 3:
+            return None
+        mb = mean([q[1] for q in pairs])
+        return round(mean([q[0] for q in pairs]) / mb * 100) if mb else None
+    rnd = lambda v: None if v is None else round(v, 2)
+    return {
+        'sd': rnd(sd * 12 ** 0.5 * 100),
+        'sharpe': rnd(mean(ex) * 12 / (sd * 12 ** 0.5)) if sd else None,
+        'sortino': rnd(mean(ex) * 12 / (down * 12 ** 0.5)) if down else None,
+        'beta': rnd(beta),
+        'alpha': rnd((mean(ex) - beta * (mean(b) - mean(r))) * 12 * 100) if beta is not None else None,
+        'mdd': rnd(mdd * 100),
+        'upc': cap(up), 'dnc': cap(dn),
+    }
+
+
 # ---------------------------------------------------------------- main
 def main():
     os.makedirs(NAVDIR, exist_ok=True)
@@ -326,6 +433,25 @@ def main():
                 f['r'][key] = None          # a unit reset falls inside this period
             else:
                 f['r'][key] = ret(f['nav'], anchors[key].get(c), yr if yr else mo / 12)
+    # 1-day and 1-week change, from the last two weeks of daily NAVs
+    wk = history(newest - dt.timedelta(days=12), newest)
+    daily = {}
+    for r in wk:
+        if r['code'] in codes and r['date']:
+            daily.setdefault(r['code'], {})[r['date']] = r['nav']
+    for c, f in funds.items():
+        d = daily.get(c, {})
+        before = [x for x in d if x < f['date']]
+        f['r']['1d'] = f['r']['1w'] = None
+        if f['date'] == newest and before:
+            prev = d[max(before)]
+            if 0.8 < f['nav'] / prev < 1.25:
+                f['r']['1d'] = round((f['nav'] / prev - 1) * 100, 2)
+            wkd = [x for x in d if x <= newest - dt.timedelta(days=7)]
+            if wkd and 0.7 < f['nav'] / d[max(wkd)] < 1.4:
+                f['r']['1w'] = round((f['nav'] / d[max(wkd)] - 1) * 100, 2)
+    print('  1-day change for %d funds' % sum(1 for f in funds.values() if f['r']['1d'] is not None), flush=True)
+
     # plans whose NAV has not moved for 3 months are dormant (e.g. closed legacy plans)
     for c in [c for c, f in funds.items() if f['r'].get('3m') == 0 and f['r'].get('1m') == 0]:
         del funds[c]
@@ -338,7 +464,7 @@ def main():
         cats[f['cat']]['n'] += 1
         cats[f['cat']]['funds'].append(f)
     for name, c in cats.items():
-        for key, _, _ in PERIODS:
+        for key in [p[0] for p in PERIODS] + ['1d', '1w']:
             vals = sorted([f for f in c['funds'] if f['r'][key] is not None], key=lambda f: -f['r'][key])
             c['avg'][key] = round(sum(f['r'][key] for f in vals) / len(vals), 2) if vals else None
             if c['ranked'] and key in ('1y', '3y', '5y'):
@@ -359,13 +485,40 @@ def main():
                 level *= 1 + sum(rets[m]) / len(rets[m])
                 idx.append([m, round(level, 3)])
         c['idx'] = idx
+
+    # risk ratios over 3 years, against the category average; liquid funds stand in for the risk-free rate
+    end_ym = prev_month(newest.strftime('%Y-%m'))
+    since = shift(newest, years=3).strftime('%Y-%m')
+    rf = dict(cats.get('Liquid', {}).get('idx', []))
+    for name, c in cats.items():
+        bench = dict(c['idx'])
+        for f in c['funds']:
+            reset_inside = f['code'] in breaks and breaks[f['code']] >= since
+            f['ratios'] = ratios(load_series(f['code'])['s'], bench, rf, end_ym) if rf and not reset_inside else None
         del c['funds']
+    print('  ratios for %d funds' % sum(1 for f in funds.values() if f.get('ratios')), flush=True)
+
+    # expense ratio (Regular plan TER) as filed with AMFI; keep the last known value if AMFI is unavailable
+    term = ter_all(dt.date.today())
+    old = {}
+    try:
+        with open(os.path.join(DATA, 'funds.json')) as fh:
+            o = json.load(fh)
+        if 'ter' in o['cols']:
+            old = {a[0]: a[o['cols'].index('ter')] for a in o['funds']}
+    except Exception:
+        pass
+    for f in funds.values():
+        t = term.get(ter_norm(f['name']))
+        f['ter'] = t[0] if t else old.get(f['code'])
+    print('  expense ratio for %d funds' % sum(1 for f in funds.values() if f['ter']), flush=True)
 
     out = {'asOf': newest.isoformat(), 'built': dt.datetime.now(dt.timezone.utc).replace(microsecond=0).strftime('%Y-%m-%dT%H:%M:%SZ'), 'source': 'AMFI',
            'plan': 'Regular', 'option': 'Growth', 'periods': [p[0] for p in PERIODS], 'categories': cats,
            'funds': [[f['code'], f['name'], f['amc'], f['cat'], f['nav'], f['date'].isoformat()] + [f['r'][k] for k, _, _ in PERIODS] +
-                     [f.get('rank', {}).get(k) for k in ('1y', '3y', '5y')] for f in sorted(funds.values(), key=lambda f: f['name'].lower())],
-           'cols': ['code', 'name', 'amc', 'cat', 'nav', 'date'] + [p[0] for p in PERIODS] + ['rank1y', 'rank3y', 'rank5y']}
+                     [f.get('rank', {}).get(k) for k in ('1y', '3y', '5y')] + [f['r'].get('1d'), f['r'].get('1w'), f.get('ter')] +
+                     [(f.get('ratios') or {}).get(k) for k in RATIO_KEYS] for f in sorted(funds.values(), key=lambda f: f['name'].lower())],
+           'cols': ['code', 'name', 'amc', 'cat', 'nav', 'date'] + [p[0] for p in PERIODS] + ['rank1y', 'rank3y', 'rank5y', '1d', '1w', 'ter'] + RATIO_KEYS}
     with open(os.path.join(DATA, 'funds.json'), 'w') as f:
         json.dump(out, f, separators=(',', ':'), ensure_ascii=False)
     # remove history files of schemes that are no longer active

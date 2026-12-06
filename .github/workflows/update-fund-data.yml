@@ -1,4 +1,4 @@
-# Refreshes fund NAVs and returns from AMFI every night.
+# Refreshes fund NAVs, returns, ratios and the daily Market update from AMFI every night.
 # The commit to main is picked up by Hostinger, so samriv.in shows the new data automatically.
 name: Update fund data
 
@@ -26,6 +26,8 @@ jobs:
           python-version: '3.12'
       - name: Build fund data from AMFI
         run: python3 scripts/update_fund_data.py
+      - name: Build the daily Market update and Sector spotlight
+        run: python3 scripts/update_market.py
       - name: Commit if anything changed
         run: |
           git config user.name "SAMRIV fund data bot"

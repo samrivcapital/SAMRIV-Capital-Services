@@ -45,6 +45,24 @@
   burger.addEventListener('click', function () { setMenu(burger.getAttribute('aria-expanded') !== 'true'); });
   $$('a', menu).forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
 
+
+  /* ---------- Home: today's market strip (data/daily/latest.json, rebuilt every night) ---------- */
+  var ms = document.getElementById('mstrip');
+  if (ms) {
+    fetch('data/daily/latest.json?v=' + new Date().toISOString().slice(0, 10)).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+      var ul = document.getElementById('msList'); ul.innerHTML = '';
+      document.getElementById('msDate').textContent = new Date(d.date + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) + ' · 1-day change';
+      d.pulse.slice(0, 8).forEach(function (p) {
+        var v = p['1d'], li = document.createElement('li'), b = document.createElement('b');
+        li.appendChild(document.createTextNode(p.n));
+        b.textContent = v == null ? '–' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(2) + '%';
+        if (v) b.className = v > 0 ? 'pos' : 'neg';
+        li.appendChild(b); ul.appendChild(li);
+      });
+      ms.hidden = false;
+    }).catch(function () {});
+  }
+
   /* ---------- Start your journey questionnaire (home page) ---------- */
   var jq = $('#journey');
   if (jq) {
