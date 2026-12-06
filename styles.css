@@ -1483,3 +1483,32 @@ a.svc-link:hover .svc-go span { margin-left: 4px; }
 .cc-row .chip[aria-pressed="true"]::before { content: "✓ "; }
 :root[data-theme="dark"] .cc-row .chip[aria-pressed="true"] { color: #14110b; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cc-row .chip[aria-pressed="true"] { color: #14110b; } }
+/* ================= Home page polish: alignment, numbers, spacing ================= */
+/* Even, modern numbers everywhere (the serif font used old-style figures: "1" looked like "I") */
+body { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
+/* Small gold labels look the same in every section */
+.rpt-copy p.eyebrow { font-size: 12px; color: var(--gold); letter-spacing: .32em; max-width: none; }
+/* "समृद्धि" no longer overlaps its label */
+.deva { padding-top: .22em; line-height: 1.25; }
+/* Text lines up exactly with the gold/grey rule above it */
+.pillar, .step { padding-left: 0; padding-right: 0; }
+/* Headings break into even lines (no single word left on the last line) */
+.h2, .cta-title, .sec-head h2, .kc-h2, .vision-text, .statement-text { text-wrap: balance; }
+.sec-sub, .jq-lead { text-wrap: pretty; }
+/* Today's market: a neat card in line with the page, not a full-width band */
+.mstrip { border: 0; background: transparent; margin: 0; }
+.mstrip-in { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 16px 24px; box-shadow: 0 14px 34px -26px rgba(60, 40, 10, .35); }
+/* Calmer, more even spacing between sections */
+.steps { padding-bottom: 64px; }
+.services { padding-top: 110px; }
+.calc { padding: 110px 0; }
+.cta { padding: 130px 0 120px; }
+.contact { padding-top: 100px; }
+@media (max-width: 760px) {
+  .mstrip-in { padding: 14px 16px; border-radius: 16px; }
+  .steps { padding-bottom: 40px; }
+  .services, .contact { padding-top: 80px; }
+  .calc { padding: 80px 0; }
+  .cta { padding: 96px 0 90px; }
+}
+@media (min-width: 1100px) { .mstrip-list { mask-image: none; -webkit-mask-image: none; } }
