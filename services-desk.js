@@ -8,7 +8,6 @@
   var WA = '918690442078';
   var DESK = [
     // [group, title, what you can do, what you need, run by, url, extra search words]
-    ['KYC', 'Check KYC status (CVL KRA)','See if your KYC is registered, validated or on hold, across all KRAs.', 'PAN', 'CVL KRA', 'https://validate.cvlindia.com/CVLKRAVerification/', 'kyc status validated on hold kra'],
     ['KYC', 'Check KYC status (CAMS)', 'Enter your PAN to see whether your KYC is registered, validated or on hold.', 'PAN', 'CAMS', 'https://www.camsonline.com/Investors/Transactions/KYC/KYC-Status', 'kyc status check cams kra inquiry enquiry'],
     ['KYC', 'Modify KYC (address, mobile, email)', 'Update your KYC details online with Aadhaar e-sign.', 'PAN, Aadhaar OTP', 'CAMS', 'https://digital.camsonline.com/kycmodification', 'kyc change address modify'],
     ['KYC', 'CAMS KRA – PAN details', 'Check or update PAN-related KYC details held with CAMS KRA.', 'PAN', 'CAMS KRA', 'https://camskra.com/PanDetailsUpdate.aspx', 'kyc pan kra'],
