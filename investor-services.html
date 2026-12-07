@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investor services | SAMRIV Capital Services</title>
+<meta name="description" content="One place for mutual fund service needs: update KYC, add a nominee, get statements and capital gains, change bank, stop a SIP or raise a complaint. Official links, with SAMRIV to help.">
+<meta property="og:title" content="SAMRIV Capital Services">
+<meta property="og:description" content="Where purpose meets prosperity. AMFI registered Mutual Fund Distributor, ARN-327357.">
+<meta property="og:image" content="assets/logo-light.jpg">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>
+  // Set theme before paint (no flash)
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('samriv-theme'); } catch (e) {}
+    if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261207q">
+</head>
+<body class="page-kc page-fund" data-page="services">
+
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a class="brand" href="./#top" aria-label="SAMRIV Capital Services home">
+    <span class="brand-word">SAMRIV</span>
+    <span class="brand-sub">CAPITAL SERVICES</span>
+  </a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="./#about">About</a>
+    <a href="values.html">Story &amp; Values</a>
+    <a href="./#services">Services</a>
+    <div class="nav-drop">
+      <button type="button" class="nav-drop-btn active" aria-expanded="false" aria-controls="toolsMenu">Tools <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
+      <div class="nav-drop-panel" id="toolsMenu">
+        <a href="fund.html"><b>Fund lookup</b><span>Returns, rank and history of any fund</span></a>
+        <a href="compare.html"><b>Compare funds</b><span>Up to 8 funds, categories and screener</span></a>
+        <a href="compare.html?tab=cats"><b>Compare categories</b><span>Large vs mid vs small cap and more</span></a>
+        <a href="backtest.html"><b>SIP backtest</b><span>What a past SIP would be worth today</span></a>
+        <a href="calculators.html"><b>Calculators</b><span>20 calculators: SIP, goals, tax</span></a>
+        <a href="risk-profile.html"><b>Risk profile</b><span>Know your risk in 25 questions</span></a>
+        <a href="portfolio-review.html"><b>Portfolio review</b><span>Free AI review of your funds (beta)</span></a>
+        <a href="investor-services.html" aria-current="page"><b>Investor services</b><span>KYC, nominee, statements, SIP stop</span></a>
+        <a class="nav-drop-all" href="tools.html">All tools <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="nav-drop">
+      <button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="knowMenu">Knowledge <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
+      <div class="nav-drop-panel" id="knowMenu">
+        <a href="market-update.html"><b>Market update</b><span>Today’s market and sector spotlight</span></a>
+        <a href="knowledge.html#news"><b>Today’s news</b><span>Mutual funds, economy, SEBI and RBI</span></a>
+        <a href="knowledge.html#basics"><b>Mutual fund basics</b><span>Start here, in four pictures</span></a>
+        <a href="knowledge.html#fund-types"><b>Fund types</b><span>Equity, debt, hybrid, index</span></a>
+        <a href="knowledge.html#ways"><b>Ways to invest</b><span>SIP, lumpsum, STP and SWP</span></a>
+        <a href="knowledge.html#tax"><b>Tax guide</b><span>How mutual fund gains are taxed</span></a>
+        <a href="knowledge.html#faqs"><b>FAQs & glossary</b><span>Quick answers, words made simple</span></a>
+        <a href="knowledge.html#newsletter"><b>Newsletter</b><span>The market in your inbox</span></a>
+        <a class="nav-drop-all" href="knowledge.html">Knowledge Centre <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <a href="./#contact">Contact</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="theme-toggle" id="themeToggle" aria-label="Switch light / dark theme" title="Switch theme">
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+    </button>
+    <a class="btn btn-ghost btn-sm hide-sm" href="https://www.fundzbazar.com/" target="_blank" rel="noopener">Login</a>
+    <a class="btn btn-gold btn-sm hide-sm" href="index.html#start">Start your journey</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <nav>
+    <a href="./#about">About</a>
+    <a href="values.html">Story &amp; Values</a>
+    <a href="./#services">Services</a>
+    <a href="tools.html">Tools</a>
+    <div class="mm-tools"><a href="fund.html">Fund lookup</a><a href="compare.html">Compare funds</a><a href="compare.html?tab=cats">Compare categories</a><a href="backtest.html">SIP backtest</a><a href="calculators.html">Calculators</a><a href="risk-profile.html">Risk profile</a><a href="portfolio-review.html">Portfolio review</a><a href="investor-services.html">Investor services</a></div>
+    <a href="knowledge.html">Knowledge</a>
+    <div class="mm-tools"><a href="market-update.html">Market update</a><a href="knowledge.html#news">News</a><a href="knowledge.html#basics">Basics</a><a href="knowledge.html#fund-types">Fund types</a><a href="knowledge.html#tax">Tax guide</a><a href="knowledge.html#faqs">FAQs</a><a href="knowledge.html#newsletter">Newsletter</a></div>
+    <a href="./#contact">Contact</a>
+  </nav>
+  <div class="mm-actions">
+    <a class="btn btn-gold" href="index.html#start">Start your journey</a>
+    <a class="btn btn-ghost" href="https://www.fundzbazar.com/" target="_blank" rel="noopener">Investor Login</a>
+  </div>
+</div>
+
+<main class="fl sd">
+  <section class="kc-hero fl-hero">
+    <div class="container">
+      <p class="eyebrow load-in" style="--d:.05s">Investor services</p>
+      <h1 class="kc-h1 fl-h1 load-in" style="--d:.15s">Get it done, <em>the right way.</em></h1>
+      <p class="kc-lead load-in" style="--d:.3s">KYC, nominee, statements, bank change, stopping a SIP or a complaint: the official website for each, in one place. Stuck anywhere? We will help you through it.</p>
+      <div class="fl-search load-in" style="--d:.4s">
+        <label class="sr-only" for="sdSearch">Search a service</label>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="sdSearch" type="search" autocomplete="off" placeholder="What do you need to do? e.g. nominee, KYC, capital gains">
+      </div>
+      <div class="sd-quick load-in" style="--d:.5s" id="sdQuick" aria-label="Common tasks"></div>
+    </div>
+  </section>
+  <section class="fl-body">
+    <div class="container">
+      <div class="sd-note"><b>Stay safe:</b> these are links to official websites of KRAs, registrars (CAMS, KFintech), MF Central, the Income Tax Department, SEBI and AMFI. SAMRIV is not part of these sites. Never share an OTP, password or PIN with anyone, including us. Check the website address before you enter any details.</div>
+      <div class="sd-layout">
+        <nav class="sd-groups" id="sdGroups" aria-label="Service groups"></nav>
+        <div>
+          <p class="sd-total"><b id="sdTotal">0</b> services</p>
+          <div id="sdResults" aria-live="polite"></div>
+        </div>
+      </div>
+      <aside class="sd-cta">
+        <div><h2>Not sure which one you need?</h2><p>Tell us what you want to change. We will tell you exactly where to go and what to keep ready, or do it with you on a call.</p></div>
+        <a class="btn btn-gold" href="https://wa.me/918690442078?text=Hi%20SAMRIV%2C%20I%20need%20help%20with%20a%20mutual%20fund%20service%20request." target="_blank" rel="noopener">Ask SAMRIV on WhatsApp</a>
+      </aside>
+      <p class="fl-foot">Links go to third-party official websites; their addresses and services can change. SAMRIV Capital Services is an AMFI-registered Mutual Fund Distributor (ARN-327357). Mutual fund investments are subject to market risks, read all scheme related documents carefully.</p>
+    </div>
+  </section>
+</main>
+
+
+
+
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <span class="brand-word">SAMRIV</span>
+        <i class="foot-line"></i>
+        <span class="brand-sub">CAPITAL SERVICES</span>
+        <p class="foot-tag">Where purpose meets prosperity.</p>
+      </div>
+      <div class="foot-cols">
+        <div>
+          <h4>Explore</h4>
+          <a href="./#about">About</a><a href="values.html">Story &amp; Values</a><a href="./#services">Services</a><a href="knowledge.html">Knowledge</a><a href="./#contact">Contact</a>
+        </div>
+        <div>
+          <h4>Free tools</h4>
+          <a href="fund.html">Fund lookup</a><a href="compare.html">Compare funds</a><a href="compare.html?tab=cats">Compare categories</a><a href="backtest.html">SIP backtest</a><a href="calculators.html">Calculators</a><a href="risk-profile.html">Risk Profile</a><a href="portfolio-review.html">Portfolio Review</a><a href="investor-services.html">Investor Services</a><a href="tools.html">All tools</a>
+        </div>
+        <div>
+          <h4>Investors</h4>
+          <a href="index.html#start">Start your journey</a>
+          <a href="https://www.fundzbazar.com/" target="_blank" rel="noopener">Investor Login</a>
+          <a href="https://scores.sebi.gov.in/" target="_blank" rel="noopener">SEBI SCORES</a>
+          <a href="https://www.amfiindia.com/" target="_blank" rel="noopener">AMFI</a>
+        </div>
+        <div>
+          <h4>Connect</h4>
+          <a href="https://wa.me/918690442078" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="mailto:samrivcapital@gmail.com">Email</a>
+          <a href="https://www.instagram.com/samrivcapital" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.linkedin.com/in/samriv-capital-services-7b9b5b423" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <p><strong>SAMRIV Capital Services</strong> is an AMFI Registered Mutual Fund Distributor. <strong>ARN-327357.</strong> Offices in Mumbai and Pali (Rajasthan).</p>
+      <p><strong>Mutual Fund investments are subject to market risks, read all scheme related documents carefully.</strong> Past performance is not indicative of future returns. The information on this website is for general awareness only and does not constitute investment advice. Calculator results are illustrations based on assumed rates of return and are not guaranteed.</p>
+      <p class="foot-legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="commission-disclosure.html">Commission Disclosure</a><a href="grievance.html">Grievance Redressal</a></p>
+      <p class="copy">© <span id="year">2026</span> SAMRIV Capital Services. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/918690442078?text=Hi%20SAMRIV%2C%20I%20would%20like%20to%20know%20more%20about%20investing." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c0-.2-.3-.3-.6-.4z"/></svg>
+</a>
+
+<script src="services-desk.js?v=20261207a"></script>
+<script src="script.js?v=20261207p"></script>
+</body>
+</html>
