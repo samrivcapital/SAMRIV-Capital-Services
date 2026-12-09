@@ -201,15 +201,29 @@
     };
     reader.readAsDataURL(blob);
 
-    // 2) phones: share the PDF itself to WhatsApp; computers: open WhatsApp with the summary
+    // 2) phones: share ONLY the PDF file (WhatsApp, especially on iPhone, drops the file when text is shared with it).
+    //    If the share menu is not available or fails: download the PDF, open the SAMRIV chat and show how to attach it.
     var file = null; try { file = new File([blob], name, { type: 'application/pdf' }); } catch (e) {}
-    var data = file ? { files: [file], title: 'SAMRIV risk profile report', text: text } : null;
+    var data = file ? { files: [file] } : null;
+    var manual = function () {
+      doc.save(name);
+      window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(text + '\n\n(I am attaching my PDF report.)'), '_blank');
+      showSteps(name);
+    };
     if (data && navigator.canShare && navigator.canShare(data)) {
-      say('Choose WhatsApp, then SAMRIV Capital Services (+91 86904 42078), and tap send. A copy is also being sent to SAMRIV by email.');
-      navigator.share(data).catch(function () { window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(text), '_blank'); });
+      say('Tap WhatsApp, choose SAMRIV Capital Services (+91 86904 42078) and tap send. A copy is also being sent to SAMRIV by email.');
+      navigator.share(data).catch(function (err) { if (!err || err.name !== 'AbortError') manual(); else say('Sharing was cancelled. Tap the button again to send your report.', true); });
     } else {
-      window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(text), '_blank');
-      say('Your full PDF report is being sent to SAMRIV by email. WhatsApp is opening with your summary.');
+      manual();
     }
   });
+
+  function showSteps(name) {
+    msg.className = 'rp-send-msg ok';
+    msg.innerHTML = '';
+    msg.appendChild(document.createTextNode('Your PDF report has downloaded (' + name + ') and WhatsApp is opening. To attach it:'));
+    var ol = document.createElement('ol'); ol.className = 'rp-steps';
+    ['In the SAMRIV chat, tap 📎 (or +) and choose Document.', 'Pick the downloaded file ' + name + '.', 'Tap Send. A copy is also being sent to SAMRIV by email.'].forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ol.appendChild(li); });
+    msg.appendChild(ol);
+  }
 })();
