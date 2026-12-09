@@ -1773,3 +1773,4 @@ body { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
 .rp-more { display: flex; flex-wrap: wrap; gap: 8px; }
 .rp-next-actions { display: grid; gap: 12px; align-items: stretch; }
 .rp-next .rp-send-msg.ok { color: #8fe0a8; } .rp-next .rp-send-msg.bad { color: #ffa293; } .rp-next .rp-consent { color: rgba(255,255,255,.62); }
+@media (min-width: 560px) { .rp-email-in { grid-column: 1 / -1; } }
