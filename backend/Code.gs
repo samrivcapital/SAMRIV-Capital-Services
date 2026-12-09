@@ -214,6 +214,12 @@ function submit(props, data) {
     clientMailed = true;
   }
   // Lead alert to SAMRIV: only once per review (the website sends the lead first, then any email request)
+  if (data.kind === 'risk') {                     // risk profile report from risk-profile.html
+    GmailApp.sendEmail(notify, 'New risk profile: ' + name + ' (' + phone + ') – ' + clean(s.riskProfile, 40),
+      clean(data.leadText, 4000) || ('Name: ' + name + '\nMobile: ' + phone), { name: 'SAMRIV Website', attachments: pdf ? [pdf.copyBlob()] : [] });
+    riskSheet(props).appendRow([new Date(), name, "'" + phone, clean(s.riskProfile, 40), num(s.capacity), num(s.attitude), num(s.knowledge), clean(s.ref, 30)]);
+    return { ok: true, clientMailed: false };
+  }
   if (data.notifySamriv !== false) {
     GmailApp.sendEmail(notify, 'New portfolio review: ' + name + ' (' + phone + ')' + (clientMailed ? ' – report emailed' : ''),
       clean(data.leadText, 4000) || ('Name: ' + name + '\nMobile: ' + phone), { name: 'SAMRIV Website', attachments: pdf ? [pdf.copyBlob()] : [] });
@@ -260,6 +266,12 @@ function sheet(props) {
     sh.appendRow(['Date', 'Name', 'Mobile', 'Email', 'Risk profile', 'Portfolio value (Rs)', 'Schemes', 'Equity %', 'Health score', 'Schemes needing action', 'Top insight', 'Report emailed to client']);
     sh.setFrozenRows(1);
   }
+  return sh;
+}
+function riskSheet(props) {
+  sheet(props);  // makes sure the spreadsheet exists
+  var ss = SpreadsheetApp.openById(props.getProperty('SHEET_ID')), sh = ss.getSheetByName('Risk profiles');
+  if (!sh) { sh = ss.insertSheet('Risk profiles'); sh.appendRow(['Date', 'Name', 'Mobile', 'Risk profile', 'Capacity %', 'Attitude %', 'Knowledge %', 'Report no.']); sh.setFrozenRows(1); }
   return sh;
 }
 function whatsapp(props, name, phone, s) {

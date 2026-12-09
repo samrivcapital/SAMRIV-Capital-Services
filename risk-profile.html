@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261207q">
+<link rel="stylesheet" href="styles.css?v=20261209b">
 </head>
 <body class="page-kc page-rp">
 
@@ -217,13 +217,24 @@
       <div class="rp-next">
         <div>
           <h3>Turn your profile into a plan</h3>
-          <p>Share your result with us on WhatsApp. We will review it with you and suggest funds that match your profile and goals.</p>
+          <p>Download your report, or send it to us on WhatsApp. We will review it with you and suggest funds that match your profile and goals.</p>
         </div>
         <div class="rp-next-actions">
-          <label class="rp-name-in"><span>Your name (optional)</span><input id="rpNameIn" autocomplete="name" placeholder="Full name"></label>
-          <a class="btn btn-gold" id="rpShare" href="https://wa.me/918690442078" target="_blank" rel="noopener">Share on WhatsApp</a>
-          <a class="btn btn-ghost" id="rpAccount" href="#" target="_blank" rel="noopener">Open an account</a>
-          <button type="button" class="btn btn-ghost" id="rpRetake">Retake</button>
+          <div class="rp-who">
+            <label class="rp-name-in"><span>Your name</span><input id="rpNameIn" autocomplete="name" placeholder="Full name" maxlength="80"></label>
+            <label class="rp-name-in"><span>Mobile number</span><input id="rpPhoneIn" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile" maxlength="14"></label>
+          </div>
+          <div class="rp-btns">
+            <button type="button" class="btn btn-gold" id="rpSendWa">Send report to SAMRIV on WhatsApp</button>
+            <button type="button" class="btn btn-ghost" id="rpPdf">Download PDF report</button>
+          </div>
+          <p class="rp-send-msg" id="rpSendMsg" role="status"></p>
+          <p class="rp-consent">When you send the report, your name, mobile and answers are shared with SAMRIV Capital Services to help you plan. See our <a href="privacy.html">privacy policy</a>.</p>
+          <div class="rp-more">
+            <a class="btn btn-ghost btn-sm" id="rpShare" href="https://wa.me/918690442078" target="_blank" rel="noopener">Just chat on WhatsApp</a>
+            <a class="btn btn-ghost btn-sm" id="rpAccount" href="#" target="_blank" rel="noopener">Open an account</a>
+            <button type="button" class="btn btn-ghost btn-sm" id="rpRetake">Retake</button>
+          </div>
         </div>
       </div>
 
@@ -326,6 +337,9 @@
 </a>
 
 <script src="script.js?v=20261207p"></script>
-<script src="risk.js?v=20261127a"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="review-config.js?v=20261207b"></script>
+<script src="risk.js?v=20261209a"></script>
+<script src="risk-report.js?v=20261209c"></script>
 </body>
 </html>

@@ -346,6 +346,17 @@
       sum.appendChild(dl);
     });
 
+    // everything the PDF report needs (risk-report.js)
+    window.SAMRIV_RISK = {
+      profile: P.name, desc: P.desc, swing: P.swing, index: idx, mix: P.mix, cats: P.cats,
+      cap: r.cap, att: r.att, kno: r.kno, will: r.will, capBand: PROFILES[r.capBand].name, willBand: PROFILES[r.willBand].name,
+      note: notes.join(' '),
+      acts: acts.map(function (a) { return { level: a[2], title: a[3], text: a[4] }; }),
+      firstActs: acts.filter(function (a) { return a[2] === 'high'; }).map(function (a) { return a[3]; }),
+      answers: STEPS.map(function (st) { return { title: st.title, items: st.qs.map(function (q) { return { q: q.q, a: q.opts[pickOf(q)][0] }; }) }; })
+    };
+    var qn = 0; window.SAMRIV_RISK.answers.forEach(function (s) { s.items.forEach(function (it) { qn++; it.q = 'Q' + qn + '. ' + it.q; }); });
+
     var firstActs = acts.filter(function (a) { return a[2] === 'high'; }).map(function (a) { return '• ' + a[3]; });
     lastMsg = 'Hi SAMRIV, I completed the risk profile on your website.\n\nMy risk profile: ' + P.name +
       '\nRisk capacity: ' + r.cap + '%' +
