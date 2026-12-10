@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /review-app.html
+Disallow: /backend/
+
+Sitemap: https://samriv.in/sitemap.xml
