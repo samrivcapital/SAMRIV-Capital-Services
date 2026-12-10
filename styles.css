@@ -352,10 +352,11 @@ input[type="range"]:focus-visible::-webkit-slider-thumb { outline: 3px solid var
 .footer { background: var(--bg-2); border-top: 1px solid var(--line); padding: 80px 0 40px; transition: background-color .6s; }
 .foot-top { display: grid; gap: 48px; padding-bottom: 48px; border-bottom: 1px solid var(--line); }
 @media (min-width: 860px) { .foot-top { grid-template-columns: 1fr 1.6fr; } }
-.foot-brand { display: grid; justify-items: start; gap: 10px; }
-.foot-brand .brand-word { font-size: 40px; padding-left: 0; }
-.foot-line { width: 210px; height: 1px; background: var(--gold); }
-.foot-brand .brand-sub { font-size: 11px; border: 0; padding: 0; margin: 0; letter-spacing: .55em; }
+.foot-brand { display: grid; justify-items: start; align-content: start; gap: 0; }
+.foot-brand .brand-word { font-size: 40px; padding-left: 0; line-height: 1; }
+.foot-line { width: 200px; height: 1px; background: var(--gold); margin: 10px 0 9px; }
+.foot-brand .brand-sub { font-size: 11px; border: 0; padding: 0; margin: 0; letter-spacing: .55em; line-height: 1; }
+.foot-brand .foot-tag { margin-top: 18px; }
 .foot-tag { margin: 12px 0 0; font-family: var(--serif); font-style: italic; color: var(--gold); font-size: 20px; }
 .foot-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 32px; }
 .foot-cols h4 { margin: 0 0 14px; font-size: 11px; letter-spacing: .25em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
