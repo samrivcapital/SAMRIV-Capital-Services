@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goal Planner | SAMRIV Capital Services</title>
+<meta name="description" content="Free goal planner: add your goals (child's education, marriage, home, car, retirement and more), see what each will cost with inflation and the monthly SIP needed, and download a branded PDF plan. By SAMRIV Capital Services, ARN-327357.">
+<meta property="og:title" content="Goal Planner | SAMRIV Capital Services">
+<meta property="og:description" content="Where purpose meets prosperity. AMFI registered Mutual Fund Distributor, ARN-327357.">
+<meta property="og:image" content="https://samriv.in/assets/og-banner.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SAMRIV Capital Services">
+<meta property="og:url" content="https://samriv.in/goal-planner.html">
+<link rel="canonical" href="https://samriv.in/goal-planner.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>
+  // Set theme before paint (no flash)
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('samriv-theme'); } catch (e) {}
+    if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Manrope:wght@500;600;700&family=Noto+Serif+Devanagari:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261210e">
+<script src="analytics.js?v=20261210a" defer></script>
+</head>
+<body class="page-kc page-calc page-goal">
+
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a class="brand" href="./#top" aria-label="SAMRIV Capital Services home">
+    <span class="brand-word">SAMRIV</span>
+    <span class="brand-sub">CAPITAL SERVICES</span>
+  </a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="./#about">About</a>
+    <a href="values.html">Story &amp; Values</a>
+    <a href="./#services">Services</a>
+    <div class="nav-drop">
+      <button type="button" class="nav-drop-btn active" aria-expanded="false" aria-controls="toolsMenu">Tools <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
+      <div class="nav-drop-panel" id="toolsMenu">
+        <a href="fund.html"><b>Fund lookup</b><span>Returns, rank and history of any fund</span></a>
+        <a href="compare.html"><b>Compare funds</b><span>Up to 8 funds, categories and screener</span></a>
+        <a href="compare.html?tab=cats"><b>Compare categories</b><span>Large vs mid vs small cap and more</span></a>
+        <a href="backtest.html"><b>SIP backtest</b><span>What a past SIP would be worth today</span></a>
+        <a href="calculators.html"><b>Calculators</b><span>20 calculators: SIP, goals, tax</span></a><a href="goal-planner.html" aria-current="page"><b>Goal planner</b><span>All your goals, one SIP plan, PDF</span></a>
+        <a href="risk-profile.html"><b>Risk profile</b><span>Know your risk in 25 questions</span></a>
+        <a href="portfolio-review.html"><b>Portfolio review</b><span>Free AI review of your funds (beta)</span></a>
+        <a href="investor-services.html"><b>Investor services</b><span>KYC, nominee, statements, SIP stop</span></a>
+        <a class="nav-drop-all" href="tools.html">All tools <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="nav-drop">
+      <button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="knowMenu">Knowledge <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
+      <div class="nav-drop-panel" id="knowMenu">
+        <a href="market-update.html"><b>Market update</b><span>Today’s market and sector spotlight</span></a>
+        <a href="knowledge.html#news"><b>Today’s news</b><span>Mutual funds, economy, SEBI and RBI</span></a>
+        <a href="knowledge.html#basics"><b>Mutual fund basics</b><span>Start here, in four pictures</span></a>
+        <a href="knowledge.html#fund-types"><b>Fund types</b><span>Equity, debt, hybrid, index</span></a>
+        <a href="knowledge.html#ways"><b>Ways to invest</b><span>SIP, lumpsum, STP and SWP</span></a>
+        <a href="knowledge.html#tax"><b>Tax guide</b><span>How mutual fund gains are taxed</span></a>
+        <a href="knowledge.html#faqs"><b>FAQs & glossary</b><span>Quick answers, words made simple</span></a>
+        <a href="knowledge.html#newsletter"><b>Newsletter</b><span>The market in your inbox</span></a>
+        <a class="nav-drop-all" href="knowledge.html">Knowledge Centre <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <a href="./#contact">Contact</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="theme-toggle" id="themeToggle" aria-label="Switch light / dark theme" title="Switch theme">
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+    </button>
+    <a class="btn btn-ghost btn-sm hide-sm" href="https://www.fundzbazar.com/" target="_blank" rel="noopener">Login</a>
+    <a class="btn btn-gold btn-sm hide-sm" href="index.html#start">Start your journey</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <nav>
+    <a href="./#about">About</a>
+    <a href="values.html">Story &amp; Values</a>
+    <a href="./#services">Services</a>
+    <a href="tools.html">Tools</a>
+    <div class="mm-tools"><a href="fund.html">Fund lookup</a><a href="compare.html">Compare funds</a><a href="compare.html?tab=cats">Compare categories</a><a href="backtest.html">SIP backtest</a><a href="calculators.html">Calculators</a><a href="goal-planner.html">Goal planner</a><a href="risk-profile.html">Risk profile</a><a href="portfolio-review.html">Portfolio review</a><a href="investor-services.html">Investor services</a></div>
+    <a href="knowledge.html">Knowledge</a>
+    <div class="mm-tools"><a href="market-update.html">Market update</a><a href="knowledge.html#news">News</a><a href="knowledge.html#basics">Basics</a><a href="knowledge.html#fund-types">Fund types</a><a href="knowledge.html#tax">Tax guide</a><a href="knowledge.html#faqs">FAQs</a><a href="knowledge.html#newsletter">Newsletter</a></div>
+    <a href="./#contact">Contact</a>
+  </nav>
+  <div class="mm-actions">
+    <a class="btn btn-gold" href="index.html#start">Start your journey</a>
+    <a class="btn btn-ghost" href="https://www.fundzbazar.com/" target="_blank" rel="noopener">Investor Login</a>
+  </div>
+</div>
+
+<main class="gp">
+  <section class="kc-hero gp-hero">
+    <div class="container">
+      <p class="eyebrow load-in" style="--d:.05s">Goal planner</p>
+      <h1 class="kc-h1 load-in" style="--d:.15s">Every goal, <em>one plan.</em></h1>
+      <p class="kc-lead load-in" style="--d:.3s">Add the things you are saving for. See what each will cost when you need it, the monthly SIP that gets you there, and take your plan away as a PDF.</p>
+    </div>
+  </section>
+
+  <section class="gp-tool">
+    <div class="container gp-grid">
+      <div class="gp-left">
+        <div class="gp-add">
+          <p class="gp-add-t">Add a goal</p>
+          <div class="gp-chips">
+            <button type="button" data-add="education">🎓 Child's education</button>
+            <button type="button" data-add="marriage">💍 Child's marriage</button>
+            <button type="button" data-add="house">🏠 Home</button>
+            <button type="button" data-add="car">🚗 Car</button>
+            <button type="button" data-add="retire">🌅 Retirement</button>
+            <button type="button" data-add="travel">✈️ Vacation</button>
+            <button type="button" data-add="emergency">🛟 Emergency fund</button>
+            <button type="button" data-add="wealth">📈 Wealth creation</button>
+            <button type="button" data-add="other">＋ Other</button>
+          </div>
+        </div>
+        <div id="gpGoals" class="gp-goals"></div>
+        <p class="gp-empty" id="gpEmpty" hidden>No goals yet. Tap a goal above to add it.</p>
+      </div>
+
+      <aside class="gp-side">
+        <div class="gp-sum">
+          <p class="gp-sum-l">Your monthly SIP for all goals</p>
+          <p class="gp-sum-big" id="gpTotal">₹0</p>
+          <p class="gp-sum-w" id="gpTotalWords"></p>
+          <label class="gp-step"><span>Increase SIP every year by</span>
+            <select id="gpStep"><option value="0">0% (same SIP)</option><option value="5">5%</option><option value="10">10%</option><option value="15">15%</option><option value="20">20%</option></select>
+          </label>
+          <div class="gp-split" id="gpSplit" aria-hidden="true"></div>
+          <ul class="gp-legend" id="gpLegend"></ul>
+          <div class="gp-sum-grid">
+            <p><span>Goals</span><b id="gpCount">0</b></p>
+            <p><span>Total future cost</span><b id="gpFuture">–</b></p>
+            <p><span>Or one-time today</span><b id="gpLump">–</b></p>
+          </div>
+          <p class="gp-sub">Timeline</p>
+          <ul class="gp-timeline" id="gpTimeline"></ul>
+          <button type="button" class="gp-reset" id="gpReset">Start again with examples</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="gp-send">
+    <div class="container">
+      <div class="rp-next">
+        <div>
+          <h3>Take your plan with you</h3>
+          <p>Download a branded PDF of your goal plan, or send it to SAMRIV on WhatsApp. We will review it with you, match it to your risk profile and suggest funds for each goal.</p>
+        </div>
+        <div class="rp-next-actions">
+          <div class="rp-who">
+            <label class="rp-name-in"><span>Your name</span><input id="gpName" autocomplete="name" placeholder="Full name" maxlength="80"></label>
+            <label class="rp-name-in"><span>Mobile number</span><input id="gpPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile (to send)" maxlength="14"></label>
+            <label class="rp-name-in rp-email-in"><span>Email (optional)</span><input id="gpEmail" type="email" autocomplete="email" placeholder="you@example.com" maxlength="120"></label>
+          </div>
+          <div class="rp-btns">
+            <button type="button" class="btn btn-gold" id="gpSendWa">Send plan to SAMRIV on WhatsApp</button>
+            <button type="button" class="btn btn-ghost" id="gpPdf">Download PDF plan</button>
+          </div>
+          <p class="rp-send-msg" id="gpMsg" role="status"></p>
+          <p class="rp-consent">When you send the plan, your name, mobile and goals are shared with SAMRIV Capital Services to help you plan. See our <a href="privacy.html">privacy policy</a>.</p>
+        </div>
+      </div>
+      <p class="calc-note">Figures are illustrations based on assumed inflation and returns, and are not guaranteed. Expected returns are set from the time to each goal (about 7% up to 3 years, 9% up to 5, 10% up to 7 and 12% beyond) and can be changed under Assumptions. SIPs are assumed at the start of each month. Fund categories are general and not a recommendation of any scheme. Mutual fund investments are subject to market risks, read all scheme related documents carefully.</p>
+    </div>
+  </section>
+</main>
+
+
+
+
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <span class="brand-word">SAMRIV</span>
+        <i class="foot-line"></i>
+        <span class="brand-sub">CAPITAL SERVICES</span>
+        <p class="foot-tag">Where purpose meets prosperity.</p>
+      </div>
+      <div class="foot-cols">
+        <div>
+          <h4>Explore</h4>
+          <a href="./#about">About</a><a href="values.html">Story &amp; Values</a><a href="./#services">Services</a><a href="knowledge.html">Knowledge</a><a href="./#contact">Contact</a>
+        </div>
+        <div>
+          <h4>Free tools</h4>
+          <a href="fund.html">Fund lookup</a><a href="compare.html">Compare funds</a><a href="compare.html?tab=cats">Compare categories</a><a href="backtest.html">SIP backtest</a><a href="calculators.html">Calculators</a><a href="goal-planner.html">Goal Planner</a><a href="risk-profile.html">Risk Profile</a><a href="portfolio-review.html">Portfolio Review</a><a href="investor-services.html">Investor Services</a><a href="tools.html">All tools</a>
+        </div>
+        <div>
+          <h4>Investors</h4>
+          <a href="index.html#start">Start your journey</a>
+          <a href="https://www.fundzbazar.com/" target="_blank" rel="noopener">Investor Login</a>
+          <a href="https://scores.sebi.gov.in/" target="_blank" rel="noopener">SEBI SCORES</a>
+          <a href="https://www.amfiindia.com/" target="_blank" rel="noopener">AMFI</a>
+        </div>
+        <div>
+          <h4>Connect</h4>
+          <a href="https://wa.me/918690442078" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="mailto:samrivcapital@gmail.com">Email</a>
+          <a href="https://www.instagram.com/samrivcapital" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.linkedin.com/in/samriv-capital-services-7b9b5b423" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <p><strong>SAMRIV Capital Services</strong> is an AMFI Registered Mutual Fund Distributor. <strong>ARN-327357.</strong> Office: 206 Veer Durga Das Nagar, Pali, Rajasthan 306401. Serving Mumbai and clients across India. Mon–Sat, 10 am – 8 pm.</p>
+      <p><strong>Mutual Fund investments are subject to market risks, read all scheme related documents carefully.</strong> Past performance is not indicative of future returns. The information on this website is for general awareness only and does not constitute investment advice. Calculator results are illustrations based on assumed rates of return and are not guaranteed.</p>
+      <p class="foot-legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="commission-disclosure.html">Commission Disclosure</a><a href="grievance.html">Grievance Redressal</a></p>
+      <p class="copy">© <span id="year">2026</span> SAMRIV Capital Services. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/918690442078?text=Hi%20SAMRIV%2C%20I%20would%20like%20to%20know%20more%20about%20investing." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c0-.2-.3-.3-.6-.4z"/></svg>
+</a>
+
+<script src="script.js?v=20261207p"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="review-config.js?v=20261207b"></script>
+<script src="goal.js?v=20261210a"></script>
+</body>
+</html>

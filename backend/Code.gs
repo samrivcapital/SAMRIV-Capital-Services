@@ -220,6 +220,12 @@ function submit(props, data) {
     riskSheet(props).appendRow([new Date(), name, "'" + phone, clean(s.riskProfile, 40), num(s.capacity), num(s.attitude), num(s.knowledge), clean(s.ref, 30)]);
     return { ok: true, clientMailed: false };
   }
+  if (data.kind === 'goal') {                     // goal plan from goal-planner.html
+    GmailApp.sendEmail(notify, 'New goal plan: ' + name + ' (' + phone + ') – ' + num(s.goals) + ' goals, SIP Rs ' + num(s.totalSip) + '/month',
+      clean(data.leadText, 4000) || ('Name: ' + name + '\nMobile: ' + phone), { name: 'SAMRIV Website', attachments: pdf ? [pdf.copyBlob()] : [] });
+    goalSheet(props).appendRow([new Date(), name, "'" + phone, email, num(s.goals), clean(s.goalList, 500), num(s.totalSip), num(s.oneTime), clean(s.ref, 30)]);
+    return { ok: true, clientMailed: false };
+  }
   if (data.notifySamriv !== false) {
     GmailApp.sendEmail(notify, 'New portfolio review: ' + name + ' (' + phone + ')' + (clientMailed ? ' – report emailed' : ''),
       clean(data.leadText, 4000) || ('Name: ' + name + '\nMobile: ' + phone), { name: 'SAMRIV Website', attachments: pdf ? [pdf.copyBlob()] : [] });
@@ -272,6 +278,12 @@ function riskSheet(props) {
   sheet(props);  // makes sure the spreadsheet exists
   var ss = SpreadsheetApp.openById(props.getProperty('SHEET_ID')), sh = ss.getSheetByName('Risk profiles');
   if (!sh) { sh = ss.insertSheet('Risk profiles'); sh.appendRow(['Date', 'Name', 'Mobile', 'Risk profile', 'Capacity %', 'Attitude %', 'Knowledge %', 'Report no.']); sh.setFrozenRows(1); }
+  return sh;
+}
+function goalSheet(props) {
+  sheet(props);  // makes sure the spreadsheet exists
+  var ss = SpreadsheetApp.openById(props.getProperty('SHEET_ID')), sh = ss.getSheetByName('Goal plans');
+  if (!sh) { sh = ss.insertSheet('Goal plans'); sh.appendRow(['Date', 'Name', 'Mobile', 'Email', 'Goals', 'Goal list', 'Total SIP / month (Rs)', 'One-time today (Rs)', 'Report no.']); sh.setFrozenRows(1); }
   return sh;
 }
 function whatsapp(props, name, phone, s) {
