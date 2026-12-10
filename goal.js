@@ -138,6 +138,7 @@
     $('#gpTimeline').innerHTML = rows.slice().sort(function (a, b) { return a.c.year - b.c.year; }).map(function (x) {
       return '<li><span class="gp-yr">' + x.c.year + '</span><span class="gp-tl-t">' + esc(x.g.title) + '</span><b>' + short(x.c.future) + '</b></li>'; }).join('');
     $('#gpEmpty').hidden = state.goals.length > 0;
+    $('#gpBarTotal').textContent = '₹' + inr(tot); $('#gpBarN').textContent = state.goals.length + ' goal' + (state.goals.length === 1 ? '' : 's');
     window.SAMRIV_GOAL = { step: step, total: tot, lump: lump, future: fut, rows: rows.map(function (x) { return { g: x.g, c: x.c }; }) };
     save();
   }
@@ -349,6 +350,14 @@
     ['In the SAMRIV chat, tap 📎 (or +) and choose Document.', 'Pick the downloaded file ' + name + '.', 'Tap Send. A copy is also being sent to SAMRIV by email.'].forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ol.appendChild(li); });
     msg.appendChild(ol);
   }
+
+  /* phones: a slim bar at the bottom keeps the total in view; it hides when the summary or the send box is on screen */
+  var bar = $('#gpBar'), seen = {};
+  if (bar && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { seen[e.target.className] = e.isIntersecting; }); bar.classList.toggle('off', Object.keys(seen).some(function (k) { return seen[k]; })); });
+    [$('.gp-sum'), $('.gp-send'), $('.gp-hero')].forEach(function (el) { if (el) io.observe(el); });
+  }
+  if (bar) $('#gpBarBtn').addEventListener('click', function () { $('.gp-sum').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 
   renderAll();
 })();

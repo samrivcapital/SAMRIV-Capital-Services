@@ -28,7 +28,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Manrope:wght@500;600;700&family=Noto+Serif+Devanagari:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261210e">
+<link rel="stylesheet" href="styles.css?v=20261210f">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#161513">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="SAMRIV">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<script src="pwa.js?v=20261210a" defer></script>
 <script src="analytics.js?v=20261210a" defer></script>
 </head>
 <body class="page-kc page-calc page-goal">
@@ -100,6 +107,7 @@
   <div class="mm-actions">
     <a class="btn btn-gold" href="index.html#start">Start your journey</a>
     <a class="btn btn-ghost" href="https://www.fundzbazar.com/" target="_blank" rel="noopener">Investor Login</a>
+    <button type="button" class="btn btn-ghost a2hs-btn" data-install hidden>📲 Add SAMRIV to home screen</button>
   </div>
 </div>
 
@@ -180,6 +188,11 @@
       <p class="calc-note">Figures are illustrations based on assumed inflation and returns, and are not guaranteed. Expected returns are set from the time to each goal (about 7% up to 3 years, 9% up to 5, 10% up to 7 and 12% beyond) and can be changed under Assumptions. SIPs are assumed at the start of each month. Fund categories are general and not a recommendation of any scheme. Mutual fund investments are subject to market risks, read all scheme related documents carefully.</p>
     </div>
   </section>
+
+  <div class="gp-bar" id="gpBar" aria-live="polite">
+    <p><span>Total SIP for <i id="gpBarN">0 goals</i></span><b id="gpBarTotal">₹0</b><em>a month</em></p>
+    <button type="button" class="btn btn-gold btn-sm" id="gpBarBtn">See my plan</button>
+  </div>
 </main>
 
 
@@ -218,6 +231,7 @@
           <a href="mailto:samrivcapital@gmail.com">Email</a>
           <a href="https://www.instagram.com/samrivcapital" target="_blank" rel="noopener">Instagram</a>
           <a href="https://www.linkedin.com/in/samriv-capital-services-7b9b5b423" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="#" data-install hidden>Add to home screen</a>
         </div>
       </div>
     </div>
@@ -237,6 +251,6 @@
 <script src="script.js?v=20261207p"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="review-config.js?v=20261207b"></script>
-<script src="goal.js?v=20261210a"></script>
+<script src="goal.js?v=20261210b"></script>
 </body>
 </html>
