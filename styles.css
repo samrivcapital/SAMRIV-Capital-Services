@@ -1783,3 +1783,9 @@ body { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
 .nf-card strong{font-family:var(--serif);font-size:1.35rem;font-weight:600}
 .nf-card span{font-size:.9rem;opacity:.75}
 .nf-card:hover{transform:translateY(-2px);border-color:var(--gold, #b8935a)}
+
+/* Office card with address + hours */
+.office-cards .office { align-content: start; }
+a.office { text-decoration: none; color: inherit; }
+a.office:hover b { color: var(--gold); }
+.office-hours { grid-column: 1 / -1; margin: 2px 0 0; font-size: 14px; color: var(--ink-2); }
