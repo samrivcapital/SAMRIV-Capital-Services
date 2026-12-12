@@ -30,19 +30,20 @@ $Map = [ordered]@{
 }
 
 function Say($t) { $line = (Get-Date -Format 'yyyy-MM-dd HH:mm') + '  ' + $t; Add-Content -Path $Log -Value $line; Write-Host $line }
-function Git { & git @args; if ($LASTEXITCODE -ne 0) { throw "git $($args -join ' ') failed" } }
+function RunGit { & git.exe @args; if ($LASTEXITCODE -ne 0) { throw "git $($args -join ' ') failed" } }
 
 try {
   if (-not (Get-Command git -ErrorAction SilentlyContinue)) { throw 'Git is not installed. Install it from https://git-scm.com/download/win and run this again.' }
   foreach ($n in $Map.Keys) { New-Item -ItemType Directory -Force -Path (Join-Path $Root $n) | Out-Null }
 
+  if ((Test-Path $Repo) -and -not (Test-Path (Join-Path $Repo '.git'))) { Remove-Item $Repo -Recurse -Force }   # left over from a failed first run
   if (-not (Test-Path (Join-Path $Repo '.git'))) {
     Say 'First run: downloading the upload folders from GitHub (a GitHub sign-in window may open once).'
-    Git clone --depth 1 --filter=blob:none --sparse $Url $Repo
-    Git -C $Repo sparse-checkout set xray-uploads
+    RunGit clone --depth 1 --filter=blob:none --sparse $Url $Repo
+    RunGit -C $Repo sparse-checkout set xray-uploads
     attrib +h "$Repo" | Out-Null
   }
-  Git -C $Repo pull --rebase --quiet
+  RunGit -C $Repo pull --rebase --quiet
 
   $added = 0
   foreach ($n in $Map.Keys) {
@@ -64,9 +65,9 @@ try {
   }
   if ($added -eq 0) { Say 'Nothing new.'; exit 0 }
 
-  Git -C $Repo add xray-uploads
-  Git -C $Repo -c user.name='SAMRIV' -c user.email='samriv-xray-sync@users.noreply.github.com' commit -q -m "Fund X-Ray: $added portfolio file(s) uploaded"
-  Git -C $Repo push -q
+  RunGit -C $Repo add xray-uploads
+  RunGit -C $Repo -c user.name='SAMRIV' -c user.email='samriv-xray-sync@users.noreply.github.com' commit -q -m "Fund X-Ray: $added portfolio file(s) uploaded"
+  RunGit -C $Repo push -q
   Say "Uploaded $added file(s). samriv.in will update in about 10 minutes."
 } catch {
   Say ('PROBLEM: ' + $_.Exception.Message)
