@@ -1,5 +1,5 @@
 {
- "built": "2026-12-12T21:20:57Z",
+ "built": "2026-12-12T21:22:17Z",
  "latest": "2026-11",
  "navAsOf": "2026-12-11",
  "amcs": [
@@ -1615,40 +1615,10 @@
    "month": "2026-11",
    "schemes": [
     {
-     "id": "hdfc-nifty-100-index-fund",
-     "name": "HDFC NIFTY 100 Index Fund",
+     "id": "hdfc-nifty-next-50-index-fund",
+     "name": "HDFC NIFTY Next 50 index Fund",
      "cat": "Index Funds",
-     "aum": 534.0
-    },
-    {
-     "id": "hdfc-value-fund",
-     "name": "HDFC Value Fund",
-     "cat": "Value",
-     "aum": 9031.0
-    },
-    {
-     "id": "hdfc-large-mid-cap-fund",
-     "name": "HDFC Large & Mid Cap Fund",
-     "cat": "Large & Mid Cap",
-     "aum": 31006.0
-    },
-    {
-     "id": "hdfc-large-cap-fund",
-     "name": "HDFC Large Cap Fund",
-     "cat": "Large Cap",
-     "aum": 41863.0
-    },
-    {
-     "id": "hdfc-nifty-largemidcap-250-index-fund",
-     "name": "HDFC NIFTY LargeMidcap 250 Index Fund",
-     "cat": "Index Funds",
-     "aum": 509.0
-    },
-    {
-     "id": "hdfc-nifty100-quality-30-index-fund",
-     "name": "HDFC Nifty100 Quality 30 Index Fund",
-     "cat": "Index Funds",
-     "aum": 143.0
+     "aum": 2816.0
     },
     {
      "id": "hdfc-nifty-india-digital-index-fund",
@@ -1657,58 +1627,10 @@
      "aum": 155.0
     },
     {
-     "id": "hdfc-elss-tax-saver-fund",
-     "name": "HDFC ELSS - Tax Saver Fund",
-     "cat": "ELSS (Tax Saver)",
-     "aum": 16846.0
-    },
-    {
-     "id": "hdfc-nifty500-multicap-50-25-25-index-fund",
-     "name": "HDFC NIFTY500 Multicap 50:25:25 Index Fund",
-     "cat": "Index Funds",
-     "aum": 561.0
-    },
-    {
-     "id": "hdfc-small-cap-fund",
-     "name": "HDFC Small Cap Fund",
-     "cat": "Small Cap",
-     "aum": 40826.0
-    },
-    {
-     "id": "hdfc-mid-cap-fund",
-     "name": "HDFC Mid Cap Fund",
-     "cat": "Mid Cap",
-     "aum": 109848.0
-    },
-    {
-     "id": "hdfc-innovation-fund",
-     "name": "HDFC Innovation Fund",
+     "id": "hdfc-housing-opportunities-fund",
+     "name": "HDFC Housing Opportunities Fund",
      "cat": "Sectoral & Thematic",
-     "aum": 3495.0
-    },
-    {
-     "id": "hdfc-multi-cap-fund",
-     "name": "HDFC Multi Cap Fund",
-     "cat": "Multi Cap",
-     "aum": 21152.0
-    },
-    {
-     "id": "hdfc-multi-asset-allocation-fund",
-     "name": "HDFC Multi Asset Allocation Fund",
-     "cat": "Multi Asset Allocation",
-     "aum": 6052.0
-    },
-    {
-     "id": "hdfc-business-cycle-fund",
-     "name": "HDFC Business Cycle Fund",
-     "cat": "Sectoral & Thematic",
-     "aum": 2797.0
-    },
-    {
-     "id": "hdfc-technology-fund",
-     "name": "HDFC Technology Fund",
-     "cat": "Sectoral & Thematic",
-     "aum": 1577.0
+     "aum": 1175.0
     },
     {
      "id": "hdfc-conservative-hybrid-fund",
@@ -1717,58 +1639,16 @@
      "aum": 3126.0
     },
     {
-     "id": "hdfc-nifty-next-50-index-fund",
-     "name": "HDFC NIFTY Next 50 index Fund",
-     "cat": "Index Funds",
-     "aum": 2816.0
-    },
-    {
-     "id": "hdfc-balanced-advantage-fund",
-     "name": "HDFC Balanced Advantage Fund",
-     "cat": "Balanced Advantage",
-     "aum": 110118.0
-    },
-    {
-     "id": "hdfc-focused-fund",
-     "name": "HDFC Focused Fund",
-     "cat": "Focused",
-     "aum": 30230.0
-    },
-    {
-     "id": "hdfc-flexi-cap-fund",
-     "name": "HDFC Flexi Cap Fund",
-     "cat": "Flexi Cap",
-     "aum": 124983.0
-    },
-    {
-     "id": "hdfc-nifty-top-20-equal-weight-index-fund",
-     "name": "HDFC Nifty Top 20 Equal Weight Index Fund",
-     "cat": "Index Funds",
-     "aum": 107.0
-    },
-    {
-     "id": "hdfc-transportation-and-logistics-fund",
-     "name": "HDFC Transportation and Logistics Fund",
+     "id": "hdfc-pharma-and-healthcare-fund",
+     "name": "HDFC Pharma and Healthcare Fund",
      "cat": "Sectoral & Thematic",
-     "aum": 2213.0
+     "aum": 4311.0
     },
     {
-     "id": "hdfc-housing-opportunities-fund",
-     "name": "HDFC Housing Opportunities Fund",
-     "cat": "Sectoral & Thematic",
-     "aum": 1175.0
-    },
-    {
-     "id": "hdfc-bse-500-index-fund",
-     "name": "HDFC BSE 500 Index Fund",
+     "id": "hdfc-nifty100-quality-30-index-fund",
+     "name": "HDFC Nifty100 Quality 30 Index Fund",
      "cat": "Index Funds",
-     "aum": 359.0
-    },
-    {
-     "id": "hdfc-nifty-midcap-150-index-fund",
-     "name": "HDFC NIFTY Midcap 150 Index Fund",
-     "cat": "Index Funds",
-     "aum": 767.0
+     "aum": 143.0
     },
     {
      "id": "hdfc-mnc-fund",
@@ -1777,40 +1657,10 @@
      "aum": 564.0
     },
     {
-     "id": "hdfc-banking-financial-services-fund",
-     "name": "HDFC Banking & Financial Services Fund",
-     "cat": "Sectoral & Thematic",
-     "aum": 4993.0
-    },
-    {
-     "id": "hdfc-bse-india-sector-leaders-index-fund",
-     "name": "HDFC BSE India Sector Leaders Index Fund",
+     "id": "hdfc-nifty-50-index-fund",
+     "name": "HDFC Nifty 50 Index Fund",
      "cat": "Index Funds",
-     "aum": 171.0
-    },
-    {
-     "id": "hdfc-nifty-smallcap-250-index-fund",
-     "name": "HDFC NIFTY Smallcap 250 Index Fund",
-     "cat": "Index Funds",
-     "aum": 781.0
-    },
-    {
-     "id": "hdfc-nifty-largemidcap250-plus-8-13-yr-g-sec-70-30-index-fund",
-     "name": "HDFC Nifty LargeMidcap250 Plus 8-13 yr G-sec 70:30 Index Fund",
-     "cat": "Index Funds",
-     "aum": 22.0
-    },
-    {
-     "id": "hdfc-nifty-100-equal-weight-index-fund",
-     "name": "HDFC NIFTY 100 Equal Weight Index Fund",
-     "cat": "Index Funds",
-     "aum": 531.0
-    },
-    {
-     "id": "hdfc-consumption-fund",
-     "name": "HDFC Consumption Fund",
-     "cat": "Sectoral & Thematic",
-     "aum": 1054.0
+     "aum": 25667.0
     },
     {
      "id": "hdfc-manufacturing-fund",
@@ -1819,58 +1669,46 @@
      "aum": 10598.0
     },
     {
-     "id": "hdfc-defence-fund",
-     "name": "HDFC Defence Fund",
+     "id": "hdfc-value-fund",
+     "name": "HDFC Value Fund",
+     "cat": "Value",
+     "aum": 9031.0
+    },
+    {
+     "id": "hdfc-transportation-and-logistics-fund",
+     "name": "HDFC Transportation and Logistics Fund",
      "cat": "Sectoral & Thematic",
-     "aum": 12531.0
+     "aum": 2213.0
     },
     {
-     "id": "hdfc-nifty-realty-index-fund",
-     "name": "HDFC NIFTY Realty Index Fund",
+     "id": "hdfc-nifty500-multicap-50-25-25-index-fund",
+     "name": "HDFC NIFTY500 Multicap 50:25:25 Index Fund",
      "cat": "Index Funds",
-     "aum": 209.0
+     "aum": 561.0
     },
     {
-     "id": "hdfc-equity-savings-fund",
-     "name": "HDFC Equity Savings Fund",
-     "cat": "Equity Savings",
-     "aum": 5686.0
-    },
-    {
-     "id": "hdfc-pharma-and-healthcare-fund",
-     "name": "HDFC Pharma and Healthcare Fund",
-     "cat": "Sectoral & Thematic",
-     "aum": 4311.0
-    },
-    {
-     "id": "hdfc-bse-sensex-index-fund",
-     "name": "HDFC BSE Sensex Index Fund",
+     "id": "hdfc-nifty-top-20-equal-weight-index-fund",
+     "name": "HDFC Nifty Top 20 Equal Weight Index Fund",
      "cat": "Index Funds",
-     "aum": 9352.0
+     "aum": 107.0
     },
     {
-     "id": "hdfc-nifty50-equal-weight-index-fund",
-     "name": "HDFC NIFTY50 Equal Weight Index Fund",
+     "id": "hdfc-bse-500-index-fund",
+     "name": "HDFC BSE 500 Index Fund",
      "cat": "Index Funds",
-     "aum": 1821.0
+     "aum": 359.0
     },
     {
-     "id": "hdfc-infrastructure-fund",
-     "name": "HDFC Infrastructure Fund",
-     "cat": "Sectoral & Thematic",
-     "aum": 2294.0
+     "id": "hdfc-multi-asset-allocation-fund",
+     "name": "HDFC Multi Asset Allocation Fund",
+     "cat": "Multi Asset Allocation",
+     "aum": 6052.0
     },
     {
-     "id": "hdfc-nifty-india-consumption-index-fund",
-     "name": "HDFC Nifty India Consumption Index Fund",
+     "id": "hdfc-nifty-smallcap-250-index-fund",
+     "name": "HDFC NIFTY Smallcap 250 Index Fund",
      "cat": "Index Funds",
-     "aum": 110.0
-    },
-    {
-     "id": "hdfc-nifty-50-index-fund",
-     "name": "HDFC Nifty 50 Index Fund",
-     "cat": "Index Funds",
-     "aum": 25667.0
+     "aum": 781.0
     },
     {
      "id": "hdfc-nifty-auto-index-fund",
@@ -1879,10 +1717,112 @@
      "aum": 150.0
     },
     {
-     "id": "hdfc-nifty100-low-volatility-30-index-fund",
-     "name": "HDFC NIFTY100 Low Volatility 30 Index Fund",
+     "id": "hdfc-nifty-largemidcap250-plus-8-13-yr-g-sec-70-30-index-fund",
+     "name": "HDFC Nifty LargeMidcap250 Plus 8-13 yr G-sec 70:30 Index Fund",
      "cat": "Index Funds",
-     "aum": 211.0
+     "aum": 22.0
+    },
+    {
+     "id": "hdfc-large-mid-cap-fund",
+     "name": "HDFC Large & Mid Cap Fund",
+     "cat": "Large & Mid Cap",
+     "aum": 31006.0
+    },
+    {
+     "id": "hdfc-nifty-india-consumption-index-fund",
+     "name": "HDFC Nifty India Consumption Index Fund",
+     "cat": "Index Funds",
+     "aum": 110.0
+    },
+    {
+     "id": "hdfc-consumption-fund",
+     "name": "HDFC Consumption Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1054.0
+    },
+    {
+     "id": "hdfc-banking-financial-services-fund",
+     "name": "HDFC Banking & Financial Services Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 4993.0
+    },
+    {
+     "id": "hdfc-flexi-cap-fund",
+     "name": "HDFC Flexi Cap Fund",
+     "cat": "Flexi Cap",
+     "aum": 124983.0
+    },
+    {
+     "id": "hdfc-aggressive-hybrid-fund",
+     "name": "HDFC Aggressive Hybrid Fund",
+     "cat": "Aggressive Hybrid",
+     "aum": 22865.0
+    },
+    {
+     "id": "hdfc-bse-india-sector-leaders-index-fund",
+     "name": "HDFC BSE India Sector Leaders Index Fund",
+     "cat": "Index Funds",
+     "aum": 171.0
+    },
+    {
+     "id": "hdfc-focused-fund",
+     "name": "HDFC Focused Fund",
+     "cat": "Focused",
+     "aum": 30230.0
+    },
+    {
+     "id": "hdfc-nifty-realty-index-fund",
+     "name": "HDFC NIFTY Realty Index Fund",
+     "cat": "Index Funds",
+     "aum": 209.0
+    },
+    {
+     "id": "hdfc-business-cycle-fund",
+     "name": "HDFC Business Cycle Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 2797.0
+    },
+    {
+     "id": "hdfc-nifty50-equal-weight-index-fund",
+     "name": "HDFC NIFTY50 Equal Weight Index Fund",
+     "cat": "Index Funds",
+     "aum": 1821.0
+    },
+    {
+     "id": "hdfc-nifty-100-equal-weight-index-fund",
+     "name": "HDFC NIFTY 100 Equal Weight Index Fund",
+     "cat": "Index Funds",
+     "aum": 531.0
+    },
+    {
+     "id": "hdfc-infrastructure-fund",
+     "name": "HDFC Infrastructure Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 2294.0
+    },
+    {
+     "id": "hdfc-nifty-100-index-fund",
+     "name": "HDFC NIFTY 100 Index Fund",
+     "cat": "Index Funds",
+     "aum": 534.0
+    },
+    {
+     "id": "hdfc-technology-fund",
+     "name": "HDFC Technology Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1577.0
+    },
+    {
+     "id": "hdfc-equity-savings-fund",
+     "name": "HDFC Equity Savings Fund",
+     "cat": "Equity Savings",
+     "aum": 5686.0
+    },
+    {
+     "id": "hdfc-multi-cap-fund",
+     "name": "HDFC Multi Cap Fund",
+     "cat": "Multi Cap",
+     "aum": 21152.0
     },
     {
      "id": "hdfc-nifty200-momentum-30-index-fund",
@@ -1891,10 +1831,70 @@
      "aum": 580.0
     },
     {
-     "id": "hdfc-aggressive-hybrid-fund",
-     "name": "HDFC Aggressive Hybrid Fund",
-     "cat": "Aggressive Hybrid",
-     "aum": 22865.0
+     "id": "hdfc-mid-cap-fund",
+     "name": "HDFC Mid Cap Fund",
+     "cat": "Mid Cap",
+     "aum": 109848.0
+    },
+    {
+     "id": "hdfc-bse-sensex-index-fund",
+     "name": "HDFC BSE Sensex Index Fund",
+     "cat": "Index Funds",
+     "aum": 9352.0
+    },
+    {
+     "id": "hdfc-elss-tax-saver-fund",
+     "name": "HDFC ELSS - Tax Saver Fund",
+     "cat": "ELSS (Tax Saver)",
+     "aum": 16846.0
+    },
+    {
+     "id": "hdfc-large-cap-fund",
+     "name": "HDFC Large Cap Fund",
+     "cat": "Large Cap",
+     "aum": 41863.0
+    },
+    {
+     "id": "hdfc-balanced-advantage-fund",
+     "name": "HDFC Balanced Advantage Fund",
+     "cat": "Balanced Advantage",
+     "aum": 110118.0
+    },
+    {
+     "id": "hdfc-defence-fund",
+     "name": "HDFC Defence Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 12531.0
+    },
+    {
+     "id": "hdfc-nifty100-low-volatility-30-index-fund",
+     "name": "HDFC NIFTY100 Low Volatility 30 Index Fund",
+     "cat": "Index Funds",
+     "aum": 211.0
+    },
+    {
+     "id": "hdfc-innovation-fund",
+     "name": "HDFC Innovation Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 3495.0
+    },
+    {
+     "id": "hdfc-nifty-largemidcap-250-index-fund",
+     "name": "HDFC NIFTY LargeMidcap 250 Index Fund",
+     "cat": "Index Funds",
+     "aum": 509.0
+    },
+    {
+     "id": "hdfc-nifty-midcap-150-index-fund",
+     "name": "HDFC NIFTY Midcap 150 Index Fund",
+     "cat": "Index Funds",
+     "aum": 767.0
+    },
+    {
+     "id": "hdfc-small-cap-fund",
+     "name": "HDFC Small Cap Fund",
+     "cat": "Small Cap",
+     "aum": 40826.0
     }
    ]
   },
@@ -5109,10 +5109,22 @@
    "month": "2026-11",
    "schemes": [
     {
-     "id": "whiteoak-capital-multi-cap-fund",
-     "name": "WhiteOak Capital Multi Cap Fund",
-     "cat": "Multi Cap",
-     "aum": 4377.0
+     "id": "whiteoak-capital-pharma-and-healthcare-fund",
+     "name": "WhiteOak Capital Pharma and Healthcare Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1071.0
+    },
+    {
+     "id": "whiteoak-capital-large-mid-cap-fund",
+     "name": "WhiteOak Capital Large & Mid Cap Fund",
+     "cat": "Large & Mid Cap",
+     "aum": 2708.0
+    },
+    {
+     "id": "whiteoak-capital-multi-asset-allocation-fund",
+     "name": "WhiteOak Capital Multi Asset Allocation Fund",
+     "cat": "Multi Asset Allocation",
+     "aum": 9797.0
     },
     {
      "id": "whiteoak-capital-quality-equity-fund",
@@ -5121,34 +5133,10 @@
      "aum": 591.0
     },
     {
-     "id": "whiteoak-capital-large-cap-fund",
-     "name": "WhiteOak Capital Large Cap Fund",
-     "cat": "Large Cap",
-     "aum": 1439.0
-    },
-    {
-     "id": "whiteoak-capital-large-mid-cap-fund",
-     "name": "WhiteOak Capital Large & Mid Cap Fund",
-     "cat": "Large & Mid Cap",
-     "aum": 2405.0
-    },
-    {
-     "id": "whiteoak-capital-multi-asset-allocation-fund",
-     "name": "WhiteOak Capital Multi Asset Allocation Fund",
-     "cat": "Multi Asset Allocation",
-     "aum": 9294.0
-    },
-    {
-     "id": "whiteoak-capital-balanced-hybrid-fund",
-     "name": "WhiteOak Capital Balanced Hybrid Fund",
-     "cat": "Balanced Hybrid",
-     "aum": 295.0
-    },
-    {
-     "id": "whiteoak-capital-flexi-cap-fund",
-     "name": "WhiteOak Capital Flexi Cap Fund",
-     "cat": "Flexi Cap",
-     "aum": 10762.0
+     "id": "whiteoak-capital-consumption-opportunities-fund",
+     "name": "WhiteOak Capital Consumption Opportunities Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 160.0
     },
     {
      "id": "whiteoak-capital-balanced-advantage-fund",
@@ -5157,28 +5145,16 @@
      "aum": 2430.0
     },
     {
-     "id": "whiteoak-capital-aggressive-hybrid-fund",
-     "name": "WhiteOak Capital Aggressive Hybrid Fund",
-     "cat": "Aggressive Hybrid",
-     "aum": 752.0
-    },
-    {
-     "id": "whiteoak-capital-mid-cap-fund",
-     "name": "WhiteOak Capital Mid Cap Fund",
-     "cat": "Mid Cap",
-     "aum": 7786.0
-    },
-    {
-     "id": "whiteoak-capital-pharma-and-healthcare-fund",
-     "name": "WhiteOak Capital Pharma and Healthcare Fund",
-     "cat": "Sectoral & Thematic",
-     "aum": 1071.0
+     "id": "whiteoak-capital-balanced-hybrid-fund",
+     "name": "WhiteOak Capital Balanced Hybrid Fund",
+     "cat": "Balanced Hybrid",
+     "aum": 313.0
     },
     {
      "id": "whiteoak-capital-equity-savings-fund",
      "name": "WhiteOak Capital Equity Savings Fund",
      "cat": "Equity Savings",
-     "aum": 270.0
+     "aum": 283.0
     },
     {
      "id": "whiteoak-capital-esg-best-in-class-strategy-fund",
@@ -5187,16 +5163,16 @@
      "aum": 51.0
     },
     {
-     "id": "whiteoak-capital-banking-financial-services-fund",
-     "name": "WhiteOak Capital Banking & Financial Services Fund",
-     "cat": "Sectoral & Thematic",
-     "aum": 722.0
-    },
-    {
      "id": "whiteoak-capital-special-opportunities-fund",
      "name": "WhiteOak Capital Special Opportunities Fund",
      "cat": "Sectoral & Thematic",
      "aum": 2271.0
+    },
+    {
+     "id": "whiteoak-capital-aggressive-hybrid-fund",
+     "name": "WhiteOak Capital Aggressive Hybrid Fund",
+     "cat": "Aggressive Hybrid",
+     "aum": 752.0
     },
     {
      "id": "whiteoak-capital-digital-bharat-fund",
@@ -5205,16 +5181,40 @@
      "aum": 536.0
     },
     {
+     "id": "whiteoak-capital-banking-financial-services-fund",
+     "name": "WhiteOak Capital Banking & Financial Services Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 722.0
+    },
+    {
      "id": "whiteoak-capital-elss-tax-saver-fund",
      "name": "WhiteOak Capital ELSS Tax Saver Fund",
      "cat": "ELSS (Tax Saver)",
-     "aum": 480.0
+     "aum": 533.0
     },
     {
-     "id": "whiteoak-capital-consumption-opportunities-fund",
-     "name": "WhiteOak Capital Consumption Opportunities Fund",
-     "cat": "Sectoral & Thematic",
-     "aum": 138.0
+     "id": "whiteoak-capital-multi-cap-fund",
+     "name": "WhiteOak Capital Multi Cap Fund",
+     "cat": "Multi Cap",
+     "aum": 4931.0
+    },
+    {
+     "id": "whiteoak-capital-flexi-cap-fund",
+     "name": "WhiteOak Capital Flexi Cap Fund",
+     "cat": "Flexi Cap",
+     "aum": 10762.0
+    },
+    {
+     "id": "whiteoak-capital-mid-cap-fund",
+     "name": "WhiteOak Capital Mid Cap Fund",
+     "cat": "Mid Cap",
+     "aum": 8760.0
+    },
+    {
+     "id": "whiteoak-capital-large-cap-fund",
+     "name": "WhiteOak Capital Large Cap Fund",
+     "cat": "Large Cap",
+     "aum": 1439.0
     }
    ]
   },

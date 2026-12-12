@@ -390,29 +390,30 @@ def file_month(path):
 
 
 def src_manual(cache, amc, files):
-    """Hand-uploaded files: the latest month found and the month before it."""
+    """Hand-uploaded files: the latest month found and the month before it.
+    A zip may hold several months (e.g. "Oct-Nov 2026"), so each file inside is dated on its own
+    (its name, folder or "as on" line); the zip's own name is used only for files with no date at all."""
     import zipfile
     by = {}
     for f in files:
         k = file_month(f)
-        if not k and f.lower().endswith('.zip'):
+        if f.lower().endswith('.zip'):
             d = os.path.join(cache, amc['id'] + '_upload_' + re.sub(r'[^A-Za-z0-9]+', '_', os.path.basename(f)))
             if not os.path.isdir(d):
                 with zipfile.ZipFile(f) as z:
                     z.extractall(d)
             for root_, _, fs in os.walk(d):
                 for x in fs:
-                    if re.search(r'\.xls[xb]?$', x, re.I):
-                        kk = file_month(os.path.join(root_, x))
-                        if kk:
-                            by.setdefault(kk, []).append(os.path.join(root_, x))
-            continue
-        if k and f.lower().endswith('.zip'):
-            d = os.path.join(cache, amc['id'] + '_upload_' + re.sub(r'[^A-Za-z0-9]+', '_', os.path.basename(f)))
-            if not os.path.isdir(d):
-                with zipfile.ZipFile(f) as z:
-                    z.extractall(d)
-            by.setdefault(k, []).extend(os.path.join(r, x) for r, _, fs in os.walk(d) for x in fs if re.search(r'\.xls[xb]?$', x, re.I))
+                    if not re.search(r'\.xls[xb]?$', x, re.I):
+                        continue
+                    full = os.path.join(root_, x)
+                    rel = os.path.relpath(full, d)                     # folder names count, e.g. "November 2026/…"
+                    kk = file_month(full)
+                    if not kk:
+                        from xray_pick import matches_month
+                        kk = next((mkey(y, m) for y, m in _recent() if matches_month(rel, y, m)), None) or k
+                    if kk:
+                        by.setdefault(kk, []).append(full)
         elif k:
             by.setdefault(k, []).append(f)
     if not by:
@@ -421,6 +422,17 @@ def src_manual(cache, amc, files):
     y, m = int(cur[:4]), int(cur[5:])
     prev = mkey(y - 1, 12) if m == 1 else mkey(y, m - 1)
     return {k: v for k, v in by.items() if k in (cur, prev)}
+
+
+def _recent():
+    today = dt.date.today()
+    out = []
+    for back in range(1, 8):
+        y, m = today.year, today.month - back
+        while m < 1:
+            y, m = y - 1, m + 12
+        out.append((y, m))
+    return out
 
 
 SPECIAL = {'invesco': src_invesco, 'motilal': src_motilal, 'ppfas': src_ppfas}
