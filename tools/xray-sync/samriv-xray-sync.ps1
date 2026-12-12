@@ -63,10 +63,10 @@ try {
     Register-ScheduledTask -TaskName 'SAMRIV X-Ray sync' -Action $act -Trigger $trg -Settings $set -Force | Out-Null
     Say 'Scheduled: every day at 7 pm (or as soon as the computer is next on).'
   }
-  if ($added -eq 0) { Say 'Nothing new.'; exit 0 }
-
   RunGit -C $Repo add -f xray-uploads                            # -f: the website ignores .zip files elsewhere
-  if (-not (& git.exe -C $Repo status --porcelain)) { Say 'These files are already on GitHub.'; exit 0 }
+  $pending = @(& git.exe -C $Repo diff --cached --name-only)
+  if ($pending.Count -eq 0) { Say 'Nothing new.'; exit 0 }
+  $added = $pending.Count
   RunGit -C $Repo -c user.name='SAMRIV' -c user.email='samriv-xray-sync@users.noreply.github.com' commit -q -m "Fund X-Ray: $added portfolio file(s) uploaded"
   RunGit -C $Repo push -q
   Say "Uploaded $added file(s). samriv.in will update in about 10 minutes."
