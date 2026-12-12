@@ -2,3 +2,6 @@
 *.zip
 __pycache__/
 node_modules/
+
+# hand-uploaded AMC portfolios (zip files included)
+!xray-uploads/**
