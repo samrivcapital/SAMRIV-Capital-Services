@@ -1,5 +1,5 @@
 {
- "built": "2026-12-12T15:12:39Z",
+ "built": "2026-12-12T15:14:54Z",
  "latest": "2026-11",
  "navAsOf": "2026-12-11",
  "amcs": [
@@ -829,6 +829,31 @@
      "name": "Capitalmind Multi Asset Allocation Fund",
      "cat": "Multi Asset Allocation",
      "aum": 39.0
+    }
+   ]
+  },
+  {
+   "id": "choice",
+   "name": "Choice Mutual Fund",
+   "month": "2026-11",
+   "schemes": [
+    {
+     "id": "choice-nifty-next-50-index-fund",
+     "name": "Choice Nifty Next 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 21.0
+    },
+    {
+     "id": "choice-nifty-50-index-fund",
+     "name": "Choice Nifty 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 17.0
+    },
+    {
+     "id": "choice-large-mid-cap-fund",
+     "name": "Choice Large & Mid Cap Fund",
+     "cat": "Large & Mid Cap",
+     "aum": 30.0
     }
    ]
   },
@@ -3440,7 +3465,7 @@
    "name": "Large & Mid Cap",
    "slug": "large-mid-cap",
    "group": "Equity",
-   "amcs": 20
+   "amcs": 21
   },
   {
    "name": "Multi Cap",
@@ -3518,7 +3543,7 @@
    "name": "Index Funds",
    "slug": "index-funds",
    "group": "Equity",
-   "amcs": 16
+   "amcs": 17
   }
  ],
  "problems": []

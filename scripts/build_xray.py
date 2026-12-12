@@ -257,6 +257,17 @@ def src_lic(cache, amc, harvest_dir):
     return src_generic(cache, amc, harvest_dir, files)
 
 
+def src_choice(cache, amc, harvest_dir):
+    """Choice MF: a service lists each scheme's monthly report with its date; files are on doc.choicemf.com."""
+    d = json.loads(get('https://choicemf.com/api/monthly-portfolio-report/portfolio-website-list', data=b'{}', headers={'Content-Type': 'application/json'}))
+    files = []
+    for sch in (d.get('body') or {}).get('data', []):
+        for r in sch.get('reports', []):
+            y, m = int(r['report_date'][:4]), int(r['report_date'][5:7])
+            files.append({'u': 'https://doc.choicemf.com/' + urllib.parse.quote(r['file_path']) + '?m=' + MONTHS[m - 1] + f'_{y}', 't': f'{MONTHS[m - 1]} {y}'})
+    return src_generic(cache, amc, harvest_dir, files)
+
+
 def src_generic(cache, amc, harvest_dir, files=None):
     """Any AMC: links found on its page by scripts/xray_harvest.js; take the latest month that has files and the month before."""
     import zipfile
@@ -334,7 +345,7 @@ def src_generic(cache, amc, harvest_dir, files=None):
 
 
 SPECIAL = {'invesco': src_invesco, 'motilal': src_motilal, 'ppfas': src_ppfas}
-SPECIAL_H = {'mirae': src_mirae, 'uti': src_uti, 'franklin': src_franklin, 'hsbc': src_hsbc, 'trust': src_trust, 'quant': src_quant, 'abakkus': src_abakkus, 'lic': src_lic}
+SPECIAL_H = {'mirae': src_mirae, 'uti': src_uti, 'franklin': src_franklin, 'hsbc': src_hsbc, 'trust': src_trust, 'quant': src_quant, 'abakkus': src_abakkus, 'lic': src_lic, 'choice': src_choice}
 AMCS = [a for a in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'xray_amcs.json')))]
 
 
