@@ -9,6 +9,9 @@ on:
     - cron: '30 18 4-14 * *'   # 12:00 midnight IST (18:30 UTC the day before), 5th-15th
     - cron: '30 8 5-15 * *'    # 2:00 pm IST
   workflow_dispatch: {}
+  push:                        # a portfolio file uploaded by hand to xray-uploads/<amc>/ rebuilds that AMC
+    branches: [main]
+    paths: ['xray-uploads/**']
 
 permissions:
   contents: write
@@ -36,9 +39,17 @@ jobs:
           npm install --no-save playwright@1.49.1
           npx playwright install --with-deps chromium
       - name: Find this month's portfolio files on every AMC website
+        if: github.event_name != 'push'
         run: node scripts/xray_harvest.js "$RUNNER_TEMP/xray-links"
       - name: Build Fund X-Ray from AMC portfolio disclosures
-        run: python3 scripts/build_xray.py --cache "$RUNNER_TEMP/xray-cache" --harvest "$RUNNER_TEMP/xray-links"
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            # only the AMCs that have hand-uploaded files
+            ONLY=$(find xray-uploads -mindepth 2 -maxdepth 2 -type f \( -iname '*.xls*' -o -iname '*.zip' \) | cut -d/ -f2 | sort -u | paste -sd, -)
+            [ -n "$ONLY" ] && python3 scripts/build_xray.py --cache "$RUNNER_TEMP/xray-cache" --only "$ONLY" || echo "No uploaded files"
+          else
+            python3 scripts/build_xray.py --cache "$RUNNER_TEMP/xray-cache" --harvest "$RUNNER_TEMP/xray-links"
+          fi
       - name: Add market cap, fund managers and benchmark lines
         run: python3 scripts/xray_meta.py
       - name: Commit if anything changed

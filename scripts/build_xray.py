@@ -346,6 +346,81 @@ def src_generic(cache, amc, harvest_dir, files=None):
     return out
 
 
+UPLOADS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'xray-uploads')
+
+
+def uploaded(amc):
+    """Files SAMRIV uploaded by hand for AMCs whose websites block automatic downloads: xray-uploads/<amc id>/."""
+    d = os.path.join(UPLOADS, amc['id'])
+    if not os.path.isdir(d):
+        return []
+    return [os.path.join(d, f) for f in sorted(os.listdir(d)) if re.search(r'\.(xlsx?|xlsb|zip)$', f, re.I)]
+
+
+def file_month(path):
+    """Portfolio month of a file: from its name, else from the 'as on <date>' line near the top of its sheets."""
+    import pandas as pd
+    from xray_pick import matches_month
+    today = dt.date.today()
+    cands = []
+    for back in range(0, 8):
+        y, m = today.year, today.month - back
+        while m < 1:
+            y, m = y - 1, m + 12
+        cands.append((y, m))
+    name = os.path.basename(path)
+    for y, m in cands:
+        if matches_month(name, y, m):
+            return mkey(y, m)
+    if path.lower().endswith('.zip'):
+        return None
+    try:
+        from xray_parse import _engine
+        sheets = pd.read_excel(path, sheet_name=None, header=None, nrows=15, engine=_engine(path))
+    except Exception:
+        return None
+    for df in list(sheets.values())[:4]:
+        text = ' '.join(str(v) for v in df.values.ravel() if str(v) != 'nan')
+        for y, m in cands:
+            if matches_month(text, y, m):
+                return mkey(y, m)
+    return None
+
+
+def src_manual(cache, amc, files):
+    """Hand-uploaded files: the latest month found and the month before it."""
+    import zipfile
+    by = {}
+    for f in files:
+        k = file_month(f)
+        if not k and f.lower().endswith('.zip'):
+            d = os.path.join(cache, amc['id'] + '_upload_' + re.sub(r'[^A-Za-z0-9]+', '_', os.path.basename(f)))
+            if not os.path.isdir(d):
+                with zipfile.ZipFile(f) as z:
+                    z.extractall(d)
+            for root_, _, fs in os.walk(d):
+                for x in fs:
+                    if re.search(r'\.xls[xb]?$', x, re.I):
+                        kk = file_month(os.path.join(root_, x))
+                        if kk:
+                            by.setdefault(kk, []).append(os.path.join(root_, x))
+            continue
+        if k and f.lower().endswith('.zip'):
+            d = os.path.join(cache, amc['id'] + '_upload_' + re.sub(r'[^A-Za-z0-9]+', '_', os.path.basename(f)))
+            if not os.path.isdir(d):
+                with zipfile.ZipFile(f) as z:
+                    z.extractall(d)
+            by.setdefault(k, []).extend(os.path.join(r, x) for r, _, fs in os.walk(d) for x in fs if re.search(r'\.xls[xb]?$', x, re.I))
+        elif k:
+            by.setdefault(k, []).append(f)
+    if not by:
+        raise RuntimeError('uploaded files found in xray-uploads/%s, but the month could not be read from them' % amc['id'])
+    cur = max(by)
+    y, m = int(cur[:4]), int(cur[5:])
+    prev = mkey(y - 1, 12) if m == 1 else mkey(y, m - 1)
+    return {k: v for k, v in by.items() if k in (cur, prev)}
+
+
 SPECIAL = {'invesco': src_invesco, 'motilal': src_motilal, 'ppfas': src_ppfas}
 SPECIAL_H = {'mirae': src_mirae, 'uti': src_uti, 'franklin': src_franklin, 'hsbc': src_hsbc, 'trust': src_trust, 'quant': src_quant, 'abakkus': src_abakkus, 'lic': src_lic, 'choice': src_choice}
 AMCS = [a for a in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'xray_amcs.json')))]
@@ -488,7 +563,8 @@ def build(cache, only=None, harvest_dir=None):
             problems.append(f'{amc_name}: no equity or hybrid scheme in AMFI NAV data, skipped')
             continue
         try:
-            months = SPECIAL[amc['mode']](cache) if amc['mode'] in SPECIAL else (SPECIAL_H[amc['mode']](cache, amc, harvest_dir) if amc['mode'] in SPECIAL_H else src_generic(cache, amc, harvest_dir))
+            up = uploaded(amc)
+            months = src_manual(cache, amc, up) if up else SPECIAL[amc['mode']](cache) if amc['mode'] in SPECIAL else (SPECIAL_H[amc['mode']](cache, amc, harvest_dir) if amc['mode'] in SPECIAL_H else src_generic(cache, amc, harvest_dir))
         except Exception as e:
             problems.append(f'{amc_name}: download failed – {e}')
             continue
