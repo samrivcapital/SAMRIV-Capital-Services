@@ -165,6 +165,15 @@ def src_uti(cache, amc, harvest_dir):
     return src_generic(cache, amc, harvest_dir, files)
 
 
+def src_franklin(cache, amc, harvest_dir):
+    """Franklin Templeton: its literature feed lists each month's portfolio; files are served under /download."""
+    txt = get('https://www.franklintempletonindia.com/api/literature/v1/responseLitJson?type=report').decode('utf-8', 'ignore')
+    files = []
+    for href, desc in re.findall(r'"literatureHref"\s*:\s*"(/en-in/monthly-portfolio-dsclr/[^"]+)".{0,400}?"description"\s*:\s*"([^"]*)"', txt):
+        files.append({'u': 'https://www.franklintempletonindia.com/download' + href, 't': desc})
+    return src_generic(cache, amc, harvest_dir, files)
+
+
 def src_generic(cache, amc, harvest_dir, files=None):
     """Any AMC: links found on its page by scripts/xray_harvest.js; take the latest month that has files and the month before."""
     import zipfile
@@ -224,7 +233,7 @@ def src_generic(cache, amc, harvest_dir, files=None):
 
 
 SPECIAL = {'invesco': src_invesco, 'motilal': src_motilal, 'ppfas': src_ppfas}
-SPECIAL_H = {'mirae': src_mirae, 'uti': src_uti}
+SPECIAL_H = {'mirae': src_mirae, 'uti': src_uti, 'franklin': src_franklin}
 AMCS = [a for a in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'xray_amcs.json')))]
 
 

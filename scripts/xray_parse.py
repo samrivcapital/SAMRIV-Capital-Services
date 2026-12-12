@@ -161,7 +161,7 @@ def parse_sheet(rows, hint=None, title_rows=None):
         ci['name'] = max(0, ci['isin'] - 1)
     name = _scheme_name(rows, hdr) or hint
     if name:
-        name = re.sub(r'(?i)\s*\((erstwhile|formerly)[^)]*\)?', '', name).strip()
+        name = _clean(re.sub(r'(?i)\s*\(\s*(erstwhile|formerly)[^)]*\)?', '', name))
     sec, out, aum = 'equity', [], None
     for r in rows[hdr + 1:]:
         cells = [_txt(c) for c in r]
