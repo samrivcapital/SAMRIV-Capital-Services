@@ -1,0 +1,474 @@
+[
+ {
+  "id": "360-one",
+  "name": "360 ONE Mutual Fund",
+  "amfi": "360 ONE Asset Management Limited",
+  "funds": "360 ONE",
+  "page": "https://www.360.one/asset/mutual-funds/downloads/",
+  "mode": "generic"
+ },
+ {
+  "id": "abakkus",
+  "name": "Abakkus Mutual Fund",
+  "amfi": "Abakkus Investment Managers Private Limited",
+  "funds": "Abakkus",
+  "page": "https://www.abakkusmf.com/statutory-disclosures.html#",
+  "mode": "generic"
+ },
+ {
+  "id": "aditya-birla-sun-life",
+  "name": "Aditya Birla Sun Life Mutual Fund",
+  "amfi": "Aditya Birla Sun Life AMC Limited",
+  "funds": "Aditya Birla Sun Life",
+  "page": "https://mutualfund.adityabirlacapital.com/forms-and-downloads/portfolio",
+  "mode": "generic"
+ },
+ {
+  "id": "alphagrep",
+  "name": "AlphaGrep Mutual Fund",
+  "amfi": "AlphaGrep Investment Management Private Limited",
+  "funds": "AlphaGrep",
+  "page": "https://www.alphagrepmf.ai/disclosures",
+  "mode": "generic"
+ },
+ {
+  "id": "angel-one",
+  "name": "Angel One Mutual Fund",
+  "amfi": "Angel One Asset Management Company Limited",
+  "funds": "Angel One",
+  "page": "https://www.angelonemf.com/downloads",
+  "mode": "generic"
+ },
+ {
+  "id": "ask-mutual-fund",
+  "name": "ASK MUTUAL FUND",
+  "amfi": "ASK ASSET MANAGEMENT PRIVATE LIMITED",
+  "funds": "ASK MUTUAL FUND",
+  "page": "https://www.askmutualfund.com/#/downloads",
+  "mode": "generic"
+ },
+ {
+  "id": "axis",
+  "name": "Axis Mutual Fund",
+  "amfi": "Axis Asset Management Co. Ltd.",
+  "funds": "Axis",
+  "page": "https://www.axismf.com/statutory-disclosures",
+  "mode": "generic"
+ },
+ {
+  "id": "bajaj-finserv",
+  "name": "Bajaj Finserv Mutual Fund",
+  "amfi": "Bajaj Finserv Asset Management Limited",
+  "funds": "Bajaj Finserv",
+  "page": "https://www.bajajamc.com/downloads?statutory-disclosures=",
+  "mode": "generic"
+ },
+ {
+  "id": "bandhan",
+  "name": "Bandhan Mutual Fund",
+  "amfi": "Bandhan AMC Limited",
+  "funds": "Bandhan",
+  "page": "https://bandhanmutual.com/downloads/disclosures",
+  "mode": "generic"
+ },
+ {
+  "id": "bank-of-india",
+  "name": "Bank of India Mutual Fund",
+  "amfi": "Bank of India Investment Managers Private Limited",
+  "funds": "Bank of India",
+  "page": "https://www.boimf.in/investor-corner#t2",
+  "mode": "generic"
+ },
+ {
+  "id": "baroda-bnp-paribas",
+  "name": "Baroda BNP Paribas Mutual Fund",
+  "amfi": "Baroda BNP Paribas Asset Management India Private Limited",
+  "funds": "Baroda BNP Paribas",
+  "page": "https://www.barodabnpparibasmf.in/downloads/monthly-portfolio-scheme",
+  "mode": "generic"
+ },
+ {
+  "id": "canara-robeco",
+  "name": "Canara Robeco Mutual Fund",
+  "amfi": "Canara Robeco Asset Management Company Limited",
+  "funds": "Canara Robeco",
+  "page": "https://www.canararobeco.com/documents/statutory-disclosures/scheme-dashboard/scheme-monthly-portfolio/",
+  "mode": "generic"
+ },
+ {
+  "id": "capitalmind",
+  "name": "Capitalmind Mutual Fund",
+  "amfi": "Capitalmind Asset Management Private Limited",
+  "funds": "Capitalmind",
+  "page": "https://capitalmindmf.com/statutory-disclosures.html#",
+  "mode": "generic"
+ },
+ {
+  "id": "carnelian",
+  "name": "Carnelian Mutual Fund",
+  "amfi": "Carnelian Investment Managers Private Limited",
+  "funds": "Carnelian",
+  "page": "https://carnelianmf.com/statutory-disclosures",
+  "mode": "generic"
+ },
+ {
+  "id": "choice",
+  "name": "Choice Mutual Fund",
+  "amfi": "Choice AMC Private Limited",
+  "funds": "Choice",
+  "page": "https://choicemf.com/disclosures/monthly-portfolio",
+  "mode": "generic"
+ },
+ {
+  "id": "dsp",
+  "name": "DSP Mutual Fund",
+  "amfi": "DSP Asset Managers Private Limited",
+  "funds": "DSP",
+  "page": "https://www.dspim.com/about-us/mandatory-disclosure/portfolio-disclosures",
+  "mode": "generic"
+ },
+ {
+  "id": "edelweiss",
+  "name": "Edelweiss Mutual Fund",
+  "amfi": "Edelweiss Asset Management Limited",
+  "funds": "Edelweiss",
+  "page": "https://www.edelweissmf.com/statutory#Portfolio-of-Schemes",
+  "mode": "generic"
+ },
+ {
+  "id": "franklin-templeton",
+  "name": "Franklin Templeton Mutual Fund",
+  "amfi": "Franklin Templeton Asset Management (India) Private Limited",
+  "funds": "Franklin Templeton",
+  "page": "https://www.franklintempletonindia.com/investor/reports?firstFilter-12",
+  "mode": "generic"
+ },
+ {
+  "id": "groww",
+  "name": "Groww Mutual Fund",
+  "amfi": "Groww Asset Management Limited",
+  "funds": "Groww",
+  "page": "https://growwmf.in/statutory-disclosure/portfolio",
+  "mode": "generic"
+ },
+ {
+  "id": "hdfc",
+  "name": "HDFC Mutual Fund",
+  "amfi": "HDFC Asset Management Company Limited",
+  "funds": "HDFC",
+  "page": "https://www.hdfcfund.com/statutory-disclosure/portfolio/monthly-portfolio",
+  "mode": "generic"
+ },
+ {
+  "id": "helios",
+  "name": "Helios Mutual Fund",
+  "amfi": "Helios Capital Asset Management (India) Pvt. Ltd.",
+  "funds": "Helios",
+  "page": "https://www.heliosmf.in/portfolio-disclosure/",
+  "mode": "generic"
+ },
+ {
+  "id": "hsbc",
+  "name": "HSBC Mutual Fund",
+  "amfi": "HSBC Asset Management (India) Private Ltd.",
+  "funds": "HSBC",
+  "page": "https://www.assetmanagement.hsbc.co.in/en/mutual-funds/investor-resources/information-library#&accordion1446811090=2",
+  "mode": "generic"
+ },
+ {
+  "id": "icici-prudential",
+  "name": "ICICI Prudential Mutual Fund",
+  "amfi": "ICICI Prudential Asset Management Company Limited",
+  "funds": "ICICI Prudential",
+  "page": "https://www.icicipruamc.com/news-and-media/downloads?currentTabFilter=Disclosures&&subCatTabFilter=MonthlyPortfolioDisclosures",
+  "mode": "generic"
+ },
+ {
+  "id": "il-fs",
+  "name": "IL&FS Mutual Fund",
+  "amfi": "IL&FS Infra Asset Management Limited",
+  "funds": null,
+  "page": "http://www.ilfsinfrafund.com/other.php",
+  "mode": "generic"
+ },
+ {
+  "id": "invesco",
+  "name": "Invesco Mutual Fund",
+  "amfi": "Invesco Asset Management (India) Private Limited",
+  "funds": "Invesco",
+  "page": "https://invescomutualfund.com/literature-and-form?tab=Complete",
+  "mode": "invesco"
+ },
+ {
+  "id": "iti",
+  "name": "ITI Mutual Fund",
+  "amfi": "ITI Asset Management Limited",
+  "funds": "ITI",
+  "page": "https://www.itiamc.com/statuory-disclosure",
+  "mode": "generic"
+ },
+ {
+  "id": "jio-blackrock",
+  "name": "Jio BlackRock Mutual Fund",
+  "amfi": "Jio BlackRock Asset Management Private Limited",
+  "funds": "Jio BlackRock",
+  "page": "https://www.jioblackrockamc.com/statutory-disclosure/disclosures/monthly-portfolio-disclosure",
+  "mode": "generic"
+ },
+ {
+  "id": "jm-financial",
+  "name": "JM Financial Mutual Fund",
+  "amfi": "JM Financial Asset Management Limited",
+  "funds": "JM Financial",
+  "page": "https://www.jmfinancialmf.com/downloads/Portfolio-Disclosure",
+  "mode": "generic"
+ },
+ {
+  "id": "kotak-mahindra",
+  "name": "Kotak Mahindra Mutual Fund",
+  "amfi": "Kotak Mahindra Asset Management Company Limited.",
+  "funds": "Kotak Mahindra",
+  "page": "https://www.kotakmf.com/Information/forms-and-downloads",
+  "mode": "generic"
+ },
+ {
+  "id": "lakshya",
+  "name": "Lakshya Mutual Fund",
+  "amfi": "Lakshya Asset Management Private Limited",
+  "funds": "Lakshya",
+  "page": "",
+  "mode": "generic"
+ },
+ {
+  "id": "lic",
+  "name": "LIC Mutual Fund",
+  "amfi": "LIC Mutual Fund Asset Management Limited",
+  "funds": "LIC",
+  "page": "https://www.licmf.com/downloads/monthly-portfolio",
+  "mode": "generic"
+ },
+ {
+  "id": "mahindra-manulife",
+  "name": "Mahindra Manulife Mutual Fund",
+  "amfi": "Mahindra Manulife Investment Management Pvt Ltd",
+  "funds": "Mahindra Manulife",
+  "page": "https://www.mahindramanulife.com/downloads#mandatory-disclosures",
+  "mode": "generic"
+ },
+ {
+  "id": "marcellus",
+  "name": "Marcellus Mutual Fund",
+  "amfi": "Marcellus Asset Management Private Limited",
+  "funds": null,
+  "page": "",
+  "mode": "generic"
+ },
+ {
+  "id": "mirae-asset",
+  "name": "Mirae Asset Mutual Fund",
+  "amfi": "Mirae Asset Investment Managers (India) Pvt. Ltd",
+  "funds": "Mirae Asset",
+  "page": "https://www.miraeassetmf.co.in/downloads/portfolio",
+  "mode": "mirae"
+ },
+ {
+  "id": "monarch",
+  "name": "Monarch Mutual Fund",
+  "amfi": "Monarch Networth Asset Management Private Limited",
+  "funds": "Monarch",
+  "page": "https://www.monarchamc.in/forms-downloads/portfolio-holdings/monthly",
+  "mode": "generic"
+ },
+ {
+  "id": "motilal-oswal",
+  "name": "Motilal Oswal Mutual Fund",
+  "amfi": "Motilal Oswal Asset Management Company Limited",
+  "funds": "Motilal Oswal",
+  "page": "https://www.motilaloswalmf.com/downloads/scheme-portfolio-details",
+  "mode": "motilal"
+ },
+ {
+  "id": "navi",
+  "name": "Navi Mutual Fund",
+  "amfi": "Navi AMC Limited",
+  "funds": "Navi",
+  "page": "https://navi.com/mutual-fund/downloads/portfolio",
+  "mode": "generic"
+ },
+ {
+  "id": "neo",
+  "name": "Neo Mutual Fund",
+  "amfi": "Neo Investment Managers Private Limited (formerly known as Neo Advisory and Consulting Services Priv",
+  "funds": null,
+  "page": "",
+  "mode": "generic"
+ },
+ {
+  "id": "nippon-india",
+  "name": "Nippon India Mutual Fund",
+  "amfi": "Nippon Life India Asset Management Limited",
+  "funds": "Nippon India",
+  "page": "https://mf.nipponindiaim.com/investor-service/downloads/factsheet-portfolio-and-other-disclosures",
+  "mode": "generic"
+ },
+ {
+  "id": "nj",
+  "name": "NJ Mutual Fund",
+  "amfi": "NJ Asset Management Private Limited",
+  "funds": "NJ",
+  "page": "https://downloads.njmutualfund.com/njmf_download.php?nme=127",
+  "mode": "generic"
+ },
+ {
+  "id": "nuvama",
+  "name": "Nuvama Mutual Fund",
+  "amfi": "Nuvama Asset Management Limited",
+  "funds": null,
+  "page": "",
+  "mode": "generic"
+ },
+ {
+  "id": "old-bridge",
+  "name": "Old Bridge Mutual Fund",
+  "amfi": "Old Bridge Asset Management Private Limited",
+  "funds": "Old Bridge",
+  "page": "https://oldbridgemf.com/statutory-disclosures.html#v-pills-tabContent2",
+  "mode": "generic"
+ },
+ {
+  "id": "pgim-india",
+  "name": "PGIM India Mutual Fund",
+  "amfi": "PGIM India Asset Management Private Limite",
+  "funds": "PGIM India",
+  "page": "https://www.pgimindia.com/mutual-funds/disclosures/Portfolios/Monthly-Portfolio",
+  "mode": "generic"
+ },
+ {
+  "id": "ppfas",
+  "name": "PPFAS Mutual Fund",
+  "amfi": "PPFAS Asset Management Pvt. Ltd.",
+  "funds": "PPFAS",
+  "page": "https://amc.ppfas.com/downloads/portfolio-disclosure/",
+  "mode": "ppfas"
+ },
+ {
+  "id": "quant",
+  "name": "quant Mutual Fund",
+  "amfi": "quant Money Managers Limited",
+  "funds": "quant",
+  "page": "https://quantmutual.com/statutory-disclosures",
+  "mode": "generic"
+ },
+ {
+  "id": "quantum",
+  "name": "Quantum Mutual Fund",
+  "amfi": "Quantum Asset Management Company Private Limited",
+  "funds": "Quantum",
+  "page": "https://www.quantumamc.com/portfolio/combined/-1/1/0/0",
+  "mode": "generic"
+ },
+ {
+  "id": "samco",
+  "name": "Samco Mutual Fund",
+  "amfi": "Samco Asset Management Private Limited",
+  "funds": "Samco",
+  "page": "https://www.samcomf.com/StatutoryDisclosure",
+  "mode": "generic"
+ },
+ {
+  "id": "sbi",
+  "name": "SBI Mutual Fund",
+  "amfi": "SBI Funds Management Limited",
+  "funds": "SBI",
+  "page": "https://www.sbimf.com/portfolios",
+  "mode": "generic"
+ },
+ {
+  "id": "shriram",
+  "name": "Shriram Mutual Fund",
+  "amfi": "Shriram Asset Management Co. Ltd.",
+  "funds": "Shriram",
+  "page": "https://www.shriramamc.in/investor-statutory-disclosures",
+  "mode": "generic"
+ },
+ {
+  "id": "sundaram",
+  "name": "Sundaram Mutual Fund",
+  "amfi": "Sundaram Asset Management Company Ltd",
+  "funds": "Sundaram",
+  "page": "https://www.sundarammutual.com/Monthly-Fortnightly-Adhoc-Portfolios",
+  "mode": "generic"
+ },
+ {
+  "id": "tata",
+  "name": "Tata Mutual Fund",
+  "amfi": "Tata Asset Management Private Limited",
+  "funds": "Tata",
+  "page": "https://www.tatamutualfund.com/schemes-related",
+  "mode": "generic"
+ },
+ {
+  "id": "taurus",
+  "name": "Taurus Mutual Fund",
+  "amfi": "Taurus Asset Management Company Limited",
+  "funds": "Taurus",
+  "page": "https://taurusmutualfund.com/monthly-portfolio",
+  "mode": "generic"
+ },
+ {
+  "id": "trust",
+  "name": "Trust Mutual Fund",
+  "amfi": "Trust Asset Management Private Limited",
+  "funds": "Trust",
+  "page": "https://www.trustmf.com/disclosures?activeTab=portfolio-disclosures",
+  "mode": "generic"
+ },
+ {
+  "id": "unifi",
+  "name": "Unifi Mutual Fund",
+  "amfi": "Unifi Asset Management Private Limited",
+  "funds": "Unifi",
+  "page": "https://unifimf.com/statutorydocuments/#monthly-portfolio-disclosure",
+  "mode": "generic"
+ },
+ {
+  "id": "union",
+  "name": "Union Mutual Fund",
+  "amfi": "Union Asset Management Company Private Limited",
+  "funds": "Union",
+  "page": "https://www.unionmf.com/about-us/downloads/monthly-portfolio",
+  "mode": "generic"
+ },
+ {
+  "id": "uti",
+  "name": "UTI Mutual Fund",
+  "amfi": "UTI Asset Mgmt. Co. Ltd.",
+  "funds": "UTI",
+  "page": "https://www.utimf.com/downloads/consolidate-all-portfolio-disclosure",
+  "mode": "generic"
+ },
+ {
+  "id": "the-wealth-company",
+  "name": "The Wealth Company Mutual Fund",
+  "amfi": "Wealth Company Asset Management Holdings Private Limited",
+  "funds": "The Wealth Company",
+  "page": "https://www.wealthcompanyamc.in/literature-forms/portfolio-documents/monthly/",
+  "mode": "generic"
+ },
+ {
+  "id": "whiteoak-capital",
+  "name": "WhiteOak Capital Mutual Fund",
+  "amfi": "WhiteOak Capital Asset Management Limited",
+  "funds": "WhiteOak Capital",
+  "page": "https://mf.whiteoakamc.com/regulatory-disclosures/scheme-portfolios",
+  "mode": "generic"
+ },
+ {
+  "id": "zerodha-case",
+  "name": "Zerodha CASE Mutual Fund",
+  "amfi": "Zerodha CASE Asset Management Private Limited",
+  "funds": null,
+  "page": "https://www.zerodhafundhouse.com/resources/disclosures?source=footer",
+  "mode": "generic"
+ }
+]

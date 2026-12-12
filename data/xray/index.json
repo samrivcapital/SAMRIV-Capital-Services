@@ -1,8 +1,819 @@
 {
- "built": "2026-12-12T11:32:31Z",
+ "built": "2026-12-12T12:50:53Z",
  "latest": "2026-11",
  "navAsOf": "2026-12-09",
  "amcs": [
+  {
+   "id": "abakkus",
+   "name": "Abakkus Mutual Fund",
+   "month": "2026-11",
+   "schemes": [
+    {
+     "id": "abakkus-flexi-cap-fund",
+     "name": "Abakkus Flexi Cap Fund",
+     "cat": "Flexi Cap",
+     "aum": 9559.0
+    },
+    {
+     "id": "abakkus-large-mid-cap-fund",
+     "name": "Abakkus Large & Mid Cap Fund",
+     "cat": "Large & Mid Cap",
+     "aum": 622.0
+    },
+    {
+     "id": "abakkus-small-cap-fund",
+     "name": "Abakkus Small Cap Fund",
+     "cat": "Small Cap",
+     "aum": 3803.0
+    }
+   ]
+  },
+  {
+   "id": "aditya-birla-sun-life",
+   "name": "Aditya Birla Sun Life Mutual Fund",
+   "month": "2026-11",
+   "schemes": [
+    {
+     "id": "aditya-birla-sun-life-aggressive-hybrid-fund",
+     "name": "Aditya Birla Sun Life Aggressive Hybrid Fund",
+     "cat": "Aggressive Hybrid",
+     "aum": 7376.0
+    },
+    {
+     "id": "aditya-birla-sun-life-large-mid-cap-fund",
+     "name": "Aditya Birla Sun Life Large & Mid Cap Fund",
+     "cat": "Large & Mid Cap",
+     "aum": 5987.0
+    },
+    {
+     "id": "aditya-birla-sun-life-elss-tax-saver-fund",
+     "name": "Aditya Birla Sun Life ELSS Tax Saver Fund",
+     "cat": "ELSS (Tax Saver)",
+     "aum": 14935.0
+    },
+    {
+     "id": "aditya-birla-sun-life-flexi-cap-fund",
+     "name": "Aditya Birla Sun Life Flexi Cap Fund",
+     "cat": "Flexi Cap",
+     "aum": 31468.0
+    },
+    {
+     "id": "aditya-birla-sun-life-mnc-fund",
+     "name": "Aditya Birla Sun Life MNC Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 3095.0
+    },
+    {
+     "id": "aditya-birla-sun-life-digital-india-fund",
+     "name": "Aditya Birla Sun Life Digital India Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 3934.0
+    },
+    {
+     "id": "aditya-birla-sun-life-balanced-advantage-fund",
+     "name": "Aditya Birla Sun Life Balanced Advantage Fund",
+     "cat": "Balanced Advantage",
+     "aum": 10635.0
+    },
+    {
+     "id": "aditya-birla-sun-life-large-cap-fund",
+     "name": "Aditya Birla Sun Life Large Cap Fund",
+     "cat": "Large Cap",
+     "aum": 31440.0
+    },
+    {
+     "id": "aditya-birla-sun-life-nifty-50-index-fund",
+     "name": "Aditya Birla Sun Life Nifty 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 1664.0
+    },
+    {
+     "id": "aditya-birla-sun-life-midcap-fund",
+     "name": "Aditya Birla Sun Life Midcap Fund",
+     "cat": "Mid Cap",
+     "aum": 6888.0
+    },
+    {
+     "id": "aditya-birla-sun-life-conservative-hybrid-fund",
+     "name": "Aditya Birla Sun Life Conservative Hybrid Fund",
+     "cat": "Conservative Hybrid",
+     "aum": 1470.0
+    },
+    {
+     "id": "aditya-birla-sun-life-consumption-fund",
+     "name": "Aditya Birla Sun Life Consumption Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 6270.0
+    },
+    {
+     "id": "aditya-birla-sun-life-focused-fund",
+     "name": "Aditya Birla Sun Life Focused Fund",
+     "cat": "Focused",
+     "aum": 8440.0
+    },
+    {
+     "id": "aditya-birla-sun-life-infrastructure-fund",
+     "name": "Aditya Birla Sun Life Infrastructure Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1273.0
+    },
+    {
+     "id": "aditya-birla-sun-life-small-cap-fund",
+     "name": "Aditya Birla Sun Life Small Cap Fund",
+     "cat": "Small Cap",
+     "aum": 6379.0
+    },
+    {
+     "id": "aditya-birla-sun-life-international-equity-fund",
+     "name": "Aditya Birla Sun Life International Equity Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 314.0
+    },
+    {
+     "id": "aditya-birla-sun-life-value-fund",
+     "name": "Aditya Birla Sun Life Value Fund",
+     "cat": "Value",
+     "aum": 6953.0
+    },
+    {
+     "id": "aditya-birla-sun-life-banking-and-financial-services-fund",
+     "name": "Aditya Birla Sun Life Banking and Financial Services Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 3794.0
+    },
+    {
+     "id": "aditya-birla-sun-life-equity-savings-fund",
+     "name": "Aditya Birla Sun Life Equity Savings Fund",
+     "cat": "Equity Savings",
+     "aum": 1159.0
+    },
+    {
+     "id": "aditya-birla-sun-life-manufacturing-equity-fund",
+     "name": "Aditya Birla Sun Life Manufacturing Equity Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1430.0
+    },
+    {
+     "id": "aditya-birla-sun-life-pharma-and-healthcare-fund",
+     "name": "Aditya Birla Sun Life Pharma and Healthcare Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1191.0
+    },
+    {
+     "id": "aditya-birla-sun-life-psu-equity-fund",
+     "name": "Aditya Birla Sun Life PSU Equity Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 6376.0
+    },
+    {
+     "id": "aditya-birla-sun-life-special-opportunities-fund",
+     "name": "Aditya Birla Sun Life Special Opportunities Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1542.0
+    },
+    {
+     "id": "aditya-birla-sun-life-esg-integration-strategy-fund",
+     "name": "Aditya Birla Sun Life ESG Integration Strategy Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 597.0
+    },
+    {
+     "id": "aditya-birla-sun-life-nifty-midcap-150-index-fund",
+     "name": "Aditya Birla Sun Life Nifty Midcap 150 Index Fund",
+     "cat": "Index Funds",
+     "aum": 495.0
+    },
+    {
+     "id": "aditya-birla-sun-life-nifty-smallcap-50-index-fund",
+     "name": "Aditya Birla Sun Life Nifty Smallcap 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 350.0
+    },
+    {
+     "id": "aditya-birla-sun-life-multi-cap-fund",
+     "name": "Aditya Birla Sun Life Multi-Cap Fund",
+     "cat": "Multi Cap",
+     "aum": 7768.0
+    },
+    {
+     "id": "aditya-birla-sun-life-nifty-50-equal-weight-index-fund",
+     "name": "Aditya Birla Sun Life Nifty 50 Equal Weight index Fund",
+     "cat": "Index Funds",
+     "aum": 555.0
+    },
+    {
+     "id": "aditya-birla-sun-life-business-cycle-fund",
+     "name": "Aditya Birla Sun Life Business Cycle Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1832.0
+    },
+    {
+     "id": "aditya-birla-sun-life-nifty-next-50-index-fund",
+     "name": "Aditya Birla Sun Life Nifty Next 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 291.0
+    },
+    {
+     "id": "aditya-birla-sun-life-multi-asset-allocation-fund",
+     "name": "Aditya Birla Sun Life Multi Asset Allocation Fund",
+     "cat": "Multi Asset Allocation",
+     "aum": 7907.0
+    },
+    {
+     "id": "aditya-birla-sun-life-transportation-and-logistics-fund",
+     "name": "Aditya Birla Sun Life Transportation and Logistics Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1853.0
+    },
+    {
+     "id": "aditya-birla-sun-life-quant-fund",
+     "name": "Aditya Birla Sun Life Quant Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1968.0
+    },
+    {
+     "id": "aditya-birla-sun-life-nifty-india-defence-index-fund",
+     "name": "Aditya Birla Sun Life Nifty India Defence Index Fund",
+     "cat": "Index Funds",
+     "aum": 1509.0
+    },
+    {
+     "id": "aditya-birla-sun-life-bse-india-infrastructure-index-fund",
+     "name": "Aditya Birla Sun Life BSE India Infrastructure Index Fund",
+     "cat": "Index Funds",
+     "aum": 28.0
+    },
+    {
+     "id": "aditya-birla-sun-life-conglomerate-fund",
+     "name": "Aditya Birla Sun Life Conglomerate Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1518.0
+    },
+    {
+     "id": "aditya-birla-sun-life-bse-500-momentum-50-index-fund",
+     "name": "Aditya Birla Sun Life BSE 500 Momentum 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 115.0
+    },
+    {
+     "id": "aditya-birla-sun-life-bse-500-quality-50-index-fund",
+     "name": "Aditya Birla Sun Life BSE 500 Quality 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 64.0
+    },
+    {
+     "id": "aditya-birla-sun-life-bse-total-market-index-fund",
+     "name": "Aditya Birla Sun Life BSE Total Market Index Fund",
+     "cat": "Index Funds",
+     "aum": 81.0
+    }
+   ]
+  },
+  {
+   "id": "angel-one",
+   "name": "Angel One Mutual Fund",
+   "month": "2026-11",
+   "schemes": [
+    {
+     "id": "angel-one-nifty-50-index-fund",
+     "name": "Angel One Nifty 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 35.0
+    },
+    {
+     "id": "angel-one-nifty-total-market-index-fund",
+     "name": "Angel One Nifty Total Market Index Fund",
+     "cat": "Index Funds",
+     "aum": 65.0
+    },
+    {
+     "id": "angel-one-nifty-total-market-momentum-quality-50-index-fund",
+     "name": "Angel One Nifty Total Market Momentum Quality 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 39.0
+    }
+   ]
+  },
+  {
+   "id": "bank-of-india",
+   "name": "Bank of India Mutual Fund",
+   "month": "2026-11",
+   "schemes": [
+    {
+     "id": "bank-of-india-large-mid-cap-fund",
+     "name": "Bank Of India Large & Mid Cap Fund",
+     "cat": "Large & Mid Cap",
+     "aum": 576.0
+    },
+    {
+     "id": "bank-of-india-conservative-hybrid-fund",
+     "name": "Bank Of India Conservative Hybrid Fund",
+     "cat": "Conservative Hybrid",
+     "aum": 72.0
+    },
+    {
+     "id": "bank-of-india-elss-tax-saver-fund",
+     "name": "Bank Of India ELSS Tax Saver Fund",
+     "cat": "ELSS (Tax Saver)",
+     "aum": 1462.0
+    },
+    {
+     "id": "bank-of-india-manufacturing-infrastructure-fund",
+     "name": "Bank Of India Manufacturing & Infrastructure Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1114.0
+    },
+    {
+     "id": "bank-of-india-balanced-advantage-fund",
+     "name": "Bank Of India Balanced Advantage Fund",
+     "cat": "Balanced Advantage",
+     "aum": 186.0
+    },
+    {
+     "id": "bank-of-india-aggressive-hybrid-fund",
+     "name": "Bank Of India Aggressive Hybrid Fund",
+     "cat": "Aggressive Hybrid",
+     "aum": 2482.0
+    },
+    {
+     "id": "bank-of-india-small-cap-fund",
+     "name": "Bank Of India Small Cap Fund",
+     "cat": "Small Cap",
+     "aum": 4062.0
+    },
+    {
+     "id": "bank-of-india-flexi-cap-fund",
+     "name": "Bank Of India Flexi Cap Fund",
+     "cat": "Flexi Cap",
+     "aum": 3598.0
+    },
+    {
+     "id": "bank-of-india-large-cap-fund",
+     "name": "Bank Of India Large Cap Fund",
+     "cat": "Large Cap",
+     "aum": 252.0
+    },
+    {
+     "id": "bank-of-india-multi-cap-fund",
+     "name": "Bank Of India Multi Cap Fund",
+     "cat": "Multi Cap",
+     "aum": 1530.0
+    },
+    {
+     "id": "bank-of-india-multi-asset-allocation-fund",
+     "name": "Bank of India Multi Asset Allocation Fund",
+     "cat": "Multi Asset Allocation",
+     "aum": 364.0
+    },
+    {
+     "id": "bank-of-india-business-cycle-fund",
+     "name": "Bank of India Business Cycle Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 444.0
+    },
+    {
+     "id": "bank-of-india-consumption-fund",
+     "name": "Bank of India Consumption Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 357.0
+    },
+    {
+     "id": "bank-of-india-mid-cap-fund",
+     "name": "Bank Of India Mid Cap Fund",
+     "cat": "Mid Cap",
+     "aum": 781.0
+    },
+    {
+     "id": "bank-of-india-banking-financial-services-fund",
+     "name": "Bank of India Banking & Financial Services Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 276.0
+    },
+    {
+     "id": "bank-of-india-value-fund",
+     "name": "Bank Of India Value Fund",
+     "cat": "Value",
+     "aum": 363.0
+    }
+   ]
+  },
+  {
+   "id": "baroda-bnp-paribas",
+   "name": "Baroda BNP Paribas Mutual Fund",
+   "month": "2026-11",
+   "schemes": [
+    {
+     "id": "baroda-bnp-paribas-mid-cap-fund",
+     "name": "Baroda BNP Paribas Mid Cap Fund",
+     "cat": "Mid Cap",
+     "aum": 2662.0
+    },
+    {
+     "id": "baroda-bnp-paribas-large-cap-fund",
+     "name": "Baroda BNP Paribas Large Cap Fund",
+     "cat": "Large Cap",
+     "aum": 2787.0
+    },
+    {
+     "id": "baroda-bnp-paribas-elss-tax-saver-fund",
+     "name": "Baroda BNP Paribas ELSS Tax Saver Fund",
+     "cat": "ELSS (Tax Saver)",
+     "aum": 933.0
+    },
+    {
+     "id": "baroda-bnp-paribas-conservative-hybrid-fund",
+     "name": "Baroda BNP Paribas Conservative Hybrid Fund",
+     "cat": "Conservative Hybrid",
+     "aum": 957.0
+    },
+    {
+     "id": "baroda-bnp-paribas-aggressive-hybrid-fund",
+     "name": "Baroda BNP Paribas Aggressive Hybrid Fund",
+     "cat": "Aggressive Hybrid",
+     "aum": 1292.0
+    },
+    {
+     "id": "baroda-bnp-paribas-focused-fund",
+     "name": "Baroda BNP Paribas Focused Fund",
+     "cat": "Focused",
+     "aum": 572.0
+    },
+    {
+     "id": "baroda-bnp-paribas-india-consumption-fund",
+     "name": "Baroda BNP Paribas India Consumption Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1495.0
+    },
+    {
+     "id": "baroda-bnp-paribas-flexi-cap-fund",
+     "name": "Baroda BNP Paribas Flexi Cap Fund",
+     "cat": "Flexi Cap",
+     "aum": 1279.0
+    },
+    {
+     "id": "baroda-bnp-paribas-multi-asset-allocation-fund",
+     "name": "Baroda BNP Paribas Multi Asset Allocation Fund",
+     "cat": "Multi Asset Allocation",
+     "aum": 1463.0
+    },
+    {
+     "id": "baroda-bnp-paribas-value-fund",
+     "name": "Baroda BNP Paribas Value Fund",
+     "cat": "Value",
+     "aum": 972.0
+    },
+    {
+     "id": "baroda-bnp-paribas-small-cap-fund",
+     "name": "Baroda BNP Paribas Small Cap Fund",
+     "cat": "Small Cap",
+     "aum": 1296.0
+    },
+    {
+     "id": "baroda-bnp-paribas-nifty-50-index-fund",
+     "name": "Baroda BNP Paribas Nifty 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 55.0
+    },
+    {
+     "id": "baroda-bnp-paribas-innovation-fund",
+     "name": "Baroda BNP Paribas Innovation Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 917.0
+    },
+    {
+     "id": "baroda-bnp-paribas-manufacturing-fund",
+     "name": "Baroda BNP Paribas Manufacturing Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 789.0
+    },
+    {
+     "id": "baroda-bnp-paribas-nifty200-momentum-30-index-fund",
+     "name": "Baroda BNP Paribas Nifty200 Momentum 30 Index Fund",
+     "cat": "Index Funds",
+     "aum": 21.0
+    },
+    {
+     "id": "baroda-bnp-paribas-nifty-midcap-150-index-fund",
+     "name": "Baroda BNP Paribas Nifty Midcap 150 Index Fund",
+     "cat": "Index Funds",
+     "aum": 11.0
+    },
+    {
+     "id": "baroda-bnp-paribas-energy-opportunities-fund",
+     "name": "Baroda BNP Paribas Energy Opportunities Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 583.0
+    },
+    {
+     "id": "baroda-bnp-paribas-health-and-wellness-fund",
+     "name": "Baroda BNP Paribas Health and Wellness Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 494.0
+    },
+    {
+     "id": "baroda-bnp-paribas-business-conglomerates-fund",
+     "name": "Baroda BNP Paribas Business Conglomerates Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 555.0
+    },
+    {
+     "id": "baroda-bnp-paribas-esg-best-in-class-strategy-fund",
+     "name": "Baroda BNP Paribas ESG Best-in-Class Strategy Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 608.0
+    },
+    {
+     "id": "baroda-bnp-paribas-services-fund",
+     "name": "Baroda BNP Paribas Services Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 593.0
+    },
+    {
+     "id": "baroda-bnp-paribas-multi-cap-fund",
+     "name": "Baroda BNP Paribas Multi Cap Fund",
+     "cat": "Multi Cap",
+     "aum": 3596.0
+    },
+    {
+     "id": "baroda-bnp-paribas-banking-and-financial-services-fund",
+     "name": "Baroda BNP Paribas Banking and Financial Services Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 586.0
+    },
+    {
+     "id": "baroda-bnp-paribas-balanced-advantage-fund",
+     "name": "Baroda BNP Paribas Balanced Advantage Fund",
+     "cat": "Balanced Advantage",
+     "aum": 5629.0
+    },
+    {
+     "id": "baroda-bnp-paribas-equity-savings-fund",
+     "name": "Baroda BNP Paribas Equity Savings Fund",
+     "cat": "Equity Savings",
+     "aum": 280.0
+    },
+    {
+     "id": "baroda-bnp-paribas-large-and-mid-cap-fund",
+     "name": "Baroda BNP Paribas Large and Mid Cap fund",
+     "cat": "Large & Mid Cap",
+     "aum": 1938.0
+    },
+    {
+     "id": "baroda-bnp-paribas-business-cycle-fund",
+     "name": "Baroda BNP Paribas Business Cycle Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 583.0
+    }
+   ]
+  },
+  {
+   "id": "dsp",
+   "name": "DSP Mutual Fund",
+   "month": "2026-11",
+   "schemes": [
+    {
+     "id": "dsp-aggressive-hybrid-fund",
+     "name": "DSP Aggressive Hybrid Fund",
+     "cat": "Aggressive Hybrid",
+     "aum": 12336.0
+    },
+    {
+     "id": "dsp-flexi-cap-fund",
+     "name": "DSP Flexi Cap Fund",
+     "cat": "Flexi Cap",
+     "aum": 13060.0
+    },
+    {
+     "id": "dsp-large-cap-fund",
+     "name": "DSP Large Cap Fund",
+     "cat": "Large Cap",
+     "aum": 7740.0
+    },
+    {
+     "id": "dsp-large-mid-cap-fund",
+     "name": "DSP Large & Mid Cap Fund",
+     "cat": "Large & Mid Cap",
+     "aum": 24436.0
+    },
+    {
+     "id": "dsp-midcap-fund",
+     "name": "DSP Midcap Fund",
+     "cat": "Mid Cap",
+     "aum": 20390.0
+    },
+    {
+     "id": "dsp-elss-tax-saver-fund",
+     "name": "DSP ELSS Tax Saver Fund",
+     "cat": "ELSS (Tax Saver)",
+     "aum": 17602.0
+    },
+    {
+     "id": "dsp-small-cap-fund",
+     "name": "DSP Small Cap Fund",
+     "cat": "Small Cap",
+     "aum": 21278.0
+    },
+    {
+     "id": "dsp-natural-resources-and-new-energy-fund",
+     "name": "DSP Natural Resources And New Energy Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 2578.0
+    },
+    {
+     "id": "dsp-focused-fund",
+     "name": "DSP Focused Fund",
+     "cat": "Focused",
+     "aum": 2799.0
+    },
+    {
+     "id": "dsp-dynamic-asset-allocation-fund",
+     "name": "DSP Dynamic Asset Allocation Fund",
+     "cat": "Balanced Advantage",
+     "aum": 3970.0
+    },
+    {
+     "id": "dsp-equity-savings-fund",
+     "name": "DSP Equity Savings Fund",
+     "cat": "Equity Savings",
+     "aum": 3036.0
+    },
+    {
+     "id": "dsp-nifty-50-equal-weight-index-fund",
+     "name": "DSP Nifty 50 Equal Weight Index Fund",
+     "cat": "Index Funds",
+     "aum": 2790.0
+    },
+    {
+     "id": "dsp-healthcare-fund",
+     "name": "DSP Healthcare Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 4005.0
+    },
+    {
+     "id": "dsp-nifty-50-index-fund",
+     "name": "DSP Nifty 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 1166.0
+    },
+    {
+     "id": "dsp-nifty-next-50-index-fund",
+     "name": "DSP Nifty Next 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 1476.0
+    },
+    {
+     "id": "dsp-quant-fund",
+     "name": "DSP Quant Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 746.0
+    },
+    {
+     "id": "dsp-nifty-midcap-150-quality-50-index-fund",
+     "name": "DSP Nifty Midcap 150 Quality 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 407.0
+    },
+    {
+     "id": "dsp-multi-asset-allocation-fund",
+     "name": "DSP Multi Asset Allocation Fund",
+     "cat": "Multi Asset Allocation",
+     "aum": 11538.0
+    },
+    {
+     "id": "dsp-banking-financial-services-fund",
+     "name": "DSP Banking & Financial Services Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 2307.0
+    },
+    {
+     "id": "dsp-nifty-smallcap250-quality-50-index-fund",
+     "name": "DSP Nifty Smallcap250 Quality 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 310.0
+    },
+    {
+     "id": "dsp-multi-cap-fund",
+     "name": "DSP Multi Cap Fund",
+     "cat": "Multi Cap",
+     "aum": 3053.0
+    },
+    {
+     "id": "dsp-nifty-bank-index-fund",
+     "name": "DSP Nifty Bank Index Fund",
+     "cat": "Index Funds",
+     "aum": 77.0
+    },
+    {
+     "id": "dsp-nifty-top-10-equal-weight-index-fund",
+     "name": "DSP Nifty Top 10 Equal Weight Index Fund",
+     "cat": "Index Funds",
+     "aum": 1277.0
+    },
+    {
+     "id": "dsp-business-cycle-fund",
+     "name": "DSP Business Cycle Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1810.0
+    },
+    {
+     "id": "dsp-bse-sensex-next-30-index-fund",
+     "name": "DSP BSE SENSEX Next 30 Index Fund",
+     "cat": "Index Funds",
+     "aum": 26.0
+    },
+    {
+     "id": "dsp-nifty-private-bank-index-fund",
+     "name": "DSP Nifty Private Bank Index Fund",
+     "cat": "Index Funds",
+     "aum": 139.0
+    },
+    {
+     "id": "dsp-nifty-healthcare-index-fund",
+     "name": "DSP Nifty Healthcare Index Fund",
+     "cat": "Index Funds",
+     "aum": 30.0
+    },
+    {
+     "id": "dsp-nifty-it-index-fund",
+     "name": "DSP Nifty IT Index Fund",
+     "cat": "Index Funds",
+     "aum": 123.0
+    },
+    {
+     "id": "dsp-nifty500-flexicap-quality-30-index-fund",
+     "name": "DSP Nifty500 Flexicap Quality 30 Index Fund",
+     "cat": "Index Funds",
+     "aum": 221.0
+    },
+    {
+     "id": "dsp-nifty-midcap-150-index-fund",
+     "name": "DSP Nifty Midcap 150 Index Fund",
+     "cat": "Index Funds",
+     "aum": 20.0
+    },
+    {
+     "id": "dsp-nifty-smallcap-250-index-fund",
+     "name": "DSP Nifty Smallcap 250 Index Fund",
+     "cat": "Index Funds",
+     "aum": 19.0
+    },
+    {
+     "id": "dsp-nifty-500-index-fund",
+     "name": "DSP Nifty 500 Index Fund",
+     "cat": "Index Funds",
+     "aum": 19.0
+    },
+    {
+     "id": "dsp-value-fund",
+     "name": "DSP Value Fund",
+     "cat": "Value",
+     "aum": 2632.0
+    }
+   ]
+  },
+  {
+   "id": "helios",
+   "name": "Helios Mutual Fund",
+   "month": "2026-11",
+   "schemes": [
+    {
+     "id": "helios-balanced-advantage-fund",
+     "name": "Helios Balanced Advantage Fund",
+     "cat": "Balanced Advantage",
+     "aum": 287.0
+    },
+    {
+     "id": "helios-financial-services-fund",
+     "name": "Helios Financial Services Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 223.0
+    },
+    {
+     "id": "helios-flexi-cap-fund",
+     "name": "Helios Flexi Cap Fund",
+     "cat": "Flexi Cap",
+     "aum": 10488.0
+    },
+    {
+     "id": "helios-large-mid-cap-fund",
+     "name": "Helios Large & Mid Cap Fund",
+     "cat": "Large & Mid Cap",
+     "aum": 1704.0
+    },
+    {
+     "id": "helios-mid-cap-fund",
+     "name": "Helios Mid Cap Fund",
+     "cat": "Mid Cap",
+     "aum": 2768.0
+    },
+    {
+     "id": "helios-small-cap-fund",
+     "name": "Helios Small Cap Fund",
+     "cat": "Small Cap",
+     "aum": 2150.0
+    }
+   ]
+  },
   {
    "id": "invesco",
    "name": "Invesco Mutual Fund",
@@ -11,289 +822,726 @@
     {
      "id": "invesco-india-elss-tax-saver-fund",
      "name": "Invesco India ELSS Tax Saver Fund",
-     "cat": "ELSS (Tax Saver)"
+     "cat": "ELSS (Tax Saver)",
+     "aum": 2818.0
     },
     {
      "id": "invesco-india-contra-fund",
      "name": "Invesco India Contra Fund",
-     "cat": "Contra"
+     "cat": "Contra",
+     "aum": 21591.0
     },
     {
      "id": "invesco-india-mid-cap-fund",
      "name": "Invesco India Mid Cap Fund",
-     "cat": "Mid Cap"
+     "cat": "Mid Cap",
+     "aum": 18790.0
     },
     {
      "id": "invesco-india-large-mid-cap-fund",
      "name": "Invesco India Large & Mid Cap Fund",
-     "cat": "Large & Mid Cap"
+     "cat": "Large & Mid Cap",
+     "aum": 14965.0
     },
     {
      "id": "invesco-india-financial-services-fund",
      "name": "Invesco India Financial Services Fund",
-     "cat": "Sectoral & Thematic"
+     "cat": "Sectoral & Thematic",
+     "aum": 2077.0
     },
     {
      "id": "invesco-india-large-cap-fund",
      "name": "Invesco India Large Cap Fund",
-     "cat": "Large Cap"
+     "cat": "Large Cap",
+     "aum": 2355.0
     },
     {
      "id": "invesco-india-psu-equity-fund",
      "name": "Invesco India PSU Equity Fund",
-     "cat": "Sectoral & Thematic"
+     "cat": "Sectoral & Thematic",
+     "aum": 1413.0
     },
     {
      "id": "invesco-india-multi-cap-fund",
      "name": "Invesco India Multi Cap Fund",
-     "cat": "Multi Cap"
+     "cat": "Multi Cap",
+     "aum": 4825.0
     },
     {
      "id": "invesco-india-infrastructure-fund",
      "name": "Invesco India Infrastructure Fund",
-     "cat": "Sectoral & Thematic"
+     "cat": "Sectoral & Thematic",
+     "aum": 1462.0
     },
     {
      "id": "invesco-india-small-cap-fund",
      "name": "Invesco India Small Cap Fund",
-     "cat": "Small Cap"
+     "cat": "Small Cap",
+     "aum": 19298.0
     },
     {
      "id": "invesco-india-focused-fund",
      "name": "Invesco India Focused Fund",
-     "cat": "Focused"
+     "cat": "Focused",
+     "aum": 7568.0
     },
     {
      "id": "invesco-india-esg-integration-strategy-fund",
      "name": "Invesco India ESG Integration Strategy Fund",
-     "cat": "Sectoral & Thematic"
+     "cat": "Sectoral & Thematic",
+     "aum": 397.0
     },
     {
      "id": "invesco-india-flexi-cap-fund",
      "name": "Invesco India Flexi Cap Fund",
-     "cat": "Flexi Cap"
+     "cat": "Flexi Cap",
+     "aum": 6257.0
     },
     {
      "id": "invesco-india-manufacturing-fund",
      "name": "Invesco India Manufacturing Fund",
-     "cat": "Sectoral & Thematic"
+     "cat": "Sectoral & Thematic",
+     "aum": 752.0
     },
     {
      "id": "invesco-india-technology-fund",
      "name": "Invesco India Technology Fund",
-     "cat": "Sectoral & Thematic"
+     "cat": "Sectoral & Thematic",
+     "aum": 357.0
     },
     {
      "id": "invesco-india-business-cycle-fund",
      "name": "Invesco India Business Cycle Fund",
-     "cat": "Sectoral & Thematic"
+     "cat": "Sectoral & Thematic",
+     "aum": 1717.0
     },
     {
      "id": "invesco-india-consumption-fund",
      "name": "Invesco India Consumption Fund",
-     "cat": "Sectoral & Thematic"
+     "cat": "Sectoral & Thematic",
+     "aum": 624.0
     },
     {
      "id": "invesco-india-pharma-and-healthcare-fund",
      "name": "Invesco India Pharma and Healthcare Fund",
-     "cat": "Sectoral & Thematic"
+     "cat": "Sectoral & Thematic",
+     "aum": 578.0
     },
     {
      "id": "invesco-india-balanced-advantage-fund",
      "name": "Invesco India Balanced Advantage Fund",
-     "cat": "Balanced Advantage"
+     "cat": "Balanced Advantage",
+     "aum": 963.0
     },
     {
      "id": "invesco-india-aggressive-hybrid-fund",
      "name": "Invesco India Aggressive Hybrid Fund",
-     "cat": "Aggressive Hybrid"
+     "cat": "Aggressive Hybrid",
+     "aum": 798.0
     },
     {
      "id": "invesco-india-equity-savings-fund",
      "name": "Invesco India Equity Savings Fund",
-     "cat": "Equity Savings"
+     "cat": "Equity Savings",
+     "aum": 254.0
     },
     {
      "id": "invesco-india-multi-asset-allocation-fund",
      "name": "Invesco India Multi Asset Allocation Fund",
-     "cat": "Multi Asset Allocation"
+     "cat": "Multi Asset Allocation",
+     "aum": 1256.0
     }
    ]
   },
   {
-   "id": "motilal",
+   "id": "mirae-asset",
+   "name": "Mirae Asset Mutual Fund",
+   "month": "2026-11",
+   "schemes": [
+    {
+     "id": "mirae-asset-bse-information-technology-index-fund",
+     "name": "Mirae Asset BSE Information Technology Index Fund",
+     "cat": "Index Funds",
+     "aum": 16.0
+    },
+    {
+     "id": "mirae-asset-nifty200-momentum-30-plus-8-13yr-g-sec-75-25-index-fund",
+     "name": "Mirae Asset Nifty200 Momentum 30 Plus 8-13yr G-Sec 75:25 Index Fund",
+     "cat": "Index Funds",
+     "aum": 7.0
+    },
+    {
+     "id": "mirae-asset-infrastructure-fund",
+     "name": "Mirae Asset Infrastructure Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 510.0
+    },
+    {
+     "id": "mirae-asset-nifty-largemidcap-250-index-fund",
+     "name": "Mirae Asset Nifty LargeMidcap 250 Index Fund",
+     "cat": "Index Funds",
+     "aum": 38.0
+    },
+    {
+     "id": "mirae-asset-balanced-advantage-fund",
+     "name": "Mirae Asset Balanced Advantage Fund",
+     "cat": "Balanced Advantage",
+     "aum": 2256.0
+    },
+    {
+     "id": "mirae-asset-banking-and-financial-services-fund",
+     "name": "Mirae Asset Banking and Financial Services Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 2518.0
+    },
+    {
+     "id": "mirae-asset-large-midcap-fund",
+     "name": "Mirae Asset Large & Midcap Fund",
+     "cat": "Large & Mid Cap",
+     "aum": 47411.0
+    },
+    {
+     "id": "mirae-asset-equity-savings-fund",
+     "name": "Mirae Asset Equity Savings Fund",
+     "cat": "Equity Savings",
+     "aum": 2066.0
+    },
+    {
+     "id": "mirae-asset-flexi-cap-fund",
+     "name": "Mirae Asset Flexi Cap Fund",
+     "cat": "Flexi Cap",
+     "aum": 4922.0
+    },
+    {
+     "id": "mirae-asset-focused-fund",
+     "name": "Mirae Asset Focused Fund",
+     "cat": "Focused",
+     "aum": 6961.0
+    },
+    {
+     "id": "mirae-asset-healthcare-fund",
+     "name": "Mirae Asset Healthcare Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 3981.0
+    },
+    {
+     "id": "mirae-asset-aggressive-hybrid-fund",
+     "name": "Mirae Asset Aggressive Hybrid Fund",
+     "cat": "Aggressive Hybrid",
+     "aum": 10076.0
+    },
+    {
+     "id": "mirae-asset-multi-asset-allocation-fund",
+     "name": "Mirae Asset Multi Asset Allocation Fund",
+     "cat": "Multi Asset Allocation",
+     "aum": 3798.0
+    },
+    {
+     "id": "mirae-asset-midcap-fund",
+     "name": "Mirae Asset Midcap Fund",
+     "cat": "Mid Cap",
+     "aum": 20692.0
+    },
+    {
+     "id": "mirae-asset-multicap-fund",
+     "name": "Mirae Asset Multicap Fund",
+     "cat": "Multi Cap",
+     "aum": 5795.0
+    },
+    {
+     "id": "mirae-asset-small-cap-fund",
+     "name": "Mirae Asset Small Cap Fund",
+     "cat": "Small Cap",
+     "aum": 6199.0
+    },
+    {
+     "id": "mirae-asset-elss-tax-saver-fund",
+     "name": "Mirae Asset ELSS Tax Saver Fund",
+     "cat": "ELSS (Tax Saver)",
+     "aum": 27140.0
+    },
+    {
+     "id": "mirae-asset-great-consumer-fund",
+     "name": "Mirae Asset Great Consumer Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 4875.0
+    },
+    {
+     "id": "mirae-asset-large-cap-fund",
+     "name": "Mirae Asset Large Cap Fund",
+     "cat": "Large Cap",
+     "aum": 40211.0
+    },
+    {
+     "id": "mirae-asset-nifty-50-index-fund",
+     "name": "Mirae Asset Nifty 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 82.0
+    },
+    {
+     "id": "mirae-asset-nifty-total-market-index-fund",
+     "name": "Mirae Asset Nifty Total Market Index Fund",
+     "cat": "Index Funds",
+     "aum": 39.0
+    }
+   ]
+  },
+  {
+   "id": "motilal-oswal",
    "name": "Motilal Oswal Mutual Fund",
    "month": "2026-11",
    "schemes": [
     {
      "id": "motilal-oswal-focused-fund",
      "name": "Motilal Oswal Focused Fund",
-     "cat": "Focused"
+     "cat": "Focused",
+     "aum": 2031.0
     },
     {
      "id": "motilal-oswal-flexi-cap-fund",
      "name": "Motilal Oswal Flexi Cap Fund",
-     "cat": "Flexi Cap"
+     "cat": "Flexi Cap",
+     "aum": 14242.0
     },
     {
      "id": "motilal-oswal-elss-tax-saver-fund",
      "name": "Motilal Oswal ELSS Tax Saver Fund",
-     "cat": "ELSS (Tax Saver)"
+     "cat": "ELSS (Tax Saver)",
+     "aum": 4954.0
     },
     {
      "id": "motilal-oswal-balanced-advantage-fund",
      "name": "Motilal Oswal Balanced Advantage Fund",
-     "cat": "Balanced Advantage"
+     "cat": "Balanced Advantage",
+     "aum": 743.0
     },
     {
      "id": "motilal-oswal-nifty-midcap-150-index-fund",
      "name": "Motilal Oswal Nifty Midcap 150 Index Fund",
-     "cat": "Index Funds"
+     "cat": "Index Funds",
+     "aum": 4371.0
     },
     {
      "id": "motilal-oswal-nifty-smallcap-250-index-fund",
      "name": "Motilal Oswal Nifty Smallcap 250 Index Fund",
-     "cat": "Index Funds"
+     "cat": "Index Funds",
+     "aum": 1261.0
     },
     {
      "id": "motilal-oswal-nifty-500-index-fund",
      "name": "Motilal Oswal Nifty 500 Index Fund",
-     "cat": "Index Funds"
+     "cat": "Index Funds",
+     "aum": 3484.0
     },
     {
      "id": "motilal-oswal-nifty-bank-index-fund",
      "name": "Motilal Oswal Nifty Bank Index Fund",
-     "cat": "Index Funds"
+     "cat": "Index Funds",
+     "aum": 731.0
     },
     {
      "id": "motilal-oswal-large-and-midcap-fund",
      "name": "Motilal Oswal Large and Midcap Fund",
-     "cat": "Large & Mid Cap"
+     "cat": "Large & Mid Cap",
+     "aum": 21573.0
     },
     {
      "id": "motilal-oswal-nifty-50-index-fund",
      "name": "Motilal Oswal Nifty 50 Index Fund",
-     "cat": "Index Funds"
+     "cat": "Index Funds",
+     "aum": 1000.0
     },
     {
      "id": "motilal-oswal-nifty-next-50-index-fund",
      "name": "Motilal Oswal Nifty Next 50 Index Fund",
-     "cat": "Index Funds"
+     "cat": "Index Funds",
+     "aum": 561.0
     },
     {
      "id": "motilal-oswal-s-p-500-index-fund",
      "name": "Motilal Oswal S&P 500 Index Fund",
-     "cat": "Index Funds"
+     "cat": "Index Funds",
+     "aum": 4205.0
     },
     {
      "id": "motilal-oswal-nifty-microcap-250-index-fund",
      "name": "Motilal Oswal Nifty Microcap 250 Index Fund",
-     "cat": "Index Funds"
+     "cat": "Index Funds",
+     "aum": 2230.0
     },
     {
      "id": "motilal-oswal-small-cap-fund",
      "name": "Motilal Oswal Small Cap Fund",
-     "cat": "Small Cap"
+     "cat": "Small Cap",
+     "aum": 8870.0
     },
     {
      "id": "motilal-oswal-quant-fund",
      "name": "Motilal Oswal Quant Fund",
-     "cat": "Sectoral & Thematic"
+     "cat": "Sectoral & Thematic",
+     "aum": 253.0
     },
     {
      "id": "motilal-oswal-nifty-india-defence-index-fund",
      "name": "Motilal Oswal Nifty India Defence Index Fund",
-     "cat": "Index Funds"
+     "cat": "Index Funds",
+     "aum": 5671.0
     },
     {
      "id": "motilal-oswal-nifty-500-momentum-50-index-fund",
      "name": "Motilal Oswal Nifty 500 Momentum 50 Index Fund",
-     "cat": "Index Funds"
+     "cat": "Index Funds",
+     "aum": 825.0
     },
     {
      "id": "motilal-oswal-digital-india-fund",
      "name": "Motilal Oswal Digital India Fund",
-     "cat": "Sectoral & Thematic"
+     "cat": "Sectoral & Thematic",
+     "aum": 1029.0
     },
     {
      "id": "motilal-oswal-nifty-midsmall-financial-services-index-fund",
      "name": "Motilal Oswal Nifty MidSmall Financial Services Index Fund",
-     "cat": "Index Funds"
+     "cat": "Index Funds",
+     "aum": 132.0
     },
     {
      "id": "motilal-oswal-nifty-midsmall-india-consumption-index-fund",
      "name": "Motilal Oswal Nifty MidSmall India Consumption Index Fund",
-     "cat": "Index Funds"
+     "cat": "Index Funds",
+     "aum": 23.0
     },
     {
      "id": "motilal-oswal-nifty-midsmall-healthcare-index-fund",
      "name": "Motilal Oswal Nifty MidSmall Healthcare Index Fund",
-     "cat": "Index Funds"
+     "cat": "Index Funds",
+     "aum": 62.0
     },
     {
      "id": "motilal-oswal-nifty-midsmall-it-and-telecom-index-fund",
      "name": "Motilal Oswal Nifty MidSmall IT and Telecom Index Fund",
-     "cat": "Index Funds"
+     "cat": "Index Funds",
+     "aum": 56.0
     },
     {
      "id": "motilal-oswal-nifty-capital-market-index-fund",
      "name": "Motilal Oswal Nifty Capital Market Index Fund",
-     "cat": "Index Funds"
+     "cat": "Index Funds",
+     "aum": 840.0
     },
     {
      "id": "motilal-oswal-innovation-opportunities-fund",
      "name": "Motilal Oswal Innovation Opportunities Fund",
-     "cat": "Sectoral & Thematic"
+     "cat": "Sectoral & Thematic",
+     "aum": 949.0
     },
     {
      "id": "motilal-oswal-active-momentum-fund",
      "name": "Motilal Oswal Active Momentum Fund",
-     "cat": "Sectoral & Thematic"
+     "cat": "Sectoral & Thematic",
+     "aum": 1576.0
     },
     {
      "id": "motilal-oswal-infrastructure-fund",
      "name": "Motilal Oswal Infrastructure Fund",
-     "cat": "Sectoral & Thematic"
+     "cat": "Sectoral & Thematic",
+     "aum": 154.0
     },
     {
      "id": "motilal-oswal-services-fund",
      "name": "Motilal Oswal Services Fund",
-     "cat": "Sectoral & Thematic"
+     "cat": "Sectoral & Thematic",
+     "aum": 149.0
     },
     {
      "id": "motilal-oswal-bse-1000-index-fund",
      "name": "Motilal Oswal BSE 1000 Index Fund",
-     "cat": "Index Funds"
+     "cat": "Index Funds",
+     "aum": 64.0
     },
     {
      "id": "motilal-oswal-special-opportunities-fund",
      "name": "Motilal Oswal Special Opportunities Fund",
-     "cat": "Sectoral & Thematic"
+     "cat": "Sectoral & Thematic",
+     "aum": 140.0
     },
     {
      "id": "motilal-oswal-consumption-fund",
      "name": "Motilal Oswal Consumption Fund",
-     "cat": "Sectoral & Thematic"
+     "cat": "Sectoral & Thematic",
+     "aum": 1200.0
     },
     {
      "id": "motilal-oswal-financial-services-fund",
      "name": "Motilal Oswal Financial Services Fund",
-     "cat": "Sectoral & Thematic"
+     "cat": "Sectoral & Thematic",
+     "aum": 247.0
     },
     {
      "id": "motilal-oswal-contra-fund",
      "name": "Motilal Oswal Contra Fund",
-     "cat": "Contra"
+     "cat": "Contra",
+     "aum": 470.0
     },
     {
      "id": "motilal-oswal-quality-fund",
      "name": "Motilal Oswal Quality Fund",
-     "cat": "Sectoral & Thematic"
+     "cat": "Sectoral & Thematic",
+     "aum": 61.0
     },
     {
      "id": "motilal-oswal-nifty-midcap150-plus-8-13-yr-g-sec-70-30-index-fund",
      "name": "Motilal Oswal Nifty Midcap150 Plus 8-13 yr G-Sec 70:30 Index Fund",
-     "cat": "Index Funds"
+     "cat": "Index Funds",
+     "aum": 18.0
+    }
+   ]
+  },
+  {
+   "id": "nj",
+   "name": "NJ Mutual Fund",
+   "month": "2026-11",
+   "schemes": [
+    {
+     "id": "nj-balanced-advantage-fund",
+     "name": "NJ Balanced Advantage Fund",
+     "cat": "Balanced Advantage",
+     "aum": 3345.0
+    },
+    {
+     "id": "nj-elss-tax-saver-fund",
+     "name": "NJ ELSS Tax Saver Fund",
+     "cat": "ELSS (Tax Saver)",
+     "aum": 340.0
+    },
+    {
+     "id": "nj-flexi-cap-fund",
+     "name": "NJ Flexi Cap Fund",
+     "cat": "Flexi Cap",
+     "aum": 2783.0
+    },
+    {
+     "id": "nj-momentum-fund",
+     "name": "NJ Momentum Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 466.0
+    },
+    {
+     "id": "nj-value-fund",
+     "name": "NJ Value Fund",
+     "cat": "Value",
+     "aum": 237.0
+    }
+   ]
+  },
+  {
+   "id": "nippon-india",
+   "name": "Nippon India Mutual Fund",
+   "month": "2026-11",
+   "schemes": [
+    {
+     "id": "nippon-india-growth-mid-cap-fund",
+     "name": "Nippon India Growth Mid Cap Fund",
+     "cat": "Mid Cap",
+     "aum": 53832.0
+    },
+    {
+     "id": "nippon-india-vision-large-mid-cap-fund",
+     "name": "Nippon India Vision Large & Mid Cap Fund",
+     "cat": "Large & Mid Cap",
+     "aum": 8081.0
+    },
+    {
+     "id": "nippon-india-banking-financial-services-fund",
+     "name": "Nippon India Banking & Financial Services Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 8287.0
+    },
+    {
+     "id": "nippon-india-power-infra-fund",
+     "name": "Nippon India Power & Infra Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 7985.0
+    },
+    {
+     "id": "nippon-india-pharma-fund",
+     "name": "Nippon India Pharma Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 9887.0
+    },
+    {
+     "id": "nippon-india-consumption-fund",
+     "name": "Nippon India Consumption Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 2392.0
+    },
+    {
+     "id": "nippon-india-balanced-advantage-fund",
+     "name": "Nippon India Balanced Advantage Fund",
+     "cat": "Balanced Advantage",
+     "aum": 10190.0
+    },
+    {
+     "id": "nippon-india-multi-cap-fund",
+     "name": "Nippon India Multi Cap Fund",
+     "cat": "Multi Cap",
+     "aum": 58200.0
+    },
+    {
+     "id": "nippon-india-value-fund",
+     "name": "Nippon India Value Fund",
+     "cat": "Value",
+     "aum": 9060.0
+    },
+    {
+     "id": "nippon-india-elss-tax-saver-fund",
+     "name": "Nippon India ELSS Tax Saver Fund",
+     "cat": "ELSS (Tax Saver)",
+     "aum": 15555.0
+    },
+    {
+     "id": "nippon-india-focused-fund",
+     "name": "Nippon India Focused Fund",
+     "cat": "Focused",
+     "aum": 8896.0
+    },
+    {
+     "id": "nippon-india-large-cap-fund",
+     "name": "Nippon India Large Cap Fund",
+     "cat": "Large Cap",
+     "aum": 59236.0
+    },
+    {
+     "id": "nippon-india-quant-fund",
+     "name": "Nippon India Quant Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 121.0
+    },
+    {
+     "id": "nippon-india-index-fund-nifty-50-plan",
+     "name": "Nippon India Index Fund - Nifty 50 Plan",
+     "cat": "Index Funds",
+     "aum": 4198.0
+    },
+    {
+     "id": "nippon-india-small-cap-fund",
+     "name": "Nippon India Small Cap Fund",
+     "cat": "Small Cap",
+     "aum": 82507.0
+    },
+    {
+     "id": "nippon-india-index-fund-bse-sensex-plan",
+     "name": "Nippon India Index Fund - BSE Sensex Plan",
+     "cat": "Index Funds",
+     "aum": 1021.0
+    },
+    {
+     "id": "nippon-india-japan-equity-fund",
+     "name": "Nippon India Japan Equity Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 321.0
+    },
+    {
+     "id": "nippon-india-us-equity-opportunities-fund",
+     "name": "Nippon India US Equity Opportunities Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 755.0
+    },
+    {
+     "id": "nippon-india-multi-asset-allocation-fund",
+     "name": "Nippon India Multi Asset Allocation Fund",
+     "cat": "Multi Asset Allocation",
+     "aum": 19157.0
+    },
+    {
+     "id": "nippon-india-nifty-smallcap-250-index-fund",
+     "name": "Nippon India Nifty Smallcap 250 Index Fund",
+     "cat": "Index Funds",
+     "aum": 3377.0
+    },
+    {
+     "id": "nippon-india-nifty-midcap-150-index-fund",
+     "name": "Nippon India Nifty Midcap 150 Index Fund",
+     "cat": "Index Funds",
+     "aum": 2886.0
+    },
+    {
+     "id": "nippon-india-nifty-50-value-20-index-fund",
+     "name": "Nippon India Nifty 50 Value 20 Index Fund",
+     "cat": "Index Funds",
+     "aum": 820.0
+    },
+    {
+     "id": "nippon-india-flexi-cap-fund",
+     "name": "Nippon India Flexi Cap Fund",
+     "cat": "Flexi Cap",
+     "aum": 10063.0
+    },
+    {
+     "id": "nippon-india-taiwan-equity-fund",
+     "name": "Nippon India Taiwan Equity Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 786.0
+    },
+    {
+     "id": "nippon-india-nifty-alpha-low-volatility-30-index-fund",
+     "name": "Nippon India Nifty Alpha Low Volatility 30 Index Fund",
+     "cat": "Index Funds",
+     "aum": 1183.0
+    },
+    {
+     "id": "nippon-india-innovation-fund",
+     "name": "Nippon India Innovation Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 3110.0
+    },
+    {
+     "id": "nippon-india-nifty-it-index-fund",
+     "name": "Nippon India Nifty IT Index Fund",
+     "cat": "Index Funds",
+     "aum": 299.0
+    },
+    {
+     "id": "nippon-india-nifty-bank-index-fund",
+     "name": "Nippon India Nifty Bank Index Fund",
+     "cat": "Index Funds",
+     "aum": 250.0
+    },
+    {
+     "id": "nippon-india-nifty-500-equal-weight-index-fund",
+     "name": "Nippon India Nifty 500 Equal Weight Index Fund",
+     "cat": "Index Funds",
+     "aum": 464.0
+    },
+    {
+     "id": "nippon-india-active-momentum-fund",
+     "name": "Nippon India Active Momentum Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 700.0
+    },
+    {
+     "id": "nippon-india-nifty-500-quality-50-index-fund",
+     "name": "Nippon India Nifty 500 Quality 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 43.0
+    },
+    {
+     "id": "nippon-india-bse-sensex-next-30-index-fund",
+     "name": "Nippon India BSE Sensex Next 30 Index Fund",
+     "cat": "Index Funds",
+     "aum": 94.0
+    },
+    {
+     "id": "nippon-india-mnc-fund",
+     "name": "Nippon India MNC Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 407.0
+    },
+    {
+     "id": "nippon-india-nifty-india-manufacturing-index-fund",
+     "name": "Nippon India Nifty India Manufacturing Index Fund",
+     "cat": "Index Funds",
+     "aum": 42.0
     }
    ]
   },
@@ -305,27 +1553,444 @@
     {
      "id": "parag-parikh-flexi-cap-fund",
      "name": "Parag Parikh Flexi Cap Fund",
-     "cat": "Flexi Cap"
+     "cat": "Flexi Cap",
+     "aum": 161562.0
     },
     {
      "id": "parag-parikh-elss-tax-saver-fund",
      "name": "Parag Parikh ELSS Tax Saver Fund",
-     "cat": "ELSS (Tax Saver)"
+     "cat": "ELSS (Tax Saver)",
+     "aum": 5960.0
     },
     {
      "id": "parag-parikh-conservative-hybrid-fund",
      "name": "Parag Parikh Conservative Hybrid Fund",
-     "cat": "Conservative Hybrid"
+     "cat": "Conservative Hybrid",
+     "aum": 3451.0
     },
     {
      "id": "parag-parikh-dynamic-asset-allocation-fund",
      "name": "Parag Parikh Dynamic Asset Allocation Fund",
-     "cat": "Balanced Advantage"
+     "cat": "Balanced Advantage",
+     "aum": 2437.0
     },
     {
      "id": "parag-parikh-large-cap-fund",
      "name": "Parag Parikh Large Cap Fund",
-     "cat": "Large Cap"
+     "cat": "Large Cap",
+     "aum": 1073.0
+    }
+   ]
+  },
+  {
+   "id": "quantum",
+   "name": "Quantum Mutual Fund",
+   "month": "2026-11",
+   "schemes": [
+    {
+     "id": "quantum-value-fund",
+     "name": "Quantum Value Fund",
+     "cat": "Value",
+     "aum": 1166.0
+    },
+    {
+     "id": "quantum-elss-tax-saver-fund",
+     "name": "Quantum ELSS Tax Saver Fund",
+     "cat": "ELSS (Tax Saver)",
+     "aum": 220.0
+    },
+    {
+     "id": "quantum-esg-best-in-class-strategy-fund",
+     "name": "Quantum ESG Best In Class Strategy Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 89.0
+    },
+    {
+     "id": "quantum-small-cap-fund",
+     "name": "Quantum Small Cap Fund",
+     "cat": "Small Cap",
+     "aum": 266.0
+    },
+    {
+     "id": "quantum-multi-asset-allocation-fund",
+     "name": "Quantum Multi Asset Allocation Fund",
+     "cat": "Multi Asset Allocation",
+     "aum": 57.0
+    },
+    {
+     "id": "quantum-ethical-fund",
+     "name": "Quantum Ethical Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 144.0
+    },
+    {
+     "id": "quantum-flexi-cap-fund",
+     "name": "Quantum Flexi Cap Fund",
+     "cat": "Flexi Cap",
+     "aum": 75.0
+    }
+   ]
+  },
+  {
+   "id": "sbi",
+   "name": "SBI Mutual Fund",
+   "month": "2026-11",
+   "schemes": [
+    {
+     "id": "sbi-esg-exclusionary-strategy-fund",
+     "name": "SBI ESG Exclusionary Strategy Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 5582.0
+    },
+    {
+     "id": "sbi-large-midcap-fund",
+     "name": "SBI Large & Midcap Fund",
+     "cat": "Large & Mid Cap",
+     "aum": 43051.0
+    },
+    {
+     "id": "sbi-elss-tax-saver-fund",
+     "name": "SBI ELSS Tax Saver Fund",
+     "cat": "ELSS (Tax Saver)",
+     "aum": 32872.0
+    },
+    {
+     "id": "sbi-mnc-fund",
+     "name": "SBI MNC Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 6693.0
+    },
+    {
+     "id": "sbi-aggressive-hybrid-fund",
+     "name": "SBI Aggressive Hybrid Fund",
+     "cat": "Aggressive Hybrid",
+     "aum": 92395.0
+    },
+    {
+     "id": "sbi-consumption-opportunities-fund",
+     "name": "SBI Consumption Opportunities Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 2600.0
+    },
+    {
+     "id": "sbi-technology-opportunities-fund",
+     "name": "SBI Technology Opportunities Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 4591.0
+    },
+    {
+     "id": "sbi-healthcare-opportunities-fund",
+     "name": "SBI Healthcare Opportunities Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 6953.0
+    },
+    {
+     "id": "sbi-contra-fund",
+     "name": "SBI Contra Fund",
+     "cat": "Contra",
+     "aum": 48040.0
+    },
+    {
+     "id": "sbi-nifty-index-fund",
+     "name": "SBI Nifty Index Fund",
+     "cat": "Index Funds",
+     "aum": 15310.0
+    },
+    {
+     "id": "sbi-focused-fund",
+     "name": "SBI Focused Fund",
+     "cat": "Focused",
+     "aum": 55140.0
+    },
+    {
+     "id": "sbi-conservative-hybrid-fund",
+     "name": "SBI Conservative Hybrid Fund",
+     "cat": "Conservative Hybrid",
+     "aum": 10093.0
+    },
+    {
+     "id": "sbi-midcap-fund",
+     "name": "SBI Midcap Fund",
+     "cat": "Mid Cap",
+     "aum": 23982.0
+    },
+    {
+     "id": "sbi-comma-fund",
+     "name": "SBI Comma Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1228.0
+    },
+    {
+     "id": "sbi-flexicap-fund",
+     "name": "SBI Flexicap Fund",
+     "cat": "Flexi Cap",
+     "aum": 23384.0
+    },
+    {
+     "id": "sbi-multi-asset-allocation-fund",
+     "name": "SBI Multi Asset Allocation Fund",
+     "cat": "Multi Asset Allocation",
+     "aum": 21493.0
+    },
+    {
+     "id": "sbi-large-cap-fund",
+     "name": "SBI Large Cap Fund",
+     "cat": "Large Cap",
+     "aum": 58228.0
+    },
+    {
+     "id": "sbi-infrastructure-fund",
+     "name": "SBI Infrastructure Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 4964.0
+    },
+    {
+     "id": "sbi-psu-fund",
+     "name": "SBI PSU Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 6887.0
+    },
+    {
+     "id": "sbi-small-cap-fund",
+     "name": "SBI Small Cap Fund",
+     "cat": "Small Cap",
+     "aum": 42244.0
+    },
+    {
+     "id": "sbi-banking-financial-services-fund",
+     "name": "SBI Banking & Financial Services Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 12025.0
+    },
+    {
+     "id": "sbi-equity-savings-fund",
+     "name": "SBI Equity Savings Fund",
+     "cat": "Equity Savings",
+     "aum": 5414.0
+    },
+    {
+     "id": "sbi-equity-minimum-variance-fund",
+     "name": "SBI Equity Minimum Variance Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 213.0
+    },
+    {
+     "id": "sbi-nifty-next-50-index-fund",
+     "name": "SBI Nifty Next 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 2552.0
+    },
+    {
+     "id": "sbi-balanced-advantage-fund",
+     "name": "SBI Balanced Advantage Fund",
+     "cat": "Balanced Advantage",
+     "aum": 41901.0
+    },
+    {
+     "id": "sbi-multicap-fund",
+     "name": "SBI MultiCap Fund",
+     "cat": "Multi Cap",
+     "aum": 24950.0
+    },
+    {
+     "id": "sbi-nifty-midcap-150-index-fund",
+     "name": "SBI Nifty Midcap 150 Index Fund",
+     "cat": "Index Funds",
+     "aum": 1316.0
+    },
+    {
+     "id": "sbi-nifty-smallcap-250-index-fund",
+     "name": "SBI Nifty Smallcap 250 Index Fund",
+     "cat": "Index Funds",
+     "aum": 1790.0
+    },
+    {
+     "id": "sbi-bse-sensex-index-fund",
+     "name": "SBI BSE Sensex Index Fund",
+     "cat": "Index Funds",
+     "aum": 335.0
+    },
+    {
+     "id": "sbi-nifty50-equal-weight-index-fund",
+     "name": "SBI Nifty50 Equal Weight Index Fund",
+     "cat": "Index Funds",
+     "aum": 1024.0
+    },
+    {
+     "id": "sbi-energy-opportunities-fund",
+     "name": "SBI Energy Opportunities Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 7903.0
+    },
+    {
+     "id": "sbi-automotive-opportunities-fund",
+     "name": "SBI Automotive Opportunities Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 6460.0
+    },
+    {
+     "id": "sbi-innovative-opportunities-fund",
+     "name": "SBI Innovative Opportunities Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 5377.0
+    },
+    {
+     "id": "sbi-nifty-500-index-fund",
+     "name": "SBI Nifty 500 Index Fund",
+     "cat": "Index Funds",
+     "aum": 813.0
+    },
+    {
+     "id": "sbi-nifty-india-consumption-index-fund",
+     "name": "SBI Nifty India Consumption Index Fund",
+     "cat": "Index Funds",
+     "aum": 259.0
+    },
+    {
+     "id": "sbi-quant-fund",
+     "name": "SBI Quant Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 2731.0
+    },
+    {
+     "id": "sbi-nifty-bank-index-fund",
+     "name": "SBI Nifty Bank Index Fund",
+     "cat": "Index Funds",
+     "aum": 236.0
+    },
+    {
+     "id": "sbi-nifty-it-index-fund",
+     "name": "SBI Nifty IT Index Fund",
+     "cat": "Index Funds",
+     "aum": 144.0
+    },
+    {
+     "id": "sbi-bse-psu-bank-index-fund",
+     "name": "SBI BSE PSU Bank Index Fund",
+     "cat": "Index Funds",
+     "aum": 421.0
+    },
+    {
+     "id": "sbi-nifty200-quality-30-index-fund",
+     "name": "SBI Nifty200 Quality 30 Index Fund",
+     "cat": "Index Funds",
+     "aum": 322.0
+    },
+    {
+     "id": "sbi-nifty200-momentum-30-index-fund",
+     "name": "SBI Nifty200 Momentum 30 Index Fund",
+     "cat": "Index Funds",
+     "aum": 119.0
+    },
+    {
+     "id": "sbi-nifty100-low-volatility-30-index-fund",
+     "name": "SBI Nifty100 Low Volatility 30 Index Fund",
+     "cat": "Index Funds",
+     "aum": 56.0
+    },
+    {
+     "id": "sbi-quality-fund",
+     "name": "SBI Quality Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 2841.0
+    }
+   ]
+  },
+  {
+   "id": "samco",
+   "name": "Samco Mutual Fund",
+   "month": "2026-11",
+   "schemes": [
+    {
+     "id": "samco-dynamic-asset-allocation-fund",
+     "name": "Samco Dynamic Asset Allocation Fund",
+     "cat": "Balanced Advantage",
+     "aum": 154.0
+    },
+    {
+     "id": "samco-elss-tax-saver-fund",
+     "name": "Samco ELSS Tax Saver Fund",
+     "cat": "ELSS (Tax Saver)",
+     "aum": 102.0
+    },
+    {
+     "id": "samco-large-cap-fund",
+     "name": "Samco Large Cap Fund",
+     "cat": "Large Cap",
+     "aum": 90.0
+    },
+    {
+     "id": "samco-large-mid-cap-fund",
+     "name": "Samco Large & Mid Cap Fund",
+     "cat": "Large & Mid Cap",
+     "aum": 95.0
+    },
+    {
+     "id": "samco-mid-cap-fund",
+     "name": "Samco Mid Cap Fund",
+     "cat": "Mid Cap",
+     "aum": 79.0
+    },
+    {
+     "id": "samco-multi-asset-allocation-fund",
+     "name": "Samco Multi Asset Allocation Fund",
+     "cat": "Multi Asset Allocation",
+     "aum": 377.0
+    },
+    {
+     "id": "samco-multi-cap-fund",
+     "name": "Samco Multi Cap Fund",
+     "cat": "Multi Cap",
+     "aum": 218.0
+    },
+    {
+     "id": "samco-active-momentum-fund",
+     "name": "Samco Active Momentum Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 807.0
+    },
+    {
+     "id": "samco-equity-savings-fund",
+     "name": "Samco Equity Savings Fund",
+     "cat": "Equity Savings",
+     "aum": 63.0
+    },
+    {
+     "id": "samco-flexi-cap-fund",
+     "name": "Samco Flexi Cap Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 229.0
+    },
+    {
+     "id": "samco-small-cap-fund",
+     "name": "Samco Small Cap Fund",
+     "cat": "Small Cap",
+     "aum": 306.0
+    },
+    {
+     "id": "samco-special-opportunities-fund",
+     "name": "Samco Special Opportunities Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 116.0
+    }
+   ]
+  },
+  {
+   "id": "unifi",
+   "name": "Unifi Mutual Fund",
+   "month": "2026-11",
+   "schemes": [
+    {
+     "id": "unifi-dynamic-asset-allocation-fund",
+     "name": "Unifi Dynamic Asset Allocation Fund",
+     "cat": "Balanced Advantage",
+     "aum": 1591.0
+    },
+    {
+     "id": "unifi-flexi-cap-fund",
+     "name": "Unifi Flexi Cap Fund",
+     "cat": "Flexi Cap",
+     "aum": 276.0
     }
    ]
   }
@@ -335,98 +2000,149 @@
    "name": "Large Cap",
    "slug": "large-cap",
    "group": "Equity",
-   "amcs": 2
+   "amcs": 10
   },
   {
    "name": "Mid Cap",
    "slug": "mid-cap",
    "group": "Equity",
-   "amcs": 1
+   "amcs": 10
   },
   {
    "name": "Small Cap",
    "slug": "small-cap",
    "group": "Equity",
-   "amcs": 2
+   "amcs": 13
   },
   {
    "name": "Large & Mid Cap",
    "slug": "large-mid-cap",
    "group": "Equity",
-   "amcs": 2
+   "amcs": 12
   },
   {
    "name": "Multi Cap",
    "slug": "multi-cap",
    "group": "Equity",
-   "amcs": 1
+   "amcs": 9
   },
   {
    "name": "Flexi Cap",
    "slug": "flexi-cap",
    "group": "Equity",
-   "amcs": 3
+   "amcs": 15
   },
   {
    "name": "Focused",
    "slug": "focused",
    "group": "Equity",
-   "amcs": 2
+   "amcs": 8
+  },
+  {
+   "name": "Value",
+   "slug": "value",
+   "group": "Equity",
+   "amcs": 7
   },
   {
    "name": "Contra",
    "slug": "contra",
    "group": "Equity",
-   "amcs": 2
+   "amcs": 3
   },
   {
    "name": "ELSS (Tax Saver)",
    "slug": "elss-tax-saver",
    "group": "Equity",
-   "amcs": 3
+   "amcs": 13
   },
   {
    "name": "Sectoral & Thematic",
    "slug": "sectoral-thematic",
    "group": "Equity",
-   "amcs": 2
+   "amcs": 13
   },
   {
    "name": "Aggressive Hybrid",
    "slug": "aggressive-hybrid",
    "group": "Hybrid",
-   "amcs": 1
+   "amcs": 7
   },
   {
    "name": "Balanced Advantage",
    "slug": "balanced-advantage",
    "group": "Hybrid",
-   "amcs": 3
+   "amcs": 14
   },
   {
    "name": "Multi Asset Allocation",
    "slug": "multi-asset-allocation",
    "group": "Hybrid",
-   "amcs": 1
+   "amcs": 10
   },
   {
    "name": "Equity Savings",
    "slug": "equity-savings",
    "group": "Hybrid",
-   "amcs": 1
+   "amcs": 7
   },
   {
    "name": "Conservative Hybrid",
    "slug": "conservative-hybrid",
    "group": "Hybrid",
-   "amcs": 1
+   "amcs": 5
   },
   {
    "name": "Index Funds",
    "slug": "index-funds",
    "group": "Equity",
-   "amcs": 1
+   "amcs": 8
   }
  ],
- "problems": []
+ "problems": [
+  "360 ONE Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "Abakkus Mutual Fund: 4 file(s) could not be opened",
+  "AlphaGrep Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "ASK MUTUAL FUND: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "Axis Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "Bajaj Finserv Mutual Fund: no equity or hybrid schemes recognised in 2026-09",
+  "Bandhan Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "Canara Robeco Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "Capitalmind Mutual Fund: download failed \u2013 page did not finish loading in 95 seconds",
+  "Carnelian Mutual Fund: download failed \u2013 no monthly portfolio file for the last 4 months could be recognised among 56 file links",
+  "Choice Mutual Fund: download failed \u2013 monthly portfolio files were found but could not be downloaded",
+  "Edelweiss Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "Franklin Templeton Mutual Fund: 8 file(s) could not be opened",
+  "Franklin Templeton Mutual Fund: no equity or hybrid schemes recognised in 2026-11",
+  "Groww Mutual Fund: download failed \u2013 page did not finish loading in 95 seconds",
+  "HDFC Mutual Fund: download failed \u2013 page did not finish loading in 95 seconds",
+  "HSBC Mutual Fund: download failed \u2013 page.goto: Timeout 60000ms exceeded.",
+  "ICICI Prudential Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "IL&FS Mutual Fund: no equity or hybrid scheme in AMFI NAV data, skipped",
+  "ITI Mutual Fund: download failed \u2013 page did not finish loading in 95 seconds",
+  "Jio BlackRock Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "JM Financial Mutual Fund: download failed \u2013 page did not finish loading in 95 seconds",
+  "Kotak Mahindra Mutual Fund: download failed \u2013 page.goto: net::ERR_TUNNEL_CONNECTION_FAILED at https://www.kotakmf.com/Information/forms-and-downloads",
+  "Lakshya Mutual Fund: download failed \u2013 page did not finish loading in 95 seconds",
+  "LIC Mutual Fund: download failed \u2013 no monthly portfolio file for the last 4 months could be recognised among 1 file links",
+  "Mahindra Manulife Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "Marcellus Mutual Fund: no equity or hybrid scheme in AMFI NAV data, skipped",
+  "Monarch Mutual Fund: no equity or hybrid schemes recognised in 2026-11",
+  "Navi Mutual Fund: download failed \u2013 page did not finish loading in 95 seconds",
+  "Neo Mutual Fund: no equity or hybrid scheme in AMFI NAV data, skipped",
+  "Nuvama Mutual Fund: no equity or hybrid scheme in AMFI NAV data, skipped",
+  "Old Bridge Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "PGIM India Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "quant Mutual Fund: no equity or hybrid schemes recognised in 2026-11",
+  "Shriram Mutual Fund: no equity or hybrid schemes recognised in 2026-11",
+  "Sundaram Mutual Fund: download failed \u2013 no monthly portfolio file for the last 4 months could be recognised among 1 file links",
+  "Tata Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "Taurus Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "Trust Mutual Fund: download failed \u2013 no monthly portfolio file for the last 4 months could be recognised among 372 file links",
+  "Union Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "UTI Mutual Fund: download failed \u2013 no monthly portfolio file for the last 4 months could be recognised among 3 file links",
+  "The Wealth Company Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "WhiteOak Capital Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "Zerodha CASE Mutual Fund: no equity or hybrid scheme in AMFI NAV data, skipped"
+ ]
 }

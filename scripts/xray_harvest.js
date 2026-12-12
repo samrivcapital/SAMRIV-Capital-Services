@@ -1,0 +1,55 @@
+// Fund X-Ray link finder. Opens every AMC's portfolio-disclosure page (scripts/xray_amcs.json) in a headless
+// browser and saves the Excel/zip links it finds – in the page and in the data the page loads – to <outdir>/<id>.json.
+// Each AMC runs in its own process with a hard time limit, so one slow site cannot stop the rest.
+// Usage: node scripts/xray_harvest.js <outdir> [id ...]
+const { chromium } = require('playwright');
+const fs = require('fs'), path = require('path'), { spawn } = require('child_process');
+const REG = JSON.parse(fs.readFileSync(path.join(__dirname, 'xray_amcs.json')));
+const FILE = /\.(xlsx?|xlsb|zip)(\?|$|#|&)/i;
+
+async function one(a, out) {
+  const res = { id: a.id, page: a.page, files: [], err: null, blocked: [] };
+  if (!/^https?:/.test(a.page || '')) { res.err = 'no portfolio page listed on AMFI'; return res; }
+  const proxy = process.env.HTTPS_PROXY || process.env.https_proxy;
+  const b = await chromium.launch(proxy ? { proxy: { server: proxy } } : {});
+  const ctx = await b.newContext({ ignoreHTTPSErrors: true }), p = await ctx.newPage(), seen = new Set(), blocked = new Set();
+  const add = (u, t) => { try { u = new URL(u, a.page).href; } catch (e) { return; } if (FILE.test(u) && !seen.has(u)) { seen.add(u); res.files.push({ u, t: (t || '').replace(/\s+/g, ' ').trim().slice(0, 140) }); } };
+  p.on('requestfailed', r => { try { blocked.add(new URL(r.url()).hostname); } catch (e) {} });
+  p.on('response', async r => {
+    const ct = r.headers()['content-type'] || ''; if (!/json|text\/plain|xml/.test(ct)) return;
+    let t = ''; try { t = await r.text(); } catch (e) { return; }
+    (t.match(/[^"'\s<>]+\.(?:xlsx?|xlsb|zip)(?:\?[^"'\s<>]*)?/gi) || []).slice(0, 5000).forEach(u => add(u.replace(/\\\//g, '/'), 'api'));
+  });
+  try {
+    await p.goto(a.page, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    await p.waitForLoadState('networkidle', { timeout: 25000 }).catch(() => {});
+    await p.waitForTimeout(2500);
+    const links = await p.$$eval('a', as => as.map(x => [x.href || x.getAttribute('href') || '', (x.textContent || '') + ' ' + (x.getAttribute('title') || '') + ' ' +
+      (x.closest('tr,li') ? (x.closest('tr,li').textContent || '').slice(0, 160) : '')]));
+    links.forEach(([u, t]) => add(u, t));
+  } catch (e) { res.err = String(e.message || e).split('\n')[0].slice(0, 160); }
+  res.blocked = [...blocked];
+  fs.writeFileSync(path.join(out, a.id + '.json'), JSON.stringify(res));
+  await b.close();
+}
+
+if (process.argv[2] === '--one') {
+  const a = REG.find(x => x.id === process.argv[4]);
+  one(a, process.argv[3]).then(() => process.exit(0), () => process.exit(1));
+} else {
+  const out = process.argv[2], only = process.argv.slice(3); fs.mkdirSync(out, { recursive: true });
+  const q = REG.filter(a => a.mode === 'generic' && (!only.length || only.includes(a.id)));
+  let running = 0, i = 0;
+  const next = () => {
+    if (i >= q.length) { if (!running) process.exit(0); return; }
+    const a = q[i++]; running++;
+    const c = spawn(process.execPath, [__filename, '--one', out, a.id], { stdio: 'ignore' });
+    const kill = setTimeout(() => c.kill('SIGKILL'), 95000);
+    c.on('exit', code => { clearTimeout(kill); running--;
+      if (!fs.existsSync(path.join(out, a.id + '.json'))) fs.writeFileSync(path.join(out, a.id + '.json'), JSON.stringify({ id: a.id, files: [], err: 'page did not finish loading in 95 seconds' }));
+      const r = JSON.parse(fs.readFileSync(path.join(out, a.id + '.json')));
+      console.log(String(r.files.length).padStart(4) + ' links  ' + a.id + (r.err ? '  (' + r.err + ')' : ''));
+      next(); });
+  };
+  for (let k = 0; k < 6; k++) next();
+}

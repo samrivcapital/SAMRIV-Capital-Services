@@ -135,12 +135,72 @@ def src_motilal(cache):
     return out
 
 
-AMCS = [
-    # id, display name, name used in data/funds.json, source
-    ('invesco', 'Invesco Mutual Fund', 'Invesco', src_invesco),
-    ('motilal', 'Motilal Oswal Mutual Fund', 'Motilal Oswal', src_motilal),
-    ('ppfas', 'PPFAS Mutual Fund', 'PPFAS', src_ppfas),
-]
+def src_mirae(cache, amc, harvest_dir):
+    """Mirae lists only 10 files on the page; its own download service returns the full list."""
+    body = json.dumps({'request': {'modulename': 'portfolio_tab1', 'pgno': 1, 'pgsize': 600}}).encode()
+    txt = get('https://www.miraeassetmf.co.in/AjaxService/GetDownloadsData', data=body, headers={'Content-Type': 'application/json'}).decode('utf-8', 'ignore')
+    files = [{'u': urllib.parse.urljoin('https://www.miraeassetmf.co.in/', u), 't': ''} for u in set(re.findall(r'[^"\\]+\.xlsx', txt))]
+    return src_generic(cache, amc, harvest_dir, files)
+
+
+def src_generic(cache, amc, harvest_dir, files=None):
+    """Any AMC: links found on its page by scripts/xray_harvest.js; take the latest month that has files and the month before."""
+    import zipfile
+    from xray_pick import pick
+    if files is not None:
+        h = {'files': files}
+    else:
+        hp = os.path.join(harvest_dir or '', amc['id'] + '.json')
+        if not harvest_dir or not os.path.exists(hp):
+            raise RuntimeError('portfolio page was not checked')
+        h = json.load(open(hp))
+    if not h.get('files'):
+        raise RuntimeError(h.get('err') or 'no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)')
+    today = dt.date.today()
+    cands = []
+    for back in range(1, 5):
+        y, m = today.year, today.month - back
+        while m < 1:
+            y, m = y - 1, m + 12
+        cands.append((y, m))
+    cur = next(((y, m) for y, m in cands if pick(h['files'], y, m)), None)
+    if not cur:
+        raise RuntimeError('no monthly portfolio file for the last 4 months could be recognised among %d file links' % len(h['files']))
+    prev = (cur[0] - 1, 12) if cur[1] == 1 else (cur[0], cur[1] - 1)
+    out = {}
+    for (y, m) in (cur, prev):
+        urls = pick(h['files'], y, m)[:150]
+        paths = []
+        for u in urls:
+            u = re.sub(r'/href=/?u0027/', '/', u)          # some pages escape their links oddly
+            base = urllib.parse.unquote(u.split('?')[0].split('#')[0].split('/')[-1])
+            if 'file=' in u:                                   # e.g. viewfile.php?file=Monthly-Portfolio.xlsx
+                base = urllib.parse.unquote(u.split('file=')[-1].split('&')[0])
+            fn = os.path.join(cache, amc['id'] + '_' + mkey(y, m) + '_' + re.sub(r'[^A-Za-z0-9.]+', '_', base)[-90:])
+            try:
+                if not os.path.exists(fn):
+                    get(u, fn)
+            except Exception:
+                continue
+            if fn.lower().endswith('.zip') or (open(fn, 'rb').read(2) == b'PK' and zipfile.is_zipfile(fn) and not re.search(r'\.xls[xb]?$', fn, re.I)):
+                d = fn + '_x'
+                if not os.path.isdir(d):
+                    with zipfile.ZipFile(fn) as z:
+                        z.extractall(d)
+                for root_, _, fs in os.walk(d):
+                    paths += [os.path.join(root_, f) for f in fs if re.search(r'\.xls[xb]?$', f, re.I)]
+            else:
+                paths.append(fn)
+        if paths:
+            out[mkey(y, m)] = paths
+    if mkey(*cur) not in out:
+        raise RuntimeError('monthly portfolio files were found but could not be downloaded')
+    return out
+
+
+SPECIAL = {'invesco': src_invesco, 'motilal': src_motilal, 'ppfas': src_ppfas}
+SPECIAL_H = {'mirae': src_mirae}
+AMCS = [a for a in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'xray_amcs.json')))]
 
 
 # ---------------------------------------------------------------- helpers ------------------
@@ -149,6 +209,17 @@ def norm(s):
         .replace('largecap', 'large cap').replace('multicap', 'multi cap')
     s = re.sub(r'\b(fund|scheme|the|an|open ended|plan)\b', ' ', s)
     return re.sub(r'[^a-z0-9]+', ' ', s).strip()
+
+
+KEEP_UP = {'SBI', 'ELSS', 'ETF', 'PSU', 'ESG', 'MNC', 'BFSI', 'DSP', 'HDFC', 'ICICI', 'UTI', 'LIC', 'NJ', 'IT', 'FOF', 'BSE', 'NSE', 'US', 'PPFAS', 'BAF', 'II', 'III', 'S&P', 'NASDAQ', 'TMT', 'CPSE', 'PSE', 'MNC', 'BOI', 'BNP', 'HSBC', 'ITI', 'JM'}
+
+
+def nice(name):
+    """AMFI writes some names in capitals ("SBI FLEXICAP FUND"); show them as "SBI Flexicap Fund"."""
+    letters = [c for c in name if c.isalpha()]
+    if not letters or sum(c.isupper() for c in letters) / len(letters) < 0.8:
+        return name
+    return ' '.join(w if w in KEEP_UP else w.capitalize() if w.isalpha() else '-'.join(x if x in KEEP_UP else x.capitalize() for x in w.split('-')) for w in name.split(' '))
 
 
 def slug(s):
@@ -239,7 +310,7 @@ def sane(schemes):
 
 
 # ---------------------------------------------------------------- build --------------------
-def build(cache, only=None):
+def build(cache, only=None, harvest_dir=None):
     os.makedirs(cache, exist_ok=True)
     funds, catinfo, nav_asof = load_funds()
     by_amc = {}
@@ -247,15 +318,20 @@ def build(cache, only=None):
         by_amc.setdefault(f['amc'], []).append(f)
     idx_path = os.path.join(OUT, 'index.json')
     index = json.load(open(idx_path)) if os.path.exists(idx_path) else {'amcs': []}
-    keep = {a['id']: a for a in index.get('amcs', [])}
+    ids = {a['id'] for a in AMCS}
+    keep = {a['id']: a for a in index.get('amcs', []) if a['id'] in ids}
     problems = []
     cat_groups = {}
 
-    for amc_id, amc_name, funds_name, src in AMCS:
+    for amc in AMCS:
+        amc_id, amc_name, funds_name = amc['id'], amc['name'], amc['funds']
         if only and amc_id not in only:
             continue
+        if not funds_name:
+            problems.append(f'{amc_name}: no equity or hybrid scheme in AMFI NAV data, skipped')
+            continue
         try:
-            months = src(cache)
+            months = SPECIAL[amc['mode']](cache) if amc['mode'] in SPECIAL else (SPECIAL_H[amc['mode']](cache, amc, harvest_dir) if amc['mode'] in SPECIAL_H else src_generic(cache, amc, harvest_dir))
         except Exception as e:
             problems.append(f'{amc_name}: download failed – {e}')
             continue
@@ -265,14 +341,15 @@ def build(cache, only=None):
         cur_k = max(months)
         prev_k = prev_key(cur_k)
         cur, prev = [], []
-        try:
-            for p in months[cur_k]:
-                cur += parse_file(p)
-            for p in months.get(prev_k, []):
-                prev += parse_file(p)
-        except Exception as e:
-            problems.append(f'{amc_name}: could not read the file – {e}')
-            continue
+        bad_files = 0
+        for lst, key in ((cur, cur_k), (prev, prev_k)):
+            for p in months.get(key, []):
+                try:
+                    lst += parse_file(p)
+                except Exception:
+                    bad_files += 1
+        if bad_files:
+            problems.append(f'{amc_name}: {bad_files} file(s) could not be opened')
         prev_by = {norm(s['name']): s for s in prev}
         schemes = []
         # one-to-one matching of file schemes to AMFI schemes (best scores first; ETFs only match ETFs)
@@ -316,7 +393,7 @@ def build(cache, only=None):
             eq_rows = [r for r in rows if r[10] != 'X']
             top = sorted(eq_rows, key=lambda r: -(r[3] or 0))
             obj = {
-                'id': slug(f['name']), 'name': f['name'], 'amc': amc_id, 'amcName': amc_name, 'cat': cat,
+                'id': slug(f['name']), 'name': nice(f['name']), 'amc': amc_id, 'amcName': amc_name, 'cat': cat,
                 'group': 'Hybrid' if cat in HYBRID else 'Equity', 'code': f['code'], 'month': cur_k,
                 'prevMonth': prev_k if p else None, 'aum': r2(s['aum_lakh'] / 100, 0),
                 'nav': f.get('nav'), 'navDate': f.get('date'),
@@ -325,6 +402,10 @@ def build(cache, only=None):
                 'alloc': a, 'stocks': len(eq_rows),
                 'top5': r2(sum(r[3] or 0 for r in top[:5])), 'top10': r2(sum(r[3] or 0 for r in top[:10])),
                 'rows': rows,
+                # everything that is not a stock: bonds, money market, REITs/InvITs, fund units, gold, derivatives
+                'other': [[h['name'], h['ind'], h['sec'], r2(h['pct'], 2), r2((h['mv'] or 0) / 100, 2)]
+                          for h in sorted(s['holdings'], key=lambda h: -(h['pct'] or 0))
+                          if h['sec'] not in ('equity', 'foreign') and h['isin']][:150],
             }
             out_schemes.append(obj)
             cat_groups.setdefault((cur_k, cat), []).append(obj)
@@ -333,7 +414,7 @@ def build(cache, only=None):
         json.dump({'amc': amc_id, 'name': amc_name, 'month': cur_k, 'prevMonth': prev_k, 'schemes': out_schemes},
                   open(os.path.join(d, amc_id + '.json'), 'w'), separators=(',', ':'))
         keep[amc_id] = {'id': amc_id, 'name': amc_name, 'month': cur_k,
-                        'schemes': [{'id': o['id'], 'name': o['name'], 'cat': o['cat']} for o in out_schemes]}
+                        'schemes': [{'id': o['id'], 'name': o['name'], 'cat': o['cat'], 'aum': o['aum']} for o in out_schemes]}
         print(f'{amc_name}: {cur_k}, {len(out_schemes)} schemes')
 
     # categories across AMCs (rebuilt from the AMC files of each AMC's latest month)
@@ -385,7 +466,8 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--cache', default=os.path.join(os.environ.get('RUNNER_TEMP', '/tmp'), 'xray-cache'))
     ap.add_argument('--only', default='')
+    ap.add_argument('--harvest', default='')
     a = ap.parse_args()
-    probs = build(a.cache, set(x for x in a.only.split(',') if x))
+    probs = build(a.cache, set(x for x in a.only.split(',') if x), a.harvest or None)
     with open(os.path.join(a.cache, 'problems.txt'), 'w') as f:
         f.write('\n'.join(probs))

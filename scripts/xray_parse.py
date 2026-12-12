@@ -13,6 +13,8 @@ ISIN_RE = re.compile(r'^[A-Z]{2}[A-Z0-9]{9}[0-9]$')
 
 
 def _engine(path):
+    if path.lower().endswith('.xlsb'):
+        return 'pyxlsb'
     with open(path, 'rb') as f:
         head = f.read(8)
     if head.startswith(b'PK') and zipfile.is_zipfile(path):
@@ -84,6 +86,21 @@ def _section(text):
 
 
 def _scheme_name(rows, hdr):
+    # "SCHEME NAME : xyz" (in one cell, or the label in one cell and the name in the next)
+    for r in rows[:hdr]:
+        cells = [_txt(c) for c in r]
+        for j, t in enumerate(cells):
+            m = re.match(r'(?i)\s*scheme\s*name\s*[:\-]?\s*(.*)$', t)
+            if m:
+                nm = m.group(1).strip() or next((c for c in cells[j + 1:] if c), '')
+                if nm:
+                    return re.sub(r'\s+', ' ', re.split(r'\n|\(an |\(An ', nm)[0]).strip()
+    # "Monthly portfolio statement of XYZ Fund as on ..."
+    for r in rows[:hdr]:
+        for c in r:
+            m = re.search(r'(?i)portfolio statement\s+(?:of|for)\s+(?:the\s+)?(.+?\b(?:fund|etf|fof)\b)', _txt(c))
+            if m:
+                return re.sub(r'\s+', ' ', m.group(1)).strip()
     for r in rows[:hdr]:
         for c in r:
             t = _txt(c)
@@ -101,7 +118,7 @@ def _scheme_name(rows, hdr):
     return None
 
 
-def parse_sheet(df):
+def parse_sheet(df, hint=None):
     rows = df.values.tolist()
     hdr = _find_header(rows)
     if hdr is None:
@@ -119,7 +136,9 @@ def parse_sheet(df):
         return None
     if ci['name'] is None or ci['name'] == ci['isin']:
         ci['name'] = max(0, ci['isin'] - 1)
-    name = _scheme_name(rows, hdr)
+    name = _scheme_name(rows, hdr) or hint
+    if name:
+        name = re.sub(r'(?i)\s*\((erstwhile|formerly)[^)]*\)?', '', name).strip()
     sec, out, aum = 'equity', [], None
     for r in rows[hdr + 1:]:
         cells = [_txt(c) for c in r]
@@ -174,10 +193,16 @@ def parse_sheet(df):
 def parse_file(path):
     eng = _engine(path)
     sheets = pd.read_excel(path, sheet_name=None, header=None, engine=eng)
+    # last resort for the scheme name: the file name, e.g. "..._November_2026_SamcoELSSTaxSaverFund.xlsx"
+    import os
+    stem = os.path.splitext(os.path.basename(path))[0]
+    tail = re.split(r'20\d\d', stem)[-1]
+    words = [w for w in re.split(r'[\s_\-]+', re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', tail)) if w.isalpha()]
+    hint = ' '.join(words) if any(w.lower() in ('fund', 'etf', 'fof') for w in words) else None
     found = {}
     for sh, df in sheets.items():
         try:
-            s = parse_sheet(df)
+            s = parse_sheet(df, hint if len(sheets) == 1 else None)
         except Exception:
             s = None
         if not s or not s['name']:

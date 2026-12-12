@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Manrope:wght@500;600;700&family=Noto+Serif+Devanagari:wght@500;600&display=swap" rel="stylesheet" crossorigin="anonymous">
-<link rel="stylesheet" href="styles.css?v=20261212c">
+<link rel="stylesheet" href="styles.css?v=20261212f">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#161513">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -123,12 +123,26 @@
 
   <section class="xr-pick">
     <div class="container">
-      <div class="xr-steps">
-        <label><span><i>1</i>Fund house</span><select id="xrAmc"><option value="">Loading…</option></select></label>
-        <label><span><i>2</i>Category</span><select id="xrCat"></select></label>
-        <label><span><i>3</i>Scheme <em>(optional)</em></span><select id="xrScheme" disabled></select></label>
+      <div class="xr-picker">
+        <div class="xr-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="xrSearch" type="search" autocomplete="off" placeholder="Search any fund, fund house or category – e.g. Parag Parikh Flexi Cap" aria-label="Search funds">
+          <ul id="xrSuggest" class="xr-suggest" hidden></ul>
+        </div>
+        <div class="xr-crumbs" id="xrCrumbs" aria-live="polite"></div>
+        <div class="xr-step">
+          <div class="xr-step-h"><h3><i>1</i>Fund house <small id="xrAmcN"></small></h3><input class="xr-filter" id="xrAmcFilter" type="search" placeholder="Filter fund houses" aria-label="Filter fund houses"></div>
+          <div class="xr-amcs" id="xrAmcs"></div>
+        </div>
+        <div class="xr-step">
+          <div class="xr-step-h"><h3><i>2</i>Category</h3></div>
+          <div class="xr-cats" id="xrCats"></div>
+        </div>
+        <div class="xr-step">
+          <div class="xr-step-h"><h3><i>3</i>Scheme <small>optional – opens the one-pager, full holdings and changes</small></h3></div>
+          <div class="xr-schemes" id="xrSchemes"></div>
+        </div>
       </div>
-      <p class="xr-hint">Fund house only → what it bought and sold · Category only → inflows and outflows across fund houses · Scheme → one-pager and portfolio changes</p>
     </div>
   </section>
 
@@ -201,6 +215,6 @@
 <script src="script.js?v=20261207p"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="vendor/html-to-image.min.js?v=1.11.11"></script>
-<script src="xray.js?v=20261212d"></script>
+<script src="xray.js?v=20261212g"></script>
 </body>
 </html>

@@ -10,7 +10,7 @@
   var root = $('#xrApp'); if (!root) return;
   var BASE = 'data/xray/';
   var IDX = null, cache = {};
-  var selAmc = $('#xrAmc'), selCat = $('#xrCat'), selSch = $('#xrScheme'), out = $('#xrOut');
+  var S = { amc: '', cat: '', scheme: '' }, out = $('#xrOut'), amcFilter = '';
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
   /* ---------- formatting ---------- */
@@ -35,30 +35,83 @@
   // the month whose files we read for an AMC / category
   function amcMonth(id) { var a = IDX.amcs.filter(function (x) { return x.id === id; })[0]; return a && a.month; }
 
-  /* ---------- selectors ---------- */
-  function fillAmc() {
-    selAmc.innerHTML = '<option value="">All fund houses</option>' + IDX.amcs.map(function (a) { return '<option value="' + a.id + '">' + esc(a.name) + '</option>'; }).join('');
+  /* ---------- picker: search, fund house cards, category chips, scheme cards ---------- */
+  var PAL = ['#1E5E4E', '#2F5DA8', '#A27A3A', '#B4235A', '#7A5C9E', '#C77A1E', '#2F7F6E', '#4F6F9E', '#8E4A3A', '#3E6B2C'];
+  function hue(t) { var h = 0; for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % 997; return PAL[h % PAL.length]; }
+  function initials(n) { var w = shortAmc(n).replace(/[^A-Za-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean); return (w.length > 1 ? w[0][0] + w[1][0] : w[0].slice(0, 2)).toUpperCase(); }
+  function lcr(v) { return v >= 100000 ? '₹' + (v / 100000).toFixed(2) + ' L Cr' : '₹' + Math.round(v).toLocaleString('en-IN') + ' Cr'; }
+  function amcById(id) { return IDX.amcs.filter(function (x) { return x.id === id; })[0]; }
+  function schemesIn(amc, cat) { var l = []; IDX.amcs.forEach(function (x) { if (amc && x.id !== amc) return; x.schemes.forEach(function (s) { if (!cat || s.cat === cat) l.push({ amc: x, s: s }); }); }); return l; }
+  function drawPicker() {
+    // fund houses
+    var f = amcFilter.toLowerCase();
+    var amcs = IDX.amcs.filter(function (a) { return !f || a.name.toLowerCase().indexOf(f) > -1; })
+      .map(function (a) { a._aum = a.schemes.reduce(function (t, s) { return t + (s.aum || 0); }, 0); return a; })
+      .sort(function (p, q) { return q._aum - p._aum; });
+    $('#xrAmcs').innerHTML = '<button type="button" class="xr-amc all' + (!S.amc ? ' on' : '') + '" data-amc=""><span class="mono">ALL</span><b>All fund houses</b><small>' + IDX.amcs.length + ' AMCs · compare by category</small></button>' +
+      amcs.map(function (a) { return '<button type="button" class="xr-amc' + (S.amc === a.id ? ' on' : '') + '" data-amc="' + a.id + '"><span class="mono" style="--c:' + hue(a.name) + '">' + initials(a.name) + '</span><b>' + esc(shortAmc(a.name)) + '</b><small>' + a.schemes.length + ' schemes · ' + lcr(a._aum) + '</small></button>'; }).join('') +
+      (amcs.length ? '' : '<p class="xr-none">No fund house matches “' + esc(amcFilter) + '”.</p>');
+    // categories (counts for the chosen fund house)
+    var cnt = {}; schemesIn(S.amc, '').forEach(function (x) { cnt[x.s.cat] = (cnt[x.s.cat] || 0) + 1; });
+    var html = '<div class="xr-chips-row"><button type="button" class="xr-c' + (!S.cat ? ' on' : '') + '" data-cat="">' + (S.amc ? 'All categories' : 'Pick one') + '</button></div>', grp = '';
+    IDX.cats.slice().sort(function (p, q) { return (p.group === 'Equity' ? 0 : 1) - (q.group === 'Equity' ? 0 : 1); }).forEach(function (c) {
+      if (c.group !== grp) { html += (grp ? '</div>' : '') + '<p class="xr-cg">' + c.group + '</p><div class="xr-chips-row">'; grp = c.group; }
+      var n = cnt[c.name] || 0;
+      html += '<button type="button" class="xr-c' + (S.cat === c.name ? ' on' : '') + (n ? '' : ' off') + '" data-cat="' + esc(c.name) + '"' + (n ? '' : ' disabled') + '>' + esc(c.name) + '<i>' + n + '</i></button>';
+    });
+    $('#xrCats').innerHTML = html + '</div>';
+    // schemes
+    var list = (S.amc || S.cat) ? schemesIn(S.amc, S.cat).sort(function (p, q) { return (q.s.aum || 0) - (p.s.aum || 0); }) : [];
+    var box = $('#xrSchemes');
+    if (!list.length) box.innerHTML = '<p class="xr-none">Choose a fund house or a category to see its schemes.</p>';
+    else box.innerHTML = list.map(function (x, i) { var v = x.amc.id + '|' + x.s.id;
+      return '<button type="button" class="xr-sc' + (S.scheme === v ? ' on' : '') + (i >= 12 && S.scheme !== v ? ' more' : '') + '" data-sch="' + v + '"><span class="mono sm" style="--c:' + hue(x.amc.name) + '">' + initials(x.amc.name) + '</span><b>' + esc(x.s.name) + '</b><small>' + esc(x.s.cat) + ' · ' + (x.s.aum ? lcr(x.s.aum) : '') + '</small></button>'; }).join('') +
+      (list.length > 12 ? '<button type="button" class="xr-showall" data-all>Show all ' + list.length + ' schemes</button>' : '');
+    // breadcrumb
+    var a = S.amc && amcById(S.amc), sc = S.scheme && schemesIn(S.scheme.split('|')[0], '').filter(function (x) { return x.s.id === S.scheme.split('|')[1]; })[0];
+    var parts = [];
+    parts.push('<span class="cr">' + (a ? esc(shortAmc(a.name)) : 'All fund houses') + (a ? '<button type="button" data-clear="amc" aria-label="Clear fund house">×</button>' : '') + '</span>');
+    parts.push('<span class="cr">' + (S.cat ? esc(S.cat) : 'All categories') + (S.cat ? '<button type="button" data-clear="cat" aria-label="Clear category">×</button>' : '') + '</span>');
+    if (sc) parts.push('<span class="cr on">' + esc(sc.s.name) + '<button type="button" data-clear="scheme" aria-label="Clear scheme">×</button></span>');
+    var mode = sc ? 'Scheme one-pager, full holdings and changes' : a ? 'What ' + esc(shortAmc(a.name)) + ' bought and sold' : S.cat ? 'Inflow and outflow across fund houses' : 'Choose where to start';
+    $('#xrCrumbs').innerHTML = '<div class="xr-crumb">' + parts.join('<i>›</i>') + '</div><p class="xr-mode">' + mode + '</p>';
+    $('#xrAmcN').textContent = IDX.amcs.length + ' covered';
   }
-  function fillCat() {
-    var a = selAmc.value, cats = IDX.cats;
-    if (a) { var have = {}; IDX.amcs.filter(function (x) { return x.id === a; })[0].schemes.forEach(function (s) { have[s.cat] = 1; }); cats = cats.filter(function (c) { return have[c.name]; }); }
-    var keep = selCat.value;
-    var html = '<option value="">' + (a ? 'All categories' : 'Choose a category') + '</option>', grp = '';
-    cats.forEach(function (c) { if (c.group !== grp) { html += (grp ? '</optgroup>' : '') + '<optgroup label="' + c.group + '">'; grp = c.group; } html += '<option value="' + esc(c.name) + '">' + esc(c.name) + '</option>'; });
-    selCat.innerHTML = html + (grp ? '</optgroup>' : '');
-    if (keep && cats.some(function (c) { return c.name === keep; })) selCat.value = keep;
+  function setState(k, v, keep) {
+    S[k] = v;
+    if (k === 'amc') { if (S.cat && !schemesIn(v, S.cat).length) S.cat = ''; if (!keep) S.scheme = ''; }
+    if (k === 'cat' && !keep) S.scheme = '';
+    drawPicker(); render();
+    if (k === 'scheme' && v) { var t = $('#xrOut'); if (t && t.scrollIntoView) setTimeout(function () { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); }
   }
-  function fillScheme() {
-    var a = selAmc.value, c = selCat.value, list = [];
-    IDX.amcs.forEach(function (x) { if (a && x.id !== a) return; x.schemes.forEach(function (s) { if (!c || s.cat === c) list.push({ amc: x.id, s: s }); }); });
-    var keep = selSch.value;
-    selSch.innerHTML = '<option value="">' + (list.length ? 'All schemes (' + list.length + ')' : 'No schemes') + '</option>' +
-      list.sort(function (p, q) { return p.s.name.localeCompare(q.s.name); }).map(function (x) { return '<option value="' + x.amc + '|' + x.s.id + '">' + esc(x.s.name) + '</option>'; }).join('');
-    selSch.disabled = !list.length || (!a && !c);
-    if (keep && list.some(function (x) { return x.amc + '|' + x.s.id === keep; })) selSch.value = keep;
+  function bindPicker() {
+    root.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-amc],[data-cat],[data-sch],[data-clear],[data-all],[data-pick]'); if (!b || !root.contains(b)) return;
+      if (b.hasAttribute('data-all')) { $('#xrSchemes').classList.add('all'); b.remove(); return; }
+      if (b.hasAttribute('data-clear')) { var k = b.getAttribute('data-clear'); if (k === 'scheme') setState('scheme', ''); else setState(k, ''); return; }
+      if (b.hasAttribute('data-pick')) { var v = b.getAttribute('data-pick').split('~'); S.amc = v[0]; S.cat = v[1]; S.scheme = v[2] || ''; $('#xrSearch').value = ''; $('#xrSuggest').hidden = true; drawPicker(); render(); return; }
+      if (b.hasAttribute('data-amc')) setState('amc', b.getAttribute('data-amc'));
+      else if (b.hasAttribute('data-cat')) setState('cat', b.getAttribute('data-cat'));
+      else if (b.hasAttribute('data-sch')) { var x = b.getAttribute('data-sch'); S.amc = x.split('|')[0]; setState('scheme', S.scheme === x ? '' : x, true); }
+    });
+    $('#xrAmcFilter').addEventListener('input', function () { amcFilter = this.value.trim(); drawPicker(); });
+    var inp = $('#xrSearch'), sug = $('#xrSuggest');
+    inp.addEventListener('input', function () {
+      var q = this.value.trim().toLowerCase(); if (q.length < 2) { sug.hidden = true; return; }
+      var words = q.split(/\s+/), hits = [];
+      IDX.amcs.forEach(function (a) {
+        if (words.every(function (w) { return a.name.toLowerCase().indexOf(w) > -1; })) hits.push({ t: 'Fund house', n: a.name, v: a.id + '~~', score: 0 });
+        a.schemes.forEach(function (s) { var hay = (s.name + ' ' + s.cat).toLowerCase(); if (words.every(function (w) { return hay.indexOf(w) > -1; })) hits.push({ t: s.cat, n: s.name, v: a.id + '~' + s.cat + '~' + a.id + '|' + s.id, score: 1 + (s.name.toLowerCase().indexOf(words[0]) === 0 ? 0 : 1) }); });
+      });
+      IDX.cats.forEach(function (c) { if (words.every(function (w) { return c.name.toLowerCase().indexOf(w) > -1; })) hits.push({ t: 'Category', n: c.name + ' – all fund houses', v: '~' + c.name + '~', score: 0 }); });
+      hits.sort(function (p, q) { return p.score - q.score; });
+      sug.innerHTML = hits.slice(0, 9).map(function (h) { return '<li><button type="button" data-pick="' + esc(h.v) + '"><b>' + esc(h.n) + '</b><small>' + esc(h.t) + '</small></button></li>'; }).join('') || '<li class="xr-none">No match. Try a fund house or category name.</li>';
+      sug.hidden = false;
+    });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.xr-search')) sug.hidden = true; });
   }
   function syncUrl() {
-    var q = new URLSearchParams(); if (selAmc.value) q.set('amc', selAmc.value); if (selCat.value) q.set('cat', selCat.value); if (selSch.value) q.set('scheme', selSch.value.split('|')[1]);
+    var q = new URLSearchParams(); if (S.amc) q.set('amc', S.amc); if (S.cat) q.set('cat', S.cat); if (S.scheme) q.set('scheme', S.scheme.split('|')[1]);
     try { history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '')); } catch (e) {}
   }
 
@@ -164,48 +217,107 @@
     return poster('Inflow / outflow', esc(cat) + ' funds', tot + ' schemes from ' + amcs.length + ' fund house' + (amcs.length === 1 ? '' : 's') + ': ' + esc(amcs.map(shortAmc).join(', ')), body, month, prev);
   }
 
+  /* ---------- small SVG charts (drawn as SVG so saved images stay sharp) ---------- */
+  var CH = ['#1E5E4E', '#2F5DA8', '#A27A3A', '#B4235A', '#7A5C9E', '#C77A1E', '#2F7F6E', '#4F6F9E', '#B9B2A5'];
+  function donut(parts, center, sub) {
+    var tot = parts.reduce(function (t, p) { return t + Math.max(0, p[1]); }, 0) || 1, r = 52, C = 2 * Math.PI * r, off = 0;
+    var arcs = parts.map(function (p, i) { var len = Math.max(0, p[1]) / tot * C, el = '<circle r="' + r + '" cx="70" cy="70" fill="none" stroke="' + (p[2] || CH[i % CH.length]) + '" stroke-width="22" stroke-dasharray="' + len.toFixed(2) + ' ' + (C - len).toFixed(2) + '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 70 70)"/>'; off += len; return el; }).join('');
+    var legend = parts.map(function (p, i) { return '<li><i style="background:' + (p[2] || CH[i % CH.length]) + '"></i><span>' + esc(p[0]) + '</span><b>' + p[1].toFixed(1) + '%</b></li>'; }).join('');
+    return '<div class="xr-donut"><svg viewBox="0 0 140 140" width="150" height="150" aria-hidden="true"><circle r="52" cx="70" cy="70" fill="none" stroke="#EEE8DD" stroke-width="22"/>' + arcs +
+      '<text x="70" y="68" text-anchor="middle" class="d1">' + esc(center) + '</text><text x="70" y="86" text-anchor="middle" class="d2">' + esc(sub || '') + '</text></svg><ul>' + legend + '</ul></div>';
+  }
+  function hbars(items, max, opts) {   // items: [label, now, before]
+    opts = opts || {};
+    return '<div class="xr-hb">' + items.map(function (it) {
+      return '<div class="row"><span class="l">' + esc(it[0]) + '</span><span class="t"><i class="prev" style="width:' + Math.min(100, (it[2] || 0) / max * 100) + '%"></i><i class="now" style="width:' + Math.min(100, (it[1] || 0) / max * 100) + '%"></i></span><b>' + pc(it[1]) + '</b>' +
+        (opts.change ? '<em class="' + ((it[1] - (it[2] || 0)) >= 0 ? 'pos' : 'neg') + '">' + ((it[1] - (it[2] || 0)) >= 0 ? '+' : '') + (it[1] - (it[2] || 0)).toFixed(2) + '</em>' : '') + '</div>'; }).join('') + '</div>';
+  }
+  function diverge(items) {   // items: [label, change in weight points]
+    var max = Math.max.apply(null, items.map(function (x) { return Math.abs(x[1]); }).concat([0.01]));
+    return '<div class="xr-dv">' + items.map(function (x) { var w = Math.abs(x[1]) / max * 50;
+      return '<div class="row"><span class="l">' + esc(x[0]) + '</span><span class="t"><i class="' + (x[1] >= 0 ? 'up' : 'dn') + '" style="width:' + w + '%;' + (x[1] >= 0 ? 'left:50%' : 'right:50%') + '"></i></span><b class="' + (x[1] >= 0 ? 'pos' : 'neg') + '">' + (x[1] >= 0 ? '+' : '') + x[1].toFixed(2) + ' pts</b></div>'; }).join('') + '</div>';
+  }
+  function avg(arr) { arr = arr.filter(function (v) { return v != null && !isNaN(v); }); return arr.length ? arr.reduce(function (t, v) { return t + v; }, 0) / arr.length : null; }
+
   /* ---------- view: scheme ---------- */
-  function viewScheme(s) {
+  function viewScheme(s, peers) {
     var held = s.rows.filter(function (r) { return r[10] !== 'X'; }).sort(function (p, q) { return (q[3] || 0) - (p[3] || 0); });
-    var sec = {}; held.forEach(function (r) { sec[r[1]] = (sec[r[1]] || 0) + (r[3] || 0); });
-    var secs = Object.keys(sec).map(function (k) { return [k, sec[k]]; }).sort(function (p, q) { return q[1] - p[1]; });
-    var maxS = secs.length ? secs[0][1] : 1, a = s.alloc;
+    var sec = {}, sec0 = {}; s.rows.forEach(function (r) { sec[r[1]] = (sec[r[1]] || 0) + (r[3] || 0); sec0[r[1]] = (sec0[r[1]] || 0) + (r[4] || 0); });
+    var secs = Object.keys(sec).map(function (k) { return [k, sec[k], sec0[k] || 0]; }).filter(function (z) { return z[1] > 0.001; }).sort(function (p, q) { return q[1] - p[1]; });
+    var a = s.alloc, others = s.other || [];
+    peers = (peers || []).filter(function (p) { return p.id !== s.id; });
     var perf = ['1m', '3m', '6m', '1y', '3y', '5y'].map(function (k) {
       var v = s.ret[k], c = s.catRet[k];
       return '<div><b class="' + (v == null ? '' : v >= (c == null ? -1e9 : c) ? 'pos' : 'neg') + '">' + (v == null ? '–' : sp(v)) + '</b><small>vs ' + (c == null ? '–' : sp(c)) + '</small><span>' + k.toUpperCase() + (k.slice(-1) === 'y' && k !== '1y' ? ' CAGR' : '') + '</span></div>';
     }).join('');
-    var chips = [['Equity', a.equity, 'eq'], ['Foreign equity', a.foreign, 'fx'], ['Debt', a.debt, 'dt'], ['REITs / units / others', a.other, 'ot'], ['Derivatives', a.deriv, 'dv'], ['Cash & others', a.cash, 'cs']]
-      .filter(function (c) { return Math.abs(c[1] || 0) >= 0.05; }).map(function (c) { return '<span class="xr-chip ' + c[2] + '">' + c[0] + ': ' + pc(c[1], 1) + '</span>'; }).join('');
+    var allocParts = [['Indian equity', a.equity || 0, '#1E5E4E'], ['Foreign equity', a.foreign || 0, '#2F7F6E'], ['Debt & money market', a.debt || 0, '#2F5DA8'], ['REITs, units & others', a.other || 0, '#7A5C9E'], ['Cash & net receivables', Math.max(0, a.cash || 0), '#B9B2A5']]
+      .filter(function (p) { return p[1] >= 0.05; });
+    var secTop = secs.slice(0, 7).map(function (z) { return [z[0], z[1]]; }), secRest = secs.slice(7).reduce(function (t, z) { return t + z[1]; }, 0);
+    if (secRest > 0.05) secTop.push(['Other sectors', secRest, '#B9B2A5']);
+    var eqTot = (a.equity || 0) + (a.foreign || 0);
+
     var one = statRow([[s.nav ? '₹' + s.nav.toFixed(2) : '–', 'NAV (Regular)'], [cr(s.aum), 'AUM'], [s.stocks, 'Stocks'], [pc(s.top10, 1), 'Top 10 weight']]) +
       '<h3 class="xr-h">Performance <small>Regular plan, growth · vs category average · NAV as on ' + esc(s.navDate || '') + '</small></h3><div class="xr-perf">' + perf + '</div>' +
-      '<div class="xr-cols"><section><h3 class="xr-h">Top holdings <small>' + held.length + '</small></h3><ol class="xr-hold">' + held.slice(0, 12).map(function (r) {
+      '<div class="xr-cols"><section><h3 class="xr-h">Asset allocation</h3>' + donut(allocParts, pc(eqTot, 1), 'in equity') + '</section>' +
+      '<section><h3 class="xr-h">Sector mix <small>share of the fund</small></h3>' + donut(secTop, secs.length + '', 'sectors') + '</section></div>' +
+      '<div class="xr-cols"><section><h3 class="xr-h">Top holdings <small>' + held.length + ' stocks</small></h3><ol class="xr-hold">' + held.slice(0, 12).map(function (r) {
         return '<li><span>' + esc(r[0]) + '</span><b>' + pc(r[3]) + '</b></li>'; }).join('') + '</ol></section>' +
-      '<section><h3 class="xr-h">Top sectors <small>' + secs.length + '</small></h3><ul class="xr-secs">' + secs.slice(0, 12).map(function (z) {
-        return '<li><span>' + esc(z[0]) + '</span><i style="--w:' + Math.max(4, z[1] / maxS * 100) + '%"></i><b>' + z[1].toFixed(1) + '%</b></li>'; }).join('') + '</ul></section></div>' +
-      '<h3 class="xr-h">Asset allocation</h3><div class="xr-chips">' + chips + (a.deriv ? '<span class="xr-chip ne">Net equity: ' + pc((a.equity || 0) + (a.foreign || 0) + (a.deriv || 0), 1) + '</span>' : '') + '</div>' +
-      '<h3 class="xr-h">Concentration</h3><div class="xr-conc"><p><span>Top 5</span><i style="--w:' + (s.top5 || 0) + '%"></i><b>' + pc(s.top5) + '</b></p><p><span>Top 10</span><i class="b" style="--w:' + (s.top10 || 0) + '%"></i><b>' + pc(s.top10) + '</b></p>' +
-      '<em>' + ((s.top10 || 0) < 35 ? 'Well diversified' : (s.top10 || 0) < 55 ? 'Moderately concentrated' : 'Concentrated') + '</em></div>';
+      '<section><h3 class="xr-h">Concentration</h3><div class="xr-conc"><p><span>Top 5</span><i style="--w:' + (s.top5 || 0) + '%"></i><b>' + pc(s.top5) + '</b></p><p><span>Top 10</span><i class="b" style="--w:' + (s.top10 || 0) + '%"></i><b>' + pc(s.top10) + '</b></p>' +
+      '<em>' + ((s.top10 || 0) < 35 ? 'Well diversified' : (s.top10 || 0) < 55 ? 'Moderately concentrated' : 'Concentrated') + '</em></div>' +
+      (a.deriv ? '<p class="xr-small">Derivatives: ' + pc(a.deriv, 1) + ' · Net equity ' + pc(eqTot + (a.deriv || 0), 1) + '</p>' : '') + '</section></div>';
     var p1 = poster('Scheme one-pager', esc(s.name), '<span class="xr-cat">' + esc(s.cat) + '</span> ' + esc(s.amcName), one, s.month, null);
 
+    /* ---- full holdings & analysis ---- */
+    var flows = s.rows.filter(function (r) { return r[9]; }), buys = flows.filter(function (r) { return r[9] > 0; }).sort(function (p, q) { return q[9] - p[9]; }), sells = flows.filter(function (r) { return r[9] < 0; }).sort(function (p, q) { return p[9] - q[9]; });
+    var turn = s.aum ? flows.reduce(function (t, r) { return t + Math.abs(r[9]); }, 0) / 2 / s.aum * 100 : null;
+    var cnt = { N: 0, X: 0 }; s.rows.forEach(function (r) { if (cnt[r[10]] != null) cnt[r[10]]++; });
+    var pTop10 = avg(peers.map(function (p) { return p.top10; })), pStocks = avg(peers.map(function (p) { return p.stocks; })), pCash = avg(peers.map(function (p) { return p.alloc && p.alloc.cash; }));
+    var ins = [];
+    if (secs.length) ins.push('The top 3 sectors – ' + secs.slice(0, 3).map(function (z) { return z[0]; }).join(', ') + ' – make up <b>' + pc(secs.slice(0, 3).reduce(function (t, z) { return t + z[1]; }, 0), 1) + '</b> of the fund.');
+    if (held.length) ins.push('Largest holding: <b>' + esc(held[0][0]) + '</b> at ' + pc(held[0][3]) + '. The top 10 stocks are ' + pc(s.top10, 1) + ' of the fund' + (pTop10 != null ? ' (category average in Fund X-Ray: ' + pc(pTop10, 1) + ')' : '') + '.');
+    if (pStocks != null) ins.push('Holds <b>' + s.stocks + ' stocks</b> against an average of ' + Math.round(pStocks) + ' for other ' + esc(s.cat) + ' funds covered.');
+    if (s.prevMonth && buys.length) ins.push('Bought the most of <b>' + esc(buys[0][0]) + '</b> (about ' + crs(buys[0][9]) + ', ' + (buys[0][10] === 'N' ? 'a fresh buy' : 'weight ' + pc(buys[0][4]) + ' → ' + pc(buys[0][3])) + ').');
+    if (s.prevMonth && sells.length) ins.push('Sold the most of <b>' + esc(sells[0][0]) + '</b> (about ' + crs(-sells[0][9]) + (sells[0][10] === 'X' ? ', a complete exit' : ', weight ' + pc(sells[0][4]) + ' → ' + pc(sells[0][3])) + ').');
+    if (s.prevMonth) ins.push(cnt.N + ' new stock' + (cnt.N === 1 ? '' : 's') + ' and ' + cnt.X + ' exit' + (cnt.X === 1 ? '' : 's') + ' this month' + (turn != null ? '; estimated monthly turnover about <b>' + pc(turn, 1) + '</b> of AUM' : '') + '.');
+    ins.push('Cash and net receivables: <b>' + pc(a.cash, 1) + '</b>' + (pCash != null ? ' (peer average ' + pc(pCash, 1) + ')' : '') + '.');
+    var bigMoves = s.rows.filter(function (r) { return r[10] !== 'H' || Math.abs((r[3] || 0) - (r[4] || 0)) > 0.25; }).map(function (r) { return [r[0], (r[3] || 0) - (r[4] || 0)]; })
+      .sort(function (p, q) { return Math.abs(q[1]) - Math.abs(p[1]); }).slice(0, 12).sort(function (p, q) { return q[1] - p[1]; });
+    var maxW = held.length ? held[0][3] : 1;
+    var full = '<h3 class="xr-h">Analysis <small>worked out from the disclosed portfolio</small></h3><ul class="xr-ins">' + ins.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' +
+      '<div class="xr-cols"><section><h3 class="xr-h">Top 15 holdings <small>this month vs last month (light bar)</small></h3>' + hbars(held.slice(0, 15).map(function (r) { return [r[0], r[3], r[4]]; }), maxW, { change: !!s.prevMonth }) + '</section>' +
+      '<section><h3 class="xr-h">Sector weights <small>this month vs last month</small></h3>' + hbars(secs.slice(0, 15), secs.length ? secs[0][1] : 1, { change: !!s.prevMonth }) + '</section></div>' +
+      (s.prevMonth && bigMoves.length ? '<h3 class="xr-h">Biggest weight changes <small>percentage points of the fund</small></h3><div class="xr-pad">' + diverge(bigMoves) + '</div>' : '') +
+      '<h3 class="xr-h">Full equity holdings <small>' + held.length + ' stocks · ' + pc(eqTot, 1) + ' of the fund</small></h3>' +
+      '<table class="xr-tbl xr-full"><thead><tr><th>#</th><th>Stock</th><th>Sector</th><th>Shares</th><th>Value</th><th>Weight</th><th>Change</th></tr></thead><tbody>' +
+      held.map(function (r, i) { var dw = (r[3] || 0) - (r[4] || 0);
+        return '<tr><td>' + (i + 1) + '</td><td>' + esc(r[0]) + (r[10] === 'N' ? ' <i class="xr-new">NEW</i>' : '') + '</td><td>' + esc(r[1]) + '</td><td>' + qty(r[7]) + '</td><td>' + crs(r[5]) + '</td>' +
+          '<td><span class="xr-wbar"><i style="width:' + Math.min(100, (r[3] || 0) / maxW * 100) + '%"></i></span>' + pc(r[3]) + '</td><td class="' + (dw > 0.005 ? 'pos' : dw < -0.005 ? 'neg' : '') + '">' + (s.prevMonth ? (dw > 0 ? '+' : '') + dw.toFixed(2) : '–') + '</td></tr>'; }).join('') + '</tbody></table>' +
+      (others.length ? '<h3 class="xr-h">Debt, REITs, units and others <small>' + others.length + ' holdings</small></h3><table class="xr-tbl xr-full oth"><thead><tr><th>#</th><th>Instrument</th><th>Type / rating</th><th>Value</th><th>Weight</th></tr></thead><tbody>' +
+        others.map(function (o, i) { return '<tr><td>' + (i + 1) + '</td><td>' + esc(o[0]) + '</td><td>' + esc(o[1] || { debt: 'Debt', other: 'REIT / units / other', deriv: 'Derivative', cash: 'Cash' }[o[2]] || '') + '</td><td>' + crs(o[4]) + '</td><td>' + pc(o[3]) + '</td></tr>'; }).join('') + '</tbody></table>' : '') +
+      '<p class="xr-note">Cash, TREPS and net receivables make up the balance (' + pc(a.cash, 2) + '). Shares and values as disclosed by the AMC for ' + mon(s.month) + '.</p>';
+    var p2 = poster('Full holdings & analysis', esc(s.name), '<span class="xr-cat">' + esc(s.cat) + '</span> ' + esc(s.amcName), full, s.month, s.prevMonth);
+
+    /* ---- portfolio changes ---- */
     var order = { N: 0, X: 1, I: 2, D: 3, H: 4 }, lab = { N: 'New', X: 'Exit', I: 'Inc', D: 'Dec', H: 'Hold' };
     var rows = s.rows.slice().sort(function (p, q) { return order[p[10]] - order[q[10]] || Math.abs(q[9] || 0) - Math.abs(p[9] || 0) || (q[3] || 0) - (p[3] || 0); });
-    var cnt = { N: 0, X: 0, I: 0, D: 0, H: 0 }; rows.forEach(function (r) { cnt[r[10]]++; });
-    var ev = statRow([[rows.length, 'Total'], [cnt.N, 'Fresh buys', 'pos'], [cnt.X, 'Exits', 'neg'], [cnt.I, 'Increased', 'blu'], [cnt.D, 'Decreased', 'org'], [cnt.H, 'Held']]) +
-      '<table class="xr-tbl xr-ev"><thead><tr><th>#</th><th>Stock</th><th>Sector</th><th>Status</th><th>Δ change</th><th>' + (s.prevMonth ? mon(s.prevMonth).slice(0, 3) : 'Before') + '</th><th>' + mon(s.month).slice(0, 3) + '</th></tr></thead><tbody>' +
+    var c2 = { N: 0, X: 0, I: 0, D: 0, H: 0 }; rows.forEach(function (r) { c2[r[10]]++; });
+    var ev = statRow([[rows.length, 'Total'], [c2.N, 'Fresh buys', 'pos'], [c2.X, 'Exits', 'neg'], [c2.I, 'Increased', 'blu'], [c2.D, 'Decreased', 'org'], [c2.H, 'Held']]) +
+      '<table class="xr-tbl xr-ev"><thead><tr><th>#</th><th>Stock</th><th>Sector</th><th>Status</th><th>Δ change</th><th>₹ traded</th><th>' + (s.prevMonth ? mon(s.prevMonth).slice(0, 3) : 'Before') + '</th><th>' + mon(s.month).slice(0, 3) + '</th></tr></thead><tbody>' +
       rows.map(function (r, i) {
         var dq = (r[7] || 0) - (r[8] || 0), dw = (r[3] || 0) - (r[4] || 0);
         return '<tr class="st-' + r[10] + '"><td>' + (i + 1) + '</td><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td class="st">' + lab[r[10]] + '</td>' +
-          '<td>' + (r[10] === 'H' ? (dw ? sp(dw) : '–') : (dq > 0 ? '+' : '') + qty(dq) + ' (' + sp(dw) + ')') + '</td><td>' + (r[8] ? qty(r[8]) + ' (' + pc(r[4], 1) + ')' : '–') + '</td><td>' + (r[7] ? qty(r[7]) + ' (' + pc(r[3], 1) + ')' : '–') + '</td></tr>';
+          '<td>' + (r[10] === 'H' ? (dw ? sp(dw) : '–') : (dq > 0 ? '+' : '') + qty(dq) + ' (' + sp(dw) + ')') + '</td><td class="' + ((r[9] || 0) > 0 ? 'pos' : (r[9] || 0) < 0 ? 'neg' : '') + '">' + (r[9] ? crs(r[9]) : '–') + '</td><td>' + (r[8] ? qty(r[8]) + ' (' + pc(r[4], 1) + ')' : '–') + '</td><td>' + (r[7] ? qty(r[7]) + ' (' + pc(r[3], 1) + ')' : '–') + '</td></tr>';
       }).join('') + '</tbody></table>';
-    var p2 = s.prevMonth ? poster('Portfolio changes', esc(s.name), 'What changed in the portfolio this month', ev, s.month, s.prevMonth) : '';
-    return p1 + p2;
+    var p3 = s.prevMonth ? poster('Portfolio changes', esc(s.name), 'What changed in the portfolio this month', ev, s.month, s.prevMonth) : '';
+    return '<nav class="xr-jump"><a href="#xr-p1">One-pager</a><a href="#xr-p2">Full holdings & analysis</a>' + (p3 ? '<a href="#xr-p3">Portfolio changes</a>' : '') + '</nav>' +
+      p1.replace('<article class="xr-poster"', '<article id="xr-p1" class="xr-poster"') + p2.replace('<article class="xr-poster"', '<article id="xr-p2" class="xr-poster"') + p3.replace('<article class="xr-poster"', '<article id="xr-p3" class="xr-poster"');
   }
 
   /* ---------- render ---------- */
   function busy(t) { out.innerHTML = '<p class="xr-wait">' + (t || 'Loading…') + '</p>'; }
   function render() {
     syncUrl();
-    var a = selAmc.value, c = selCat.value, sv = selSch.value;
+    var a = S.amc, c = S.cat, sv = S.scheme;
     if (!a && !c) { out.innerHTML = '<div class="xr-empty"><h3>Choose a fund house or a category</h3><p>Pick a fund house to see what it bought and sold, or a category to see inflows and outflows across all fund houses. Then choose a scheme for its one-pager.</p></div>'; return; }
     busy();
     var job;
@@ -213,7 +325,10 @@
       var p = sv.split('|');
       job = load(amcMonth(p[0]) + '/amc/' + p[0] + '.json').then(function (d) {
         var s = d.schemes.filter(function (x) { return x.id === p[1]; })[0];
-        return s ? viewScheme(s) : '<p class="xr-wait">This scheme is not available this month.</p>';
+        if (!s) return '<p class="xr-wait">This scheme is not available this month.</p>';
+        var cat = IDX.cats.filter(function (x) { return x.name === s.cat; })[0];
+        return (cat ? load(s.month + '/cat/' + cat.slug + '.json').catch(function () { return { schemes: [] }; }) : Promise.resolve({ schemes: [] }))
+          .then(function (cd) { return viewScheme(s, cd.schemes); });
       });
     } else if (a) {
       job = load(amcMonth(a) + '/amc/' + a + '.json').then(function (d) {
@@ -237,7 +352,8 @@
     return '<div class="xr-tools"><button type="button" class="btn btn-gold" data-x="png">Download image</button><button type="button" class="btn btn-ghost" data-x="pdf">Download PDF</button>' +
       '<button type="button" class="btn btn-ghost" data-x="share">Share on WhatsApp</button><p class="xr-tmsg" role="status"></p></div>';
   }
-  function fileBase() { var t = (selSch.selectedOptions[0] && selSch.value ? selSch.selectedOptions[0].text : (selAmc.value ? selAmc.selectedOptions[0].text : '') + ' ' + (selCat.value || ''));
+  function fileBase() { var sc = S.scheme ? schemesIn(S.scheme.split('|')[0], '').filter(function (x) { return x.s.id === S.scheme.split('|')[1]; })[0] : null;
+    var t = sc ? sc.s.name : (S.amc ? amcById(S.amc).name : '') + ' ' + (S.cat || '');
     return 'SAMRIV-Fund-XRay-' + t.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') + '-' + (IDX.latest || ''); }
   function snap() {
     var H = window.htmlToImage; if (!H) return Promise.reject(new Error('lib'));
@@ -293,18 +409,14 @@
   }
 
   /* ---------- start ---------- */
-  selAmc.addEventListener('change', function () { fillCat(); fillScheme(); selSch.value = ''; render(); });
-  selCat.addEventListener('change', function () { fillScheme(); selSch.value = ''; render(); });
-  selSch.addEventListener('change', render);
-
   load('index.json').then(function (d) {
     IDX = d; cache = {}; cache['index.json'] = Promise.resolve(d);
     $('#xrMonth').textContent = mon(d.latest); $('#xrCount').textContent = d.amcs.length;
-    fillAmc();
     var q = new URLSearchParams(location.search);
-    if (q.get('amc')) selAmc.value = q.get('amc');
-    fillCat(); if (q.get('cat')) selCat.value = q.get('cat');
-    fillScheme(); if (q.get('scheme')) { var o = [].slice.call(selSch.options).filter(function (x) { return x.value.split('|')[1] === q.get('scheme'); })[0]; if (o) selSch.value = o.value; }
+    if (q.get('amc') && amcById(q.get('amc'))) S.amc = q.get('amc');
+    if (q.get('cat')) S.cat = q.get('cat');
+    if (q.get('scheme')) { var hit = schemesIn(S.amc, '').filter(function (x) { return x.s.id === q.get('scheme'); })[0]; if (hit) { S.amc = hit.amc.id; S.scheme = hit.amc.id + '|' + hit.s.id; } }
+    bindPicker(); drawPicker();
     render();
   }).catch(function () { out.innerHTML = '<p class="xr-wait">Fund X-Ray data is not available right now. Please try again later.</p>'; });
 })();
