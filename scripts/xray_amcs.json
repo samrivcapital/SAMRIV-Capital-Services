@@ -120,41 +120,45 @@
   "name": "Bandhan Mutual Fund",
   "amfi": "Bandhan AMC Limited",
   "funds": "Bandhan",
-  "page": "https://bandhanmutual.com/statutory-disclosures/scheme-portfolios/monthly-half-yearly",
+  "page": "https://bandhanmutual.com/downloads/disclosures",
   "mode": "generic",
-  "steps": [
-   {
-    "each": "button:has-text(\"Bandhan\")",
-    "options": "li",
-    "skip": "Gilt|Money Market|Liquid|Overnight|Bond|Term Plan|Maturity Plan|Short Term|Long Term|Medium|Credit Risk|Floating|Gold|Silver|FOF|Fund of Funds|Treasury|Ultra Short|Dynamic Term|Debt|SDL|IBX",
-    "download": "button.bg-gray-200",
-    "match": "^Bandhan ",
-    "pause": 6000
-   },
-   {
-    "reload": true,
-    "wait": 3000
-   },
-   {
-    "click": "$m1",
-    "exact": true,
-    "wait": 1200
-   },
-   {
-    "click": "$m2",
-    "exact": true,
-    "wait": 3000
-   },
-   {
-    "each": "button:has-text(\"Bandhan\")",
-    "options": "li",
-    "skip": "Gilt|Money Market|Liquid|Overnight|Bond|Term Plan|Maturity Plan|Short Term|Long Term|Medium|Credit Risk|Floating|Gold|Silver|FOF|Fund of Funds|Treasury|Ultra Short|Dynamic Term|Debt|SDL|IBX",
-    "download": "button.bg-gray-200",
-    "match": "^Bandhan ",
-    "pause": 6000
-   }
-  ],
-  "timeout": 2400
+  "parked": {
+   "page": "https://bandhanmutual.com/statutory-disclosures/scheme-portfolios/monthly-half-yearly",
+   "steps": [
+    {
+     "each": "button:has-text(\"Bandhan\")",
+     "options": "li",
+     "skip": "Gilt|Money Market|Liquid|Overnight|Bond|Term Plan|Maturity Plan|Short Term|Long Term|Medium|Credit Risk|Floating|Gold|Silver|FOF|Fund of Funds|Treasury|Ultra Short|Dynamic Term|Debt|SDL|IBX",
+     "download": "button.bg-gray-200",
+     "match": "^Bandhan ",
+     "pause": 6000
+    },
+    {
+     "reload": true,
+     "wait": 3000
+    },
+    {
+     "click": "$m1",
+     "exact": true,
+     "wait": 1200
+    },
+    {
+     "click": "$m2",
+     "exact": true,
+     "wait": 3000
+    },
+    {
+     "each": "button:has-text(\"Bandhan\")",
+     "options": "li",
+     "skip": "Gilt|Money Market|Liquid|Overnight|Bond|Term Plan|Maturity Plan|Short Term|Long Term|Medium|Credit Risk|Floating|Gold|Silver|FOF|Fund of Funds|Treasury|Ultra Short|Dynamic Term|Debt|SDL|IBX",
+     "download": "button.bg-gray-200",
+     "match": "^Bandhan ",
+     "pause": 6000
+    }
+   ],
+   "timeout": 2400,
+   "note": "polite routine under test; unpark after review"
+  }
  },
  {
   "id": "bank-of-india",
