@@ -1,8 +1,51 @@
 {
- "built": "2026-12-12T17:03:33Z",
+ "built": "2026-12-12T17:10:59Z",
  "latest": "2026-11",
  "navAsOf": "2026-12-11",
  "amcs": [
+  {
+   "id": "360-one",
+   "name": "360 ONE Mutual Fund",
+   "month": "2026-11",
+   "schemes": [
+    {
+     "id": "360-one-focused-fund",
+     "name": "360 ONE Focused Fund",
+     "cat": "Focused",
+     "aum": 6994.0
+    },
+    {
+     "id": "360-one-quant-fund",
+     "name": "360 ONE Quant Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 787.0
+    },
+    {
+     "id": "360-one-elss-tax-saver-nifty-50-index-fund",
+     "name": "360 ONE ELSS Tax Saver Nifty 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 74.0
+    },
+    {
+     "id": "360-one-flexicap-fund",
+     "name": "360 ONE Flexicap Fund",
+     "cat": "Flexi Cap",
+     "aum": 2419.0
+    },
+    {
+     "id": "360-one-balanced-hybrid-fund",
+     "name": "360 ONE Balanced Hybrid Fund",
+     "cat": "Balanced Hybrid",
+     "aum": 666.0
+    },
+    {
+     "id": "360-one-multi-asset-allocation-fund",
+     "name": "360 ONE Multi Asset Allocation Fund",
+     "cat": "Multi Asset Allocation",
+     "aum": 504.0
+    }
+   ]
+  },
   {
    "id": "abakkus",
    "name": "Abakkus Mutual Fund",
@@ -2918,6 +2961,12 @@
      "name": "SBI Quality Fund",
      "cat": "Sectoral & Thematic",
      "aum": 2841.0
+    },
+    {
+     "id": "sbi-balanced-hybrid-fund",
+     "name": "SBI Balanced Hybrid Fund",
+     "cat": "Balanced Hybrid",
+     "aum": 2157.0
     }
    ]
   },
@@ -3696,13 +3745,13 @@
    "name": "Flexi Cap",
    "slug": "flexi-cap",
    "group": "Equity",
-   "amcs": 28
+   "amcs": 29
   },
   {
    "name": "Focused",
    "slug": "focused",
    "group": "Equity",
-   "amcs": 17
+   "amcs": 18
   },
   {
    "name": "Value",
@@ -3726,7 +3775,7 @@
    "name": "Sectoral & Thematic",
    "slug": "sectoral-thematic",
    "group": "Equity",
-   "amcs": 24
+   "amcs": 25
   },
   {
    "name": "Aggressive Hybrid",
@@ -3744,7 +3793,7 @@
    "name": "Multi Asset Allocation",
    "slug": "multi-asset-allocation",
    "group": "Hybrid",
-   "amcs": 22
+   "amcs": 23
   },
   {
    "name": "Equity Savings",
@@ -3759,10 +3808,16 @@
    "amcs": 11
   },
   {
+   "name": "Balanced Hybrid",
+   "slug": "balanced-hybrid",
+   "group": "Hybrid",
+   "amcs": 2
+  },
+  {
    "name": "Index Funds",
    "slug": "index-funds",
    "group": "Equity",
-   "amcs": 18
+   "amcs": 19
   }
  ],
  "problems": []

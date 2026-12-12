@@ -37,8 +37,8 @@ MON3 = [m[:3] for m in MONTHS]
 # positions are hedged with futures, so "buying" there is not a view on the stock.
 CATS = ['Large Cap', 'Mid Cap', 'Small Cap', 'Large & Mid Cap', 'Multi Cap', 'Flexi Cap', 'Focused', 'Value', 'Contra',
         'Dividend Yield', 'ELSS (Tax Saver)', 'Sectoral & Thematic', 'Aggressive Hybrid', 'Balanced Advantage',
-        'Dynamic Asset Allocation', 'Multi Asset Allocation', 'Equity Savings', 'Conservative Hybrid', 'Index Funds']
-HYBRID = {'Aggressive Hybrid', 'Balanced Advantage', 'Dynamic Asset Allocation', 'Multi Asset Allocation', 'Equity Savings', 'Conservative Hybrid'}
+        'Dynamic Asset Allocation', 'Multi Asset Allocation', 'Equity Savings', 'Conservative Hybrid', 'Balanced Hybrid', 'Index Funds']
+HYBRID = {'Aggressive Hybrid', 'Balanced Advantage', 'Dynamic Asset Allocation', 'Multi Asset Allocation', 'Equity Savings', 'Conservative Hybrid', 'Balanced Hybrid'}
 
 
 def get(url, path=None, data=None, headers=None, tries=3):
@@ -371,10 +371,12 @@ def nice(name):
     name = re.sub(r'^([A-Za-z]+)\s+-\s+', r'\1 ', strip_former(name)).rstrip('.').strip()
     name = re.sub(r'(?i)\btrustmf\b', 'TRUSTMF', name)
     name = re.sub(r'(?i)\bMahindraManulife\b', 'Mahindra Manulife', name)
+    name = re.sub(r'(?i)\b360 one\b', '360 ONE', name)
     letters = [c for c in name if c.isalpha()]
     if not letters or sum(c.isupper() for c in letters) / len(letters) < 0.8:
         return name
-    return ' '.join(w if w in KEEP_UP else w.capitalize() if w.isalpha() else '-'.join(x if x in KEEP_UP else x.capitalize() for x in w.split('-')) for w in name.split(' '))
+    name = ' '.join(w if w in KEEP_UP else w.capitalize() if w.isalpha() else '-'.join(x if x in KEEP_UP else x.capitalize() for x in w.split('-')) for w in name.split(' '))
+    return re.sub(r'(?i)\b360 one\b', '360 ONE', name)
 
 
 def slug(s):

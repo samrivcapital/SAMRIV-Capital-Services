@@ -5,7 +5,31 @@
   "amfi": "360 ONE Asset Management Limited",
   "funds": "360 ONE",
   "page": "https://www.360.one/asset/mutual-funds/downloads/",
-  "mode": "generic"
+  "mode": "generic",
+  "steps": [
+   {
+    "click": "Agree",
+    "exact": true,
+    "wait": 1500
+   },
+   {
+    "press": "#tab-trigger-disclosures",
+    "force": true,
+    "wait": 2500
+   },
+   {
+    "press": "#tab-panel-disclosures button:has-text(\"Select Subcategory\")",
+    "wait": 800
+   },
+   {
+    "press": "#tab-panel-disclosures >> text=\"Monthly Portfolio\"",
+    "wait": 3500
+   },
+   {
+    "grab": "#tab-panel-disclosures span",
+    "match": "^\\s*($m1|$m2)\\s*$"
+   }
+  ]
  },
  {
   "id": "abakkus",

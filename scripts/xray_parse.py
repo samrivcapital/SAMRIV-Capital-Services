@@ -112,7 +112,7 @@ def _scheme_name(rows, hdr):
             if not t:
                 continue
             for line in t.split('\n'):                     # one cell may hold "XYZ Mutual Fund" and the scheme name on two lines
-                first = re.split(r'\(an |\(An |\( An ', line)[0].strip()
+                first = re.split(r'(?i)\(\s*an |\s[-–]\s+an\s', line)[0].strip()   # drop "(An open ended …)" / " - An open ended …"
                 low = first.lower()
                 if not first or any(x in low for x in ('asset management', 'monthly portfolio', 'portfolio statement', 'registered office', 'cin:',
                                                        'investment manager', 'back to index')):

@@ -66,7 +66,7 @@ async function one(a, out) {
           }
         }
         if (st.grab) {
-          let loc = p.locator(st.grab); if (st.match) loc = loc.filter({ hasText: new RegExp(st.match, 'i') });
+          let loc = p.locator(st.grab); if (st.match) loc = loc.filter({ hasText: new RegExp(tok(st.match), 'i') });
           const n = Math.min(await loc.count(), 12);
           for (let i = 0; i < n; i++) {
             const el = loc.nth(i), t = (await el.innerText({ timeout: 2000 }).catch(() => '')).trim();
