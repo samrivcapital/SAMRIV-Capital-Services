@@ -148,6 +148,23 @@ def src_mirae(cache, amc, harvest_dir):
     return src_generic(cache, amc, harvest_dir, files)
 
 
+def src_uti(cache, amc, harvest_dir):
+    """UTI: its download form calls a public service that returns the consolidated zip for a year and month."""
+    today = dt.date.today()
+    files = []
+    for back in range(1, 6):
+        y, m = today.year, today.month - back
+        while m < 1:
+            y, m = y - 1, m + 12
+        try:
+            d = json.loads(get(f'https://www.utimf.com/api/get-consolidate-portfolio-disclosure?year={y}&month={MONTHS[m - 1]}'))
+        except Exception:
+            continue
+        for r in d.get('rows', []):
+            files.append({'u': r.get('url') or r.get('doc'), 't': f"{r.get('name', '')} {MONTHS[m - 1]} {y}"})
+    return src_generic(cache, amc, harvest_dir, files)
+
+
 def src_generic(cache, amc, harvest_dir, files=None):
     """Any AMC: links found on its page by scripts/xray_harvest.js; take the latest month that has files and the month before."""
     import zipfile
@@ -207,7 +224,7 @@ def src_generic(cache, amc, harvest_dir, files=None):
 
 
 SPECIAL = {'invesco': src_invesco, 'motilal': src_motilal, 'ppfas': src_ppfas}
-SPECIAL_H = {'mirae': src_mirae}
+SPECIAL_H = {'mirae': src_mirae, 'uti': src_uti}
 AMCS = [a for a in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'xray_amcs.json')))]
 
 
@@ -224,6 +241,7 @@ KEEP_UP = {'SBI', 'ELSS', 'ETF', 'PSU', 'ESG', 'MNC', 'BFSI', 'DSP', 'HDFC', 'IC
 
 def nice(name):
     """AMFI writes some names in capitals ("SBI FLEXICAP FUND"); show them as "SBI Flexicap Fund"."""
+    name = re.sub(r'^([A-Za-z]+)\s+-\s+', r'\1 ', name.strip()).rstrip('.').strip()
     letters = [c for c in name if c.isalpha()]
     if not letters or sum(c.isupper() for c in letters) / len(letters) < 0.8:
         return name

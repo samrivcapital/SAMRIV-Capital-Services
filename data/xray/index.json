@@ -1,5 +1,5 @@
 {
- "built": "2026-12-12T13:29:16Z",
+ "built": "2026-12-12T13:37:48Z",
  "latest": "2026-11",
  "navAsOf": "2026-12-11",
  "amcs": [
@@ -2242,6 +2242,259 @@
    ]
   },
   {
+   "id": "uti",
+   "name": "UTI Mutual Fund",
+   "month": "2026-11",
+   "schemes": [
+    {
+     "id": "uti-unit-linked-insurance-plan",
+     "name": "UTI Unit Linked Insurance Plan",
+     "cat": "Balanced Advantage",
+     "aum": 5063.0
+    },
+    {
+     "id": "uti-large-cap-fund",
+     "name": "UTI Large Cap Fund",
+     "cat": "Large Cap",
+     "aum": 12886.0
+    },
+    {
+     "id": "uti-flexi-cap-fund",
+     "name": "UTI Flexi Cap Fund",
+     "cat": "Flexi Cap",
+     "aum": 24518.0
+    },
+    {
+     "id": "uti-large-mid-cap-fund",
+     "name": "UTI Large & Mid Cap Fund",
+     "cat": "Large & Mid Cap",
+     "aum": 6838.0
+    },
+    {
+     "id": "uti-aggressive-hybrid-fund",
+     "name": "UTI Aggressive Hybrid Fund",
+     "cat": "Aggressive Hybrid",
+     "aum": 6869.0
+    },
+    {
+     "id": "uti-mnc-fund",
+     "name": "UTI MNC Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 2741.0
+    },
+    {
+     "id": "uti-healthcare-fund",
+     "name": "UTI Healthcare Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1578.0
+    },
+    {
+     "id": "uti-elss-tax-saver-fund",
+     "name": "UTI ELSS Tax Saver Fund",
+     "cat": "ELSS (Tax Saver)",
+     "aum": 3565.0
+    },
+    {
+     "id": "uti-nifty-50-index-fund",
+     "name": "UTI Nifty 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 32933.0
+    },
+    {
+     "id": "uti-mid-cap-fund",
+     "name": "UTI Mid Cap Fund",
+     "cat": "Mid Cap",
+     "aum": 12514.0
+    },
+    {
+     "id": "uti-infrastructure-fund",
+     "name": "UTI Infrastructure Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 2156.0
+    },
+    {
+     "id": "uti-transportation-and-logistics-fund",
+     "name": "UTI Transportation and Logistics Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 4429.0
+    },
+    {
+     "id": "uti-banking-and-financial-services-fund",
+     "name": "UTI Banking and Financial Services Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1511.0
+    },
+    {
+     "id": "uti-conservative-hybrid-fund",
+     "name": "UTI Conservative Hybrid Fund",
+     "cat": "Conservative Hybrid",
+     "aum": 1611.0
+    },
+    {
+     "id": "uti-value-fund",
+     "name": "UTI Value Fund",
+     "cat": "Value",
+     "aum": 9957.0
+    },
+    {
+     "id": "uti-india-consumer-fund",
+     "name": "UTI India Consumer Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 761.0
+    },
+    {
+     "id": "uti-multi-asset-allocation-fund",
+     "name": "UTI Multi Asset Allocation Fund",
+     "cat": "Multi Asset Allocation",
+     "aum": 6816.0
+    },
+    {
+     "id": "uti-nifty-next-50-index-fund",
+     "name": "UTI Nifty Next 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 7935.0
+    },
+    {
+     "id": "uti-equity-savings-fund",
+     "name": "UTI Equity Savings Fund",
+     "cat": "Equity Savings",
+     "aum": 822.0
+    },
+    {
+     "id": "uti-small-cap-fund",
+     "name": "UTI Small Cap Fund",
+     "cat": "Small Cap",
+     "aum": 5344.0
+    },
+    {
+     "id": "uti-nifty-200-momentum-30-index-fund",
+     "name": "UTI Nifty 200 Momentum 30 Index Fund",
+     "cat": "Index Funds",
+     "aum": 8081.0
+    },
+    {
+     "id": "uti-focused-fund-30-stocks",
+     "name": "UTI Focused Fund (30 stocks)",
+     "cat": "Focused",
+     "aum": 2604.0
+    },
+    {
+     "id": "uti-bse-sensex-index-fund",
+     "name": "UTI BSE Sensex Index Fund",
+     "cat": "Index Funds",
+     "aum": 214.0
+    },
+    {
+     "id": "uti-bse-low-volatility-index-fund",
+     "name": "UTI BSE Low Volatility Index Fund",
+     "cat": "Index Funds",
+     "aum": 432.0
+    },
+    {
+     "id": "uti-nifty-midcap-150-quality-50-index-fund",
+     "name": "UTI Nifty Midcap 150 Quality 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 256.0
+    },
+    {
+     "id": "uti-nifty-500-value-50-index-fund",
+     "name": "UTI Nifty 500 Value 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 912.0
+    },
+    {
+     "id": "uti-nifty50-equal-weight-index-fund",
+     "name": "UTI Nifty50 Equal Weight Index Fund",
+     "cat": "Index Funds",
+     "aum": 170.0
+    },
+    {
+     "id": "uti-bse-housing-index-fund",
+     "name": "UTI BSE Housing Index Fund",
+     "cat": "Index Funds",
+     "aum": 22.0
+    },
+    {
+     "id": "uti-balanced-advantage-fund",
+     "name": "UTI Balanced Advantage Fund",
+     "cat": "Balanced Advantage",
+     "aum": 3048.0
+    },
+    {
+     "id": "uti-innovation-fund",
+     "name": "UTI Innovation Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 793.0
+    },
+    {
+     "id": "uti-nifty-200-quality-30-index-fund",
+     "name": "UTI Nifty 200 Quality 30 Index Fund",
+     "cat": "Index Funds",
+     "aum": 504.0
+    },
+    {
+     "id": "uti-nifty-private-bank-index-fund",
+     "name": "UTI Nifty Private Bank Index Fund",
+     "cat": "Index Funds",
+     "aum": 305.0
+    },
+    {
+     "id": "uti-nifty-alpha-low-volatility-30-index-fund",
+     "name": "UTI Nifty Alpha Low-Volatility 30 Index Fund",
+     "cat": "Index Funds",
+     "aum": 68.0
+    },
+    {
+     "id": "uti-nifty-midcap-150-index-fund",
+     "name": "UTI Nifty Midcap 150 Index Fund",
+     "cat": "Index Funds",
+     "aum": 83.0
+    },
+    {
+     "id": "uti-quant-fund",
+     "name": "UTI Quant Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1441.0
+    },
+    {
+     "id": "uti-nifty-midsmallcap-400-momentum-quality-100-index-fund",
+     "name": "UTI Nifty Midsmallcap 400 Momentum Quality 100 Index Fund",
+     "cat": "Index Funds",
+     "aum": 144.0
+    },
+    {
+     "id": "uti-nifty-india-manufacturing-index-fund",
+     "name": "UTI Nifty India Manufacturing Index Fund",
+     "cat": "Index Funds",
+     "aum": 32.0
+    },
+    {
+     "id": "uti-multi-cap-fund",
+     "name": "UTI Multi Cap Fund",
+     "cat": "Multi Cap",
+     "aum": 2260.0
+    },
+    {
+     "id": "uti-nifty500-shariah-index-fund",
+     "name": "UTI Nifty500 Shariah Index Fund",
+     "cat": "Index Funds",
+     "aum": 104.0
+    },
+    {
+     "id": "uti-bse-india-sector-leaders-index-fund",
+     "name": "UTI BSE India Sector Leaders Index Fund",
+     "cat": "Index Funds",
+     "aum": 41.0
+    },
+    {
+     "id": "uti-nifty-india-new-age-consumption-index-fund",
+     "name": "UTI Nifty India New Age Consumption Index Fund",
+     "cat": "Index Funds",
+     "aum": 35.0
+    }
+   ]
+  },
+  {
    "id": "unifi",
    "name": "Unifi Mutual Fund",
    "month": "2026-11",
@@ -2423,49 +2676,49 @@
    "name": "Large Cap",
    "slug": "large-cap",
    "group": "Equity",
-   "amcs": 12
+   "amcs": 13
   },
   {
    "name": "Mid Cap",
    "slug": "mid-cap",
    "group": "Equity",
-   "amcs": 12
+   "amcs": 13
   },
   {
    "name": "Small Cap",
    "slug": "small-cap",
    "group": "Equity",
-   "amcs": 15
+   "amcs": 16
   },
   {
    "name": "Large & Mid Cap",
    "slug": "large-mid-cap",
    "group": "Equity",
-   "amcs": 14
+   "amcs": 15
   },
   {
    "name": "Multi Cap",
    "slug": "multi-cap",
    "group": "Equity",
-   "amcs": 11
+   "amcs": 12
   },
   {
    "name": "Flexi Cap",
    "slug": "flexi-cap",
    "group": "Equity",
-   "amcs": 18
+   "amcs": 19
   },
   {
    "name": "Focused",
    "slug": "focused",
    "group": "Equity",
-   "amcs": 10
+   "amcs": 11
   },
   {
    "name": "Value",
    "slug": "value",
    "group": "Equity",
-   "amcs": 9
+   "amcs": 10
   },
   {
    "name": "Contra",
@@ -2477,49 +2730,49 @@
    "name": "ELSS (Tax Saver)",
    "slug": "elss-tax-saver",
    "group": "Equity",
-   "amcs": 15
+   "amcs": 16
   },
   {
    "name": "Sectoral & Thematic",
    "slug": "sectoral-thematic",
    "group": "Equity",
-   "amcs": 15
+   "amcs": 16
   },
   {
    "name": "Aggressive Hybrid",
    "slug": "aggressive-hybrid",
    "group": "Hybrid",
-   "amcs": 9
+   "amcs": 10
   },
   {
    "name": "Balanced Advantage",
    "slug": "balanced-advantage",
    "group": "Hybrid",
-   "amcs": 16
+   "amcs": 17
   },
   {
    "name": "Multi Asset Allocation",
    "slug": "multi-asset-allocation",
    "group": "Hybrid",
-   "amcs": 13
+   "amcs": 14
   },
   {
    "name": "Equity Savings",
    "slug": "equity-savings",
    "group": "Hybrid",
-   "amcs": 9
+   "amcs": 10
   },
   {
    "name": "Conservative Hybrid",
    "slug": "conservative-hybrid",
    "group": "Hybrid",
-   "amcs": 6
+   "amcs": 7
   },
   {
    "name": "Index Funds",
    "slug": "index-funds",
    "group": "Equity",
-   "amcs": 9
+   "amcs": 10
   }
  ],
  "problems": []

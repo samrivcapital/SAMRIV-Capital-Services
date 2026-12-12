@@ -50,13 +50,18 @@ def _clean(t):
     return re.sub(r'[\s#*^$@~\u00a5\u2020\u2021]+$', '', t).strip()
 
 
+def _is_header(r):
+    low = [_txt(c).lower() for c in r]
+    return any(c == 'isin' or c.startswith('isin') for c in low) and any('% to' in c or '% of' in c or c.startswith('% ') for c in low) \
+        and any('quantity' in c for c in low)
+
+
 def _find_header(rows):
-    for i, r in enumerate(rows[:60]):
-        low = [_txt(c).lower() for c in r]
-        if any(c == 'isin' or c.startswith('isin') for c in low) and any('% to' in c or '% of' in c or c.startswith('% ') for c in low) \
-                and any('quantity' in c for c in low):
-            return i
-    return None
+    return next((i for i, r in enumerate(rows[:60]) if _is_header(r)), None)
+
+
+def _find_headers(rows):
+    return [i for i, r in enumerate(rows) if _is_header(r)]
 
 
 def _col(low, *keys, exclude=()):
@@ -90,7 +95,7 @@ def _scheme_name(rows, hdr):
     for r in rows[:hdr]:
         cells = [_txt(c) for c in r]
         for j, t in enumerate(cells):
-            m = re.match(r'(?i)\s*scheme\s*name\s*[:\-]?\s*(.*)$', t)
+            m = re.match(r'(?i)\s*scheme\s*(?:name)?\s*[:\-]\s*(.*)$', t) or re.match(r'(?i)\s*scheme\s*name\s*(.*)$', t)
             if m:
                 nm = m.group(1).strip() or next((c for c in cells[j + 1:] if c), '')
                 if nm:
@@ -118,9 +123,27 @@ def _scheme_name(rows, hdr):
     return None
 
 
-def parse_sheet(df, hint=None):
+def parse_sheets(df, hint=None):
+    """One sheet may hold one scheme, or several schemes one below the other (e.g. UTI)."""
     rows = df.values.tolist()
-    hdr = _find_header(rows)
+    hs = _find_headers(rows)
+    if len(hs) <= 1:
+        r = parse_sheet(rows, hint)
+        return [r] if r else []
+    out = []
+    for j, h in enumerate(hs):
+        start = hs[j - 1] + 1 if j else 0
+        # the block runs from just after the previous scheme's data to just before the next scheme's title lines
+        nxt = hs[j + 1] if j + 1 < len(hs) else len(rows)
+        top = max(start, h - 10)
+        r = parse_sheet(rows[top:nxt], None, title_rows=rows[top:h])
+        if r:
+            out.append(r)
+    return out
+
+
+def parse_sheet(rows, hint=None, title_rows=None):
+    hdr = _find_header(rows) if title_rows is None else len(title_rows)
     if hdr is None:
         return None
     low = [_txt(c).lower() for c in rows[hdr]]
@@ -202,12 +225,13 @@ def parse_file(path):
     found = {}
     for sh, df in sheets.items():
         try:
-            s = parse_sheet(df, hint if len(sheets) == 1 else None)
+            lst = parse_sheets(df, hint if len(sheets) == 1 else None)
         except Exception:
-            s = None
-        if not s or not s['name']:
-            continue
-        k = s['name'].lower()
-        if k not in found or len(s['holdings']) > len(found[k]['holdings']):
-            found[k] = s
+            lst = []
+        for s in lst:
+            if not s or not s['name']:
+                continue
+            k = s['name'].lower()
+            if k not in found or len(s['holdings']) > len(found[k]['holdings']):
+                found[k] = s
     return list(found.values())
