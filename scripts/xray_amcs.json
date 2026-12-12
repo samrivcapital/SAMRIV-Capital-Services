@@ -322,7 +322,41 @@
   "amfi": "Jio BlackRock Asset Management Private Limited",
   "funds": "Jio BlackRock",
   "page": "https://www.jioblackrockamc.com/statutory-disclosure/disclosures/monthly-portfolio-disclosure",
-  "mode": "generic"
+  "mode": "generic",
+  "steps": [
+   {
+    "press": ".ant-select >> nth=0",
+    "wait": 800
+   },
+   {
+    "press": ".ant-select-item-option[title=\"$F1\"]:visible",
+    "wait": 2500
+   },
+   {
+    "press": ".ant-select >> nth=1",
+    "wait": 800
+   },
+   {
+    "press": ".ant-select-item-option[title=\"$m1\"]:visible",
+    "wait": 4000
+   },
+   {
+    "press": ".ant-select >> nth=0",
+    "wait": 800
+   },
+   {
+    "press": ".ant-select-item-option[title=\"$F2\"]:visible",
+    "wait": 2500
+   },
+   {
+    "press": ".ant-select >> nth=1",
+    "wait": 800
+   },
+   {
+    "press": ".ant-select-item-option[title=\"$m2\"]:visible",
+    "wait": 4000
+   }
+  ]
  },
  {
   "id": "jm-financial",

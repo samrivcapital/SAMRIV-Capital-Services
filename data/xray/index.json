@@ -1,5 +1,5 @@
 {
- "built": "2026-12-12T17:10:59Z",
+ "built": "2026-12-12T17:17:20Z",
  "latest": "2026-11",
  "navAsOf": "2026-12-11",
  "amcs": [
@@ -1739,6 +1739,61 @@
      "name": "Invesco India Multi Asset Allocation Fund",
      "cat": "Multi Asset Allocation",
      "aum": 1256.0
+    }
+   ]
+  },
+  {
+   "id": "jio-blackrock",
+   "name": "Jio BlackRock Mutual Fund",
+   "month": "2026-11",
+   "schemes": [
+    {
+     "id": "jioblackrock-sector-rotation-fund",
+     "name": "JioBlackRock Sector Rotation Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 187.0
+    },
+    {
+     "id": "jioblackrock-flexi-cap-fund",
+     "name": "JioBlackRock Flexi Cap Fund",
+     "cat": "Flexi Cap",
+     "aum": 3404.0
+    },
+    {
+     "id": "jioblackrock-large-cap-fund",
+     "name": "JioBlackRock Large Cap Fund",
+     "cat": "Large Cap",
+     "aum": 57.0
+    },
+    {
+     "id": "jioblackrock-nifty-midcap-150-index-fund",
+     "name": "JioBlackRock Nifty Midcap 150 Index Fund",
+     "cat": "Index Funds",
+     "aum": 296.0
+    },
+    {
+     "id": "jioblackrock-nifty-next-50-index-fund",
+     "name": "JioBlackRock Nifty Next 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 247.0
+    },
+    {
+     "id": "jioblackrock-balanced-advantage-fund",
+     "name": "JioBlackRock Balanced Advantage Fund",
+     "cat": "Balanced Advantage",
+     "aum": 37.0
+    },
+    {
+     "id": "jioblackrock-nifty-50-index-fund",
+     "name": "JioBlackRock Nifty 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 319.0
+    },
+    {
+     "id": "jioblackrock-nifty-smallcap-250-index-fund",
+     "name": "JioBlackRock Nifty Smallcap 250 Index Fund",
+     "cat": "Index Funds",
+     "aum": 414.0
     }
    ]
   },
@@ -3715,7 +3770,7 @@
    "name": "Large Cap",
    "slug": "large-cap",
    "group": "Equity",
-   "amcs": 20
+   "amcs": 21
   },
   {
    "name": "Mid Cap",
@@ -3745,7 +3800,7 @@
    "name": "Flexi Cap",
    "slug": "flexi-cap",
    "group": "Equity",
-   "amcs": 29
+   "amcs": 30
   },
   {
    "name": "Focused",
@@ -3775,7 +3830,7 @@
    "name": "Sectoral & Thematic",
    "slug": "sectoral-thematic",
    "group": "Equity",
-   "amcs": 25
+   "amcs": 26
   },
   {
    "name": "Aggressive Hybrid",
@@ -3787,7 +3842,7 @@
    "name": "Balanced Advantage",
    "slug": "balanced-advantage",
    "group": "Hybrid",
-   "amcs": 24
+   "amcs": 25
   },
   {
    "name": "Multi Asset Allocation",
@@ -3817,7 +3872,7 @@
    "name": "Index Funds",
    "slug": "index-funds",
    "group": "Equity",
-   "amcs": 19
+   "amcs": 20
   }
  ],
  "problems": []

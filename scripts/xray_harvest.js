@@ -28,12 +28,12 @@ async function one(a, out) {
     await p.waitForLoadState('networkidle', { timeout: 25000 }).catch(() => {});
     await p.waitForTimeout(2500);
     // AMC-specific steps from scripts/xray_amcs.json, e.g. open a section or choose from a dropdown
-    // "$m1" = name of last month, "$y1" = its year, "$f1" = its financial year, "$m2"/"$y2"/"$f2" = the month before
+    // "$m1" = name of last month, "$y1" = its year, "$f1" = its financial year ("2026-27"; "$F1" = "2026-2027"), "$m2"/"$y2"/"$f2" = the month before
     const MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     const ago = n => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - n); return d; };
     // "$f1" = Indian financial year of that month, e.g. "2026-27"
     const fy = d => { const y = d.getMonth() >= 3 ? d.getFullYear() : d.getFullYear() - 1; return y + '-' + String((y + 1) % 100).padStart(2, '0'); };
-    const tok = v => String(v).replace(/\$m(\d)/g, (_, n) => MN[ago(+n).getMonth()]).replace(/\$y(\d)/g, (_, n) => String(ago(+n).getFullYear())).replace(/\$f(\d)/g, (_, n) => fy(ago(+n)));
+    const tok = v => String(v).replace(/\$m(\d)/g, (_, n) => MN[ago(+n).getMonth()]).replace(/\$y(\d)/g, (_, n) => String(ago(+n).getFullYear())).replace(/\$f(\d)/g, (_, n) => fy(ago(+n))).replace(/\$F(\d)/g, (_, n) => fy(ago(+n)).replace(/-(\d\d)$/, (_, z) => '-' + String(+fy(ago(+n)).slice(0, 4) + 1)));
     const collect = async () => (await p.$$eval('a', as => as.map(x => [x.href || '', (x.textContent || '') + ' ' + (x.closest('tr,li') ? (x.closest('tr,li').textContent || '').slice(0, 160) : '')]))).forEach(([u, t]) => add(u, t));
     for (const st of a.steps || []) {
       if (process.env.XR_DEBUG) console.error(new Date().toISOString().slice(11, 19), JSON.stringify(st).slice(0, 70));
@@ -41,7 +41,7 @@ async function one(a, out) {
         if (st.click) await p.getByText(tok(st.click), { exact: !!st.exact }).first().click({ timeout: 5000 });
         if (st.select) await p.locator(st.select).first().selectOption({ label: tok(st.option) }, { timeout: 5000 });
         if (st.key) await p.keyboard.press(st.key);
-        if (st.press) await p.locator(st.press).first().click({ timeout: 5000, force: !!st.force });
+        if (st.press) await p.locator(tok(st.press)).first().click({ timeout: 5000, force: !!st.force });
         // "grab": click every matching download button and note the Excel file it asks for (the file itself is not opened here)
         // "each": open a dropdown, choose every scheme in turn and press its download button; only the file's address is kept
         if (st.each) {
