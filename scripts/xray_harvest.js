@@ -28,12 +28,12 @@ async function one(a, out) {
     await p.waitForLoadState('networkidle', { timeout: 25000 }).catch(() => {});
     await p.waitForTimeout(2500);
     // AMC-specific steps from scripts/xray_amcs.json, e.g. open a section or choose from a dropdown
-    // "$m1" = name of last month, "$y1" = its year, "$f1" = its financial year ("2026-27"; "$F1" = "2026-2027"), "$m2"/"$y2"/"$f2" = the month before
+    // "$m1" = name of last month ("$s1" = "Nov"), "$y1" = its year, "$f1" = its financial year ("2026-27"; "$F1" = "2026-2027"), "$m2"/"$y2"/"$f2" = the month before
     const MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     const ago = n => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - n); return d; };
     // "$f1" = Indian financial year of that month, e.g. "2026-27"
     const fy = d => { const y = d.getMonth() >= 3 ? d.getFullYear() : d.getFullYear() - 1; return y + '-' + String((y + 1) % 100).padStart(2, '0'); };
-    const tok = v => String(v).replace(/\$m(\d)/g, (_, n) => MN[ago(+n).getMonth()]).replace(/\$y(\d)/g, (_, n) => String(ago(+n).getFullYear())).replace(/\$f(\d)/g, (_, n) => fy(ago(+n))).replace(/\$F(\d)/g, (_, n) => fy(ago(+n)).replace(/-(\d\d)$/, (_, z) => '-' + String(+fy(ago(+n)).slice(0, 4) + 1)));
+    const tok = v => String(v).replace(/\$m(\d)/g, (_, n) => MN[ago(+n).getMonth()]).replace(/\$y(\d)/g, (_, n) => String(ago(+n).getFullYear())).replace(/\$f(\d)/g, (_, n) => fy(ago(+n))).replace(/\$s(\d)/g, (_, n) => MN[ago(+n).getMonth()].slice(0, 3)).replace(/\$F(\d)/g, (_, n) => fy(ago(+n)).replace(/-(\d\d)$/, (_, z) => '-' + String(+fy(ago(+n)).slice(0, 4) + 1)));
     const collect = async () => (await p.$$eval('a', as => as.map(x => [x.href || '', (x.textContent || '') + ' ' + (x.closest('tr,li') ? (x.closest('tr,li').textContent || '').slice(0, 160) : '')]))).forEach(([u, t]) => add(u, t));
     for (const st of a.steps || []) {
       if (process.env.XR_DEBUG) console.error(new Date().toISOString().slice(11, 19), JSON.stringify(st).slice(0, 70));
@@ -67,7 +67,7 @@ async function one(a, out) {
         }
         if (st.grab) {
           let loc = p.locator(st.grab); if (st.match) loc = loc.filter({ hasText: new RegExp(tok(st.match), 'i') });
-          const n = Math.min(await loc.count(), 12);
+          const n = Math.min(await loc.count(), st.max || 12);
           for (let i = 0; i < n; i++) {
             const el = loc.nth(i), t = (await el.innerText({ timeout: 2000 }).catch(() => '')).trim();
             const got = new Promise(done => { const h = r => { if (FILE.test(r.url())) { ctx.off('request', h); done(r.url()); } }; ctx.on('request', h); setTimeout(() => { ctx.off('request', h); done(null); }, 8000); });

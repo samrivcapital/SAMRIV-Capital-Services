@@ -616,7 +616,29 @@
   "amfi": "Taurus Asset Management Company Limited",
   "funds": "Taurus",
   "page": "https://taurusmutualfund.com/monthly-portfolio",
-  "mode": "generic"
+  "mode": "generic",
+  "steps": [
+   {
+    "select": "select[name=\"field_monthly_portfolio_target_id\"]",
+    "option": "$y1",
+    "wait": 3000
+   },
+   {
+    "select": "select[name=\"field_month_target_id\"]",
+    "option": "$m1",
+    "wait": 4500
+   },
+   {
+    "select": "select[name=\"field_monthly_portfolio_target_id\"]",
+    "option": "$y2",
+    "wait": 3000
+   },
+   {
+    "select": "select[name=\"field_month_target_id\"]",
+    "option": "$m2",
+    "wait": 4500
+   }
+  ]
  },
  {
   "id": "trust",
@@ -656,7 +678,15 @@
   "amfi": "Wealth Company Asset Management Holdings Private Limited",
   "funds": "The Wealth Company",
   "page": "https://www.wealthcompanyamc.in/literature-forms/portfolio-documents/monthly/",
-  "mode": "generic"
+  "mode": "generic",
+  "steps": [
+   {
+    "grab": "button[aria-label^=\"Download Monthly\"]",
+    "match": " - ($s1 \\d+, $y1|$s2 \\d+, $y2)",
+    "max": 40,
+    "wait": 500
+   }
+  ]
  },
  {
   "id": "whiteoak-capital",
