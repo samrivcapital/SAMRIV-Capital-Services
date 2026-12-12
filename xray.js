@@ -49,7 +49,7 @@
       .map(function (a) { a._aum = a.schemes.reduce(function (t, s) { return t + (s.aum || 0); }, 0); return a; })
       .sort(function (p, q) { return q._aum - p._aum; });
     $('#xrAmcs').innerHTML = '<button type="button" class="xr-amc all' + (!S.amc ? ' on' : '') + '" data-amc=""><span class="mono">ALL</span><b>All fund houses</b><small>' + IDX.amcs.length + ' AMCs · compare by category</small></button>' +
-      amcs.map(function (a) { return '<button type="button" class="xr-amc' + (S.amc === a.id ? ' on' : '') + '" data-amc="' + a.id + '"><span class="mono" style="--c:' + hue(a.name) + '">' + initials(a.name) + '</span><b>' + esc(shortAmc(a.name)) + '</b><small>' + a.schemes.length + ' schemes · ' + lcr(a._aum) + '</small></button>'; }).join('') +
+      amcs.map(function (a) { return '<button type="button" class="xr-amc' + (S.amc === a.id ? ' on' : '') + '" data-amc="' + a.id + '"><span class="mono" style="--c:' + hue(a.name) + '">' + initials(a.name) + '</span><b>' + esc(shortAmc(a.name)) + '</b><small>' + (a.month !== IDX.latest ? '<em class="xr-old">' + mon(a.month) + ' data</em> · ' : '') + a.schemes.length + ' schemes · ' + lcr(a._aum) + '</small></button>'; }).join('') +
       (amcs.length ? '' : '<p class="xr-none">No fund house matches “' + esc(amcFilter) + '”.</p>');
     // categories (counts for the chosen fund house)
     var cnt = {}; schemesIn(S.amc, '').forEach(function (x) { cnt[x.s.cat] = (cnt[x.s.cat] || 0) + 1; });
@@ -389,7 +389,9 @@
       job = Promise.all(months.map(function (m) { return load(m + '/cat/' + cat.slug + '.json').catch(function () { return { schemes: [] }; }); })).then(function (ds) {
         var list = [].concat.apply([], ds.map(function (d) { return d.schemes; }));
         var m = months[months.length - 1], pm = list.length ? list[0].prevMonth : null;
-        return '<nav class="xr-jump"><a href="#xr-c1">Inflow / outflow</a><a href="#xr-c2">Combined portfolio</a></nav>' +
+        var older = uniq(list.filter(function (x) { return x.month !== m; }).map(function (x) { return shortAmc(x.amcName) + ' (' + mon(x.month) + ')'; }));
+        var note = older.length ? '<p class="xr-mixed">Some fund houses have not published ' + mon(m) + ' yet, so their latest month is used: ' + esc(older.join(', ')) + '.</p>' : '';
+        return note + '<nav class="xr-jump"><a href="#xr-c1">Inflow / outflow</a><a href="#xr-c2">Combined portfolio</a></nav>' +
           viewCat(c, list, m, pm).replace('<article class="xr-poster"', '<article id="xr-c1" class="xr-poster"') +
           viewCombined(esc(c) + ' funds', 'Combined portfolio of all ' + list.length + ' ' + esc(c) + ' schemes covered', list, m, pm).replace('<article class="xr-poster"', '<article id="xr-c2" class="xr-poster"');
       });
