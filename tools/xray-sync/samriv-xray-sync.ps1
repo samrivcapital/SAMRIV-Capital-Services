@@ -1,10 +1,11 @@
 # SAMRIV Fund X-Ray - uploads hand-downloaded AMC portfolio files to GitHub.
 #
 # Save each month's portfolio Excel/zip into  D:\SAMRIV X-RAY\<AMC>\  (e.g. D:\SAMRIV X-RAY\ICICI\).
-# This script (run every 2 hours by Windows Task Scheduler, see install-xray-sync.cmd) copies new files into
+# This script (run once a day at 7 pm by Windows Task Scheduler, see install-xray-sync.cmd) copies new files into
 # xray-uploads/<amc-id>/ of the SAMRIV-Capital-Services repository and pushes them. GitHub then rebuilds
 # Fund X-Ray and samriv.in updates by itself. A log is kept in D:\SAMRIV X-RAY\sync-log.txt.
 
+param([switch]$Install)
 $ErrorActionPreference = 'Stop'
 $Root = Split-Path -Parent $MyInvocation.MyCommand.Path          # the folder this script sits in
 $Repo = Join-Path $Root '.github-sync'                          # hidden working copy (only xray-uploads)
@@ -52,6 +53,14 @@ try {
       $to = Join-Path $dst $_.Name
       if (-not (Test-Path $to) -or (Get-Item $to).Length -ne $_.Length) { Copy-Item $_.FullName $to -Force; $added++; Say "new file: $n\$($_.Name)" }
     }
+  }
+  if ($Install) {
+    # daily at 7 pm; if the computer was off then, it runs as soon as it is switched on
+    $act = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument ('-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "' + $MyInvocation.MyCommand.Path + '"')
+    $trg = New-ScheduledTaskTrigger -Daily -At '7:00 PM'
+    $set = New-ScheduledTaskSettingsSet -StartWhenAvailable -DontStopIfGoingOnBatteries -AllowStartIfOnBatteries
+    Register-ScheduledTask -TaskName 'SAMRIV X-Ray sync' -Action $act -Trigger $trg -Settings $set -Force | Out-Null
+    Say 'Scheduled: every day at 7 pm (or as soon as the computer is next on).'
   }
   if ($added -eq 0) { Say 'Nothing new.'; exit 0 }
 

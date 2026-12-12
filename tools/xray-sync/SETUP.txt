@@ -10,12 +10,12 @@ SAMRIV Fund X-Ray - automatic upload from your computer (one-time setup, about 1
 3. Double-click  install-xray-sync.cmd
    - It creates one folder per AMC inside D:\SAMRIV X-RAY (ICICI, HDFC, Kotak, Tata, Union, ...).
    - A GitHub sign-in window opens once: sign in with the samrivcapital account and click Authorize.
-   - It schedules the upload to run every 2 hours.
+   - It schedules the upload every day at 7 pm (or as soon as the PC is next on).
 
 EVERY MONTH (after the 10th)
    - Download each AMC's monthly portfolio Excel/zip in Chrome.
    - Save it into that AMC's folder, e.g.  D:\SAMRIV X-RAY\ICICI\
-   - That's all. Within 2 hours it is uploaded; samriv.in updates about 10 minutes later.
+   - That's all. It is uploaded the same evening (7 pm); samriv.in updates about 10 minutes later.
    - The first time, also save the previous month's file so buys and sells can be worked out.
 
 CHECK / TROUBLESHOOT
