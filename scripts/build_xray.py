@@ -363,7 +363,7 @@ def file_month(path):
     from xray_pick import matches_month
     today = dt.date.today()
     cands = []
-    for back in range(0, 8):
+    for back in range(1, 8):                       # a portfolio is always for a past month
         y, m = today.year, today.month - back
         while m < 1:
             y, m = y - 1, m + 12
@@ -381,9 +381,11 @@ def file_month(path):
         return None
     for df in list(sheets.values())[:4]:
         text = ' '.join(str(v) for v in df.values.ravel() if str(v) != 'nan')
-        for y, m in cands:
-            if matches_month(text, y, m):
-                return mkey(y, m)
+        # only the statement date ("Portfolio as on November 30, 2026"), not maturity or other dates
+        for snip in re.findall(r'(?i)(?:as\s+(?:on|at)|ended|ending|for the month of)\s*[:\-]?\s*(.{0,30})', text):
+            for y, m in cands:
+                if matches_month(snip, y, m):
+                    return mkey(y, m)
     return None
 
 
