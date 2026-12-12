@@ -232,6 +232,8 @@ def parse_file(path):
         for s in lst:
             if not s or not s['name']:
                 continue
+            # "Portfolio of Kotak Flexicap Fund as on 30 Nov 2026" -> "Kotak Flexicap Fund"
+            s['name'] = re.sub(r'(?i)\s+as\s+(on|at)\b.*$', '', re.sub(r'(?i)^\s*(monthly\s+)?portfolio\s+(statement\s+)?of\s+(the\s+)?', '', s['name'])).strip()
             k = s['name'].lower()
             if k not in found or len(s['holdings']) > len(found[k]['holdings']):
                 found[k] = s

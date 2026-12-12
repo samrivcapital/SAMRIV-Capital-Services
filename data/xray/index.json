@@ -1,5 +1,5 @@
 {
- "built": "2026-12-12T21:01:47Z",
+ "built": "2026-12-12T21:02:42Z",
  "latest": "2026-11",
  "navAsOf": "2026-12-11",
  "amcs": [
@@ -2329,6 +2329,361 @@
    ]
   },
   {
+   "id": "kotak-mahindra",
+   "name": "Kotak Mahindra Mutual Fund",
+   "month": "2026-11",
+   "schemes": [
+    {
+     "id": "kotak-nifty200-value-30-index-fund",
+     "name": "Kotak Nifty200 Value 30 Index Fund",
+     "cat": "Index Funds",
+     "aum": 15.0
+    },
+    {
+     "id": "kotak-nifty-india-tourism-index-fund",
+     "name": "Kotak Nifty India Tourism Index Fund",
+     "cat": "Index Funds",
+     "aum": 39.0
+    },
+    {
+     "id": "kotak-technology-fund",
+     "name": "Kotak Technology Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 532.0
+    },
+    {
+     "id": "kotak-transportation-logistics-fund",
+     "name": "Kotak Transportation & Logistics Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 559.0
+    },
+    {
+     "id": "kotak-services-fund",
+     "name": "Kotak Services Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 782.0
+    },
+    {
+     "id": "kotak-special-opportunities-fund",
+     "name": "Kotak Special Opportunities Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1892.0
+    },
+    {
+     "id": "kotak-nifty-smallcap-50-index-fund",
+     "name": "Kotak Nifty Smallcap 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 270.0
+    },
+    {
+     "id": "kotak-flexi-cap-fund",
+     "name": "Kotak Flexi Cap Fund",
+     "cat": "Flexi Cap",
+     "aum": 58872.0
+    },
+    {
+     "id": "kotak-rural-opportunities-fund",
+     "name": "Kotak Rural Opportunities Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 739.0
+    },
+    {
+     "id": "kotak-nifty-200-quality-30-index-fund",
+     "name": "Kotak Nifty 200 Quality 30 Index Fund",
+     "cat": "Index Funds",
+     "aum": 18.0
+    },
+    {
+     "id": "kotak-nifty-smallcap-250-index-fund",
+     "name": "Kotak Nifty SmallCap 250 Index Fund",
+     "cat": "Index Funds",
+     "aum": 93.0
+    },
+    {
+     "id": "kotak-nifty-realty-index-fund",
+     "name": "Kotak Nifty Realty Index Fund",
+     "cat": "Index Funds",
+     "aum": 5.0
+    },
+    {
+     "id": "kotak-nifty-next-50-index-fund",
+     "name": "Kotak Nifty Next 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 1550.0
+    },
+    {
+     "id": "kotak-nifty-midcap-150-index-fund",
+     "name": "Kotak Nifty Midcap 150 Index Fund",
+     "cat": "Index Funds",
+     "aum": 52.0
+    },
+    {
+     "id": "kotak-nifty-50-index-fund",
+     "name": "Kotak Nifty 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 1240.0
+    },
+    {
+     "id": "kotak-nifty-financial-services-ex-bank-index-fund",
+     "name": "Kotak Nifty Financial Services Ex-Bank Index Fund",
+     "cat": "Index Funds",
+     "aum": 102.0
+    },
+    {
+     "id": "kotak-nifty-commodities-index-fund",
+     "name": "Kotak Nifty Commodities Index Fund",
+     "cat": "Index Funds",
+     "aum": 291.0
+    },
+    {
+     "id": "kotak-nifty-bank-index-fund",
+     "name": "Kotak Nifty Bank Index Fund",
+     "cat": "Index Funds",
+     "aum": 14.0
+    },
+    {
+     "id": "kotak-nifty-top-10-equal-weight-index-fund",
+     "name": "Kotak Nifty Top 10 Equal Weight Index Fund",
+     "cat": "Index Funds",
+     "aum": 46.0
+    },
+    {
+     "id": "kotak-nifty-500-index-fund",
+     "name": "Kotak Nifty 500 Index Fund",
+     "cat": "Index Funds",
+     "aum": 9.0
+    },
+    {
+     "id": "kotak-nifty-50-equal-weight-index-fund",
+     "name": "Kotak Nifty 50 Equal Weight Index Fund",
+     "cat": "Index Funds",
+     "aum": 73.0
+    },
+    {
+     "id": "kotak-nifty-100-equal-weight-index-fund",
+     "name": "Kotak Nifty 100 Equal Weight Index Fund",
+     "cat": "Index Funds",
+     "aum": 58.0
+    },
+    {
+     "id": "kotak-multi-cap-fund",
+     "name": "Kotak Multi Cap Fund",
+     "cat": "Multi Cap",
+     "aum": 33544.0
+    },
+    {
+     "id": "kotak-nifty-midcap-150-momentum-50-index-fund",
+     "name": "Kotak Nifty Midcap 150 Momentum 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 506.0
+    },
+    {
+     "id": "kotak-nifty-200-momentum-30-index-fund",
+     "name": "Kotak Nifty 200 Momentum 30 Index Fund",
+     "cat": "Index Funds",
+     "aum": 585.0
+    },
+    {
+     "id": "kotak-small-cap-fund",
+     "name": "Kotak Small Cap Fund",
+     "cat": "Small Cap",
+     "aum": 19296.0
+    },
+    {
+     "id": "kotak-nifty-midcap-50-index-fund",
+     "name": "Kotak Nifty Midcap 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 90.0
+    },
+    {
+     "id": "kotak-multi-asset-allocation-fund",
+     "name": "Kotak Multi Asset Allocation Fund",
+     "cat": "Multi Asset Allocation",
+     "aum": 15691.0
+    },
+    {
+     "id": "kotak-nifty500-momentum-50-index-fund",
+     "name": "Kotak Nifty500 Momentum 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 31.0
+    },
+    {
+     "id": "kotak-nifty-100-low-volatility-30-index-fund",
+     "name": "Kotak NIFTY 100 Low Volatility 30 Index Fund",
+     "cat": "Index Funds",
+     "aum": 103.0
+    },
+    {
+     "id": "kotak-equity-savings-fund",
+     "name": "Kotak Equity Savings Fund",
+     "cat": "Equity Savings",
+     "aum": 10526.0
+    },
+    {
+     "id": "kotak-quant-fund",
+     "name": "Kotak Quant Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 435.0
+    },
+    {
+     "id": "kotak-pioneer-fund",
+     "name": "Kotak Pioneer Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 4568.0
+    },
+    {
+     "id": "kotak-large-mid-cap-fund",
+     "name": "Kotak Large & Mid Cap Fund",
+     "cat": "Large & Mid Cap",
+     "aum": 34337.0
+    },
+    {
+     "id": "kotak-mnc-fund",
+     "name": "Kotak MNC Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 2185.0
+    },
+    {
+     "id": "kotak-manufacture-in-india-fund",
+     "name": "Kotak Manufacture in India Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 3306.0
+    },
+    {
+     "id": "kotak-conservative-hybrid-fund",
+     "name": "Kotak Conservative Hybrid Fund",
+     "cat": "Conservative Hybrid",
+     "aum": 2655.0
+    },
+    {
+     "id": "kotak-infrastructure-and-economic-reform-fund",
+     "name": "Kotak Infrastructure and Economic Reform Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 2389.0
+    },
+    {
+     "id": "kotak-focused-fund",
+     "name": "Kotak Focused Fund",
+     "cat": "Focused",
+     "aum": 4849.0
+    },
+    {
+     "id": "kotak-energy-opportunities-fund",
+     "name": "Kotak Energy Opportunities Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 273.0
+    },
+    {
+     "id": "kotak-business-cycle-fund",
+     "name": "Kotak Business Cycle Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 3765.0
+    },
+    {
+     "id": "kotak-balanced-advantage-fund",
+     "name": "Kotak Balanced Advantage Fund",
+     "cat": "Balanced Advantage",
+     "aum": 17649.0
+    },
+    {
+     "id": "kotak-active-momentum-fund",
+     "name": "Kotak Active Momentum Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1664.0
+    },
+    {
+     "id": "kotak-large-cap-fund",
+     "name": "Kotak Large Cap Fund",
+     "cat": "Large Cap",
+     "aum": 11758.0
+    },
+    {
+     "id": "kotak-healthcare-fund",
+     "name": "Kotak Healthcare Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1012.0
+    },
+    {
+     "id": "kotak-esg-exclusionary-strategy-fund",
+     "name": "Kotak ESG Exclusionary Strategy Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 754.0
+    },
+    {
+     "id": "kotak-mid-cap-fund",
+     "name": "Kotak Mid Cap Fund",
+     "cat": "Mid Cap",
+     "aum": 70763.0
+    },
+    {
+     "id": "kotak-elss-tax-saver-fund",
+     "name": "Kotak ELSS Tax Saver Fund",
+     "cat": "ELSS (Tax Saver)",
+     "aum": 6644.0
+    },
+    {
+     "id": "kotak-contra-fund",
+     "name": "Kotak Contra Fund",
+     "cat": "Contra",
+     "aum": 5657.0
+    },
+    {
+     "id": "kotak-consumption-fund",
+     "name": "Kotak Consumption Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1725.0
+    },
+    {
+     "id": "kotak-nifty-capital-markets-index-fund",
+     "name": "Kotak Nifty Capital Markets Index Fund",
+     "cat": "Index Funds",
+     "aum": 18.0
+    },
+    {
+     "id": "kotak-bse-sensex-index-fund",
+     "name": "Kotak BSE Sensex Index Fund",
+     "cat": "Index Funds",
+     "aum": 26.0
+    },
+    {
+     "id": "kotak-bse-psu-index-fund",
+     "name": "kotak BSE PSU Index Fund",
+     "cat": "Index Funds",
+     "aum": 81.0
+    },
+    {
+     "id": "kotak-bse-housing-index-fund",
+     "name": "Kotak BSE Housing Index Fund",
+     "cat": "Index Funds",
+     "aum": 13.0
+    },
+    {
+     "id": "kotak-banking-and-financial-services-fund",
+     "name": "Kotak Banking and Financial Services Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1646.0
+    },
+    {
+     "id": "kotak-aggressive-hybrid-fund",
+     "name": "Kotak Aggressive Hybrid Fund",
+     "cat": "Aggressive Hybrid",
+     "aum": 9684.0
+    },
+    {
+     "id": "kotak-nifty-alpha-low-volatility-30-index-fund",
+     "name": "Kotak Nifty Alpha Low Volatility 30 Index Fund",
+     "cat": "Index Funds",
+     "aum": 7.0
+    },
+    {
+     "id": "kotak-nifty-alpha-50-index-fund",
+     "name": "Kotak Nifty Alpha 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 65.0
+    }
+   ]
+  },
+  {
    "id": "lic",
    "name": "LIC Mutual Fund",
    "month": "2026-11",
@@ -4640,43 +4995,43 @@
    "name": "Large Cap",
    "slug": "large-cap",
    "group": "Equity",
-   "amcs": 25
+   "amcs": 26
   },
   {
    "name": "Mid Cap",
    "slug": "mid-cap",
    "group": "Equity",
-   "amcs": 24
+   "amcs": 25
   },
   {
    "name": "Small Cap",
    "slug": "small-cap",
    "group": "Equity",
-   "amcs": 28
+   "amcs": 29
   },
   {
    "name": "Large & Mid Cap",
    "slug": "large-mid-cap",
    "group": "Equity",
-   "amcs": 27
+   "amcs": 28
   },
   {
    "name": "Multi Cap",
    "slug": "multi-cap",
    "group": "Equity",
-   "amcs": 24
+   "amcs": 25
   },
   {
    "name": "Flexi Cap",
    "slug": "flexi-cap",
    "group": "Equity",
-   "amcs": 36
+   "amcs": 37
   },
   {
    "name": "Focused",
    "slug": "focused",
    "group": "Equity",
-   "amcs": 21
+   "amcs": 22
   },
   {
    "name": "Value",
@@ -4688,49 +5043,49 @@
    "name": "Contra",
    "slug": "contra",
    "group": "Equity",
-   "amcs": 4
+   "amcs": 5
   },
   {
    "name": "ELSS (Tax Saver)",
    "slug": "elss-tax-saver",
    "group": "Equity",
-   "amcs": 28
+   "amcs": 29
   },
   {
    "name": "Sectoral & Thematic",
    "slug": "sectoral-thematic",
    "group": "Equity",
-   "amcs": 31
+   "amcs": 32
   },
   {
    "name": "Aggressive Hybrid",
    "slug": "aggressive-hybrid",
    "group": "Hybrid",
-   "amcs": 20
+   "amcs": 21
   },
   {
    "name": "Balanced Advantage",
    "slug": "balanced-advantage",
    "group": "Hybrid",
-   "amcs": 29
+   "amcs": 30
   },
   {
    "name": "Multi Asset Allocation",
    "slug": "multi-asset-allocation",
    "group": "Hybrid",
-   "amcs": 27
+   "amcs": 28
   },
   {
    "name": "Equity Savings",
    "slug": "equity-savings",
    "group": "Hybrid",
-   "amcs": 17
+   "amcs": 18
   },
   {
    "name": "Conservative Hybrid",
    "slug": "conservative-hybrid",
    "group": "Hybrid",
-   "amcs": 12
+   "amcs": 13
   },
   {
    "name": "Balanced Hybrid",
@@ -4742,10 +5097,8 @@
    "name": "Index Funds",
    "slug": "index-funds",
    "group": "Equity",
-   "amcs": 24
+   "amcs": 25
   }
  ],
- "problems": [
-  "Kotak Mahindra Mutual Fund: no equity or hybrid schemes recognised in 2026-11"
- ]
+ "problems": []
 }
