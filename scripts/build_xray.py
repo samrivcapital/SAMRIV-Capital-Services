@@ -239,6 +239,24 @@ def src_abakkus(cache, amc, harvest_dir):
     return src_generic(cache, amc, harvest_dir, files)
 
 
+def src_lic(cache, amc, harvest_dir):
+    """LIC MF: the "Consolidated portfolio" tab returns that month's equity and debt portfolio files (type 639 = monthly)."""
+    today = dt.date.today()
+    files = []
+    for back in range(1, 5):
+        y, m = today.year, today.month - back
+        while m < 1:
+            y, m = y - 1, m + 12
+        try:
+            html = get('https://www.licmf.com/downloads/consolidated-portfolio-files', data=f'id=639&month={m}&year={y}'.encode(),
+                       headers={'Content-Type': 'application/x-www-form-urlencoded'}).decode('utf-8', 'ignore')
+        except Exception:
+            continue
+        for href in set(re.findall(r'href="([^"]+\.xlsx?)"', html)):
+            files.append({'u': urllib.parse.urljoin('https://www.licmf.com/', urllib.parse.quote(href)), 't': f'{MONTHS[m - 1]} {y}'})
+    return src_generic(cache, amc, harvest_dir, files)
+
+
 def src_generic(cache, amc, harvest_dir, files=None):
     """Any AMC: links found on its page by scripts/xray_harvest.js; take the latest month that has files and the month before."""
     import zipfile
@@ -316,13 +334,17 @@ def src_generic(cache, amc, harvest_dir, files=None):
 
 
 SPECIAL = {'invesco': src_invesco, 'motilal': src_motilal, 'ppfas': src_ppfas}
-SPECIAL_H = {'mirae': src_mirae, 'uti': src_uti, 'franklin': src_franklin, 'hsbc': src_hsbc, 'trust': src_trust, 'quant': src_quant, 'abakkus': src_abakkus}
+SPECIAL_H = {'mirae': src_mirae, 'uti': src_uti, 'franklin': src_franklin, 'hsbc': src_hsbc, 'trust': src_trust, 'quant': src_quant, 'abakkus': src_abakkus, 'lic': src_lic}
 AMCS = [a for a in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'xray_amcs.json')))]
 
 
 # ---------------------------------------------------------------- helpers ------------------
+def strip_former(s):
+    return re.sub(r'(?i)\s*\(\s*(formerly|erstwhile|earlier)[^)]*\)?', '', s or '').strip()
+
+
 def norm(s):
-    s = s.lower().replace('&', ' and ').replace('flexicap', 'flexi cap').replace('midcap', 'mid cap').replace('smallcap', 'small cap') \
+    s = strip_former(s).lower().replace('&', ' and ').replace('flexicap', 'flexi cap').replace('midcap', 'mid cap').replace('smallcap', 'small cap') \
         .replace('largecap', 'large cap').replace('multicap', 'multi cap')
     s = re.sub(r'\b(fund|scheme|the|an|open ended|plan)\b', ' ', s)
     return re.sub(r'[^a-z0-9]+', ' ', s).strip()
@@ -333,7 +355,7 @@ KEEP_UP = {'SBI', 'ELSS', 'ETF', 'PSU', 'ESG', 'MNC', 'BFSI', 'DSP', 'HDFC', 'IC
 
 def nice(name):
     """AMFI writes some names in capitals ("SBI FLEXICAP FUND"); show them as "SBI Flexicap Fund"."""
-    name = re.sub(r'^([A-Za-z]+)\s+-\s+', r'\1 ', name.strip()).rstrip('.').strip()
+    name = re.sub(r'^([A-Za-z]+)\s+-\s+', r'\1 ', strip_former(name)).rstrip('.').strip()
     name = re.sub(r'(?i)\btrustmf\b', 'TRUSTMF', name)
     letters = [c for c in name if c.isalpha()]
     if not letters or sum(c.isupper() for c in letters) / len(letters) < 0.8:

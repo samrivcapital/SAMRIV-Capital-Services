@@ -1,5 +1,5 @@
 {
- "built": "2026-12-12T14:56:04Z",
+ "built": "2026-12-12T15:12:39Z",
  "latest": "2026-11",
  "navAsOf": "2026-12-11",
  "amcs": [
@@ -1571,6 +1571,151 @@
    ]
   },
   {
+   "id": "lic",
+   "name": "LIC Mutual Fund",
+   "month": "2026-11",
+   "schemes": [
+    {
+     "id": "lic-mf-conservative-hybrid-fund",
+     "name": "LIC MF Conservative Hybrid Fund",
+     "cat": "Conservative Hybrid",
+     "aum": 46.0
+    },
+    {
+     "id": "lic-mf-balanced-advantage-fund",
+     "name": "LIC MF Balanced Advantage Fund",
+     "cat": "Balanced Advantage",
+     "aum": 686.0
+    },
+    {
+     "id": "lic-mf-aggressive-hybrid-fund",
+     "name": "LIC MF Aggressive Hybrid Fund",
+     "cat": "Aggressive Hybrid",
+     "aum": 589.0
+    },
+    {
+     "id": "lic-mf-banking-and-financial-services-fund",
+     "name": "LIC MF Banking and Financial Services Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 278.0
+    },
+    {
+     "id": "lic-mf-consumption-fund",
+     "name": "LIC MF Consumption Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 438.0
+    },
+    {
+     "id": "lic-mf-healthcare-fund",
+     "name": "LIC MF Healthcare Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 107.0
+    },
+    {
+     "id": "lic-mf-mid-cap-fund",
+     "name": "LIC MF Mid Cap Fund",
+     "cat": "Mid Cap",
+     "aum": 395.0
+    },
+    {
+     "id": "lic-mf-equity-savings-fund",
+     "name": "LIC MF Equity Savings Fund",
+     "cat": "Equity Savings",
+     "aum": 40.0
+    },
+    {
+     "id": "lic-mf-flexi-cap-fund",
+     "name": "LIC MF Flexi Cap Fund",
+     "cat": "Flexi Cap",
+     "aum": 1125.0
+    },
+    {
+     "id": "lic-mf-small-cap-fund",
+     "name": "LIC MF Small Cap Fund",
+     "cat": "Small Cap",
+     "aum": 887.0
+    },
+    {
+     "id": "lic-mf-focused-fund",
+     "name": "LIC MF Focused Fund",
+     "cat": "Focused",
+     "aum": 177.0
+    },
+    {
+     "id": "lic-mf-large-cap-fund",
+     "name": "LIC MF Large Cap Fund",
+     "cat": "Large Cap",
+     "aum": 1454.0
+    },
+    {
+     "id": "lic-mf-infrastructure-fund",
+     "name": "LIC MF Infrastructure Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1198.0
+    },
+    {
+     "id": "lic-mf-nifty-50-index-fund",
+     "name": "LIC MF Nifty 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 399.0
+    },
+    {
+     "id": "lic-mf-bse-sensex-index-fund",
+     "name": "LIC MF BSE Sensex Index Fund",
+     "cat": "Index Funds",
+     "aum": 101.0
+    },
+    {
+     "id": "lic-mf-value-fund",
+     "name": "LIC MF Value Fund",
+     "cat": "Value",
+     "aum": 425.0
+    },
+    {
+     "id": "lic-mf-multi-asset-allocation-fund",
+     "name": "LIC MF Multi Asset Allocation Fund",
+     "cat": "Multi Asset Allocation",
+     "aum": 972.0
+    },
+    {
+     "id": "lic-mf-manufacturing-fund",
+     "name": "LIC MF Manufacturing Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 767.0
+    },
+    {
+     "id": "lic-mf-large-mid-cap-fund",
+     "name": "LIC MF Large & Mid Cap Fund",
+     "cat": "Large & Mid Cap",
+     "aum": 3155.0
+    },
+    {
+     "id": "lic-mf-multi-cap-fund",
+     "name": "LIC MF Multi Cap Fund",
+     "cat": "Multi Cap",
+     "aum": 2420.0
+    },
+    {
+     "id": "lic-mf-nifty-next-50-index-fund",
+     "name": "LIC MF Nifty Next 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 118.0
+    },
+    {
+     "id": "lic-mf-elss-tax-saver-fund",
+     "name": "LIC MF ELSS Tax Saver Fund",
+     "cat": "ELSS (Tax Saver)",
+     "aum": 1060.0
+    },
+    {
+     "id": "lic-mf-technology-fund",
+     "name": "LIC MF Technology Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 102.0
+    }
+   ]
+  },
+  {
    "id": "mirae-asset",
    "name": "Mirae Asset Mutual Fund",
    "month": "2026-11",
@@ -2655,6 +2800,139 @@
    ]
   },
   {
+   "id": "sundaram",
+   "name": "Sundaram Mutual Fund",
+   "month": "2026-11",
+   "schemes": [
+    {
+     "id": "sundaram-infrastructure-advantage-fund-erstwhile-sundaram-capex-opportunities",
+     "name": "Sundaram Infrastructure Advantage Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 956.0
+    },
+    {
+     "id": "sundaram-mid-cap-fund",
+     "name": "Sundaram Mid Cap Fund",
+     "cat": "Mid Cap",
+     "aum": 14676.0
+    },
+    {
+     "id": "sundaram-large-and-midcap-fund",
+     "name": "Sundaram Large and Midcap Fund",
+     "cat": "Large & Mid Cap",
+     "aum": 7422.0
+    },
+    {
+     "id": "sundaram-small-cap-fund",
+     "name": "Sundaram Small Cap Fund",
+     "cat": "Small Cap",
+     "aum": 4106.0
+    },
+    {
+     "id": "sundaram-aggressive-hybrid-fund-formerly-known-as-principal-hybrid-equity-fund",
+     "name": "Sundaram Aggressive Hybrid Fund",
+     "cat": "Aggressive Hybrid",
+     "aum": 9364.0
+    },
+    {
+     "id": "sundaram-dynamic-asset-allocation-fund-formerly-known-as-sundaram-balanced-advantage-fund",
+     "name": "Sundaram Dynamic Asset Allocation Fund",
+     "cat": "Balanced Advantage",
+     "aum": 1680.0
+    },
+    {
+     "id": "sundaram-equity-savings-fund-formerly-known-as-principal-equity-savings-fund",
+     "name": "Sundaram Equity Savings Fund",
+     "cat": "Equity Savings",
+     "aum": 909.0
+    },
+    {
+     "id": "sundaram-focused-fund-formerly-known-as-principal-focused-multicap-fund",
+     "name": "Sundaram Focused Fund",
+     "cat": "Focused",
+     "aum": 1104.0
+    },
+    {
+     "id": "sundaram-multi-cap-fund-formerly-known-as-principal-multi-cap-growth-fund",
+     "name": "Sundaram Multi Cap Fund",
+     "cat": "Multi Cap",
+     "aum": 3046.0
+    },
+    {
+     "id": "sundaram-nifty-100-equal-weight-fund-formerly-known-as-principal-nifty-100-equal-weight-fund",
+     "name": "Sundaram Nifty 100 Equal Weight Fund",
+     "cat": "Index Funds",
+     "aum": 158.0
+    },
+    {
+     "id": "sundaram-elss-tax-saver-fund",
+     "name": "Sundaram ELSS Tax Saver Fund",
+     "cat": "ELSS (Tax Saver)",
+     "aum": 1324.0
+    },
+    {
+     "id": "sundaram-consumption-fund-formerly-known-as-sundaram-rural-and-consumption-fund",
+     "name": "Sundaram Consumption Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1526.0
+    },
+    {
+     "id": "sundaram-services-fund",
+     "name": "Sundaram Services Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 5388.0
+    },
+    {
+     "id": "sundaram-value-fund",
+     "name": "Sundaram Value Fund",
+     "cat": "Value",
+     "aum": 1311.0
+    },
+    {
+     "id": "sundaram-large-cap-fund-formerly-know-as-sundaram-blue-chip-fund",
+     "name": "Sundaram Large Cap Fund",
+     "cat": "Large Cap",
+     "aum": 3200.0
+    },
+    {
+     "id": "sundaram-business-cycle-fund",
+     "name": "Sundaram Business Cycle Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1695.0
+    },
+    {
+     "id": "sundaram-flexicap-fund",
+     "name": "Sundaram Flexicap Fund",
+     "cat": "Flexi Cap",
+     "aum": 1969.0
+    },
+    {
+     "id": "sundaram-financial-services-opportunities-fund",
+     "name": "Sundaram Financial Services Opportunities Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1752.0
+    },
+    {
+     "id": "sundaram-multi-asset-allocation-fund",
+     "name": "Sundaram Multi Asset Allocation Fund",
+     "cat": "Multi Asset Allocation",
+     "aum": 3252.0
+    },
+    {
+     "id": "sundaram-multi-factor-fund",
+     "name": "Sundaram Multi-Factor Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 821.0
+    },
+    {
+     "id": "sundaram-conservative-hybrid-fund-formerly-known-as-sundaram-debt-oriented-hybrid-fund",
+     "name": "Sundaram Conservative Hybrid Fund",
+     "cat": "Conservative Hybrid",
+     "aum": 20.0
+    }
+   ]
+  },
+  {
    "id": "trust",
    "name": "Trust Mutual Fund",
    "month": "2026-11",
@@ -3144,49 +3422,49 @@
    "name": "Large Cap",
    "slug": "large-cap",
    "group": "Equity",
-   "amcs": 16
+   "amcs": 18
   },
   {
    "name": "Mid Cap",
    "slug": "mid-cap",
    "group": "Equity",
-   "amcs": 16
+   "amcs": 18
   },
   {
    "name": "Small Cap",
    "slug": "small-cap",
    "group": "Equity",
-   "amcs": 19
+   "amcs": 21
   },
   {
    "name": "Large & Mid Cap",
    "slug": "large-mid-cap",
    "group": "Equity",
-   "amcs": 18
+   "amcs": 20
   },
   {
    "name": "Multi Cap",
    "slug": "multi-cap",
    "group": "Equity",
-   "amcs": 16
+   "amcs": 18
   },
   {
    "name": "Flexi Cap",
    "slug": "flexi-cap",
    "group": "Equity",
-   "amcs": 24
+   "amcs": 26
   },
   {
    "name": "Focused",
    "slug": "focused",
    "group": "Equity",
-   "amcs": 14
+   "amcs": 16
   },
   {
    "name": "Value",
    "slug": "value",
    "group": "Equity",
-   "amcs": 12
+   "amcs": 14
   },
   {
    "name": "Contra",
@@ -3198,49 +3476,49 @@
    "name": "ELSS (Tax Saver)",
    "slug": "elss-tax-saver",
    "group": "Equity",
-   "amcs": 20
+   "amcs": 22
   },
   {
    "name": "Sectoral & Thematic",
    "slug": "sectoral-thematic",
    "group": "Equity",
-   "amcs": 20
+   "amcs": 22
   },
   {
    "name": "Aggressive Hybrid",
    "slug": "aggressive-hybrid",
    "group": "Hybrid",
-   "amcs": 14
+   "amcs": 16
   },
   {
    "name": "Balanced Advantage",
    "slug": "balanced-advantage",
    "group": "Hybrid",
-   "amcs": 20
+   "amcs": 22
   },
   {
    "name": "Multi Asset Allocation",
    "slug": "multi-asset-allocation",
    "group": "Hybrid",
-   "amcs": 18
+   "amcs": 20
   },
   {
    "name": "Equity Savings",
    "slug": "equity-savings",
    "group": "Hybrid",
-   "amcs": 12
+   "amcs": 14
   },
   {
    "name": "Conservative Hybrid",
    "slug": "conservative-hybrid",
    "group": "Hybrid",
-   "amcs": 9
+   "amcs": 11
   },
   {
    "name": "Index Funds",
    "slug": "index-funds",
    "group": "Equity",
-   "amcs": 14
+   "amcs": 16
   }
  ],
  "problems": []

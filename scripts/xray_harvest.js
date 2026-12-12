@@ -34,6 +34,7 @@ async function one(a, out) {
       try {
         if (st.click) await p.getByText(tok(st.click), { exact: !!st.exact }).first().click({ timeout: 5000 });
         if (st.select) await p.locator(st.select).first().selectOption({ label: tok(st.option) });
+        if (st.press) await p.locator(st.press).first().click({ timeout: 5000 });
         await p.waitForTimeout(st.wait || 3000);
         await collect();
       } catch (e) {}

@@ -277,7 +277,7 @@
   "amfi": "LIC Mutual Fund Asset Management Limited",
   "funds": "LIC",
   "page": "https://www.licmf.com/downloads/monthly-portfolio",
-  "mode": "generic"
+  "mode": "lic"
  },
  {
   "id": "mahindra-manulife",
@@ -429,7 +429,18 @@
   "amfi": "Sundaram Asset Management Company Ltd",
   "funds": "Sundaram",
   "page": "https://www.sundarammutual.com/Monthly-Fortnightly-Adhoc-Portfolios",
-  "mode": "generic"
+  "mode": "generic",
+  "steps": [
+   {
+    "select": "#Cbx_Category",
+    "option": "Monthly Portfolio",
+    "wait": 800
+   },
+   {
+    "press": "button[onclick*=\"GetCategory\"]",
+    "wait": 7000
+   }
+  ]
  },
  {
   "id": "tata",
