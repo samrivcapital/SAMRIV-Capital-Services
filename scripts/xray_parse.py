@@ -117,7 +117,7 @@ def _scheme_name(rows, hdr):
                 if not first or any(x in low for x in ('asset management', 'monthly portfolio', 'portfolio statement', 'registered office', 'cin:',
                                                        'investment manager', 'back to index')):
                     continue
-                if low.endswith('mutual fund') or low == 'mutual fund':
+                if re.sub(r'\s*\(.*?\)\s*$', '', low).endswith('mutual fund'):   # "XYZ MUTUAL FUND (LIVE SCHEMES)" is the AMC, not a scheme
                     continue
                 if re.search(r'\b(fund|etf|fof|plan|scheme)\b', low) and len(first) <= 120:
                     return re.sub(r'\s+', ' ', first)
