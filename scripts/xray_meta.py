@@ -177,6 +177,22 @@ def main():
                 if b: bench[str(p)] = b
         json.dump(navs, open(os.path.join(pdir, amc + '.json'), 'w'), separators=(',', ':'))
     json.dump(bench, open(os.path.join(pdir, '_bench.json'), 'w'), separators=(',', ':'))
+    # equity holdings of each scheme for the portfolio-overlap section of compare.html: data/xray/hold/<code>.json
+    hdir = os.path.join(XR, 'hold'); os.makedirs(hdir, exist_ok=True)
+    keep_h = set()
+    for fp in glob.glob(os.path.join(XR, '*', 'amc', '*.json')):
+        D = json.load(open(fp))
+        for x in D.get('schemes', []):
+            c = x.get('code')
+            rows = [[r[2], r[0], round(r[3], 2)] for r in x.get('rows', []) if r[3] and r[3] > 0 and r[2]]
+            if not c or not rows:
+                continue
+            rows.sort(key=lambda r: -r[2])
+            json.dump({'m': x.get('month'), 'amc': x.get('amc'), 'id': x.get('id'), 'h': rows}, open(os.path.join(hdir, f'{c}.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
+            keep_h.add(f'{c}.json')
+    for f in os.listdir(hdir):
+        if f not in keep_h:
+            os.remove(os.path.join(hdir, f))
     cats = {c: v['idx'][-61:] for c, v in funds.get('categories', {}).items() if v.get('idx')}
     out = {'built': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), 'capList': cap_date or old.get('capList'),
            'schemes': schemes, 'cats': cats}

@@ -370,8 +370,81 @@
       if (!picked.length) return;
       Promise.all(picked.map(loadSeries)).then(render);
     }
+    // ---------- portfolio overlap (equity holdings from Fund X-Ray, data/xray/hold/<code>.json) ----------
+    var holdCache = {}, ovPair = null;
+    function loadHold(code) {
+      if (!holdCache[code]) holdCache[code] = fetch('data/xray/hold/' + code + '.json' + V).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+      return holdCache[code];
+    }
+    function shortName(n) {
+      n = n.replace(/\s*-\s*(regular|direct).*$/i, '').replace(/\s+fund$/i, '');
+      if (n === n.toUpperCase()) n = n.split(' ').map(function (w) { return w.length <= 3 || /^(HDFC|ICICI|HSBC|ELSS|NIFTY|BSE)$/.test(w) ? w : w.charAt(0) + w.slice(1).toLowerCase(); }).join(' ');
+      return n;
+    }
+    function overlapOf(a, b) {
+      var wb = {}, n = 0, ov = 0, common = [];
+      b.h.forEach(function (r) { wb[r[0]] = r; });
+      a.h.forEach(function (r) { var o = wb[r[0]]; if (o) { n++; ov += Math.min(r[2], o[2]); common.push([r[1], r[2], o[2]]); } });
+      common.sort(function (x, y) { return Math.min(y[1], y[2]) - Math.min(x[1], x[2]); });
+      return { pct: ov, n: n, common: common, onlyA: a.h.length - n, onlyB: b.h.length - n };
+    }
+    function ovLevel(p) { return p >= 50 ? ['High', 'hi', 'Holding both adds little diversification: much of your money would sit in the same stocks.'] : p >= 20 ? ['Moderate', 'md', 'Some stocks are common; together they still spread your money reasonably.'] : ['Low', 'lo', 'Mostly different stocks: holding both adds diversification.']; }
+    function overlapSection(funds) {
+      var wrap = $('#cpOvWrap');
+      if (funds.length < 2) { wrap.hidden = true; return; }
+      Promise.all(funds.map(function (f) { return loadHold(f.code); })).then(function (hs) {
+        var have = [], miss = [];
+        funds.forEach(function (f, i) { if (hs[i] && hs[i].h.length) have.push({ f: f, h: hs[i], i: i }); else miss.push(f); });
+        wrap.hidden = false;
+        var grid = $('#cpOvGrid'), pair = $('#cpOvPair'), note = $('#cpOvNote');
+        grid.innerHTML = ''; pair.innerHTML = '';
+        var months = []; have.forEach(function (x) { if (months.indexOf(x.h.m) < 0) months.push(x.h.m); });
+        note.textContent = (have.length ? 'Overlap = the share of the portfolio both funds hold in the same stocks (the smaller weight of each common stock, added up). Based on equity holdings disclosed by the AMCs for ' + months.sort().map(mon).join(' / ') + '; debt, cash and foreign holdings are not counted. ' : '') +
+          (miss.length ? 'Holdings not available for: ' + miss.map(function (f) { return shortName(f.name); }).join(', ') + ' (Fund X-Ray covers equity and hybrid schemes of most fund houses).' : '');
+        if (have.length < 2) { grid.parentNode.hidden = true; pair.innerHTML = '<p class="fl-note">Add at least two equity or hybrid funds with disclosed holdings to see their overlap.</p>'; return; }
+        grid.parentNode.hidden = false;
+        var M = {}, best = null;
+        have.forEach(function (a, i) { have.forEach(function (b, j) { if (j > i) { var o = overlapOf(a.h, b.h); M[i + '-' + j] = M[j + '-' + i] = o; if (!best || o.pct > best.o.pct) best = { i: i, j: j, o: o }; } }); });
+        if (!ovPair || !M[ovPair[0] + '-' + ovPair[1]] || ovPair[0] >= have.length || ovPair[1] >= have.length) ovPair = [best.i, best.j];
+        var head = el('thead'), hr = el('tr'); hr.appendChild(el('th', '', ''));
+        have.forEach(function (x) { var th = el('th'); th.innerHTML = '<i class="cp-dot ' + COLORS[x.i] + '"></i>' + shortName(x.f.name).replace(/&/g, '&amp;').replace(/</g, '&lt;'); hr.appendChild(th); });
+        head.appendChild(hr); grid.appendChild(head);
+        var body = el('tbody');
+        have.forEach(function (a, i) {
+          var tr = el('tr'), th = el('th'); th.innerHTML = '<i class="cp-dot ' + COLORS[a.i] + '"></i>' + shortName(a.f.name).replace(/&/g, '&amp;').replace(/</g, '&lt;'); tr.appendChild(th);
+          have.forEach(function (b, j) {
+            var td = el('td');
+            if (i === j) { td.className = 'self'; td.textContent = '–'; }
+            else {
+              var o = M[i + '-' + j], lv = ovLevel(o.pct), bt = el('button', 'ov ov-' + lv[1] + (o.pct >= 30 ? ' dk' : '') + ((ovPair[0] === i && ovPair[1] === j) || (ovPair[0] === j && ovPair[1] === i) ? ' on' : ''));
+              bt.type = 'button'; bt.style.setProperty('--a', (0.08 + Math.min(o.pct, 80) / 80 * 0.8).toFixed(2));
+              bt.innerHTML = '<b>' + o.pct.toFixed(1) + '%</b><small>' + o.n + ' stock' + (o.n === 1 ? '' : 's') + '</small>';
+              bt.setAttribute('aria-label', shortName(a.f.name) + ' and ' + shortName(b.f.name) + ': ' + o.pct.toFixed(1) + '% overlap, ' + o.n + ' common stocks');
+              bt.addEventListener('click', function () { ovPair = [Math.min(i, j), Math.max(i, j)]; overlapSection(funds); });
+              td.appendChild(bt);
+            }
+            tr.appendChild(td);
+          });
+          body.appendChild(tr);
+        });
+        grid.appendChild(body);
+        var A = have[ovPair[0]], B = have[ovPair[1]], o = M[ovPair[0] + '-' + ovPair[1]], lv = ovLevel(o.pct);
+        var esc2 = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+        var h = '<div class="cp-ovp-head"><span class="ovl ovl-' + lv[1] + '">' + lv[0] + ' overlap</span><h4>' + esc2(shortName(A.f.name)) + ' <em>vs</em> ' + esc2(shortName(B.f.name)) + '</h4>' +
+          '<p><b>' + o.pct.toFixed(1) + '%</b> of the portfolio overlaps · <b>' + o.n + '</b> common stocks · ' + o.onlyA + ' only in ' + esc2(shortName(A.f.name)) + ' · ' + o.onlyB + ' only in ' + esc2(shortName(B.f.name)) + '</p><p class="fl-note">' + lv[2] + '</p></div>';
+        if (o.common.length) {
+          var top = o.common.slice(0, 20);
+          h += '<div class="fl-scroll"><table class="fl-table cp-ovt"><thead><tr><th>Common stock</th><th><i class="cp-dot ' + COLORS[A.i] + '"></i>Weight</th><th><i class="cp-dot ' + COLORS[B.i] + '"></i>Weight</th></tr></thead><tbody>' +
+            top.map(function (r) { return '<tr><th>' + esc2(r[0]) + '</th><td>' + r[1].toFixed(2) + '%</td><td>' + r[2].toFixed(2) + '%</td></tr>'; }).join('') + '</tbody></table></div>' +
+            (o.common.length > 20 ? '<p class="fl-note">Showing the 20 biggest of ' + o.common.length + ' common stocks.</p>' : '');
+        }
+        h += '<p class="fl-note"><a href="xray.html?scheme=' + encodeURIComponent(A.h.id) + '">' + esc2(shortName(A.f.name)) + ' full portfolio →</a> &nbsp; <a href="xray.html?scheme=' + encodeURIComponent(B.h.id) + '">' + esc2(shortName(B.f.name)) + ' full portfolio →</a></p>';
+        pair.innerHTML = h;
+      });
+    }
     function render(series) {
       var funds = picked.map(function (c) { return BY[c]; });
+      overlapSection(funds);
       var common = series.reduce(function (m, s) { return s.length && s[0][0] > m ? s[0][0] : m; }, '0000-00');
       var last = series.reduce(function (m, s) { return s.length && s[s.length - 1][0] < m ? s[s.length - 1][0] : m; }, '9999-99');
       segs('#cpRange', range, function (r) { range = r; render(series); });

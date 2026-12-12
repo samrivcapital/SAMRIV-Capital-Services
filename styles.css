@@ -2216,3 +2216,44 @@ a.office:hover b { color: var(--gold); }
 .xr-clearall:hover { background: #fff; }
 .xr-amcs { padding: 8px 8px 2px 2px; }
 .xr-schemes { padding-top: 6px; }
+
+/* compare funds: portfolio overlap */
+.cp-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px; vertical-align: 1px; background: var(--muted); }
+.cp-dot.c1 { background: var(--f1); } .cp-dot.c2 { background: var(--f2); } .cp-dot.c3 { background: var(--f3); } .cp-dot.c4 { background: var(--f4); }
+.cp-dot.c5 { background: var(--f5); } .cp-dot.c6 { background: var(--f6); } .cp-dot.c7 { background: var(--f7); } .cp-dot.c8 { background: var(--f8); }
+.cp-ov { min-width: 520px; margin-top: 12px; }
+.cp-ov thead th { white-space: normal; text-align: center; min-width: 110px; vertical-align: bottom; font-size: 12px; }
+.cp-ov tbody th { white-space: normal; min-width: 150px; font-size: 13.5px; }
+.cp-ov td { text-align: center; padding: 6px; }
+.cp-ov td.self { color: var(--muted); font-weight: 400; }
+.cp-ov .ov { width: 100%; min-height: 54px; border: 2px solid transparent; border-radius: 10px; cursor: pointer; display: grid; place-content: center; gap: 2px;
+  background: rgba(30, 94, 78, var(--a, .1)); color: var(--ink); font: inherit; transition: transform .15s, border-color .15s; }
+.cp-ov .ov:hover { transform: translateY(-1px); }
+.cp-ov .ov.on { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
+.cp-ov .ov b { font: 700 15px var(--num); }
+.cp-ov .ov small { font-size: 11px; font-weight: 500; opacity: .85; }
+.cp-ov .ov.dk { color: #fff; }
+.cp-ovp { margin-top: 18px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.cp-ovp-head h4 { margin: 8px 0 6px; font: 600 18px var(--serif, inherit); }
+.cp-ovp-head h4 em { font-style: italic; color: var(--muted); font-weight: 400; }
+.cp-ovp-head p { margin: 0; font-size: 14px; color: var(--ink-2); }
+.ovl { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .02em; }
+.ovl-hi { background: #FBE3E3; color: #A1281C; } .ovl-md { background: #FFF1D6; color: #8A5A00; } .ovl-lo { background: #E3F1EA; color: #1E5E4E; }
+.cp-ovt { margin-top: 12px; min-width: 420px; }
+.cp-ovt tbody th { white-space: normal; }
+@media (max-width: 600px) {
+  .cp-ov { min-width: 0; }
+  .cp-ov thead th { min-width: 0; font-size: 11px; padding: 6px 3px; }
+  .cp-ov tbody th { min-width: 84px; font-size: 12px; padding: 6px 4px; }
+  .cp-ov td { padding: 3px; }
+  .cp-ov .ov { min-height: 46px; border-radius: 8px; }
+  .cp-ov .ov b { font-size: 13px; }
+  .cp-ov .ov small { display: none; }
+  .cp-ov { table-layout: fixed; width: 100%; }
+  .cp-ov thead th:first-child, .cp-ov tbody th { width: 30%; min-width: 0; }
+  .cp-ov .cp-dot { display: block; margin: 0 auto 3px; }
+  .cp-ovp { padding: 14px 12px; }
+  .cp-ovt { min-width: 0; font-size: 13px; }
+  .cp-ovt th, .cp-ovt td { padding: 9px 6px; }
+  .cp-ovt thead th { white-space: normal; }
+}
