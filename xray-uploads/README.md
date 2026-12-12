@@ -24,3 +24,4 @@ emails you.
 | JM Financial Mutual Fund | `xray-uploads/jm-financial/` | https://www.jmfinancialmf.com/downloads/Portfolio-Disclosure |
 | Union Mutual Fund | `xray-uploads/union/` | https://www.unionmf.com/about-us/downloads/monthly-portfolio |
 | AlphaGrep Mutual Fund | `xray-uploads/alphagrep/` | https://www.alphagrepmf.ai/disclosures |
+| Bandhan Mutual Fund | `xray-uploads/bandhan/` | https://bandhanmutual.com/statutory-disclosures/scheme-portfolios/monthly-half-yearly |

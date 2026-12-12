@@ -27,6 +27,7 @@ $Map = [ordered]@{
   'Navi'          = 'navi'
   'JM Financial'  = 'jm-financial'
   'AlphaGrep'     = 'alphagrep'
+  'Bandhan'       = 'bandhan'
 }
 
 function Say($t) { $line = (Get-Date -Format 'yyyy-MM-dd HH:mm') + '  ' + $t; Add-Content -Path $Log -Value $line; Write-Host $line }
