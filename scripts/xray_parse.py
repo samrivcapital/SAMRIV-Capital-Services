@@ -52,7 +52,7 @@ def _clean(t):
 
 def _is_header(r):
     low = [_txt(c).lower() for c in r]
-    return any(c == 'isin' or c.startswith('isin') for c in low) and any('% to' in c or '% of' in c or c.startswith('% ') for c in low) \
+    return any(c == 'isin' or c.startswith('isin') for c in low) and any('% to' in c or '% of' in c or c.startswith('% ') or 'percentage to' in c or 'percent to' in c or '%to' in c for c in low) \
         and any('quantity' in c for c in low)
 
 
@@ -111,15 +111,16 @@ def _scheme_name(rows, hdr):
             t = _txt(c)
             if not t:
                 continue
-            first = re.split(r'\n|\(an |\(An |\( An ', t)[0].strip()
-            low = first.lower()
-            if any(x in low for x in ('asset management', 'monthly portfolio', 'portfolio statement', 'registered office', 'cin:',
-                                      'investment manager', 'back to index')):
-                continue
-            if low.endswith('mutual fund') or low == 'mutual fund':
-                continue
-            if re.search(r'\b(fund|etf|fof|plan|scheme)\b', low) and len(first) <= 120:
-                return re.sub(r'\s+', ' ', first)
+            for line in t.split('\n'):                     # one cell may hold "XYZ Mutual Fund" and the scheme name on two lines
+                first = re.split(r'\(an |\(An |\( An ', line)[0].strip()
+                low = first.lower()
+                if not first or any(x in low for x in ('asset management', 'monthly portfolio', 'portfolio statement', 'registered office', 'cin:',
+                                                       'investment manager', 'back to index')):
+                    continue
+                if low.endswith('mutual fund') or low == 'mutual fund':
+                    continue
+                if re.search(r'\b(fund|etf|fof|plan|scheme)\b', low) and len(first) <= 120:
+                    return re.sub(r'\s+', ' ', first)
     return None
 
 
@@ -153,7 +154,7 @@ def parse_sheet(rows, hint=None, title_rows=None):
         'ind': _col(low, 'industry', 'rating', 'sector'),
         'qty': _col(low, 'quantity', exclude=('%',)),
         'mv': _col(low, 'market', 'fair value', 'value'),
-        'pct': _col(low, '% to', '% of'),
+        'pct': _col(low, '% to', '% of', 'percentage to', 'percent to', '%to'),
     }
     if None in (ci['isin'], ci['qty'], ci['mv'], ci['pct']):
         return None

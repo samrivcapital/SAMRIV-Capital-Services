@@ -1,5 +1,5 @@
 {
- "built": "2026-12-12T13:41:54Z",
+ "built": "2026-12-12T13:52:43Z",
  "latest": "2026-11",
  "navAsOf": "2026-12-11",
  "amcs": [
@@ -1161,6 +1161,230 @@
      "name": "Franklin India ELSS Tax Saver Fund",
      "cat": "ELSS (Tax Saver)",
      "aum": 6501.0
+    }
+   ]
+  },
+  {
+   "id": "groww",
+   "name": "Groww Mutual Fund",
+   "month": "2026-11",
+   "schemes": [
+    {
+     "id": "groww-large-cap-fund",
+     "name": "Groww Large Cap Fund",
+     "cat": "Large Cap",
+     "aum": 159.0
+    },
+    {
+     "id": "groww-aggressive-hybrid-fund",
+     "name": "Groww Aggressive Hybrid Fund",
+     "cat": "Aggressive Hybrid",
+     "aum": 57.0
+    },
+    {
+     "id": "groww-elss-tax-saver-fund",
+     "name": "Groww ELSS Tax Saver Fund",
+     "cat": "ELSS (Tax Saver)",
+     "aum": 54.0
+    },
+    {
+     "id": "groww-nifty-total-market-index-fund",
+     "name": "Groww Nifty Total Market Index Fund",
+     "cat": "Index Funds",
+     "aum": 395.0
+    },
+    {
+     "id": "groww-banking-financial-services-fund",
+     "name": "Groww Banking & Financial Services Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 127.0
+    },
+    {
+     "id": "groww-nifty-non-cyclical-consumer-index-fund",
+     "name": "Groww Nifty Non-Cyclical Consumer Index Fund",
+     "cat": "Index Funds",
+     "aum": 42.0
+    },
+    {
+     "id": "groww-multicap-fund",
+     "name": "Groww Multicap Fund",
+     "cat": "Multi Cap",
+     "aum": 2153.0
+    },
+    {
+     "id": "groww-nifty-50-index-fund",
+     "name": "Groww Nifty 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 31.0
+    },
+    {
+     "id": "groww-nifty-next-50-index-fund",
+     "name": "Groww Nifty Next 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 13.0
+    },
+    {
+     "id": "groww-multi-asset-allocation-fund",
+     "name": "Groww Multi Asset Allocation Fund",
+     "cat": "Multi Asset Allocation",
+     "aum": 389.0
+    },
+    {
+     "id": "groww-nifty-midcap-150-index-fund",
+     "name": "Groww Nifty Midcap 150 Index Fund",
+     "cat": "Index Funds",
+     "aum": 16.0
+    },
+    {
+     "id": "groww-small-cap-fund",
+     "name": "Groww Small Cap Fund",
+     "cat": "Small Cap",
+     "aum": 1154.0
+    },
+    {
+     "id": "groww-nifty-psu-bank-index-fund",
+     "name": "Groww Nifty PSU Bank Index Fund",
+     "cat": "Index Funds",
+     "aum": 7.0
+    },
+    {
+     "id": "groww-nifty-private-bank-index-fund",
+     "name": "Groww Nifty Private Bank Index Fund",
+     "cat": "Index Funds",
+     "aum": 7.0
+    },
+    {
+     "id": "groww-nifty-smallcap-250-momentum-quality-100-index-fund",
+     "name": "Groww Nifty Smallcap 250 Momentum Quality 100 Index Fund",
+     "cat": "Index Funds",
+     "aum": 10.0
+    }
+   ]
+  },
+  {
+   "id": "hsbc",
+   "name": "HSBC Mutual Fund",
+   "month": "2026-11",
+   "schemes": [
+    {
+     "id": "hsbc-aggressive-hybrid-fund",
+     "name": "HSBC Aggressive Hybrid Fund",
+     "cat": "Aggressive Hybrid",
+     "aum": 5980.0
+    },
+    {
+     "id": "hsbc-balanced-advantage-fund",
+     "name": "HSBC Balanced Advantage Fund",
+     "cat": "Balanced Advantage",
+     "aum": 1525.0
+    },
+    {
+     "id": "hsbc-business-cycles-fund",
+     "name": "HSBC Business Cycles Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1233.0
+    },
+    {
+     "id": "hsbc-conservative-hybrid-fund",
+     "name": "HSBC Conservative Hybrid Fund",
+     "cat": "Conservative Hybrid",
+     "aum": 154.0
+    },
+    {
+     "id": "hsbc-consumption-fund",
+     "name": "HSBC Consumption Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1816.0
+    },
+    {
+     "id": "hsbc-elss-tax-saver-fund",
+     "name": "HSBC ELSS Tax saver Fund",
+     "cat": "ELSS (Tax Saver)",
+     "aum": 4221.0
+    },
+    {
+     "id": "hsbc-equity-savings-fund",
+     "name": "HSBC Equity Savings Fund",
+     "cat": "Equity Savings",
+     "aum": 1730.0
+    },
+    {
+     "id": "hsbc-financial-services-fund",
+     "name": "HSBC Financial Services fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1008.0
+    },
+    {
+     "id": "hsbc-flexi-cap-fund",
+     "name": "HSBC Flexi Cap Fund",
+     "cat": "Flexi Cap",
+     "aum": 6166.0
+    },
+    {
+     "id": "hsbc-focused-fund",
+     "name": "HSBC Focused Fund",
+     "cat": "Focused",
+     "aum": 1877.0
+    },
+    {
+     "id": "hsbc-india-export-opportunities-fund",
+     "name": "HSBC India Export Opportunities Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1376.0
+    },
+    {
+     "id": "hsbc-infrastructure-fund",
+     "name": "HSBC Infrastructure Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 2385.0
+    },
+    {
+     "id": "hsbc-large-cap-fund",
+     "name": "HSBC Large Cap Fund",
+     "cat": "Large Cap",
+     "aum": 1954.0
+    },
+    {
+     "id": "hsbc-large-mid-cap-fund",
+     "name": "HSBC Large & Mid Cap Fund",
+     "cat": "Large & Mid Cap",
+     "aum": 6571.0
+    },
+    {
+     "id": "hsbc-midcap-fund",
+     "name": "HSBC Midcap Fund",
+     "cat": "Mid Cap",
+     "aum": 18513.0
+    },
+    {
+     "id": "hsbc-multi-asset-allocation-fund",
+     "name": "HSBC Multi Asset Allocation Fund",
+     "cat": "Multi Asset Allocation",
+     "aum": 3364.0
+    },
+    {
+     "id": "hsbc-multi-cap-fund",
+     "name": "HSBC Multi Cap Fund",
+     "cat": "Multi Cap",
+     "aum": 7028.0
+    },
+    {
+     "id": "hsbc-nifty-50-index-fund",
+     "name": "HSBC NIFTY 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 435.0
+    },
+    {
+     "id": "hsbc-nifty-next-50-index-fund",
+     "name": "HSBC NIFTY NEXT 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 202.0
+    },
+    {
+     "id": "hsbc-value-fund",
+     "name": "HSBC Value Fund",
+     "cat": "Value",
+     "aum": 16073.0
     }
    ]
   },
@@ -2803,49 +3027,49 @@
    "name": "Large Cap",
    "slug": "large-cap",
    "group": "Equity",
-   "amcs": 14
+   "amcs": 16
   },
   {
    "name": "Mid Cap",
    "slug": "mid-cap",
    "group": "Equity",
-   "amcs": 14
+   "amcs": 15
   },
   {
    "name": "Small Cap",
    "slug": "small-cap",
    "group": "Equity",
-   "amcs": 17
+   "amcs": 18
   },
   {
    "name": "Large & Mid Cap",
    "slug": "large-mid-cap",
    "group": "Equity",
-   "amcs": 16
+   "amcs": 17
   },
   {
    "name": "Multi Cap",
    "slug": "multi-cap",
    "group": "Equity",
-   "amcs": 13
+   "amcs": 15
   },
   {
    "name": "Flexi Cap",
    "slug": "flexi-cap",
    "group": "Equity",
-   "amcs": 20
+   "amcs": 21
   },
   {
    "name": "Focused",
    "slug": "focused",
    "group": "Equity",
-   "amcs": 12
+   "amcs": 13
   },
   {
    "name": "Value",
    "slug": "value",
    "group": "Equity",
-   "amcs": 11
+   "amcs": 12
   },
   {
    "name": "Contra",
@@ -2857,49 +3081,49 @@
    "name": "ELSS (Tax Saver)",
    "slug": "elss-tax-saver",
    "group": "Equity",
-   "amcs": 17
+   "amcs": 19
   },
   {
    "name": "Sectoral & Thematic",
    "slug": "sectoral-thematic",
    "group": "Equity",
-   "amcs": 17
+   "amcs": 19
   },
   {
    "name": "Aggressive Hybrid",
    "slug": "aggressive-hybrid",
    "group": "Hybrid",
-   "amcs": 11
+   "amcs": 13
   },
   {
    "name": "Balanced Advantage",
    "slug": "balanced-advantage",
    "group": "Hybrid",
-   "amcs": 18
+   "amcs": 19
   },
   {
    "name": "Multi Asset Allocation",
    "slug": "multi-asset-allocation",
    "group": "Hybrid",
-   "amcs": 15
+   "amcs": 17
   },
   {
    "name": "Equity Savings",
    "slug": "equity-savings",
    "group": "Hybrid",
-   "amcs": 11
+   "amcs": 12
   },
   {
    "name": "Conservative Hybrid",
    "slug": "conservative-hybrid",
    "group": "Hybrid",
-   "amcs": 8
+   "amcs": 9
   },
   {
    "name": "Index Funds",
    "slug": "index-funds",
    "group": "Equity",
-   "amcs": 11
+   "amcs": 13
   }
  ],
  "problems": []

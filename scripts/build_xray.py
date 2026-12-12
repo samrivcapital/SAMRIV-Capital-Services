@@ -174,6 +174,18 @@ def src_franklin(cache, amc, harvest_dir):
     return src_generic(cache, amc, harvest_dir, files)
 
 
+def src_hsbc(cache, amc, harvest_dir):
+    """HSBC: the information library lists one file per scheme in folders named document-DDMMYYYY (links have no .xlsx ending)."""
+    html = get('https://www.assetmanagement.hsbc.co.in/en/mutual-funds/investor-resources/information-library').decode('utf-8', 'ignore')
+    files = []
+    for folder, name in set(re.findall(r'-/media/files/attachments/india/mutual-funds/portfolios/document-(\d{8})/([a-z0-9-]+)', html, re.I)):
+        if re.search(r'fortnight|fmp|tracking', name, re.I):
+            continue
+        u = f'https://www.assetmanagement.hsbc.co.in/-/media/files/attachments/india/mutual-funds/portfolios/document-{folder}/{name}?f=.xlsx'
+        files.append({'u': u, 't': f'{folder[:2]}-{folder[2:4]}-{folder[4:]}'})
+    return src_generic(cache, amc, harvest_dir, files)
+
+
 def src_generic(cache, amc, harvest_dir, files=None):
     """Any AMC: links found on its page by scripts/xray_harvest.js; take the latest month that has files and the month before."""
     import zipfile
@@ -185,6 +197,15 @@ def src_generic(cache, amc, harvest_dir, files=None):
         if not harvest_dir or not os.path.exists(hp):
             raise RuntimeError('portfolio page was not checked')
         h = json.load(open(hp))
+    if not h.get('files') and amc.get('page', '').startswith('http'):
+        # the browser timed out or found nothing: read the page's own HTML for file links
+        try:
+            html = get(amc['page']).decode('utf-8', 'ignore').replace('\\/', '/')
+            links = set(re.findall(r'(?:href|src|url)\s*[=:]\s*["\']([^"\']+\.(?:xlsx?|xlsb|zip)(?:\?[^"\']*)?)', html, re.I))
+            links |= set(re.findall(r'https?://[^"\'\s<>]+\.(?:xlsx?|xlsb|zip)', html, re.I))
+            h = {'files': [{'u': urllib.parse.urljoin(amc['page'], u.replace('&amp;', '&')), 't': ''} for u in links], 'err': h.get('err')}
+        except Exception:
+            pass
     if not h.get('files'):
         raise RuntimeError(h.get('err') or 'no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)')
     today = dt.date.today()
@@ -216,6 +237,15 @@ def src_generic(cache, amc, harvest_dir, files=None):
             except Exception:
                 fails += 1
                 continue
+            if open(fn, 'rb').read(2) == b'PK' and zipfile.is_zipfile(fn) and not re.search(r'\.xls[xb]?$', fn, re.I):
+                with zipfile.ZipFile(fn) as z:
+                    is_xlsx = '[Content_Types].xml' in z.namelist()
+                if is_xlsx:                                     # an Excel file served without its .xlsx ending
+                    import shutil
+                    if not os.path.exists(fn + '.xlsx'):
+                        shutil.copyfile(fn, fn + '.xlsx')
+                    paths.append(fn + '.xlsx')
+                    continue
             if fn.lower().endswith('.zip') or (open(fn, 'rb').read(2) == b'PK' and zipfile.is_zipfile(fn) and not re.search(r'\.xls[xb]?$', fn, re.I)):
                 d = fn + '_x'
                 if not os.path.isdir(d):
@@ -233,7 +263,7 @@ def src_generic(cache, amc, harvest_dir, files=None):
 
 
 SPECIAL = {'invesco': src_invesco, 'motilal': src_motilal, 'ppfas': src_ppfas}
-SPECIAL_H = {'mirae': src_mirae, 'uti': src_uti, 'franklin': src_franklin}
+SPECIAL_H = {'mirae': src_mirae, 'uti': src_uti, 'franklin': src_franklin, 'hsbc': src_hsbc}
 AMCS = [a for a in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'xray_amcs.json')))]
 
 
