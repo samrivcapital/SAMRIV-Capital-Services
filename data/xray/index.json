@@ -1,5 +1,5 @@
 {
- "built": "2026-12-12T15:14:54Z",
+ "built": "2026-12-12T15:25:47Z",
  "latest": "2026-11",
  "navAsOf": "2026-12-11",
  "amcs": [
@@ -3546,5 +3546,35 @@
    "amcs": 17
   }
  ],
- "problems": []
+ "problems": [
+  "360 ONE Mutual Fund: no equity or hybrid schemes recognised in 2026-11",
+  "AlphaGrep Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "ASK MUTUAL FUND: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "Bajaj Finserv Mutual Fund: no equity or hybrid schemes recognised in 2026-09",
+  "Bandhan Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "Canara Robeco Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "Carnelian Mutual Fund: download failed \u2013 no monthly portfolio file for the last 4 months could be recognised among 56 file links",
+  "Edelweiss Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "HDFC Mutual Fund: download failed \u2013 monthly portfolio files were found but could not be downloaded",
+  "ICICI Prudential Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "IL&FS Mutual Fund: no equity or hybrid scheme in AMFI NAV data, skipped",
+  "ITI Mutual Fund: download failed \u2013 page did not finish loading in 95 seconds",
+  "Jio BlackRock Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "JM Financial Mutual Fund: download failed \u2013 page did not finish loading in 95 seconds",
+  "Kotak Mahindra Mutual Fund: download failed \u2013 page.goto: net::ERR_TUNNEL_CONNECTION_FAILED at https://www.kotakmf.com/Information/forms-and-downloads",
+  "Lakshya Mutual Fund: download failed \u2013 page did not finish loading in 95 seconds",
+  "Mahindra Manulife Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "Marcellus Mutual Fund: no equity or hybrid scheme in AMFI NAV data, skipped",
+  "Monarch Mutual Fund: no equity or hybrid schemes recognised in 2026-11",
+  "Navi Mutual Fund: download failed \u2013 page did not finish loading in 95 seconds",
+  "Neo Mutual Fund: no equity or hybrid scheme in AMFI NAV data, skipped",
+  "Nuvama Mutual Fund: no equity or hybrid scheme in AMFI NAV data, skipped",
+  "PGIM India Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "Tata Mutual Fund: no equity or hybrid schemes recognised in 2026-11",
+  "Taurus Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "Union Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "The Wealth Company Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "WhiteOak Capital Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "Zerodha CASE Mutual Fund: no equity or hybrid scheme in AMFI NAV data, skipped"
+ ]
 }
