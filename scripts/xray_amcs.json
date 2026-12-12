@@ -66,8 +66,30 @@
   "name": "Bajaj Finserv Mutual Fund",
   "amfi": "Bajaj Finserv Asset Management Limited",
   "funds": "Bajaj Finserv",
-  "page": "https://www.bajajamc.com/downloads?statutory-disclosures=",
-  "mode": "generic"
+  "page": "https://www.bajajamc.com/downloads?portfolio=",
+  "mode": "generic",
+  "steps": [
+   {
+    "select": "select:visible >> nth=0",
+    "option": "$f1",
+    "wait": 2500
+   },
+   {
+    "select": "select:visible >> nth=1",
+    "option": "$m1",
+    "wait": 3500
+   },
+   {
+    "select": "select:visible >> nth=0",
+    "option": "$f2",
+    "wait": 2500
+   },
+   {
+    "select": "select:visible >> nth=1",
+    "option": "$m2",
+    "wait": 3500
+   }
+  ]
  },
  {
   "id": "bandhan",

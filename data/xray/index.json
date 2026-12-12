@@ -1,5 +1,5 @@
 {
- "built": "2026-12-12T16:31:57Z",
+ "built": "2026-12-12T17:03:33Z",
  "latest": "2026-11",
  "navAsOf": "2026-12-11",
  "amcs": [
@@ -538,6 +538,97 @@
      "name": "Axis Nifty500 Value 50 Index Fund",
      "cat": "Index Funds",
      "aum": 250.0
+    }
+   ]
+  },
+  {
+   "id": "bajaj-finserv",
+   "name": "Bajaj Finserv Mutual Fund",
+   "month": "2026-11",
+   "schemes": [
+    {
+     "id": "bajaj-finserv-balanced-advantage-fund",
+     "name": "Bajaj Finserv Balanced Advantage Fund",
+     "cat": "Balanced Advantage",
+     "aum": 1242.0
+    },
+    {
+     "id": "bajaj-finserv-banking-and-financial-services-fund",
+     "name": "Bajaj Finserv Banking and Financial Services Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 526.0
+    },
+    {
+     "id": "bajaj-finserv-consumption-fund",
+     "name": "Bajaj Finserv Consumption Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 594.0
+    },
+    {
+     "id": "bajaj-finserv-elss-tax-saver-fund",
+     "name": "Bajaj Finserv ELSS - Tax Saver Fund",
+     "cat": "ELSS (Tax Saver)",
+     "aum": 99.0
+    },
+    {
+     "id": "bajaj-finserv-equity-savings-fund",
+     "name": "Bajaj Finserv Equity Savings Fund",
+     "cat": "Equity Savings",
+     "aum": 39.0
+    },
+    {
+     "id": "bajaj-finserv-flexi-cap-fund",
+     "name": "Bajaj Finserv Flexi Cap Fund",
+     "cat": "Flexi Cap",
+     "aum": 10101.0
+    },
+    {
+     "id": "bajaj-finserv-healthcare-fund",
+     "name": "Bajaj Finserv Healthcare Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 427.0
+    },
+    {
+     "id": "bajaj-finserv-large-cap-fund",
+     "name": "Bajaj Finserv Large Cap Fund",
+     "cat": "Large Cap",
+     "aum": 1762.0
+    },
+    {
+     "id": "bajaj-finserv-large-mid-cap-fund",
+     "name": "Bajaj Finserv Large & Mid Cap Fund",
+     "cat": "Large & Mid Cap",
+     "aum": 2563.0
+    },
+    {
+     "id": "bajaj-finserv-multi-asset-allocation-fund",
+     "name": "Bajaj Finserv Multi Asset Allocation Fund",
+     "cat": "Multi Asset Allocation",
+     "aum": 1991.0
+    },
+    {
+     "id": "bajaj-finserv-multi-cap-fund",
+     "name": "Bajaj Finserv Multi Cap Fund",
+     "cat": "Multi Cap",
+     "aum": 1854.0
+    },
+    {
+     "id": "bajaj-finserv-nifty-50-index-fund",
+     "name": "Bajaj Finserv Nifty 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 40.0
+    },
+    {
+     "id": "bajaj-finserv-nifty-next-50-index-fund",
+     "name": "Bajaj Finserv Nifty Next 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 31.0
+    },
+    {
+     "id": "bajaj-finserv-small-cap-fund",
+     "name": "Bajaj Finserv Small Cap Fund",
+     "cat": "Small Cap",
+     "aum": 2966.0
     }
    ]
   },
@@ -3575,7 +3666,7 @@
    "name": "Large Cap",
    "slug": "large-cap",
    "group": "Equity",
-   "amcs": 19
+   "amcs": 20
   },
   {
    "name": "Mid Cap",
@@ -3587,25 +3678,25 @@
    "name": "Small Cap",
    "slug": "small-cap",
    "group": "Equity",
-   "amcs": 23
+   "amcs": 24
   },
   {
    "name": "Large & Mid Cap",
    "slug": "large-mid-cap",
    "group": "Equity",
-   "amcs": 22
+   "amcs": 23
   },
   {
    "name": "Multi Cap",
    "slug": "multi-cap",
    "group": "Equity",
-   "amcs": 19
+   "amcs": 20
   },
   {
    "name": "Flexi Cap",
    "slug": "flexi-cap",
    "group": "Equity",
-   "amcs": 27
+   "amcs": 28
   },
   {
    "name": "Focused",
@@ -3629,13 +3720,13 @@
    "name": "ELSS (Tax Saver)",
    "slug": "elss-tax-saver",
    "group": "Equity",
-   "amcs": 23
+   "amcs": 24
   },
   {
    "name": "Sectoral & Thematic",
    "slug": "sectoral-thematic",
    "group": "Equity",
-   "amcs": 23
+   "amcs": 24
   },
   {
    "name": "Aggressive Hybrid",
@@ -3647,19 +3738,19 @@
    "name": "Balanced Advantage",
    "slug": "balanced-advantage",
    "group": "Hybrid",
-   "amcs": 23
+   "amcs": 24
   },
   {
    "name": "Multi Asset Allocation",
    "slug": "multi-asset-allocation",
    "group": "Hybrid",
-   "amcs": 21
+   "amcs": 22
   },
   {
    "name": "Equity Savings",
    "slug": "equity-savings",
    "group": "Hybrid",
-   "amcs": 15
+   "amcs": 16
   },
   {
    "name": "Conservative Hybrid",
@@ -3671,7 +3762,7 @@
    "name": "Index Funds",
    "slug": "index-funds",
    "group": "Equity",
-   "amcs": 17
+   "amcs": 18
   }
  ],
  "problems": []
