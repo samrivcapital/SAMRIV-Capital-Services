@@ -50,6 +50,7 @@ async function one(a, out) {
           const names = [...new Set((await p.locator(st.options).allInnerTexts()).map(x => x.trim()).filter(x => x && x.length < 120 && (!st.match || new RegExp(st.match).test(x)) && !(skip && skip.test(x))))];
           await p.keyboard.press('Escape'); await p.locator(st.each).first().click({ timeout: 3000 }).catch(() => {});
           for (const nm of names.slice(0, +process.env.XR_EACH_LIMIT || 999)) {
+            if (st.pause) await p.waitForTimeout(st.pause);            // be gentle with sites that slow down after quick requests
             for (let tries = 0; tries < 2; tries++) {
               try {
                 const opt = p.locator(st.options).filter({ hasText: new RegExp('^\\s*' + nm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*$') }).first();
