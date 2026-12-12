@@ -13,7 +13,7 @@
   "amfi": "Abakkus Investment Managers Private Limited",
   "funds": "Abakkus",
   "page": "https://www.abakkusmf.com/statutory-disclosures.html#",
-  "mode": "generic"
+  "mode": "abakkus"
  },
  {
   "id": "aditya-birla-sun-life",
@@ -91,7 +91,33 @@
   "amfi": "Baroda BNP Paribas Asset Management India Private Limited",
   "funds": "Baroda BNP Paribas",
   "page": "https://www.barodabnpparibasmf.in/downloads/monthly-portfolio-scheme",
-  "mode": "generic"
+  "mode": "generic",
+  "steps": [
+   {
+    "click": "LOAD MORE",
+    "wait": 3500
+   },
+   {
+    "click": "LOAD MORE",
+    "wait": 3500
+   },
+   {
+    "click": "LOAD MORE",
+    "wait": 3500
+   },
+   {
+    "click": "LOAD MORE",
+    "wait": 3500
+   },
+   {
+    "click": "LOAD MORE",
+    "wait": 3500
+   },
+   {
+    "click": "LOAD MORE",
+    "wait": 3500
+   }
+  ]
  },
  {
   "id": "canara-robeco",
@@ -363,7 +389,7 @@
   "amfi": "quant Money Managers Limited",
   "funds": "quant",
   "page": "https://quantmutual.com/statutory-disclosures",
-  "mode": "generic"
+  "mode": "quant"
  },
  {
   "id": "quantum",

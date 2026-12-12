@@ -205,6 +205,40 @@ def src_trust(cache, amc, harvest_dir):
     return src_generic(cache, amc, harvest_dir, files)
 
 
+def src_quant(cache, amc, harvest_dir):
+    """quant: the disclosures page asks a service for each category; "Monthly Portfolio" returns the consolidated files."""
+    files = []
+    for yr in (dt.date.today().year, dt.date.today().year - 1):
+        try:
+            txt = get('https://quantmutual.com/statutorydisclosures.aspx/displaydisclouser', data=("{id:'%d',cat:'Monthly Portfolio'}" % yr).encode(),
+                      headers={'Content-Type': 'application/json; charset=utf-8'}).decode('utf-8', 'ignore')
+        except Exception:
+            continue
+        for path in set(re.findall(r"/Admin/disclouser/[^\\\"']+?\.xlsx?", txt)):
+            files.append({'u': 'https://quantmutual.com' + path, 't': ''})
+    return src_generic(cache, amc, harvest_dir, files)
+
+
+def src_abakkus(cache, amc, harvest_dir):
+    """Abakkus: the disclosures page carries its full document list as JSON ("verticals-data"), titled by date."""
+    html = get('https://www.abakkusmf.com/statutory-disclosures.html').decode('utf-8', 'ignore')
+    m = re.search(r'<script id="verticals-data" type="application/json">(.*?)</script>', html, re.S)
+    files = []
+    for vt in (json.loads(m.group(1)) if m else []):
+        if not vt.get('title', '').startswith('Monthly Portfolio'):
+            continue
+        for sec in vt.get('sections') or []:
+            for sub in sec.get('subSections') or []:
+                for it in sub.get('items') or []:
+                    u = (it.get('downloadMedia') or {}).get('url') or it.get('downloadUrl')
+                    if u:
+                        files.append({'u': urllib.parse.urljoin('https://www.abakkusmf.com/', u), 't': it.get('title', '')})
+    # names vary ("Abakkus_MF_October_31_2026"); the item title "October 31, 2026" carries the month
+    for f in files:
+        f['u'] += ('&' if '?' in f['u'] else '?') + 'm=' + re.sub(r'[^A-Za-z0-9]+', '_', f['t'])
+    return src_generic(cache, amc, harvest_dir, files)
+
+
 def src_generic(cache, amc, harvest_dir, files=None):
     """Any AMC: links found on its page by scripts/xray_harvest.js; take the latest month that has files and the month before."""
     import zipfile
@@ -282,7 +316,7 @@ def src_generic(cache, amc, harvest_dir, files=None):
 
 
 SPECIAL = {'invesco': src_invesco, 'motilal': src_motilal, 'ppfas': src_ppfas}
-SPECIAL_H = {'mirae': src_mirae, 'uti': src_uti, 'franklin': src_franklin, 'hsbc': src_hsbc, 'trust': src_trust}
+SPECIAL_H = {'mirae': src_mirae, 'uti': src_uti, 'franklin': src_franklin, 'hsbc': src_hsbc, 'trust': src_trust, 'quant': src_quant, 'abakkus': src_abakkus}
 AMCS = [a for a in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'xray_amcs.json')))]
 
 

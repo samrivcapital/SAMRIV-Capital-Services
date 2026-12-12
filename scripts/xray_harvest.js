@@ -25,15 +25,21 @@ async function one(a, out) {
     await p.waitForLoadState('networkidle', { timeout: 25000 }).catch(() => {});
     await p.waitForTimeout(2500);
     // AMC-specific steps from scripts/xray_amcs.json, e.g. open a section or choose from a dropdown
+    // "$m1" = name of last month, "$y1" = its year, "$m2"/"$y2" = the month before, and so on
+    const MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const ago = n => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - n); return d; };
+    const tok = v => String(v).replace(/\$m(\d)/g, (_, n) => MN[ago(+n).getMonth()]).replace(/\$y(\d)/g, (_, n) => String(ago(+n).getFullYear()));
+    const collect = async () => (await p.$$eval('a', as => as.map(x => [x.href || '', (x.textContent || '') + ' ' + (x.closest('tr,li') ? (x.closest('tr,li').textContent || '').slice(0, 160) : '')]))).forEach(([u, t]) => add(u, t));
     for (const st of a.steps || []) {
       try {
-        if (st.click) await p.getByText(st.click, { exact: !!st.exact }).first().click({ timeout: 5000 });
-        if (st.select) await p.locator(st.select).first().selectOption({ label: st.option });
+        if (st.click) await p.getByText(tok(st.click), { exact: !!st.exact }).first().click({ timeout: 5000 });
+        if (st.select) await p.locator(st.select).first().selectOption({ label: tok(st.option) });
         await p.waitForTimeout(st.wait || 3000);
+        await collect();
       } catch (e) {}
     }
     // many AMC pages show the files only after a tab such as "Monthly Portfolio" is clicked
-    for (const re of [/monthly\s*portfolio/i, /portfolio\s*disclosure/i, /^\s*monthly\s*$/i, /scheme\s*portfolio/i, /^\s*portfolio\s*$/i]) {
+    if (!(a.steps || []).length) for (const re of [/monthly\s*portfolio/i, /portfolio\s*disclosure/i, /^\s*monthly\s*$/i, /scheme\s*portfolio/i, /^\s*portfolio\s*$/i]) {
       const loc = p.locator('a:not([href$=".pdf"]):not([href$=".xlsx"]):not([href$=".xls"]),button,[role=tab],li').filter({ hasText: re });
       const n = Math.min(await loc.count().catch(() => 0), 3);
       for (let i = 0; i < n; i++) { try { const el = loc.nth(i); const t = (await el.innerText({ timeout: 1000 })).trim(); if (t.length > 60) continue; await el.click({ timeout: 3000 }); await p.waitForTimeout(2500); } catch (e) {} }

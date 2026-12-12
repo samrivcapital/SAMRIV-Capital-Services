@@ -1,5 +1,5 @@
 {
- "built": "2026-12-12T14:10:04Z",
+ "built": "2026-12-12T14:56:04Z",
  "latest": "2026-11",
  "navAsOf": "2026-12-11",
  "amcs": [
@@ -2966,37 +2966,103 @@
   {
    "id": "quant",
    "name": "quant Mutual Fund",
-   "month": "2026-09",
+   "month": "2026-11",
    "schemes": [
+    {
+     "id": "quant-small-cap-fund",
+     "name": "Quant Small Cap Fund",
+     "cat": "Small Cap",
+     "aum": 35266.0
+    },
+    {
+     "id": "quant-elss-tax-saver-fund",
+     "name": "Quant ELSS Tax Saver Fund",
+     "cat": "ELSS (Tax Saver)",
+     "aum": 13628.0
+    },
+    {
+     "id": "quant-flexi-cap-fund",
+     "name": "Quant Flexi Cap Fund",
+     "cat": "Flexi Cap",
+     "aum": 7706.0
+    },
+    {
+     "id": "quant-mid-cap-fund",
+     "name": "Quant Mid Cap Fund",
+     "cat": "Mid Cap",
+     "aum": 7670.0
+    },
+    {
+     "id": "quant-multi-cap-fund",
+     "name": "Quant Multi Cap Fund",
+     "cat": "Multi Cap",
+     "aum": 7568.0
+    },
+    {
+     "id": "quant-multi-asset-allocation-fund",
+     "name": "Quant Multi Asset Allocation Fund",
+     "cat": "Multi Asset Allocation",
+     "aum": 6789.0
+    },
+    {
+     "id": "quant-large-cap-fund",
+     "name": "quant Large Cap Fund",
+     "cat": "Large Cap",
+     "aum": 4038.0
+    },
+    {
+     "id": "quant-large-mid-cap-fund",
+     "name": "Quant Large & Mid Cap Fund",
+     "cat": "Large & Mid Cap",
+     "aum": 3537.0
+    },
+    {
+     "id": "quant-infrastructure-fund",
+     "name": "Quant Infrastructure Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 3009.0
+    },
     {
      "id": "quant-aggressive-hybrid-fund",
      "name": "Quant Aggressive Hybrid Fund",
      "cat": "Aggressive Hybrid",
-     "aum": 2108.0
+     "aum": 2196.0
     },
     {
-     "id": "quant-bfsi-fund",
-     "name": "quant BFSI Fund",
+     "id": "quant-value-fund",
+     "name": "Quant Value Fund",
+     "cat": "Value",
+     "aum": 1853.0
+    },
+    {
+     "id": "quant-quantamental-fund",
+     "name": "quant Quantamental Fund",
      "cat": "Sectoral & Thematic",
-     "aum": 894.0
+     "aum": 1565.0
+    },
+    {
+     "id": "quant-momentum-fund",
+     "name": "quant Momentum Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1231.0
     },
     {
      "id": "quant-business-cycle-fund",
      "name": "quant Business Cycle Fund",
      "cat": "Sectoral & Thematic",
-     "aum": 930.0
+     "aum": 908.0
     },
     {
-     "id": "quant-commodities-fund",
-     "name": "quant Commodities Fund",
+     "id": "quant-bfsi-fund",
+     "name": "quant BFSI Fund",
      "cat": "Sectoral & Thematic",
-     "aum": 335.0
+     "aum": 873.0
     },
     {
-     "id": "quant-consumption-fund",
-     "name": "quant Consumption Fund",
-     "cat": "Sectoral & Thematic",
-     "aum": 180.0
+     "id": "quant-focused-fund",
+     "name": "Quant Focused Fund",
+     "cat": "Focused",
+     "aum": 844.0
     },
     {
      "id": "quant-dynamic-asset-allocation-fund",
@@ -3005,118 +3071,70 @@
      "aum": 810.0
     },
     {
-     "id": "quant-elss-tax-saver-fund",
-     "name": "Quant ELSS Tax Saver Fund",
-     "cat": "ELSS (Tax Saver)",
-     "aum": 13103.0
-    },
-    {
-     "id": "quant-esg-integration-strategy-fund",
-     "name": "quant ESG Integration Strategy Fund",
+     "id": "quant-manufacturing-fund",
+     "name": "quant Manufacturing Fund",
      "cat": "Sectoral & Thematic",
-     "aum": 328.0
-    },
-    {
-     "id": "quant-equity-savings-fund",
-     "name": "quant Equity Savings Fund",
-     "cat": "Equity Savings",
-     "aum": 60.0
-    },
-    {
-     "id": "quant-flexi-cap-fund",
-     "name": "Quant Flexi Cap Fund",
-     "cat": "Flexi Cap",
-     "aum": 7309.0
-    },
-    {
-     "id": "quant-focused-fund",
-     "name": "Quant Focused Fund",
-     "cat": "Focused",
-     "aum": 825.0
+     "aum": 687.0
     },
     {
      "id": "quant-healthcare-fund",
      "name": "quant Healthcare Fund",
      "cat": "Sectoral & Thematic",
-     "aum": 425.0
-    },
-    {
-     "id": "quant-infrastructure-fund",
-     "name": "Quant Infrastructure Fund",
-     "cat": "Sectoral & Thematic",
-     "aum": 3076.0
-    },
-    {
-     "id": "quant-large-cap-fund",
-     "name": "quant Large Cap Fund",
-     "cat": "Large Cap",
-     "aum": 3669.0
-    },
-    {
-     "id": "quant-large-mid-cap-fund",
-     "name": "Quant Large & Mid Cap Fund",
-     "cat": "Large & Mid Cap",
-     "aum": 3384.0
-    },
-    {
-     "id": "quant-manufacturing-fund",
-     "name": "quant Manufacturing Fund",
-     "cat": "Sectoral & Thematic",
-     "aum": 713.0
-    },
-    {
-     "id": "quant-mid-cap-fund",
-     "name": "Quant Mid Cap Fund",
-     "cat": "Mid Cap",
-     "aum": 7654.0
-    },
-    {
-     "id": "quant-momentum-fund",
-     "name": "quant Momentum Fund",
-     "cat": "Sectoral & Thematic",
-     "aum": 1269.0
-    },
-    {
-     "id": "quant-multi-asset-allocation-fund",
-     "name": "Quant Multi Asset Allocation Fund",
-     "cat": "Multi Asset Allocation",
-     "aum": 6608.0
-    },
-    {
-     "id": "quant-multi-cap-fund",
-     "name": "Quant Multi Cap Fund",
-     "cat": "Multi Cap",
-     "aum": 7501.0
+     "aum": 447.0
     },
     {
      "id": "quant-psu-fund",
      "name": "quant PSU Fund",
      "cat": "Sectoral & Thematic",
-     "aum": 400.0
+     "aum": 387.0
     },
     {
-     "id": "quant-quantamental-fund",
-     "name": "quant Quantamental Fund",
+     "id": "quant-esg-integration-strategy-fund",
+     "name": "quant ESG Integration Strategy Fund",
      "cat": "Sectoral & Thematic",
-     "aum": 1547.0
+     "aum": 334.0
     },
     {
-     "id": "quant-small-cap-fund",
-     "name": "Quant Small Cap Fund",
-     "cat": "Small Cap",
-     "aum": 35572.0
+     "id": "quant-commodities-fund",
+     "name": "quant Commodities Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 306.0
     },
     {
      "id": "quant-teck-fund",
      "name": "quant Teck Fund",
      "cat": "Sectoral & Thematic",
-     "aum": 243.0
+     "aum": 244.0
     },
     {
-     "id": "quant-value-fund",
-     "name": "Quant Value Fund",
-     "cat": "Value",
-     "aum": 1917.0
+     "id": "quant-consumption-fund",
+     "name": "quant Consumption Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 176.0
+    },
+    {
+     "id": "quant-equity-savings-fund",
+     "name": "quant Equity Savings Fund",
+     "cat": "Equity Savings",
+     "aum": 61.0
+    },
+    {
+     "id": "quant-nifty-100-index-fund",
+     "name": "quant Nifty 100 Index Fund",
+     "cat": "Index Funds",
+     "aum": 7.0
+    },
+    {
+     "id": "quant-nifty-midcap-150-index-fund",
+     "name": "quant Nifty Midcap 150 Index Fund",
+     "cat": "Index Funds",
+     "aum": 7.0
+    },
+    {
+     "id": "quant-nifty-50-index-fund",
+     "name": "quant Nifty 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 6.0
     }
    ]
   }
@@ -3222,42 +3240,8 @@
    "name": "Index Funds",
    "slug": "index-funds",
    "group": "Equity",
-   "amcs": 13
+   "amcs": 14
   }
  ],
- "problems": [
-  "360 ONE Mutual Fund: no equity or hybrid schemes recognised in 2026-11",
-  "Abakkus Mutual Fund: 4 file(s) could not be opened",
-  "AlphaGrep Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
-  "ASK MUTUAL FUND: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
-  "Bajaj Finserv Mutual Fund: no equity or hybrid schemes recognised in 2026-09",
-  "Bandhan Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
-  "Canara Robeco Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
-  "Carnelian Mutual Fund: download failed \u2013 no monthly portfolio file for the last 4 months could be recognised among 56 file links",
-  "Choice Mutual Fund: download failed \u2013 monthly portfolio files were found but could not be downloaded",
-  "Edelweiss Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
-  "HDFC Mutual Fund: download failed \u2013 monthly portfolio files were found but could not be downloaded",
-  "ICICI Prudential Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
-  "IL&FS Mutual Fund: no equity or hybrid scheme in AMFI NAV data, skipped",
-  "ITI Mutual Fund: download failed \u2013 page did not finish loading in 95 seconds",
-  "Jio BlackRock Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
-  "JM Financial Mutual Fund: download failed \u2013 page did not finish loading in 95 seconds",
-  "Kotak Mahindra Mutual Fund: download failed \u2013 page.goto: net::ERR_TUNNEL_CONNECTION_FAILED at https://www.kotakmf.com/Information/forms-and-downloads",
-  "Lakshya Mutual Fund: download failed \u2013 page did not finish loading in 95 seconds",
-  "LIC Mutual Fund: download failed \u2013 no monthly portfolio file for the last 4 months could be recognised among 1 file links",
-  "Mahindra Manulife Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
-  "Marcellus Mutual Fund: no equity or hybrid scheme in AMFI NAV data, skipped",
-  "Monarch Mutual Fund: no equity or hybrid schemes recognised in 2026-11",
-  "Navi Mutual Fund: download failed \u2013 page did not finish loading in 95 seconds",
-  "Neo Mutual Fund: no equity or hybrid scheme in AMFI NAV data, skipped",
-  "Nuvama Mutual Fund: no equity or hybrid scheme in AMFI NAV data, skipped",
-  "PGIM India Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
-  "Sundaram Mutual Fund: download failed \u2013 no monthly portfolio file for the last 4 months could be recognised among 1 file links",
-  "Tata Mutual Fund: no equity or hybrid schemes recognised in 2026-11",
-  "Taurus Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
-  "Union Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
-  "The Wealth Company Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
-  "WhiteOak Capital Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
-  "Zerodha CASE Mutual Fund: no equity or hybrid scheme in AMFI NAV data, skipped"
- ]
+ "problems": []
 }
