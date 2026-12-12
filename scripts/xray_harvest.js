@@ -41,6 +41,28 @@ async function one(a, out) {
         if (st.key) await p.keyboard.press(st.key);
         if (st.press) await p.locator(st.press).first().click({ timeout: 5000, force: !!st.force });
         // "grab": click every matching download button and note the Excel file it asks for (the file itself is not opened here)
+        // "each": open a dropdown, choose every scheme in turn and press its download button; only the file's address is kept
+        if (st.each) {
+          const skip = st.skip ? new RegExp(st.skip, 'i') : null;
+          await p.locator(st.each).first().click({ timeout: 5000 }); await p.waitForTimeout(1200);
+          const names = [...new Set((await p.locator(st.options).allInnerTexts()).map(x => x.trim()).filter(x => x && x.length < 120 && (!st.match || new RegExp(st.match).test(x)) && !(skip && skip.test(x))))];
+          await p.keyboard.press('Escape'); await p.locator(st.each).first().click({ timeout: 3000 }).catch(() => {});
+          for (const nm of names.slice(0, +process.env.XR_EACH_LIMIT || 999)) {
+            for (let tries = 0; tries < 2; tries++) {
+              try {
+                const opt = p.locator(st.options).filter({ hasText: new RegExp('^\\s*' + nm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*$') }).first();
+                if (!(await opt.isVisible().catch(() => false))) { await p.locator(st.each).first().click({ timeout: 6000, force: true }); await p.waitForTimeout(700); }
+                await opt.evaluate(e => { e.scrollIntoView({ block: 'center' }); e.click(); });   // the list scrolls inside a small box
+                // wait until the file row shows this scheme, e.g. "Bandhan Small Cap Fund 30 November 2026"
+                await p.waitForFunction(n => [...document.querySelectorAll('body *')].some(e => !e.children.length && (e.textContent || '').trim().startsWith(n + ' ') && /\d{4}\s*$/.test(e.textContent || '')), nm, { timeout: 12000 });
+                await p.waitForTimeout(300);
+                const [d] = await Promise.all([p.waitForEvent('download', { timeout: 12000 }).catch(() => null), p.locator(st.download).first().click({ timeout: 6000, force: true })]);
+                if (d) { add(d.url() + '#f=' + d.suggestedFilename(), d.suggestedFilename()); await d.cancel().catch(() => {}); break; }
+              } catch (e) { if (process.env.XR_DEBUG) console.error('each', nm, String(e.message).split('\n').slice(0, 2).join(' / ')); }
+              await p.keyboard.press('Escape').catch(() => {}); await p.waitForTimeout(1000);
+            }
+          }
+        }
         if (st.grab) {
           let loc = p.locator(st.grab); if (st.match) loc = loc.filter({ hasText: new RegExp(st.match, 'i') });
           const n = Math.min(await loc.count(), 12);
@@ -82,9 +104,9 @@ if (process.argv[2] === '--one') {
     if (i >= q.length) { if (!running) process.exit(0); return; }
     const a = q[i++]; running++;
     const c = spawn(process.execPath, [__filename, '--one', out, a.id], { stdio: 'ignore' });
-    const kill = setTimeout(() => c.kill('SIGKILL'), 95000);
+    const kill = setTimeout(() => c.kill('SIGKILL'), (a.timeout || 95) * 1000);
     c.on('exit', code => { clearTimeout(kill); running--;
-      if (!fs.existsSync(path.join(out, a.id + '.json'))) fs.writeFileSync(path.join(out, a.id + '.json'), JSON.stringify({ id: a.id, files: [], err: 'page did not finish loading in 95 seconds' }));
+      if (!fs.existsSync(path.join(out, a.id + '.json'))) fs.writeFileSync(path.join(out, a.id + '.json'), JSON.stringify({ id: a.id, files: [], err: 'page did not finish loading in ' + (a.timeout || 95) + ' seconds' }));
       const r = JSON.parse(fs.readFileSync(path.join(out, a.id + '.json')));
       console.log(String(r.files.length).padStart(4) + ' links  ' + a.id + (r.err ? '  (' + r.err + ')' : ''));
       next(); });

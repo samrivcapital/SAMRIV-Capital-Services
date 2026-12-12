@@ -39,6 +39,8 @@ jobs:
         run: node scripts/xray_harvest.js "$RUNNER_TEMP/xray-links"
       - name: Build Fund X-Ray from AMC portfolio disclosures
         run: python3 scripts/build_xray.py --cache "$RUNNER_TEMP/xray-cache" --harvest "$RUNNER_TEMP/xray-links"
+      - name: Add market cap, fund managers and benchmark lines
+        run: python3 scripts/xray_meta.py
       - name: Commit if anything changed
         run: |
           git config user.name "SAMRIV fund data bot"

@@ -43,6 +43,9 @@ def pick(files, y, m):
         u = f['u']
         full = urllib.parse.unquote(u)
         base = full.split('/')[-1]                       # file name (and query, e.g. viewfile.php?file=...)
+        path, _, q = u.partition('?')
+        if q and 'file' not in q.lower():                # a query such as ?prefix=documents/... is not the file name
+            base = urllib.parse.unquote(path).split('/')[-1]
         if not re.search(r'\.(xlsx?|xlsb|zip)(\?|$|&)', base, re.I):
             continue
         if SKIP.search(base) or SKIP.search((f.get('t') or '')[:80]):

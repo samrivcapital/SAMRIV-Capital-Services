@@ -1970,6 +1970,18 @@ a.office:hover b { color: var(--gold); }
 .xr-donut li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 8px; align-items: center; }
 .xr-donut li i { width: 10px; height: 10px; border-radius: 3px; }
 .xr-donut li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* fund manager line, performance chart */
+.xr-mgr { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 4px 24px 6px; font-size: 13px; color: #4A463F; }
+.xr-mgr b { color: #1E5E4E; font-weight: 600; }
+.xr-line { margin: 4px 24px 8px; }
+.xr-line svg { width: 100%; height: auto; aspect-ratio: 640 / 230; display: block; }
+.xr-line svg text { font: 500 10px var(--sans); fill: #8E887E; }
+.xr-line svg .gl { stroke: #EEE8DD; stroke-width: 1; }
+.xr-line ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12.5px; }
+.xr-line li { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.xr-line li i { width: 14px; height: 3px; border-radius: 2px; flex: none; }
+.xr-line li span { color: #4A463F; }
+.xr-line li b { font-family: "Manrope", var(--sans); }
 .xr-donut li b { font: 700 12.5px 'Manrope', var(--sans); }
 .xr-hb { display: grid; gap: 5px; }
 .xr-hb .row { display: grid; grid-template-columns: minmax(0, 1.25fr) 1fr 52px 46px; align-items: center; gap: 8px; font-size: 12.5px; }

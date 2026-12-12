@@ -161,6 +161,7 @@
       wrap('SAMRIV Capital Services, AMFI-registered Mutual Fund Distributor, ARN-327357. This questionnaire is for awareness only and gives an indicative result; it is not investment advice. Your risk profile is confirmed with you during onboarding. Mutual fund investments are subject to market risks, read all scheme related documents carefully.', M, H - 14, W - 2 * M - 22, 3.1);
       font('bold', 7.4, INK); txt('Page ' + pg + ' of ' + n, W - M, H - 14, { align: 'right' });
     }
+    if (window.samrivWatermark) window.samrivWatermark(doc);
     return doc;
   }
 

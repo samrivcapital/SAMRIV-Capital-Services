@@ -24,6 +24,7 @@
   function sp(v) { return v == null ? '–' : (v > 0 ? '+' : '') + v.toFixed(2) + '%'; }
   function shortCat(c) { return ({ 'Large & Mid Cap': 'L&M', 'ELSS (Tax Saver)': 'ELSS', 'Sectoral & Thematic': 'Thematic', 'Balanced Advantage': 'BAF',
     'Aggressive Hybrid': 'Agg. Hybrid', 'Multi Asset Allocation': 'Multi Asset', 'Conservative Hybrid': 'Cons. Hybrid', 'Equity Savings': 'Eq. Savings', 'Index Funds': 'Index' })[c] || c.replace(' Cap', ''); }
+  function shortName(n) { return String(n || '').replace(/\s+-\s+Regular.*$/i, '').replace(/\s+Fund$/, ''); }
   function shortAmc(n) { return n.replace(/ Mutual Fund$/, '').replace('Motilal Oswal', 'Motilal'); }
 
   /* ---------- data ---------- */
@@ -239,10 +240,49 @@
     return '<div class="xr-dv">' + items.map(function (x) { var w = Math.abs(x[1]) / max * 50;
       return '<div class="row"><span class="l">' + esc(x[0]) + '</span><span class="t"><i class="' + (x[1] >= 0 ? 'up' : 'dn') + '" style="width:' + w + '%;' + (x[1] >= 0 ? 'left:50%' : 'right:50%') + '"></i></span><b class="' + (x[1] >= 0 ? 'pos' : 'neg') + '">' + (x[1] >= 0 ? '+' : '') + x[1].toFixed(2) + ' pts</b></div>'; }).join('') + '</div>';
   }
+  // market cap (AMFI list): row[11] = 'L' / 'M' / 'S'; weights from field wi (3 = this month, 4 = last month)
+  var CAPS = [['L', 'Large cap', '#1E5E4E'], ['M', 'Mid cap', '#2F5DA8'], ['S', 'Small cap', '#C77A1E']];
+  function capSplit(rows, wi) {
+    var t = { L: 0, M: 0, S: 0, O: 0 };
+    rows.forEach(function (r) { var w = r[wi] || 0; if (!w) return; t[t[r[11]] != null && r[11] ? r[11] : 'O'] += w; });
+    return t;
+  }
+  function capParts(t) {
+    var all = t.L + t.M + t.S + t.O || 1;
+    return CAPS.map(function (c) { return [c[1], t[c[0]] / all * 100, c[2]]; }).concat(t.O / all > 0.0005 ? [['Foreign / unlisted / other', t.O / all * 100, '#B9B2A5']] : [])
+      .filter(function (p) { return p[1] >= 0.05; });
+  }
+  function capName(k) { return ({ L: 'Large', M: 'Mid', S: 'Small' })[k] || '–'; }
+  // growth of ₹10,000: lines = [[label, colour, [[ 'YYYY-MM', value ], ...]], ...] – all start at the same month
+  function growthChart(lines) {
+    lines = lines.filter(function (l) { return l[2] && l[2].length > 1; });
+    if (!lines.length) return '';
+    var start = lines.reduce(function (m, l) { return l[2][0][0] > m ? l[2][0][0] : m; }, '0000-00');
+    var five = (function () { var e = lines[0][2][lines[0][2].length - 1][0].split('-'); return (+e[0] - 5) + '-' + e[1]; })();
+    if (five > start) start = five;
+    var ser = lines.map(function (l) {
+      var pts = l[2].filter(function (p) { return p[0] >= start && p[1] > 0; }); if (pts.length < 2) return null;
+      var b = pts[0][1]; return [l[0], l[1], pts.map(function (p) { return [p[0], p[1] / b * 10000]; })];
+    }).filter(Boolean);
+    if (!ser.length || ser[0][2].length < 3) return '';
+    var months = ser[0][2].map(function (p) { return p[0]; }), n = months.length;
+    var vals = [].concat.apply([], ser.map(function (l) { return l[2].map(function (p) { return p[1]; }); }));
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), pad = (hi - lo) * 0.08 || 500; lo -= pad; hi += pad;
+    var W = 640, H = 230, L = 52, R = 12, T = 12, B = 26;
+    var X = function (m) { var i = months.indexOf(m); return L + (i < 0 ? 0 : i) / (n - 1) * (W - L - R); }, Y = function (v) { return T + (hi - v) / (hi - lo) * (H - T - B); };
+    var grid = '', step = Math.pow(10, Math.floor(Math.log10((hi - lo) / 4))), gs = Math.ceil((hi - lo) / 4 / step) * step;
+    for (var g = Math.ceil(lo / gs) * gs; g <= hi; g += gs) grid += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(g).toFixed(1) + '" y2="' + Y(g).toFixed(1) + '" class="gl"/><text x="' + (L - 6) + '" y="' + (Y(g) + 4).toFixed(1) + '" text-anchor="end">' + (g >= 1000 ? (g / 1000).toFixed(g % 1000 ? 1 : 0) + 'K' : Math.round(g)) + '</text>';
+    var yrs = ''; months.forEach(function (m, i) { if ((m.slice(5) === '01' && i > n * 0.08) || i === 0) yrs += '<text x="' + X(m).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="' + (i === 0 ? 'start' : 'middle') + '">' + (i === 0 ? mon(m).slice(0, 3) + ' ' : '') + m.slice(0, 4) + '</text>'; });
+    var paths = ser.map(function (l, k) { return '<path d="' + l[2].map(function (p, i) { return (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1); }).join('') + '" fill="none" stroke="' + l[1] + '" stroke-width="' + (k ? 1.8 : 2.6) + '"' + (k ? ' stroke-dasharray="' + (k === 1 ? '0' : '5 4') + '"' : '') + '/>'; }).join('');
+    var leg = ser.map(function (l) { var e = l[2][l[2].length - 1][1]; return '<li><i style="background:' + l[1] + '"></i><span>' + esc(l[0]) + '</span><b>₹' + Math.round(e).toLocaleString('en-IN') + '</b></li>'; }).join('');
+    return '<div class="xr-line"><svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">' + grid + yrs + paths + '</svg><ul>' + leg + '</ul>' +
+      '<p class="xr-small">Growth of ₹10,000 invested in ' + mon(months[0]) + ' (month-end values, Regular plan, growth option).</p></div>';
+  }
   function avg(arr) { arr = arr.filter(function (v) { return v != null && !isNaN(v); }); return arr.length ? arr.reduce(function (t, v) { return t + v; }, 0) / arr.length : null; }
 
   /* ---------- view: scheme ---------- */
-  function viewScheme(s, peers) {
+  function viewScheme(s, peers, ex) {
+    ex = ex || {}; var meta = ex.meta || {};
     var held = s.rows.filter(function (r) { return r[10] !== 'X'; }).sort(function (p, q) { return (q[3] || 0) - (p[3] || 0); });
     var sec = {}, sec0 = {}; s.rows.forEach(function (r) { sec[r[1]] = (sec[r[1]] || 0) + (r[3] || 0); sec0[r[1]] = (sec0[r[1]] || 0) + (r[4] || 0); });
     var secs = Object.keys(sec).map(function (k) { return [k, sec[k], sec0[k] || 0]; }).filter(function (z) { return z[1] > 0.001; }).sort(function (p, q) { return q[1] - p[1]; });
@@ -258,13 +298,23 @@
     if (secRest > 0.05) secTop.push(['Other sectors', secRest, '#B9B2A5']);
     var eqTot = (a.equity || 0) + (a.foreign || 0);
 
-    var one = statRow([[s.nav ? '₹' + s.nav.toFixed(2) : '–', 'NAV (Regular)'], [cr(s.aum), 'AUM'], [s.stocks, 'Stocks'], [pc(s.top10, 1), 'Top 10 weight']]) +
+    var mcap = capSplit(held, 3), mcapParts = capParts(mcap);
+    var lines = [[shortName(s.name), '#1E5E4E', ex.nav && ex.nav.s]];
+    if (ex.pnav && meta.pn) lines.push([(meta.b || 'Benchmark') + ' (via ' + shortName(meta.pn) + ')', '#2F5DA8', ex.pnav.s]);
+    if (ex.catIdx) lines.push([s.cat + ' category average', '#C9A24D', ex.catIdx]);
+    var chart = growthChart(lines);
+    var who = '<p class="xr-mgr">' + (meta.m && meta.m.length ? '<span><b>Fund manager' + (meta.m.length > 1 ? 's' : '') + ':</b> ' + esc(meta.m.join(', ')) + '</span>' : '') +
+      (meta.b ? '<span><b>Benchmark:</b> ' + esc(meta.b) + '</span>' : '') + '</p>';
+    var one = (meta.m || meta.b ? who : '') + statRow([[s.nav ? '₹' + s.nav.toFixed(2) : '–', 'NAV (Regular)'], [cr(s.aum), 'AUM'], [s.stocks, 'Stocks'], [pc(s.top10, 1), 'Top 10 weight']]) +
       '<h3 class="xr-h">Performance <small>Regular plan, growth · vs category average · NAV as on ' + esc(s.navDate || '') + '</small></h3><div class="xr-perf">' + perf + '</div>' +
+      (chart ? '<h3 class="xr-h">Performance chart <small>scheme vs ' + (ex.pnav && meta.pn ? 'benchmark and ' : '') + 'category average</small></h3>' + chart +
+        (ex.pnav && meta.pn ? '<p class="xr-note">The benchmark line uses the NAV of ' + esc(meta.pn) + ', an index fund that tracks ' + esc(meta.b) + ' (official index values are not openly published). Its costs make it run slightly below the index itself.</p>' : '') : '') +
       '<div class="xr-cols"><section><h3 class="xr-h">Asset allocation</h3>' + donut(allocParts, pc(eqTot, 1), 'in equity') + '</section>' +
       '<section><h3 class="xr-h">Sector mix <small>share of the fund</small></h3>' + donut(secTop, secs.length + '', 'sectors') + '</section></div>' +
       '<div class="xr-cols"><section><h3 class="xr-h">Top holdings <small>' + held.length + ' stocks</small></h3><ol class="xr-hold">' + held.slice(0, 12).map(function (r) {
         return '<li><span>' + esc(r[0]) + '</span><b>' + pc(r[3]) + '</b></li>'; }).join('') + '</ol></section>' +
-      '<section><h3 class="xr-h">Concentration</h3><div class="xr-conc"><p><span>Top 5</span><i style="--w:' + (s.top5 || 0) + '%"></i><b>' + pc(s.top5) + '</b></p><p><span>Top 10</span><i class="b" style="--w:' + (s.top10 || 0) + '%"></i><b>' + pc(s.top10) + '</b></p>' +
+      '<section>' + (mcapParts.length && (mcap.L + mcap.M + mcap.S) > 0 ? '<h3 class="xr-h">Market cap split <small>share of equity · AMFI list</small></h3>' + donut(mcapParts, pc((mcap.L + mcap.M + mcap.S) / ((mcap.L + mcap.M + mcap.S + mcap.O) || 1) * 100, 0), 'listed India') : '') +
+      '<h3 class="xr-h">Concentration</h3><div class="xr-conc"><p><span>Top 5</span><i style="--w:' + (s.top5 || 0) + '%"></i><b>' + pc(s.top5) + '</b></p><p><span>Top 10</span><i class="b" style="--w:' + (s.top10 || 0) + '%"></i><b>' + pc(s.top10) + '</b></p>' +
       '<em>' + ((s.top10 || 0) < 35 ? 'Well diversified' : (s.top10 || 0) < 55 ? 'Moderately concentrated' : 'Concentrated') + '</em></div>' +
       (a.deriv ? '<p class="xr-small">Derivatives: ' + pc(a.deriv, 1) + ' · Net equity ' + pc(eqTot + (a.deriv || 0), 1) + '</p>' : '') + '</section></div>';
     var p1 = poster('Scheme one-pager', esc(s.name), '<span class="xr-cat">' + esc(s.cat) + '</span> ' + esc(s.amcName), one, s.month, null);
@@ -281,6 +331,7 @@
     if (s.prevMonth && buys.length) ins.push('Bought the most of <b>' + esc(buys[0][0]) + '</b> (about ' + crs(buys[0][9]) + ', ' + (buys[0][10] === 'N' ? 'a fresh buy' : 'weight ' + pc(buys[0][4]) + ' → ' + pc(buys[0][3])) + ').');
     if (s.prevMonth && sells.length) ins.push('Sold the most of <b>' + esc(sells[0][0]) + '</b> (about ' + crs(-sells[0][9]) + (sells[0][10] === 'X' ? ', a complete exit' : ', weight ' + pc(sells[0][4]) + ' → ' + pc(sells[0][3])) + ').');
     if (s.prevMonth) ins.push(cnt.N + ' new stock' + (cnt.N === 1 ? '' : 's') + ' and ' + cnt.X + ' exit' + (cnt.X === 1 ? '' : 's') + ' this month' + (turn != null ? '; estimated monthly turnover about <b>' + pc(turn, 1) + '</b> of AUM' : '') + '.');
+    if (mcap.L + mcap.M + mcap.S > 0) { var mt = mcap.L + mcap.M + mcap.S + mcap.O; ins.push('Market cap mix of the equity portfolio: large cap <b>' + pc(mcap.L / mt * 100, 1) + '</b>, mid cap <b>' + pc(mcap.M / mt * 100, 1) + '</b>, small cap <b>' + pc(mcap.S / mt * 100, 1) + '</b>' + (mcap.O / mt > 0.005 ? ', foreign / unlisted / other ' + pc(mcap.O / mt * 100, 1) : '') + '.'); }
     ins.push('Cash and net receivables: <b>' + pc(a.cash, 1) + '</b>' + (pCash != null ? ' (peer average ' + pc(pCash, 1) + ')' : '') + '.');
     var bigMoves = s.rows.filter(function (r) { return r[10] !== 'H' || Math.abs((r[3] || 0) - (r[4] || 0)) > 0.25; }).map(function (r) { return [r[0], (r[3] || 0) - (r[4] || 0)]; })
       .sort(function (p, q) { return Math.abs(q[1]) - Math.abs(p[1]); }).slice(0, 12).sort(function (p, q) { return q[1] - p[1]; });
@@ -290,9 +341,9 @@
       '<section><h3 class="xr-h">Sector weights <small>this month vs last month</small></h3>' + hbars(secs.slice(0, 15), secs.length ? secs[0][1] : 1, { change: !!s.prevMonth }) + '</section></div>' +
       (s.prevMonth && bigMoves.length ? '<h3 class="xr-h">Biggest weight changes <small>percentage points of the fund</small></h3><div class="xr-pad">' + diverge(bigMoves) + '</div>' : '') +
       '<h3 class="xr-h">Full equity holdings <small>' + held.length + ' stocks · ' + pc(eqTot, 1) + ' of the fund</small></h3>' +
-      '<table class="xr-tbl xr-full"><thead><tr><th>#</th><th>Stock</th><th>Sector</th><th>Shares</th><th>Value</th><th>Weight</th><th>Change</th></tr></thead><tbody>' +
+      '<table class="xr-tbl xr-full"><thead><tr><th>#</th><th>Stock</th><th>Sector</th><th>Cap</th><th>Shares</th><th>Value</th><th>Weight</th><th>Change</th></tr></thead><tbody>' +
       held.map(function (r, i) { var dw = (r[3] || 0) - (r[4] || 0);
-        return '<tr><td>' + (i + 1) + '</td><td>' + esc(r[0]) + (r[10] === 'N' ? ' <i class="xr-new">NEW</i>' : '') + '</td><td>' + esc(r[1]) + '</td><td>' + qty(r[7]) + '</td><td>' + crs(r[5]) + '</td>' +
+        return '<tr><td>' + (i + 1) + '</td><td>' + esc(r[0]) + (r[10] === 'N' ? ' <i class="xr-new">NEW</i>' : '') + '</td><td>' + esc(r[1]) + '</td><td>' + capName(r[11]) + '</td><td>' + qty(r[7]) + '</td><td>' + crs(r[5]) + '</td>' +
           '<td><span class="xr-wbar"><i style="width:' + Math.min(100, (r[3] || 0) / maxW * 100) + '%"></i></span>' + pc(r[3]) + '</td><td class="' + (dw > 0.005 ? 'pos' : dw < -0.005 ? 'neg' : '') + '">' + (s.prevMonth ? (dw > 0 ? '+' : '') + dw.toFixed(2) : '–') + '</td></tr>'; }).join('') + '</tbody></table>' +
       (others.length ? '<h3 class="xr-h">Debt, REITs, units and others <small>' + others.length + ' holdings</small></h3><table class="xr-tbl xr-full oth"><thead><tr><th>#</th><th>Instrument</th><th>Type / rating</th><th>Value</th><th>Weight</th></tr></thead><tbody>' +
         others.map(function (o, i) { return '<tr><td>' + (i + 1) + '</td><td>' + esc(o[0]) + '</td><td>' + esc(o[1] || { debt: 'Debt', other: 'REIT / units / other', deriv: 'Derivative', cash: 'Cash' }[o[2]] || '') + '</td><td>' + crs(o[4]) + '</td><td>' + pc(o[3]) + '</td></tr>'; }).join('') + '</tbody></table>' : '') +
@@ -320,7 +371,7 @@
     var st = {}, tot1 = 0, tot0 = 0;
     schemes.forEach(function (s) {
       s.rows.forEach(function (r) {
-        var o = st[r[2]] || (st[r[2]] = { name: r[0], sector: r[1], mv1: 0, mv0: 0, q1: 0, q0: 0, flow: 0, n1: 0, n0: 0 });
+        var o = st[r[2]] || (st[r[2]] = { name: r[0], sector: r[1], cap: r[11] || '', mv1: 0, mv0: 0, q1: 0, q0: 0, flow: 0, n1: 0, n0: 0 });
         o.mv1 += r[5] || 0; o.mv0 += r[6] || 0; o.q1 += r[7] || 0; o.q0 += r[8] || 0; o.flow += r[9] || 0;
         if (r[7]) o.n1++; if (r[8]) o.n0++;
         tot1 += r[5] || 0; tot0 += r[6] || 0;
@@ -339,14 +390,26 @@
     var aum = schemes.reduce(function (t, s) { return t + (s.aum || 0); }, 0);
     var top = held.slice().sort(function (p, q) { return q.w1 - p.w1; });
     var MAX = 250, shown = rows.slice(0, MAX);
+    // sector allocation and market cap split of the combined equity
+    var sc = {}; rows.forEach(function (o) { var z = sc[o.sector] || (sc[o.sector] = [o.sector, 0, 0]); z[1] += o.w1; z[2] += o.w0; });
+    var secAll = Object.keys(sc).map(function (k) { return sc[k]; }).filter(function (z) { return z[1] > 0.001; }).sort(function (p, q) { return q[1] - p[1]; });
+    var cp1 = { L: 0, M: 0, S: 0, O: 0 }, cp0 = { L: 0, M: 0, S: 0, O: 0 };
+    rows.forEach(function (o) { var k = cp1[o.cap] != null && o.cap ? o.cap : 'O'; cp1[k] += o.w1; cp0[k] += o.w0; });
+    var capBars = CAPS.map(function (c) { return [c[1], cp1[c[0]], cp0[c[0]]]; }).concat(cp1.O > 0.05 ? [['Foreign / unlisted / other', cp1.O, cp0.O]] : []);
+    var capBlock = (cp1.L + cp1.M + cp1.S) > 0 ? '<section><h3 class="xr-h">Market cap split <small>share of combined equity · AMFI list</small></h3>' + donut(capParts(cp1), pc(cp1.L, 0), 'large cap') +
+      (hasPrev ? '<h4 class="xr-h4">This month vs last month</h4>' + hbars(capBars, 100, { change: true }) : '') + '</section>' : '';
+    var secBlock = '<section><h3 class="xr-h">Sector allocation <small>' + secAll.length + ' sectors · share of combined equity' + (hasPrev ? ' · vs last month' : '') + '</small></h3>' +
+      hbars(secAll.slice(0, 15), secAll.length ? secAll[0][1] : 1, { change: hasPrev }) +
+      (secAll.length > 15 ? '<p class="xr-small">Other ' + (secAll.length - 15) + ' sectors: ' + pc(secAll.slice(15).reduce(function (t, z) { return t + z[1]; }, 0), 1) + '</p>' : '') + '</section>';
     var body = statRow([[rows.length, 'Total'], [c.N, 'Fresh buys', 'pos'], [c.X, 'Exits', 'neg'], [c.I, 'Increased', 'blu'], [c.D, 'Decreased', 'org'], [c.H, 'Held']]) +
       statRow([[cr(aum), 'Combined AUM'], [cr(tot1), 'Equity held'], [pc(aum ? eq1 / aum * 100 : 0, 1), 'In equity'], [pc(top.slice(0, 10).reduce(function (t, o) { return t + o.w1; }, 0), 1), 'Top 10 weight']]) +
       '<h3 class="xr-h">Top 15 stocks <small>share of combined equity · this month vs last month (light bar)</small></h3><div class="xr-pad">' +
         hbars(top.slice(0, 15).map(function (o) { return [o.name, o.w1, o.w0]; }), top.length ? top[0].w1 : 1, { change: hasPrev }) + '</div>' +
+      '<div class="xr-cols">' + secBlock + capBlock + '</div>' +
       '<h3 class="xr-h">Full portfolio <small>' + held.length + ' stocks held' + (c.X ? ' · ' + c.X + ' exited' : '') + (rows.length > MAX ? ' · showing ' + MAX + ' of ' + rows.length : '') + '</small></h3>' +
-      '<table class="xr-tbl xr-ev xr-comb"><thead><tr><th>#</th><th>Stock</th><th>Sector</th><th>Status</th><th>Δ change</th><th>₹ traded</th><th>' + (prev ? mon(prev).slice(0, 3) : 'Before') + '</th><th>' + mon(month).slice(0, 3) + '</th><th>Funds</th></tr></thead><tbody>' +
+      '<table class="xr-tbl xr-ev xr-comb"><thead><tr><th>#</th><th>Stock</th><th>Sector</th><th>Cap</th><th>Status</th><th>Δ change</th><th>₹ traded</th><th>' + (prev ? mon(prev).slice(0, 3) : 'Before') + '</th><th>' + mon(month).slice(0, 3) + '</th><th>Funds</th></tr></thead><tbody>' +
       shown.map(function (o, i) { var dq = o.q1 - o.q0, dw = o.w1 - o.w0;
-        return '<tr class="st-' + o.s + '"><td>' + (i + 1) + '</td><td>' + esc(o.name) + '</td><td>' + esc(o.sector) + '</td><td class="st">' + lab[o.s] + '</td>' +
+        return '<tr class="st-' + o.s + '"><td>' + (i + 1) + '</td><td>' + esc(o.name) + '</td><td>' + esc(o.sector) + '</td><td>' + capName(o.cap) + '</td><td class="st">' + lab[o.s] + '</td>' +
           '<td>' + (o.s === 'H' ? (Math.abs(dw) > 0.005 ? sp(dw) : '–') : (dq > 0 ? '+' : '') + qty(dq) + ' (' + sp(dw) + ')') + '</td>' +
           '<td class="' + (o.flow > 0.05 ? 'pos' : o.flow < -0.05 ? 'neg' : '') + '">' + (Math.abs(o.flow) > 0.05 ? crs(o.flow) : '–') + '</td>' +
           '<td>' + (o.q0 ? qty(o.q0) + ' (' + pc(o.w0, 1) + ')' : '–') + '</td><td>' + (o.q1 ? qty(o.q1) + ' (' + pc(o.w1, 1) + ')' : '–') + '</td><td>' + (o.n1 || o.n0) + '/' + schemes.length + '</td></tr>'; }).join('') +
@@ -355,6 +418,18 @@
   }
 
   /* ---------- render ---------- */
+  // fund manager, benchmark and NAV history for the scheme report (missing pieces are simply left out)
+  function extras(s) {
+    var meta = load('meta.json').catch(function () { return { schemes: {}, cats: {} }; });
+    var nav = function (code) { return code ? load('../nav/' + code + '.json').catch(function () { return null; }) : Promise.resolve(null); };
+    return meta.then(function (M) {
+      var m = (M.schemes || {})[String(s.code)] || {};
+      return Promise.all([nav(s.code), nav(m.p)]).then(function (r) {
+        var ci = (M.cats || {})[s.cat] || (M.cats || {})[s.cat.replace(/ \(.*\)$/, '')] || null;
+        return { meta: m, nav: r[0], pnav: r[1], catIdx: ci };
+      });
+    });
+  }
   function busy(t) { out.innerHTML = '<p class="xr-wait">' + (t || 'Loading…') + '</p>'; }
   function render() {
     syncUrl();
@@ -369,7 +444,7 @@
         if (!s) return '<p class="xr-wait">This scheme is not available this month.</p>';
         var cat = IDX.cats.filter(function (x) { return x.name === s.cat; })[0];
         return (cat ? load(s.month + '/cat/' + cat.slug + '.json').catch(function () { return { schemes: [] }; }) : Promise.resolve({ schemes: [] }))
-          .then(function (cd) { return viewScheme(s, cd.schemes); });
+          .then(function (cd) { return extras(s).then(function (ex) { return viewScheme(s, cd.schemes, ex); }); });
       });
     } else if (a) {
       job = load(amcMonth(a) + '/amc/' + a + '.json').then(function (d) {
@@ -378,7 +453,7 @@
           S.scheme = a + '|' + list[0].id; drawPicker(); syncUrl();
           var cat1 = IDX.cats.filter(function (x) { return x.name === c; })[0];
           return (cat1 ? load(list[0].month + '/cat/' + cat1.slug + '.json').catch(function () { return { schemes: [] }; }) : Promise.resolve({ schemes: [] }))
-            .then(function (cd) { return viewScheme(list[0], cd.schemes); });
+            .then(function (cd) { return extras(list[0]).then(function (ex) { return viewScheme(list[0], cd.schemes, ex); }); });
         }
         var label = c || 'All equity & hybrid schemes';
         return '<nav class="xr-jump"><a href="#xr-a1">Fund house activity</a><a href="#xr-a2">Combined portfolio</a></nav>' +
@@ -439,6 +514,7 @@
         doc.addImage(part.toDataURL('image/jpeg', 0.92), 'JPEG', M, M, pw, h / pxPerMm); y += h;
       }
     });
+    if (window.samrivWatermark) window.samrivWatermark(doc);
     return doc;
   }
   function bindTools() {

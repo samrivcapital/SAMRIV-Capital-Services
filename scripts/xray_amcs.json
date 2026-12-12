@@ -74,8 +74,35 @@
   "name": "Bandhan Mutual Fund",
   "amfi": "Bandhan AMC Limited",
   "funds": "Bandhan",
-  "page": "https://bandhanmutual.com/downloads/disclosures",
-  "mode": "generic"
+  "page": "https://bandhanmutual.com/statutory-disclosures/scheme-portfolios/monthly-half-yearly",
+  "mode": "generic",
+  "timeout": 1800,
+  "steps": [
+   {
+    "each": "button:has-text(\"Bandhan\")",
+    "options": "li",
+    "skip": "Gilt|Money Market|Liquid|Overnight|Bond|Term Plan|Maturity Plan|Short Term|Long Term|Medium|Credit Risk|Floating|Gold|Silver|FOF|Fund of Funds|Treasury|Ultra Short|Dynamic Term|Debt|SDL|IBX",
+    "download": "button.bg-gray-200",
+    "match": "^Bandhan "
+   },
+   {
+    "click": "$m1",
+    "exact": true,
+    "wait": 1200
+   },
+   {
+    "click": "$m2",
+    "exact": true,
+    "wait": 3000
+   },
+   {
+    "each": "button:has-text(\"Bandhan\")",
+    "options": "li",
+    "skip": "Gilt|Money Market|Liquid|Overnight|Bond|Term Plan|Maturity Plan|Short Term|Long Term|Medium|Credit Risk|Floating|Gold|Silver|FOF|Fund of Funds|Treasury|Ultra Short|Dynamic Term|Debt|SDL|IBX",
+    "download": "button.bg-gray-200",
+    "match": "^Bandhan "
+   }
+  ]
  },
  {
   "id": "bank-of-india",

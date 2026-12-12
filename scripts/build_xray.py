@@ -310,7 +310,9 @@ def src_generic(cache, amc, harvest_dir, files=None):
                 break                                          # the AMC refuses downloads: stop early
             u = re.sub(r'/href=/?u0027/', '/', u)          # some pages escape their links oddly
             base = urllib.parse.unquote(u.split('?')[0].split('#')[0].split('/')[-1])
-            if 'file=' in u:                                   # e.g. viewfile.php?file=Monthly-Portfolio.xlsx
+            if 'filepath=' in u:                               # e.g. download-doc?filepath=<storage address of the file>
+                base = urllib.parse.unquote(u.split('filepath=')[-1].split('&')[0].split('#')[0]).split('/')[-1]
+            elif 'file=' in u:                                 # e.g. viewfile.php?file=Monthly-Portfolio.xlsx
                 base = urllib.parse.unquote(u.split('file=')[-1].split('&')[0])
             fn = os.path.join(cache, amc['id'] + '_' + mkey(y, m) + '_' + re.sub(r'[^A-Za-z0-9.]+', '_', base)[-90:])
             try:
