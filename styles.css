@@ -2171,3 +2171,15 @@ a.office:hover b { color: var(--gold); }
 .xr-how-note { margin: 0 0 14px; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
 .xr-how-note i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; vertical-align: middle; }
 @media (max-width: 700px) { .xr-how { padding: 4px 12px; } }
+
+/* ---------- Fund X-Ray picker: unselect marks ---------- */
+.xr-amc, .xr-sc { position: relative; }
+.xr-x { position: absolute; top: -7px; right: -7px; width: 22px; height: 22px; border-radius: 50%; background: #161513; color: #fff; display: grid; place-items: center;
+  font: 700 13px/1 var(--sans); font-style: normal; box-shadow: 0 4px 10px -4px rgba(0,0,0,.5); }
+.xr-amc.on:hover .xr-x, .xr-sc.on:hover .xr-x { background: #C0392B; }
+.xr-c .xr-cx { background: #C9A266 !important; color: #161513 !important; font: 700 13px/1 var(--sans) !important; padding: 2px 7px !important; }
+.xr-c.on:hover .xr-cx { background: #fff !important; }
+.xr-clearall { margin-left: 10px; font: 600 12px var(--sans); color: #161513; background: #C9A266; border: 0; border-radius: 999px; padding: 4px 10px; cursor: pointer; }
+.xr-clearall:hover { background: #fff; }
+.xr-amcs { padding: 8px 8px 2px 2px; }
+.xr-schemes { padding-top: 6px; }
