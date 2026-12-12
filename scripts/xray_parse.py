@@ -51,7 +51,7 @@ def _clean(t):
 
 
 def _is_header(r):
-    low = [_txt(c).lower() for c in r]
+    low = [re.sub(r'\s+', ' ', _txt(c).lower()) for c in r]
     return any(c == 'isin' or c.startswith('isin') for c in low) and any('% to' in c or '% of' in c or c.startswith('% ') or 'percentage to' in c or 'percent to' in c or '%to' in c for c in low) \
         and any('quantity' in c for c in low)
 
@@ -147,7 +147,7 @@ def parse_sheet(rows, hint=None, title_rows=None):
     hdr = _find_header(rows) if title_rows is None else len(title_rows)
     if hdr is None:
         return None
-    low = [_txt(c).lower() for c in rows[hdr]]
+    low = [re.sub(r'\s+', ' ', _txt(c).lower()) for c in rows[hdr]]
     ci = {
         'isin': _col(low, 'isin'),
         'name': _col(low, 'name of the instrument', 'name of instrument', 'instrument', 'issuer', 'security', 'company'),

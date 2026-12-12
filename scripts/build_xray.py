@@ -186,6 +186,25 @@ def src_hsbc(cache, amc, harvest_dir):
     return src_generic(cache, amc, harvest_dir, files)
 
 
+def src_trust(cache, amc, harvest_dir):
+    """Trust MF names monthly portfolio files by upload time (Port_YYYYMMDDhhmmss.xlsx), uploaded early in the next month."""
+    hp = os.path.join(harvest_dir or '', amc['id'] + '.json')
+    if not harvest_dir or not os.path.exists(hp):
+        raise RuntimeError('portfolio page was not checked')
+    files = []
+    for f in json.load(open(hp)).get('files', []):
+        m = re.search(r'/Port_(\d{4})(\d{2})(\d{2})\d*\.xlsx', f['u'])
+        if not m:
+            continue
+        y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        real = f"https://www.trustmf.com/Content/{m.group(1)}/{m.group(2)}/Monthly%20" + f['u'].split('/')[-1]
+        if d > 20:                                       # uploaded late in the month: not a month-end portfolio
+            continue
+        y, mo = (y - 1, 12) if mo == 1 else (y, mo - 1)
+        files.append({'u': real, 't': f'Monthly portfolio {MONTHS[mo - 1]} {y}'})
+    return src_generic(cache, amc, harvest_dir, files)
+
+
 def src_generic(cache, amc, harvest_dir, files=None):
     """Any AMC: links found on its page by scripts/xray_harvest.js; take the latest month that has files and the month before."""
     import zipfile
@@ -263,7 +282,7 @@ def src_generic(cache, amc, harvest_dir, files=None):
 
 
 SPECIAL = {'invesco': src_invesco, 'motilal': src_motilal, 'ppfas': src_ppfas}
-SPECIAL_H = {'mirae': src_mirae, 'uti': src_uti, 'franklin': src_franklin, 'hsbc': src_hsbc}
+SPECIAL_H = {'mirae': src_mirae, 'uti': src_uti, 'franklin': src_franklin, 'hsbc': src_hsbc, 'trust': src_trust}
 AMCS = [a for a in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'xray_amcs.json')))]
 
 
@@ -281,6 +300,7 @@ KEEP_UP = {'SBI', 'ELSS', 'ETF', 'PSU', 'ESG', 'MNC', 'BFSI', 'DSP', 'HDFC', 'IC
 def nice(name):
     """AMFI writes some names in capitals ("SBI FLEXICAP FUND"); show them as "SBI Flexicap Fund"."""
     name = re.sub(r'^([A-Za-z]+)\s+-\s+', r'\1 ', name.strip()).rstrip('.').strip()
+    name = re.sub(r'(?i)\btrustmf\b', 'TRUSTMF', name)
     letters = [c for c in name if c.isalpha()]
     if not letters or sum(c.isupper() for c in letters) / len(letters) < 0.8:
         return name

@@ -52,7 +52,7 @@ if (process.argv[2] === '--one') {
   one(a, process.argv[3]).then(() => process.exit(0), () => process.exit(1));
 } else {
   const out = process.argv[2], only = process.argv.slice(3); fs.mkdirSync(out, { recursive: true });
-  const q = REG.filter(a => a.mode === 'generic' && (!only.length || only.includes(a.id)));
+  const q = REG.filter(a => ['generic', 'trust'].includes(a.mode) && (!only.length || only.includes(a.id)));
   let running = 0, i = 0;
   const next = () => {
     if (i >= q.length) { if (!running) process.exit(0); return; }

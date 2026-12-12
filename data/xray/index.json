@@ -1,5 +1,5 @@
 {
- "built": "2026-12-12T13:52:43Z",
+ "built": "2026-12-12T14:10:04Z",
  "latest": "2026-11",
  "navAsOf": "2026-12-11",
  "amcs": [
@@ -828,7 +828,7 @@
      "id": "capitalmind-multi-asset-allocation-fund",
      "name": "Capitalmind Multi Asset Allocation Fund",
      "cat": "Multi Asset Allocation",
-     "aum": 37.0
+     "aum": 39.0
     }
    ]
   },
@@ -2163,6 +2163,25 @@
    ]
   },
   {
+   "id": "old-bridge",
+   "name": "Old Bridge Mutual Fund",
+   "month": "2026-11",
+   "schemes": [
+    {
+     "id": "old-bridge-flexi-cap-fund",
+     "name": "Old Bridge Flexi Cap Fund",
+     "cat": "Flexi Cap",
+     "aum": 566.0
+    },
+    {
+     "id": "old-bridge-focused-fund",
+     "name": "Old Bridge Focused Fund",
+     "cat": "Focused",
+     "aum": 5013.0
+    }
+   ]
+  },
+  {
    "id": "ppfas",
    "name": "PPFAS Mutual Fund",
    "month": "2026-11",
@@ -2589,6 +2608,86 @@
      "name": "Samco Special Opportunities Fund",
      "cat": "Sectoral & Thematic",
      "aum": 116.0
+    }
+   ]
+  },
+  {
+   "id": "shriram",
+   "name": "Shriram Mutual Fund",
+   "month": "2026-11",
+   "schemes": [
+    {
+     "id": "shriram-aggressive-hybrid-fund",
+     "name": "Shriram Aggressive Hybrid Fund",
+     "cat": "Aggressive Hybrid",
+     "aum": 54.0
+    },
+    {
+     "id": "shriram-flexi-cap-fund",
+     "name": "Shriram Flexi Cap Fund",
+     "cat": "Flexi Cap",
+     "aum": 133.0
+    },
+    {
+     "id": "shriram-elss-tax-saver-fund",
+     "name": "Shriram ELSS Tax Saver Fund",
+     "cat": "ELSS (Tax Saver)",
+     "aum": 49.0
+    },
+    {
+     "id": "shriram-balanced-advantage-fund",
+     "name": "Shriram Balanced Advantage Fund",
+     "cat": "Balanced Advantage",
+     "aum": 44.0
+    },
+    {
+     "id": "shriram-multi-asset-allocation-fund",
+     "name": "Shriram Multi Asset Allocation Fund",
+     "cat": "Multi Asset Allocation",
+     "aum": 146.0
+    },
+    {
+     "id": "shriram-multi-sector-rotation-fund",
+     "name": "Shriram Multi Sector Rotation Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 160.0
+    }
+   ]
+  },
+  {
+   "id": "trust",
+   "name": "Trust Mutual Fund",
+   "month": "2026-11",
+   "schemes": [
+    {
+     "id": "trustmf-flexi-cap-fund",
+     "name": "TRUSTMF Flexi Cap Fund",
+     "cat": "Flexi Cap",
+     "aum": 1149.0
+    },
+    {
+     "id": "trustmf-small-cap-fund",
+     "name": "Trustmf Small Cap Fund",
+     "cat": "Small Cap",
+     "aum": 4417.0
+    },
+    {
+     "id": "trustmf-multi-cap-fund",
+     "name": "Trustmf Multi Cap Fund",
+     "cat": "Multi Cap",
+     "aum": 1109.0
+    },
+    {
+     "id": "trustmf-mid-cap-fund",
+     "name": "Trustmf Mid Cap Fund",
+     "cat": "Mid Cap",
+     "aum": 862.0
+    },
+    {
+     "id": "trustmf-large-midcap-fund",
+     "name": "Trustmf Large & Midcap Fund",
+     "cat": "Large & Mid Cap",
+     "aum": 524.0
     }
    ]
   },
@@ -3033,37 +3132,37 @@
    "name": "Mid Cap",
    "slug": "mid-cap",
    "group": "Equity",
-   "amcs": 15
+   "amcs": 16
   },
   {
    "name": "Small Cap",
    "slug": "small-cap",
    "group": "Equity",
-   "amcs": 18
+   "amcs": 19
   },
   {
    "name": "Large & Mid Cap",
    "slug": "large-mid-cap",
    "group": "Equity",
-   "amcs": 17
+   "amcs": 18
   },
   {
    "name": "Multi Cap",
    "slug": "multi-cap",
    "group": "Equity",
-   "amcs": 15
+   "amcs": 16
   },
   {
    "name": "Flexi Cap",
    "slug": "flexi-cap",
    "group": "Equity",
-   "amcs": 21
+   "amcs": 24
   },
   {
    "name": "Focused",
    "slug": "focused",
    "group": "Equity",
-   "amcs": 13
+   "amcs": 14
   },
   {
    "name": "Value",
@@ -3081,31 +3180,31 @@
    "name": "ELSS (Tax Saver)",
    "slug": "elss-tax-saver",
    "group": "Equity",
-   "amcs": 19
+   "amcs": 20
   },
   {
    "name": "Sectoral & Thematic",
    "slug": "sectoral-thematic",
    "group": "Equity",
-   "amcs": 19
+   "amcs": 20
   },
   {
    "name": "Aggressive Hybrid",
    "slug": "aggressive-hybrid",
    "group": "Hybrid",
-   "amcs": 13
+   "amcs": 14
   },
   {
    "name": "Balanced Advantage",
    "slug": "balanced-advantage",
    "group": "Hybrid",
-   "amcs": 19
+   "amcs": 20
   },
   {
    "name": "Multi Asset Allocation",
    "slug": "multi-asset-allocation",
    "group": "Hybrid",
-   "amcs": 17
+   "amcs": 18
   },
   {
    "name": "Equity Savings",
@@ -3126,5 +3225,39 @@
    "amcs": 13
   }
  ],
- "problems": []
+ "problems": [
+  "360 ONE Mutual Fund: no equity or hybrid schemes recognised in 2026-11",
+  "Abakkus Mutual Fund: 4 file(s) could not be opened",
+  "AlphaGrep Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "ASK MUTUAL FUND: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "Bajaj Finserv Mutual Fund: no equity or hybrid schemes recognised in 2026-09",
+  "Bandhan Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "Canara Robeco Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "Carnelian Mutual Fund: download failed \u2013 no monthly portfolio file for the last 4 months could be recognised among 56 file links",
+  "Choice Mutual Fund: download failed \u2013 monthly portfolio files were found but could not be downloaded",
+  "Edelweiss Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "HDFC Mutual Fund: download failed \u2013 monthly portfolio files were found but could not be downloaded",
+  "ICICI Prudential Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "IL&FS Mutual Fund: no equity or hybrid scheme in AMFI NAV data, skipped",
+  "ITI Mutual Fund: download failed \u2013 page did not finish loading in 95 seconds",
+  "Jio BlackRock Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "JM Financial Mutual Fund: download failed \u2013 page did not finish loading in 95 seconds",
+  "Kotak Mahindra Mutual Fund: download failed \u2013 page.goto: net::ERR_TUNNEL_CONNECTION_FAILED at https://www.kotakmf.com/Information/forms-and-downloads",
+  "Lakshya Mutual Fund: download failed \u2013 page did not finish loading in 95 seconds",
+  "LIC Mutual Fund: download failed \u2013 no monthly portfolio file for the last 4 months could be recognised among 1 file links",
+  "Mahindra Manulife Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "Marcellus Mutual Fund: no equity or hybrid scheme in AMFI NAV data, skipped",
+  "Monarch Mutual Fund: no equity or hybrid schemes recognised in 2026-11",
+  "Navi Mutual Fund: download failed \u2013 page did not finish loading in 95 seconds",
+  "Neo Mutual Fund: no equity or hybrid scheme in AMFI NAV data, skipped",
+  "Nuvama Mutual Fund: no equity or hybrid scheme in AMFI NAV data, skipped",
+  "PGIM India Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "Sundaram Mutual Fund: download failed \u2013 no monthly portfolio file for the last 4 months could be recognised among 1 file links",
+  "Tata Mutual Fund: no equity or hybrid schemes recognised in 2026-11",
+  "Taurus Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "Union Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "The Wealth Company Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "WhiteOak Capital Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "Zerodha CASE Mutual Fund: no equity or hybrid scheme in AMFI NAV data, skipped"
+ ]
 }
