@@ -6,8 +6,8 @@ name: Update Fund X-Ray
 
 on:
   schedule:
-    - cron: '40 4 5-15 * *'    # 10:10 am IST
-    - cron: '40 15 5-15 * *'   # 9:10 pm IST
+    - cron: '30 18 4-14 * *'   # 12:00 midnight IST (18:30 UTC the day before), 5th-15th
+    - cron: '30 8 5-15 * *'    # 2:00 pm IST
   workflow_dispatch: {}
 
 permissions:
