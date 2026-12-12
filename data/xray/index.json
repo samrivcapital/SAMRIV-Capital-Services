@@ -1,5 +1,5 @@
 {
- "built": "2026-12-12T21:36:00Z",
+ "built": "2026-12-12T21:38:41Z",
  "latest": "2026-11",
  "navAsOf": "2026-12-11",
  "amcs": [
@@ -5947,5 +5947,7 @@
    "amcs": 27
   }
  ],
- "problems": []
+ "problems": [
+  "ITI Mutual Fund: no equity or hybrid schemes recognised in 2026-11"
+ ]
 }
