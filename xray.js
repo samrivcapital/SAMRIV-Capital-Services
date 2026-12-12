@@ -508,9 +508,23 @@
     var cards = [].slice.call(out.querySelectorAll('.xr-poster'));
     document.documentElement.classList.add('xr-exporting');   // desktop layout (1000px) even on a phone
     var go = function () { return cards.reduce(function (p, el) { return p.then(function (acc) {
-      return H.toCanvas(el, { pixelRatio: 2, backgroundColor: '#ffffff', width: el.offsetWidth, height: el.offsetHeight, style: { margin: '0', boxShadow: 'none' } }).then(function (cv) { acc.push(cv); return acc; }); }); }, Promise.resolve([])); };
+      var info = layoutOf(el);
+      return H.toCanvas(el, { pixelRatio: 2, backgroundColor: '#ffffff', width: el.offsetWidth, height: el.offsetHeight, style: { margin: '0', boxShadow: 'none' } }).then(function (cv) {
+        var k = cv.width / el.offsetWidth; cv._breaks = info.breaks.map(function (b) { return Math.round(b * k); });
+        cv._tables = info.tables.map(function (t) { return t.map(function (v) { return Math.round(v * k); }); });
+        cv._title = info.title; cv._kind = info.kind; acc.push(cv); return acc; }); }); }, Promise.resolve([])); };
     return new Promise(function (r) { requestAnimationFrame(function () { requestAnimationFrame(r); }); }).then(go)
       .finally(function () { document.documentElement.classList.remove('xr-exporting'); });
+  }
+  // where a PDF page may end without cutting through text: bottoms of rows, sections and paragraphs (in CSS px from the card top)
+  function layoutOf(el) {
+    var top = el.getBoundingClientRect().top, b = [], t = [];
+    el.querySelectorAll('.xr-ph, .xr-title, .xr-mgr, .xr-stats, .xr-perf, .xr-line, .xr-note, h3, h4, .xr-cols, .xr-cols > section, .xr-donut, .xr-hb .row, .xr-dv .row, .xr-ins li, .xr-hold li, .xr-conc, tr, .xr-pf p, .xr-small, .xr-mixed, .xr-twin, .xr-vbars, .xr-pad')
+      .forEach(function (n) { var r = n.getBoundingClientRect(); b.push(r.top - top); b.push(r.bottom - top); });
+    el.querySelectorAll('table').forEach(function (tb) { var r = tb.getBoundingClientRect(), th = tb.querySelector('thead');
+      if (th) { var h = th.getBoundingClientRect(); t.push([r.top - top, r.bottom - top, h.top - top, h.bottom - top]); } });
+    var h2 = el.querySelector('.xr-title h2');
+    return { breaks: b.filter(function (v) { return v > 0; }).sort(function (p, q) { return p - q; }), tables: t, title: h2 ? h2.textContent.trim() : '', kind: el.getAttribute('data-kind') || '' };
   }
   function say(t, bad) { var m = out.querySelector('.xr-tmsg'); if (m) { m.textContent = t; m.className = 'xr-tmsg' + (bad ? ' bad' : ''); } }
   function toBlob(cv) { return new Promise(function (res) { cv.toBlob(res, 'image/png'); }); }
@@ -521,21 +535,50 @@
     var y = 0; cvs.forEach(function (c) { g.drawImage(c, 0, y); y += c.height + gap; }); return j;
   }
   function download(blob, name) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
+  // A4 PDF: each card starts on a new page; long cards break only between rows/sections, table headings repeat,
+  // short cards are shrunk a little to fit one page; small footer with page numbers on every page
   function pdfOf(cvs) {
     var J = window.jspdf && window.jspdf.jsPDF; if (!J) throw new Error('lib');
-    var doc = new J({ unit: 'mm', format: 'a4' }), W = 210, H = 297, M = 8, first = true;
+    var doc = new J({ unit: 'mm', format: 'a4', compress: true }), W = 210, H = 297, M = 10, TOP = 12, BOT = 14, first = true, labels = [];
+    var pw = W - 2 * M, ph = H - TOP - BOT;
+    var img = function (cv, y, h) { var c = document.createElement('canvas'); c.width = cv.width; c.height = h; c.getContext('2d').drawImage(cv, 0, y, cv.width, h, 0, 0, cv.width, h); return c.toDataURL('image/jpeg', 0.9); };
     cvs.forEach(function (cv) {
-      var pw = W - 2 * M, pxPerMm = cv.width / pw, sliceH = Math.floor((H - 2 * M) * pxPerMm), y = 0;
-      while (y < cv.height) {
-        var h = Math.min(sliceH, cv.height - y), part = document.createElement('canvas'); part.width = cv.width; part.height = h;
-        part.getContext('2d').drawImage(cv, 0, y, cv.width, h, 0, 0, cv.width, h);
-        if (!first) doc.addPage(); first = false;
-        doc.addImage(part.toDataURL('image/jpeg', 0.92), 'JPEG', M, M, pw, h / pxPerMm); y += h;
+      var k = cv.width / pw, pageH = ph * k;          // canvas px per page
+      if (!first) doc.addPage(); first = false;
+      if (cv.height <= pageH * 1.32) {                 // fits (or nearly fits) one page: shrink slightly
+        var sc = Math.min(1, pageH / cv.height), w = pw * sc;
+        doc.addImage(img(cv, 0, cv.height), 'JPEG', M + (pw - w) / 2, TOP, w, cv.height / k * sc); labels.push(''); return;
+      }
+      var y = 0, n = 0;
+      while (y < cv.height - 2) {
+        if (n) doc.addPage();
+        var room = pageH, at = TOP;
+        var tb = (cv._tables || []).filter(function (t) { return y > t[3] + 2 && y < t[1] - 4; })[0];
+        if (n && tb) {                                    // continuing a table: repeat its column headings
+          var hh = tb[3] - tb[2]; doc.addImage(img(cv, tb[2], hh), 'JPEG', M, at, pw, hh / k); at += hh / k; room -= hh;
+        }
+        var end = Math.min(cv.height, y + room);
+        if (end < cv.height) {
+          var ok = (cv._breaks || []).filter(function (b) { return b > y + room * 0.55 && b <= y + room; });
+          if (ok.length) end = ok[ok.length - 1];
+        }
+        doc.addImage(img(cv, y, end - y), 'JPEG', M, at, pw, (end - y) / k);
+        labels.push(n ? (cv._title + ' · ' + cv._kind + ' (continued)') : '');
+        y = end; n++;
       }
     });
     if (window.samrivWatermark) window.samrivWatermark(doc);
+    var N = doc.getNumberOfPages();
+    for (var i = 1; i <= N; i++) {
+      doc.setPage(i); doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor(140, 134, 124);
+      if (labels[i - 1]) doc.text(labels[i - 1], M, 8);
+      doc.setDrawColor(226, 220, 208); doc.setLineWidth(0.2); doc.line(M, H - 10, W - M, H - 10);
+      doc.text('SAMRIV Capital Services · AMFI-registered Mutual Fund Distributor · ARN-327357 · samriv.in', M, H - 6);
+      doc.text('Page ' + i + ' of ' + N, W - M, H - 6, { align: 'right' });
+    }
     return doc;
   }
+
   function bindTools() {
     out.querySelectorAll('[data-x]').forEach(function (b) {
       b.addEventListener('click', function () {
