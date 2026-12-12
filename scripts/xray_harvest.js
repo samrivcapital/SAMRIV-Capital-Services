@@ -13,12 +13,15 @@ async function one(a, out) {
   const proxy = process.env.HTTPS_PROXY || process.env.https_proxy;
   const b = await chromium.launch(proxy ? { proxy: { server: proxy } } : {});
   const ctx = await b.newContext({ ignoreHTTPSErrors: true }), p = await ctx.newPage(), seen = new Set(), blocked = new Set();
-  const add = (u, t) => { try { u = new URL(u, a.page).href; } catch (e) { return; } if (FILE.test(u) && !seen.has(u)) { seen.add(u); res.files.push({ u, t: (t || '').replace(/\s+/g, ' ').trim().slice(0, 140) }); } };
+  // "rehost": [from, to] moves file links to the AMC's own allowed address, e.g. mahindramanulife.com -> www.mahindramanulife.com
+  const add = (u, t) => { if (a.rehost && String(u).startsWith(a.rehost[0])) u = a.rehost[1] + String(u).slice(a.rehost[0].length); try { u = new URL(u, a.page).href; } catch (e) { return; } if (FILE.test(u) && !seen.has(u)) { seen.add(u); res.files.push({ u, t: (t || '').replace(/\s+/g, ' ').trim().slice(0, 140) }); } };
   p.on('requestfailed', r => { try { blocked.add(new URL(r.url()).hostname); } catch (e) {} });
   p.on('response', async r => {
     const ct = r.headers()['content-type'] || ''; if (!/json|text\/plain|xml/.test(ct)) return;
     let t = ''; try { t = await r.text(); } catch (e) { return; }
-    (t.match(/[^"'\s<>]+\.(?:xlsx?|xlsb|zip)(?:\?[^"'\s<>]*)?/gi) || []).slice(0, 5000).forEach(u => add(u.replace(/\\\//g, '/'), 'api'));
+    // find ".xlsx"/".zip" first and walk back to the start of the link – a plain pattern search is very slow on long encrypted text
+    const re = /\.(?:xlsx?|xlsb|zip)(?:\?[^"'\s<>]{0,300})?/gi, stop = /["'\s<>]/; let m, k = 0;
+    while ((m = re.exec(t)) && k++ < 5000) { let i = m.index; const lim = Math.max(0, i - 400); while (i > lim && !stop.test(t[i - 1])) i--; if (i > lim || i === 0) add(t.slice(i, m.index + m[0].length).replace(/\\\//g, '/'), 'api'); }
   });
   try {
     await p.goto(a.page, { waitUntil: 'domcontentloaded', timeout: 60000 });
@@ -31,13 +34,27 @@ async function one(a, out) {
     const tok = v => String(v).replace(/\$m(\d)/g, (_, n) => MN[ago(+n).getMonth()]).replace(/\$y(\d)/g, (_, n) => String(ago(+n).getFullYear()));
     const collect = async () => (await p.$$eval('a', as => as.map(x => [x.href || '', (x.textContent || '') + ' ' + (x.closest('tr,li') ? (x.closest('tr,li').textContent || '').slice(0, 160) : '')]))).forEach(([u, t]) => add(u, t));
     for (const st of a.steps || []) {
+      if (process.env.XR_DEBUG) console.error(new Date().toISOString().slice(11, 19), JSON.stringify(st).slice(0, 70));
       try {
         if (st.click) await p.getByText(tok(st.click), { exact: !!st.exact }).first().click({ timeout: 5000 });
-        if (st.select) await p.locator(st.select).first().selectOption({ label: tok(st.option) });
-        if (st.press) await p.locator(st.press).first().click({ timeout: 5000 });
+        if (st.select) await p.locator(st.select).first().selectOption({ label: tok(st.option) }, { timeout: 5000 });
+        if (st.key) await p.keyboard.press(st.key);
+        if (st.press) await p.locator(st.press).first().click({ timeout: 5000, force: !!st.force });
+        // "grab": click every matching download button and note the Excel file it asks for (the file itself is not opened here)
+        if (st.grab) {
+          let loc = p.locator(st.grab); if (st.match) loc = loc.filter({ hasText: new RegExp(st.match, 'i') });
+          const n = Math.min(await loc.count(), 12);
+          for (let i = 0; i < n; i++) {
+            const el = loc.nth(i), t = (await el.innerText({ timeout: 2000 }).catch(() => '')).trim();
+            const got = new Promise(done => { const h = r => { if (FILE.test(r.url())) { ctx.off('request', h); done(r.url()); } }; ctx.on('request', h); setTimeout(() => { ctx.off('request', h); done(null); }, 8000); });
+            await el.click({ timeout: 5000, force: true }).catch(() => {});
+            const u = await got; if (u) add(u, t);
+            for (const pg of ctx.pages()) if (pg !== p) await pg.close().catch(() => {});
+          }
+        }
         await p.waitForTimeout(st.wait || 3000);
         await collect();
-      } catch (e) {}
+      } catch (e) { if (process.env.XR_DEBUG) console.error("step", JSON.stringify(st).slice(0, 80), String(e.message).split("\n")[0]); }
     }
     // many AMC pages show the files only after a tab such as "Monthly Portfolio" is clicked
     if (!(a.steps || []).length) for (const re of [/monthly\s*portfolio/i, /portfolio\s*disclosure/i, /^\s*monthly\s*$/i, /scheme\s*portfolio/i, /^\s*portfolio\s*$/i]) {

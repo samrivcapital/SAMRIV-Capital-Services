@@ -285,7 +285,56 @@
   "amfi": "Mahindra Manulife Investment Management Pvt Ltd",
   "funds": "Mahindra Manulife",
   "page": "https://www.mahindramanulife.com/downloads#mandatory-disclosures",
-  "mode": "generic"
+  "mode": "generic",
+  "rehost": [
+   "https://mahindramanulife.com/",
+   "https://www.mahindramanulife.com/"
+  ],
+  "steps": [
+   {
+    "click": "I AM NOT A US PERSON/RESIDENT OF CANADA",
+    "exact": true,
+    "wait": 4000
+   },
+   {
+    "key": "Escape",
+    "wait": 1000
+   },
+   {
+    "press": "button[aria-controls=\"disclosures-portfolio-disclosure-panel\"]",
+    "force": true
+   },
+   {
+    "press": "a[href$=\"#disclosures-portfolio-disclosure-monthly-portfolio-disclosure\"]",
+    "force": true
+   },
+   {
+    "select": "#disclosures-portfolio-disclosure-panel select >> nth=0",
+    "option": "$y1",
+    "wait": 1500
+   },
+   {
+    "select": "#disclosures-portfolio-disclosure-panel select >> nth=1",
+    "option": "$m1"
+   },
+   {
+    "grab": "#disclosures-portfolio-disclosure-panel button",
+    "match": "^Monthly Portfolio Disclosure - "
+   },
+   {
+    "select": "#disclosures-portfolio-disclosure-panel select >> nth=0",
+    "option": "$y2",
+    "wait": 1500
+   },
+   {
+    "select": "#disclosures-portfolio-disclosure-panel select >> nth=1",
+    "option": "$m2"
+   },
+   {
+    "grab": "#disclosures-portfolio-disclosure-panel button",
+    "match": "^Monthly Portfolio Disclosure - "
+   }
+  ]
  },
  {
   "id": "marcellus",

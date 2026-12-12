@@ -368,6 +368,7 @@ def nice(name):
     """AMFI writes some names in capitals ("SBI FLEXICAP FUND"); show them as "SBI Flexicap Fund"."""
     name = re.sub(r'^([A-Za-z]+)\s+-\s+', r'\1 ', strip_former(name)).rstrip('.').strip()
     name = re.sub(r'(?i)\btrustmf\b', 'TRUSTMF', name)
+    name = re.sub(r'(?i)\bMahindraManulife\b', 'Mahindra Manulife', name)
     letters = [c for c in name if c.isalpha()]
     if not letters or sum(c.isupper() for c in letters) / len(letters) < 0.8:
         return name
