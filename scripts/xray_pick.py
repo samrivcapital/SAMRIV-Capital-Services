@@ -11,7 +11,7 @@ MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'augus
 SKIP = re.compile(r'fortnight|half[\s_-]*year|semi[\s_-]*annual|annual[\s_-]*report|factsheet|fact[\s_-]*sheet|risk[\s_-]*o[\s_-]*meter|riskometer|'
                   r'product[\s_-]*label|\bter\b|expense|unclaimed|voting|stewardship|nav[\s_-]*history|dividend|idcw|scheme[\s_-]*information|'
                   r'\bsid\b|\bkim\b|addend|notice|ytm|debt[\s_-]*portfolio[\s_-]*fortnightly|aum|investor[\s_-]*complaint|average|dashboard|'
-                  r'transaction|overlap|empanel|risk[\s_-]*param|proxy|stress[\s_-]*test|liquidity|commission|brokerage|sector[\s_-]*wise', re.I)
+                  r'transaction|overlap|empanel|risk[\s_-]*param|proxy|stress[\s_-]*test|liquidity|commission|brokerage|sector[\s_-]*wise|(^|_)ir_|prc[\s_-]*matrix', re.I)
 
 
 def month_tokens(y, m):

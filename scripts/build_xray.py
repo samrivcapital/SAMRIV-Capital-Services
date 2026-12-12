@@ -21,6 +21,7 @@ import re
 import sys
 import time
 import urllib.parse
+import urllib.error
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -52,6 +53,10 @@ def get(url, path=None, data=None, headers=None, tries=3):
                 with open(path, 'wb') as f:
                     f.write(body)
             return body
+        except urllib.error.HTTPError as e:  # refused or missing: trying again will not help
+            if e.code < 500 or i == tries - 1:
+                raise RuntimeError(f'{url}: HTTP {e.code}')
+            time.sleep(3 * (i + 1))
         except Exception as e:  # network hiccup: wait and try again
             if i == tries - 1:
                 raise RuntimeError(f'{url}: {e}')
@@ -170,8 +175,10 @@ def src_generic(cache, amc, harvest_dir, files=None):
     out = {}
     for (y, m) in (cur, prev):
         urls = pick(h['files'], y, m)[:150]
-        paths = []
+        paths, fails = [], 0
         for u in urls:
+            if fails >= 6 and not paths:
+                break                                          # the AMC refuses downloads: stop early
             u = re.sub(r'/href=/?u0027/', '/', u)          # some pages escape their links oddly
             base = urllib.parse.unquote(u.split('?')[0].split('#')[0].split('/')[-1])
             if 'file=' in u:                                   # e.g. viewfile.php?file=Monthly-Portfolio.xlsx
@@ -181,6 +188,7 @@ def src_generic(cache, amc, harvest_dir, files=None):
                 if not os.path.exists(fn):
                     get(u, fn)
             except Exception:
+                fails += 1
                 continue
             if fn.lower().endswith('.zip') or (open(fn, 'rb').read(2) == b'PK' and zipfile.is_zipfile(fn) and not re.search(r'\.xls[xb]?$', fn, re.I)):
                 d = fn + '_x'

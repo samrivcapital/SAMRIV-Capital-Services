@@ -313,6 +313,45 @@
       p1.replace('<article class="xr-poster"', '<article id="xr-p1" class="xr-poster"') + p2.replace('<article class="xr-poster"', '<article id="xr-p2" class="xr-poster"') + p3.replace('<article class="xr-poster"', '<article id="xr-p3" class="xr-poster"');
   }
 
+  /* ---------- view: combined portfolio of several schemes (AMC, AMC + category, or category) ---------- */
+  function viewCombined(title, sub, schemes, month, prev) {
+    var st = {}, tot1 = 0, tot0 = 0;
+    schemes.forEach(function (s) {
+      s.rows.forEach(function (r) {
+        var o = st[r[2]] || (st[r[2]] = { name: r[0], sector: r[1], mv1: 0, mv0: 0, q1: 0, q0: 0, flow: 0, n1: 0, n0: 0 });
+        o.mv1 += r[5] || 0; o.mv0 += r[6] || 0; o.q1 += r[7] || 0; o.q0 += r[8] || 0; o.flow += r[9] || 0;
+        if (r[7]) o.n1++; if (r[8]) o.n0++;
+        tot1 += r[5] || 0; tot0 += r[6] || 0;
+      });
+    });
+    var hasPrev = schemes.some(function (s) { return s.prevMonth; });
+    var rows = Object.keys(st).map(function (k) { var o = st[k];
+      o.w1 = tot1 ? o.mv1 / tot1 * 100 : 0; o.w0 = tot0 ? o.mv0 / tot0 * 100 : 0;
+      o.s = !hasPrev ? 'H' : (o.mv0 < 0.005 && o.mv1 > 0) ? 'N' : (o.mv1 < 0.005 && o.mv0 > 0) ? 'X' : o.flow > 0.5 ? 'I' : o.flow < -0.5 ? 'D' : 'H';
+      return o; });
+    var order = { N: 0, X: 1, I: 2, D: 3, H: 4 }, lab = { N: 'New', X: 'Exit', I: 'Inc', D: 'Dec', H: 'Hold' };
+    rows.sort(function (p, q) { return order[p.s] - order[q.s] || Math.abs(q.flow) - Math.abs(p.flow) || q.w1 - p.w1; });
+    var c = { N: 0, X: 0, I: 0, D: 0, H: 0 }; rows.forEach(function (o) { c[o.s]++; });
+    var held = rows.filter(function (o) { return o.s !== 'X'; });
+    var eq1 = schemes.reduce(function (t, s) { return t + (s.aum || 0) * ((s.alloc.equity || 0) + (s.alloc.foreign || 0)) / 100; }, 0);
+    var aum = schemes.reduce(function (t, s) { return t + (s.aum || 0); }, 0);
+    var top = held.slice().sort(function (p, q) { return q.w1 - p.w1; });
+    var MAX = 250, shown = rows.slice(0, MAX);
+    var body = statRow([[rows.length, 'Total'], [c.N, 'Fresh buys', 'pos'], [c.X, 'Exits', 'neg'], [c.I, 'Increased', 'blu'], [c.D, 'Decreased', 'org'], [c.H, 'Held']]) +
+      statRow([[cr(aum), 'Combined AUM'], [cr(tot1), 'Equity held'], [pc(aum ? eq1 / aum * 100 : 0, 1), 'In equity'], [pc(top.slice(0, 10).reduce(function (t, o) { return t + o.w1; }, 0), 1), 'Top 10 weight']]) +
+      '<h3 class="xr-h">Top 15 stocks <small>share of combined equity · this month vs last month (light bar)</small></h3><div class="xr-pad">' +
+        hbars(top.slice(0, 15).map(function (o) { return [o.name, o.w1, o.w0]; }), top.length ? top[0].w1 : 1, { change: hasPrev }) + '</div>' +
+      '<h3 class="xr-h">Full portfolio <small>' + held.length + ' stocks held' + (c.X ? ' · ' + c.X + ' exited' : '') + (rows.length > MAX ? ' · showing ' + MAX + ' of ' + rows.length : '') + '</small></h3>' +
+      '<table class="xr-tbl xr-ev xr-comb"><thead><tr><th>#</th><th>Stock</th><th>Sector</th><th>Status</th><th>Δ change</th><th>₹ traded</th><th>' + (prev ? mon(prev).slice(0, 3) : 'Before') + '</th><th>' + mon(month).slice(0, 3) + '</th><th>Funds</th></tr></thead><tbody>' +
+      shown.map(function (o, i) { var dq = o.q1 - o.q0, dw = o.w1 - o.w0;
+        return '<tr class="st-' + o.s + '"><td>' + (i + 1) + '</td><td>' + esc(o.name) + '</td><td>' + esc(o.sector) + '</td><td class="st">' + lab[o.s] + '</td>' +
+          '<td>' + (o.s === 'H' ? (Math.abs(dw) > 0.005 ? sp(dw) : '–') : (dq > 0 ? '+' : '') + qty(dq) + ' (' + sp(dw) + ')') + '</td>' +
+          '<td class="' + (o.flow > 0.05 ? 'pos' : o.flow < -0.05 ? 'neg' : '') + '">' + (Math.abs(o.flow) > 0.05 ? crs(o.flow) : '–') + '</td>' +
+          '<td>' + (o.q0 ? qty(o.q0) + ' (' + pc(o.w0, 1) + ')' : '–') + '</td><td>' + (o.q1 ? qty(o.q1) + ' (' + pc(o.w1, 1) + ')' : '–') + '</td><td>' + (o.n1 || o.n0) + '/' + schemes.length + '</td></tr>'; }).join('') +
+      '</tbody></table><p class="xr-note">Weights are each stock’s share of the combined equity holdings of these ' + schemes.length + ' scheme' + (schemes.length === 1 ? '' : 's') + '. “Funds” = how many of these schemes hold the stock.</p>';
+    return poster('Portfolio evolution', title, sub, body, month, prev);
+  }
+
   /* ---------- render ---------- */
   function busy(t) { out.innerHTML = '<p class="xr-wait">' + (t || 'Loading…') + '</p>'; }
   function render() {
@@ -333,7 +372,16 @@
     } else if (a) {
       job = load(amcMonth(a) + '/amc/' + a + '.json').then(function (d) {
         var list = d.schemes.filter(function (s) { return !c || s.cat === c; });
-        return viewAmc(d.name, list, c || 'All equity & hybrid schemes', d.month, d.prevMonth);
+        if (c && list.length === 1) {   // one scheme in this fund house + category: open it straight away
+          S.scheme = a + '|' + list[0].id; drawPicker(); syncUrl();
+          var cat1 = IDX.cats.filter(function (x) { return x.name === c; })[0];
+          return (cat1 ? load(list[0].month + '/cat/' + cat1.slug + '.json').catch(function () { return { schemes: [] }; }) : Promise.resolve({ schemes: [] }))
+            .then(function (cd) { return viewScheme(list[0], cd.schemes); });
+        }
+        var label = c || 'All equity & hybrid schemes';
+        return '<nav class="xr-jump"><a href="#xr-a1">Fund house activity</a><a href="#xr-a2">Combined portfolio</a></nav>' +
+          viewAmc(d.name, list, label, d.month, d.prevMonth).replace('<article class="xr-poster"', '<article id="xr-a1" class="xr-poster"') +
+          viewCombined(esc(shortAmc(d.name)) + (c ? ' · ' + esc(c) : ''), 'Combined portfolio of ' + list.length + ' schemes', list, d.month, d.prevMonth).replace('<article class="xr-poster"', '<article id="xr-a2" class="xr-poster"');
       });
     } else {
       var cat = IDX.cats.filter(function (x) { return x.name === c; })[0];
@@ -341,7 +389,9 @@
       job = Promise.all(months.map(function (m) { return load(m + '/cat/' + cat.slug + '.json').catch(function () { return { schemes: [] }; }); })).then(function (ds) {
         var list = [].concat.apply([], ds.map(function (d) { return d.schemes; }));
         var m = months[months.length - 1], pm = list.length ? list[0].prevMonth : null;
-        return viewCat(c, list, m, pm);
+        return '<nav class="xr-jump"><a href="#xr-c1">Inflow / outflow</a><a href="#xr-c2">Combined portfolio</a></nav>' +
+          viewCat(c, list, m, pm).replace('<article class="xr-poster"', '<article id="xr-c1" class="xr-poster"') +
+          viewCombined(esc(c) + ' funds', 'Combined portfolio of all ' + list.length + ' ' + esc(c) + ' schemes covered', list, m, pm).replace('<article class="xr-poster"', '<article id="xr-c2" class="xr-poster"');
       });
     }
     job.then(function (html) { out.innerHTML = html + tools(); bindTools(); }).catch(function () { out.innerHTML = '<p class="xr-wait">The data could not be loaded. Please check your connection and try again.</p>'; });

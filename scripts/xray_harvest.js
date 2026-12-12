@@ -24,6 +24,12 @@ async function one(a, out) {
     await p.goto(a.page, { waitUntil: 'domcontentloaded', timeout: 60000 });
     await p.waitForLoadState('networkidle', { timeout: 25000 }).catch(() => {});
     await p.waitForTimeout(2500);
+    // many AMC pages show the files only after a tab such as "Monthly Portfolio" is clicked
+    for (const re of [/monthly\s*portfolio/i, /portfolio\s*disclosure/i, /^\s*monthly\s*$/i, /scheme\s*portfolio/i, /^\s*portfolio\s*$/i]) {
+      const loc = p.locator('a:not([href$=".pdf"]):not([href$=".xlsx"]):not([href$=".xls"]),button,[role=tab],li').filter({ hasText: re });
+      const n = Math.min(await loc.count().catch(() => 0), 3);
+      for (let i = 0; i < n; i++) { try { const el = loc.nth(i); const t = (await el.innerText({ timeout: 1000 })).trim(); if (t.length > 60) continue; await el.click({ timeout: 3000 }); await p.waitForTimeout(2500); } catch (e) {} }
+    }
     const links = await p.$$eval('a', as => as.map(x => [x.href || x.getAttribute('href') || '', (x.textContent || '') + ' ' + (x.getAttribute('title') || '') + ' ' +
       (x.closest('tr,li') ? (x.closest('tr,li').textContent || '').slice(0, 160) : '')]));
     links.forEach(([u, t]) => add(u, t));
