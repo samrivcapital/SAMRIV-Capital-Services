@@ -1,5 +1,5 @@
 {
- "built": "2026-12-12T13:20:09Z",
+ "built": "2026-12-12T13:29:16Z",
  "latest": "2026-11",
  "navAsOf": "2026-12-11",
  "amcs": [
@@ -291,6 +291,253 @@
      "name": "Angel One Nifty Total Market Momentum Quality 50 Index Fund",
      "cat": "Index Funds",
      "aum": 39.0
+    }
+   ]
+  },
+  {
+   "id": "axis",
+   "name": "Axis Mutual Fund",
+   "month": "2026-11",
+   "schemes": [
+    {
+     "id": "axis-nifty-500-index-fund",
+     "name": "Axis Nifty 500 Index Fund",
+     "cat": "Index Funds",
+     "aum": 356.0
+    },
+    {
+     "id": "axis-business-cycles-fund",
+     "name": "Axis Business Cycles Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 2151.0
+    },
+    {
+     "id": "axis-bse-india-sector-leaders-index-fund",
+     "name": "Axis BSE India Sector Leaders Index Fund",
+     "cat": "Index Funds",
+     "aum": 30.0
+    },
+    {
+     "id": "axis-consumption-fund",
+     "name": "Axis Consumption Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 2498.0
+    },
+    {
+     "id": "axis-balanced-advantage-fund",
+     "name": "Axis Balanced Advantage Fund",
+     "cat": "Balanced Advantage",
+     "aum": 3926.0
+    },
+    {
+     "id": "axis-aggressive-hybrid-fund",
+     "name": "Axis Aggressive Hybrid Fund",
+     "cat": "Aggressive Hybrid",
+     "aum": 1511.0
+    },
+    {
+     "id": "axis-large-cap-fund",
+     "name": "Axis Large Cap Fund",
+     "cat": "Large Cap",
+     "aum": 33372.0
+    },
+    {
+     "id": "axis-equity-savings-fund",
+     "name": "Axis Equity Savings Fund",
+     "cat": "Equity Savings",
+     "aum": 877.0
+    },
+    {
+     "id": "axis-esg-integration-strategy-fund",
+     "name": "Axis ESG Integration Strategy Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1036.0
+    },
+    {
+     "id": "axis-focused-fund",
+     "name": "Axis Focused Fund",
+     "cat": "Focused",
+     "aum": 11567.0
+    },
+    {
+     "id": "axis-large-mid-cap-fund",
+     "name": "Axis Large & Mid Cap Fund",
+     "cat": "Large & Mid Cap",
+     "aum": 18036.0
+    },
+    {
+     "id": "axis-india-manufacturing-fund",
+     "name": "Axis India Manufacturing Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 5778.0
+    },
+    {
+     "id": "axis-conservative-hybrid-fund",
+     "name": "Axis Conservative Hybrid Fund",
+     "cat": "Conservative Hybrid",
+     "aum": 214.0
+    },
+    {
+     "id": "axis-nifty500-low-volatility-50-index-fund",
+     "name": "Axis Nifty500 Low Volatility 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 22.0
+    },
+    {
+     "id": "axis-midcap-fund",
+     "name": "Axis Midcap Fund",
+     "cat": "Mid Cap",
+     "aum": 36266.0
+    },
+    {
+     "id": "axis-momentum-fund",
+     "name": "Axis Momentum Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 877.0
+    },
+    {
+     "id": "axis-multicap-fund",
+     "name": "Axis Multicap Fund",
+     "cat": "Multi Cap",
+     "aum": 14021.0
+    },
+    {
+     "id": "axis-flexi-cap-fund",
+     "name": "Axis Flexi Cap Fund",
+     "cat": "Flexi Cap",
+     "aum": 14359.0
+    },
+    {
+     "id": "axis-nifty-50-index-fund",
+     "name": "Axis Nifty 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 1176.0
+    },
+    {
+     "id": "axis-nifty500-momentum-50-index-fund",
+     "name": "Axis Nifty500 Momentum 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 186.0
+    },
+    {
+     "id": "axis-nifty-ev-new-age-automotive-index-fund",
+     "name": "Axis Nifty EV & New Age Automotive Index Fund",
+     "cat": "Index Funds",
+     "aum": 61.0
+    },
+    {
+     "id": "axis-nifty-bank-index-fund",
+     "name": "Axis Nifty Bank Index Fund",
+     "cat": "Index Funds",
+     "aum": 219.0
+    },
+    {
+     "id": "axis-nifty-india-defence-index-fund",
+     "name": "Axis Nifty India Defence Index Fund",
+     "cat": "Index Funds",
+     "aum": 405.0
+    },
+    {
+     "id": "axis-nifty-energy-index-fund",
+     "name": "Axis Nifty Energy Index Fund",
+     "cat": "Index Funds",
+     "aum": 93.0
+    },
+    {
+     "id": "axis-nifty-100-index-fund",
+     "name": "Axis Nifty 100 Index Fund",
+     "cat": "Index Funds",
+     "aum": 2329.0
+    },
+    {
+     "id": "axis-nifty-it-index-fund",
+     "name": "Axis Nifty IT Index Fund",
+     "cat": "Index Funds",
+     "aum": 147.0
+    },
+    {
+     "id": "axis-nifty-midcap-50-index-fund",
+     "name": "Axis Nifty Midcap 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 802.0
+    },
+    {
+     "id": "axis-nifty-next-50-index-fund",
+     "name": "Axis Nifty Next 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 599.0
+    },
+    {
+     "id": "axis-nifty-smallcap-50-index-fund",
+     "name": "Axis Nifty Smallcap 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 788.0
+    },
+    {
+     "id": "axis-nifty50-equal-weight-index-fund",
+     "name": "Axis Nifty50 Equal Weight Index Fund",
+     "cat": "Index Funds",
+     "aum": 95.0
+    },
+    {
+     "id": "axis-nifty500-quality-50-index-fund",
+     "name": "Axis Nifty500 Quality 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 81.0
+    },
+    {
+     "id": "axis-quant-fund",
+     "name": "Axis Quant Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 796.0
+    },
+    {
+     "id": "axis-small-cap-fund",
+     "name": "Axis Small Cap Fund",
+     "cat": "Small Cap",
+     "aum": 31810.0
+    },
+    {
+     "id": "axis-bse-sensex-index-fund",
+     "name": "Axis BSE Sensex Index Fund",
+     "cat": "Index Funds",
+     "aum": 60.0
+    },
+    {
+     "id": "axis-services-opportunities-fund",
+     "name": "Axis Services Opportunities Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1363.0
+    },
+    {
+     "id": "axis-innovation-fund",
+     "name": "Axis Innovation Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1425.0
+    },
+    {
+     "id": "axis-multi-asset-allocation-fund",
+     "name": "Axis Multi Asset Allocation Fund",
+     "cat": "Multi Asset Allocation",
+     "aum": 2799.0
+    },
+    {
+     "id": "axis-elss-tax-saver-fund",
+     "name": "Axis ELSS- Tax Saver Fund",
+     "cat": "ELSS (Tax Saver)",
+     "aum": 33849.0
+    },
+    {
+     "id": "axis-value-fund",
+     "name": "Axis Value Fund",
+     "cat": "Value",
+     "aum": 2130.0
+    },
+    {
+     "id": "axis-nifty500-value-50-index-fund",
+     "name": "Axis Nifty500 Value 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 250.0
     }
    ]
   },
@@ -2176,49 +2423,49 @@
    "name": "Large Cap",
    "slug": "large-cap",
    "group": "Equity",
-   "amcs": 11
+   "amcs": 12
   },
   {
    "name": "Mid Cap",
    "slug": "mid-cap",
    "group": "Equity",
-   "amcs": 11
+   "amcs": 12
   },
   {
    "name": "Small Cap",
    "slug": "small-cap",
    "group": "Equity",
-   "amcs": 14
+   "amcs": 15
   },
   {
    "name": "Large & Mid Cap",
    "slug": "large-mid-cap",
    "group": "Equity",
-   "amcs": 13
+   "amcs": 14
   },
   {
    "name": "Multi Cap",
    "slug": "multi-cap",
    "group": "Equity",
-   "amcs": 10
+   "amcs": 11
   },
   {
    "name": "Flexi Cap",
    "slug": "flexi-cap",
    "group": "Equity",
-   "amcs": 17
+   "amcs": 18
   },
   {
    "name": "Focused",
    "slug": "focused",
    "group": "Equity",
-   "amcs": 9
+   "amcs": 10
   },
   {
    "name": "Value",
    "slug": "value",
    "group": "Equity",
-   "amcs": 8
+   "amcs": 9
   },
   {
    "name": "Contra",
@@ -2230,64 +2477,50 @@
    "name": "ELSS (Tax Saver)",
    "slug": "elss-tax-saver",
    "group": "Equity",
-   "amcs": 14
+   "amcs": 15
   },
   {
    "name": "Sectoral & Thematic",
    "slug": "sectoral-thematic",
    "group": "Equity",
-   "amcs": 14
+   "amcs": 15
   },
   {
    "name": "Aggressive Hybrid",
    "slug": "aggressive-hybrid",
    "group": "Hybrid",
-   "amcs": 8
+   "amcs": 9
   },
   {
    "name": "Balanced Advantage",
    "slug": "balanced-advantage",
    "group": "Hybrid",
-   "amcs": 15
+   "amcs": 16
   },
   {
    "name": "Multi Asset Allocation",
    "slug": "multi-asset-allocation",
    "group": "Hybrid",
-   "amcs": 12
+   "amcs": 13
   },
   {
    "name": "Equity Savings",
    "slug": "equity-savings",
    "group": "Hybrid",
-   "amcs": 8
+   "amcs": 9
   },
   {
    "name": "Conservative Hybrid",
    "slug": "conservative-hybrid",
    "group": "Hybrid",
-   "amcs": 5
+   "amcs": 6
   },
   {
    "name": "Index Funds",
    "slug": "index-funds",
    "group": "Equity",
-   "amcs": 8
+   "amcs": 9
   }
  ],
- "problems": [
-  "Bajaj Finserv Mutual Fund: no equity or hybrid schemes recognised in 2026-09",
-  "Carnelian Mutual Fund: download failed \u2013 no monthly portfolio file for the last 4 months could be recognised among 56 file links",
-  "Choice Mutual Fund: download failed \u2013 monthly portfolio files were found but could not be downloaded",
-  "Franklin Templeton Mutual Fund: 10 file(s) could not be opened",
-  "Franklin Templeton Mutual Fund: no equity or hybrid schemes recognised in 2026-11",
-  "Groww Mutual Fund: download failed \u2013 page did not finish loading in 95 seconds",
-  "HDFC Mutual Fund: download failed \u2013 monthly portfolio files were found but could not be downloaded",
-  "LIC Mutual Fund: download failed \u2013 no monthly portfolio file for the last 4 months could be recognised among 1 file links",
-  "Monarch Mutual Fund: no equity or hybrid schemes recognised in 2026-11",
-  "Shriram Mutual Fund: no equity or hybrid schemes recognised in 2026-11",
-  "Sundaram Mutual Fund: download failed \u2013 no monthly portfolio file for the last 4 months could be recognised among 1 file links",
-  "Trust Mutual Fund: download failed \u2013 no monthly portfolio file for the last 4 months could be recognised among 372 file links",
-  "UTI Mutual Fund: download failed \u2013 no monthly portfolio file for the last 4 months could be recognised among 3 file links"
- ]
+ "problems": []
 }

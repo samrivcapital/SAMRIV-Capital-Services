@@ -24,6 +24,14 @@ async function one(a, out) {
     await p.goto(a.page, { waitUntil: 'domcontentloaded', timeout: 60000 });
     await p.waitForLoadState('networkidle', { timeout: 25000 }).catch(() => {});
     await p.waitForTimeout(2500);
+    // AMC-specific steps from scripts/xray_amcs.json, e.g. open a section or choose from a dropdown
+    for (const st of a.steps || []) {
+      try {
+        if (st.click) await p.getByText(st.click, { exact: !!st.exact }).first().click({ timeout: 5000 });
+        if (st.select) await p.locator(st.select).first().selectOption({ label: st.option });
+        await p.waitForTimeout(st.wait || 3000);
+      } catch (e) {}
+    }
     // many AMC pages show the files only after a tab such as "Monthly Portfolio" is clicked
     for (const re of [/monthly\s*portfolio/i, /portfolio\s*disclosure/i, /^\s*monthly\s*$/i, /scheme\s*portfolio/i, /^\s*portfolio\s*$/i]) {
       const loc = p.locator('a:not([href$=".pdf"]):not([href$=".xlsx"]):not([href$=".xls"]),button,[role=tab],li').filter({ hasText: re });

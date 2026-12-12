@@ -53,7 +53,13 @@
   "amfi": "Axis Asset Management Co. Ltd.",
   "funds": "Axis",
   "page": "https://www.axismf.com/statutory-disclosures",
-  "mode": "generic"
+  "mode": "generic",
+  "steps": [
+   {
+    "click": "8. Portfolios",
+    "wait": 4000
+   }
+  ]
  },
  {
   "id": "bajaj-finserv",
