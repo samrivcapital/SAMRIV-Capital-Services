@@ -1,5 +1,5 @@
 {
- "built": "2026-12-12T21:02:42Z",
+ "built": "2026-12-12T21:20:57Z",
  "latest": "2026-11",
  "navAsOf": "2026-12-11",
  "amcs": [
@@ -1610,6 +1610,295 @@
    ]
   },
   {
+   "id": "hdfc",
+   "name": "HDFC Mutual Fund",
+   "month": "2026-11",
+   "schemes": [
+    {
+     "id": "hdfc-nifty-100-index-fund",
+     "name": "HDFC NIFTY 100 Index Fund",
+     "cat": "Index Funds",
+     "aum": 534.0
+    },
+    {
+     "id": "hdfc-value-fund",
+     "name": "HDFC Value Fund",
+     "cat": "Value",
+     "aum": 9031.0
+    },
+    {
+     "id": "hdfc-large-mid-cap-fund",
+     "name": "HDFC Large & Mid Cap Fund",
+     "cat": "Large & Mid Cap",
+     "aum": 31006.0
+    },
+    {
+     "id": "hdfc-large-cap-fund",
+     "name": "HDFC Large Cap Fund",
+     "cat": "Large Cap",
+     "aum": 41863.0
+    },
+    {
+     "id": "hdfc-nifty-largemidcap-250-index-fund",
+     "name": "HDFC NIFTY LargeMidcap 250 Index Fund",
+     "cat": "Index Funds",
+     "aum": 509.0
+    },
+    {
+     "id": "hdfc-nifty100-quality-30-index-fund",
+     "name": "HDFC Nifty100 Quality 30 Index Fund",
+     "cat": "Index Funds",
+     "aum": 143.0
+    },
+    {
+     "id": "hdfc-nifty-india-digital-index-fund",
+     "name": "HDFC Nifty India Digital Index Fund",
+     "cat": "Index Funds",
+     "aum": 155.0
+    },
+    {
+     "id": "hdfc-elss-tax-saver-fund",
+     "name": "HDFC ELSS - Tax Saver Fund",
+     "cat": "ELSS (Tax Saver)",
+     "aum": 16846.0
+    },
+    {
+     "id": "hdfc-nifty500-multicap-50-25-25-index-fund",
+     "name": "HDFC NIFTY500 Multicap 50:25:25 Index Fund",
+     "cat": "Index Funds",
+     "aum": 561.0
+    },
+    {
+     "id": "hdfc-small-cap-fund",
+     "name": "HDFC Small Cap Fund",
+     "cat": "Small Cap",
+     "aum": 40826.0
+    },
+    {
+     "id": "hdfc-mid-cap-fund",
+     "name": "HDFC Mid Cap Fund",
+     "cat": "Mid Cap",
+     "aum": 109848.0
+    },
+    {
+     "id": "hdfc-innovation-fund",
+     "name": "HDFC Innovation Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 3495.0
+    },
+    {
+     "id": "hdfc-multi-cap-fund",
+     "name": "HDFC Multi Cap Fund",
+     "cat": "Multi Cap",
+     "aum": 21152.0
+    },
+    {
+     "id": "hdfc-multi-asset-allocation-fund",
+     "name": "HDFC Multi Asset Allocation Fund",
+     "cat": "Multi Asset Allocation",
+     "aum": 6052.0
+    },
+    {
+     "id": "hdfc-business-cycle-fund",
+     "name": "HDFC Business Cycle Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 2797.0
+    },
+    {
+     "id": "hdfc-technology-fund",
+     "name": "HDFC Technology Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1577.0
+    },
+    {
+     "id": "hdfc-conservative-hybrid-fund",
+     "name": "HDFC Conservative Hybrid Fund",
+     "cat": "Conservative Hybrid",
+     "aum": 3126.0
+    },
+    {
+     "id": "hdfc-nifty-next-50-index-fund",
+     "name": "HDFC NIFTY Next 50 index Fund",
+     "cat": "Index Funds",
+     "aum": 2816.0
+    },
+    {
+     "id": "hdfc-balanced-advantage-fund",
+     "name": "HDFC Balanced Advantage Fund",
+     "cat": "Balanced Advantage",
+     "aum": 110118.0
+    },
+    {
+     "id": "hdfc-focused-fund",
+     "name": "HDFC Focused Fund",
+     "cat": "Focused",
+     "aum": 30230.0
+    },
+    {
+     "id": "hdfc-flexi-cap-fund",
+     "name": "HDFC Flexi Cap Fund",
+     "cat": "Flexi Cap",
+     "aum": 124983.0
+    },
+    {
+     "id": "hdfc-nifty-top-20-equal-weight-index-fund",
+     "name": "HDFC Nifty Top 20 Equal Weight Index Fund",
+     "cat": "Index Funds",
+     "aum": 107.0
+    },
+    {
+     "id": "hdfc-transportation-and-logistics-fund",
+     "name": "HDFC Transportation and Logistics Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 2213.0
+    },
+    {
+     "id": "hdfc-housing-opportunities-fund",
+     "name": "HDFC Housing Opportunities Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1175.0
+    },
+    {
+     "id": "hdfc-bse-500-index-fund",
+     "name": "HDFC BSE 500 Index Fund",
+     "cat": "Index Funds",
+     "aum": 359.0
+    },
+    {
+     "id": "hdfc-nifty-midcap-150-index-fund",
+     "name": "HDFC NIFTY Midcap 150 Index Fund",
+     "cat": "Index Funds",
+     "aum": 767.0
+    },
+    {
+     "id": "hdfc-mnc-fund",
+     "name": "HDFC MNC Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 564.0
+    },
+    {
+     "id": "hdfc-banking-financial-services-fund",
+     "name": "HDFC Banking & Financial Services Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 4993.0
+    },
+    {
+     "id": "hdfc-bse-india-sector-leaders-index-fund",
+     "name": "HDFC BSE India Sector Leaders Index Fund",
+     "cat": "Index Funds",
+     "aum": 171.0
+    },
+    {
+     "id": "hdfc-nifty-smallcap-250-index-fund",
+     "name": "HDFC NIFTY Smallcap 250 Index Fund",
+     "cat": "Index Funds",
+     "aum": 781.0
+    },
+    {
+     "id": "hdfc-nifty-largemidcap250-plus-8-13-yr-g-sec-70-30-index-fund",
+     "name": "HDFC Nifty LargeMidcap250 Plus 8-13 yr G-sec 70:30 Index Fund",
+     "cat": "Index Funds",
+     "aum": 22.0
+    },
+    {
+     "id": "hdfc-nifty-100-equal-weight-index-fund",
+     "name": "HDFC NIFTY 100 Equal Weight Index Fund",
+     "cat": "Index Funds",
+     "aum": 531.0
+    },
+    {
+     "id": "hdfc-consumption-fund",
+     "name": "HDFC Consumption Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1054.0
+    },
+    {
+     "id": "hdfc-manufacturing-fund",
+     "name": "HDFC Manufacturing Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 10598.0
+    },
+    {
+     "id": "hdfc-defence-fund",
+     "name": "HDFC Defence Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 12531.0
+    },
+    {
+     "id": "hdfc-nifty-realty-index-fund",
+     "name": "HDFC NIFTY Realty Index Fund",
+     "cat": "Index Funds",
+     "aum": 209.0
+    },
+    {
+     "id": "hdfc-equity-savings-fund",
+     "name": "HDFC Equity Savings Fund",
+     "cat": "Equity Savings",
+     "aum": 5686.0
+    },
+    {
+     "id": "hdfc-pharma-and-healthcare-fund",
+     "name": "HDFC Pharma and Healthcare Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 4311.0
+    },
+    {
+     "id": "hdfc-bse-sensex-index-fund",
+     "name": "HDFC BSE Sensex Index Fund",
+     "cat": "Index Funds",
+     "aum": 9352.0
+    },
+    {
+     "id": "hdfc-nifty50-equal-weight-index-fund",
+     "name": "HDFC NIFTY50 Equal Weight Index Fund",
+     "cat": "Index Funds",
+     "aum": 1821.0
+    },
+    {
+     "id": "hdfc-infrastructure-fund",
+     "name": "HDFC Infrastructure Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 2294.0
+    },
+    {
+     "id": "hdfc-nifty-india-consumption-index-fund",
+     "name": "HDFC Nifty India Consumption Index Fund",
+     "cat": "Index Funds",
+     "aum": 110.0
+    },
+    {
+     "id": "hdfc-nifty-50-index-fund",
+     "name": "HDFC Nifty 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 25667.0
+    },
+    {
+     "id": "hdfc-nifty-auto-index-fund",
+     "name": "HDFC Nifty Auto Index Fund",
+     "cat": "Index Funds",
+     "aum": 150.0
+    },
+    {
+     "id": "hdfc-nifty100-low-volatility-30-index-fund",
+     "name": "HDFC NIFTY100 Low Volatility 30 Index Fund",
+     "cat": "Index Funds",
+     "aum": 211.0
+    },
+    {
+     "id": "hdfc-nifty200-momentum-30-index-fund",
+     "name": "HDFC NIFTY200 Momentum 30 Index Fund",
+     "cat": "Index Funds",
+     "aum": 580.0
+    },
+    {
+     "id": "hdfc-aggressive-hybrid-fund",
+     "name": "HDFC Aggressive Hybrid Fund",
+     "cat": "Aggressive Hybrid",
+     "aum": 22865.0
+    }
+   ]
+  },
+  {
    "id": "hsbc",
    "name": "HSBC Mutual Fund",
    "month": "2026-11",
@@ -1785,238 +2074,10 @@
    "month": "2026-11",
    "schemes": [
     {
-     "id": "icici-prudential-contra-fund",
-     "name": "ICICI Prudential Contra Fund",
-     "cat": "Contra",
-     "aum": 1956.0
-    },
-    {
-     "id": "icici-prudential-nifty-it-index-fund",
-     "name": "ICICI Prudential Nifty IT Index Fund",
+     "id": "icici-prudential-nifty-500-index-fund",
+     "name": "ICICI Prudential Nifty 500 Index Fund",
      "cat": "Index Funds",
-     "aum": 499.0
-    },
-    {
-     "id": "icici-prudential-large-mid-cap-fund",
-     "name": "ICICI Prudential Large & Mid Cap Fund",
-     "cat": "Large & Mid Cap",
-     "aum": 33114.0
-    },
-    {
-     "id": "icici-prudential-infrastructure-fund",
-     "name": "ICICI Prudential Infrastructure Fund",
-     "cat": "Sectoral & Thematic",
-     "aum": 8206.0
-    },
-    {
-     "id": "icici-prudential-esg-exclusionary-strategy-fund",
-     "name": "ICICI Prudential ESG Exclusionary Strategy Fund",
-     "cat": "Sectoral & Thematic",
-     "aum": 1375.0
-    },
-    {
-     "id": "icici-prudential-housing-opportunities-fund",
-     "name": "ICICI Prudential Housing Opportunities Fund",
-     "cat": "Sectoral & Thematic",
-     "aum": 2816.0
-    },
-    {
-     "id": "icici-prudential-nifty-auto-index-fund",
-     "name": "ICICI Prudential Nifty Auto Index Fund",
-     "cat": "Index Funds",
-     "aum": 263.0
-    },
-    {
-     "id": "icici-prudential-energy-opportunities-fund",
-     "name": "ICICI Prudential Energy Opportunities Fund",
-     "cat": "Sectoral & Thematic",
-     "aum": 7628.0
-    },
-    {
-     "id": "icici-prudential-nifty-largemidcap-250-index-fund",
-     "name": "ICICI Prudential Nifty LargeMidcap 250 Index Fund",
-     "cat": "Index Funds",
-     "aum": 328.0
-    },
-    {
-     "id": "icici-prudential-nifty-sdl-dec-2028-index-fund",
-     "name": "ICICI Prudential Nifty SDL Dec 2028 Index Fund",
-     "cat": "Index Funds",
-     "aum": 814.0
-    },
-    {
-     "id": "icici-prudential-nifty-g-sec-dec-2030-index-fund",
-     "name": "ICICI Prudential Nifty G-Sec Dec 2030 Index Fund",
-     "cat": "Index Funds",
-     "aum": 794.0
-    },
-    {
-     "id": "icici-prudential-bharat-consumption-fund",
-     "name": "ICICI Prudential Bharat Consumption Fund",
-     "cat": "Sectoral & Thematic",
-     "aum": 3258.0
-    },
-    {
-     "id": "icici-prudential-commodities-fund",
-     "name": "ICICI Prudential Commodities Fund",
-     "cat": "Sectoral & Thematic",
-     "aum": 4050.0
-    },
-    {
-     "id": "icici-prudential-conservative-hybrid-fund",
-     "name": "ICICI Prudential Conservative Hybrid Fund",
-     "cat": "Conservative Hybrid",
-     "aum": 3310.0
-    },
-    {
-     "id": "icici-prudential-transportation-and-logistics-fund",
-     "name": "ICICI Prudential Transportation And Logistics Fund",
-     "cat": "Sectoral & Thematic",
-     "aum": 4155.0
-    },
-    {
-     "id": "icici-prudential-nifty50-equal-weight-index-fund",
-     "name": "ICICI Prudential Nifty50 Equal Weight Index Fund",
-     "cat": "Index Funds",
-     "aum": 266.0
-    },
-    {
-     "id": "icici-prudential-value-fund-erstwhile-value-discovery-fund",
-     "name": "ICICI Prudential Value Fund",
-     "cat": "Value",
-     "aum": 64212.0
-    },
-    {
-     "id": "icici-prudential-business-cycle-fund",
-     "name": "ICICI Prudential Business Cycle Fund",
-     "cat": "Sectoral & Thematic",
-     "aum": 16449.0
-    },
-    {
-     "id": "icici-prudential-nifty-next-50-index-fund",
-     "name": "ICICI Prudential Nifty Next 50 Index Fund",
-     "cat": "Index Funds",
-     "aum": 10499.0
-    },
-    {
-     "id": "icici-prudential-nifty50-value-20-index-fund",
-     "name": "ICICI Prudential Nifty50 Value 20 Index Fund",
-     "cat": "Index Funds",
-     "aum": 110.0
-    },
-    {
-     "id": "icici-prudential-multi-asset-allocation-fund",
-     "name": "ICICI Prudential Multi Asset Allocation Fund",
-     "cat": "Multi Asset Allocation",
-     "aum": 87208.0
-    },
-    {
-     "id": "icici-prudential-nifty-midcap-150-index-fund",
-     "name": "ICICI Prudential Nifty Midcap 150 Index Fund",
-     "cat": "Index Funds",
-     "aum": 1339.0
-    },
-    {
-     "id": "icici-prudential-mid-cap-fund",
-     "name": "ICICI Prudential Mid Cap Fund",
-     "cat": "Mid Cap",
-     "aum": 8453.0
-    },
-    {
-     "id": "icici-prudential-nasdaq-100-index-fund",
-     "name": "ICICI Prudential NASDAQ 100 Index Fund",
-     "cat": "Index Funds",
-     "aum": 3229.0
-    },
-    {
-     "id": "icici-prudential-nifty-private-bank-index-fund",
-     "name": "ICICI Prudential Nifty Private Bank Index Fund",
-     "cat": "Index Funds",
-     "aum": 75.0
-    },
-    {
-     "id": "icici-prudential-us-bluechip-equity-fund",
-     "name": "ICICI Prudential US Bluechip Equity Fund",
-     "cat": "Sectoral & Thematic",
-     "aum": 3994.0
-    },
-    {
-     "id": "icici-prudential-quant-fund",
-     "name": "ICICI Prudential QUANT FUND",
-     "cat": "Sectoral & Thematic",
-     "aum": 177.0
-    },
-    {
-     "id": "icici-prudential-innovation-fund",
-     "name": "ICICI Prudential Innovation Fund",
-     "cat": "Sectoral & Thematic",
-     "aum": 8068.0
-    },
-    {
-     "id": "icici-prudential-quality-fund",
-     "name": "ICICI Prudential Quality Fund",
-     "cat": "Sectoral & Thematic",
-     "aum": 2157.0
-    },
-    {
-     "id": "icici-prudential-nifty-smallcap-250-index-fund",
-     "name": "ICICI Prudential Nifty Smallcap 250 Index Fund",
-     "cat": "Index Funds",
-     "aum": 789.0
-    },
-    {
-     "id": "icici-prudential-nifty-pharma-index-fund",
-     "name": "ICICI Prudential Nifty Pharma Index Fund",
-     "cat": "Index Funds",
-     "aum": 221.0
-    },
-    {
-     "id": "icici-prudential-nifty-200-momentum-30-index-fund",
-     "name": "ICICI Prudential Nifty 200 Momentum 30 Index Fund",
-     "cat": "Index Funds",
-     "aum": 531.0
-    },
-    {
-     "id": "icici-prudential-balanced-advantage-fund",
-     "name": "ICICI Prudential Balanced Advantage Fund",
-     "cat": "Balanced Advantage",
-     "aum": 77495.0
-    },
-    {
-     "id": "icici-prudential-nifty200-value-30-index-fund",
-     "name": "ICICI Prudential Nifty200 Value 30 Index Fund",
-     "cat": "Index Funds",
-     "aum": 214.0
-    },
-    {
-     "id": "icici-prudential-focused-fund",
-     "name": "ICICI Prudential Focused Fund",
-     "cat": "Focused",
-     "aum": 19426.0
-    },
-    {
-     "id": "icici-prudential-mnc-fund",
-     "name": "ICICI Prudential MNC Fund",
-     "cat": "Sectoral & Thematic",
-     "aum": 1766.0
-    },
-    {
-     "id": "icici-prudential-nifty-sdl-sep-2027-index-fund",
-     "name": "ICICI Prudential Nifty SDL Sep 2027 Index Fund",
-     "cat": "Index Funds",
-     "aum": 1244.0
-    },
-    {
-     "id": "icici-prudential-flexi-cap-fund",
-     "name": "ICICI Prudential Flexi Cap fund",
-     "cat": "Flexi Cap",
-     "aum": 28614.0
-    },
-    {
-     "id": "icici-prudential-nifty-psu-bond-plus-sdl-sep-2027-40-60-index-fund",
-     "name": "ICICI Prudential Nifty PSU Bond Plus SDL Sep 2027 40:60 Index Fund",
-     "cat": "Index Funds",
-     "aum": 6911.0
+     "aum": 116.0
     },
     {
      "id": "icici-prudential-nifty-top-15-equal-weight-index-fund",
@@ -2025,22 +2086,16 @@
      "aum": 62.0
     },
     {
-     "id": "icici-prudential-exports-services-fund",
-     "name": "ICICI Prudential Exports & Services Fund",
-     "cat": "Sectoral & Thematic",
-     "aum": 1601.0
-    },
-    {
-     "id": "icici-prudential-nifty-500-index-fund",
-     "name": "ICICI Prudential Nifty 500 Index Fund",
+     "id": "icici-prudential-nifty200-value-30-index-fund",
+     "name": "ICICI Prudential Nifty200 Value 30 Index Fund",
      "cat": "Index Funds",
-     "aum": 116.0
+     "aum": 214.0
     },
     {
-     "id": "icici-prudential-elss-tax-saver-fund",
-     "name": "ICICI Prudential ELSS - Tax Saver Fund",
-     "cat": "ELSS (Tax Saver)",
-     "aum": 14853.0
+     "id": "icici-prudential-small-cap-fund",
+     "name": "ICICI Prudential Small Cap Fund",
+     "cat": "Small Cap",
+     "aum": 9741.0
     },
     {
      "id": "icici-prudential-technology-fund",
@@ -2049,28 +2104,46 @@
      "aum": 13316.0
     },
     {
-     "id": "icici-prudential-banking-financial-services-fund",
-     "name": "ICICI Prudential Banking & Financial Services Fund",
+     "id": "icici-prudential-equity-minimum-variance-fund",
+     "name": "ICICI Prudential Equity Minimum Variance Fund",
      "cat": "Sectoral & Thematic",
-     "aum": 11663.0
+     "aum": 2640.0
     },
     {
-     "id": "icici-prudential-multi-cap-fund",
-     "name": "ICICI Prudential Multi Cap Fund",
-     "cat": "Multi Cap",
-     "aum": 19469.0
-    },
-    {
-     "id": "icici-prudential-balanced-hybrid-fund",
-     "name": "ICICI Prudential Balanced Hybrid Fund",
-     "cat": "Balanced Hybrid",
-     "aum": 234.0
-    },
-    {
-     "id": "icici-prudential-fmcg-fund",
-     "name": "ICICI Prudential FMCG Fund",
+     "id": "icici-prudential-esg-exclusionary-strategy-fund",
+     "name": "ICICI Prudential ESG Exclusionary Strategy Fund",
      "cat": "Sectoral & Thematic",
-     "aum": 1667.0
+     "aum": 1375.0
+    },
+    {
+     "id": "icici-prudential-focused-fund",
+     "name": "ICICI Prudential Focused Fund",
+     "cat": "Focused",
+     "aum": 19426.0
+    },
+    {
+     "id": "icici-prudential-balanced-advantage-fund",
+     "name": "ICICI Prudential Balanced Advantage Fund",
+     "cat": "Balanced Advantage",
+     "aum": 77495.0
+    },
+    {
+     "id": "icici-prudential-large-mid-cap-fund",
+     "name": "ICICI Prudential Large & Mid Cap Fund",
+     "cat": "Large & Mid Cap",
+     "aum": 33114.0
+    },
+    {
+     "id": "icici-prudential-flexi-cap-fund",
+     "name": "ICICI Prudential Flexi Cap fund",
+     "cat": "Flexi Cap",
+     "aum": 28614.0
+    },
+    {
+     "id": "icici-prudential-nifty-next-50-index-fund",
+     "name": "ICICI Prudential Nifty Next 50 Index Fund",
+     "cat": "Index Funds",
+     "aum": 10499.0
     },
     {
      "id": "icici-prudential-rural-opportunities-fund",
@@ -2079,22 +2152,46 @@
      "aum": 2010.0
     },
     {
+     "id": "icici-prudential-nifty-midcap-150-index-fund",
+     "name": "ICICI Prudential Nifty Midcap 150 Index Fund",
+     "cat": "Index Funds",
+     "aum": 1339.0
+    },
+    {
+     "id": "icici-prudential-multi-asset-allocation-fund",
+     "name": "ICICI Prudential Multi Asset Allocation Fund",
+     "cat": "Multi Asset Allocation",
+     "aum": 87208.0
+    },
+    {
+     "id": "icici-prudential-conservative-hybrid-fund",
+     "name": "ICICI Prudential Conservative Hybrid Fund",
+     "cat": "Conservative Hybrid",
+     "aum": 3310.0
+    },
+    {
+     "id": "icici-prudential-nifty-200-momentum-30-index-fund",
+     "name": "ICICI Prudential Nifty 200 Momentum 30 Index Fund",
+     "cat": "Index Funds",
+     "aum": 531.0
+    },
+    {
      "id": "icici-prudential-nifty-bank-index-fund",
      "name": "ICICI Prudential Nifty Bank Index Fund",
      "cat": "Index Funds",
      "aum": 865.0
     },
     {
-     "id": "icici-prudential-large-cap-fund-erstwhile-bluechip-fund",
-     "name": "ICICI Prudential Large Cap Fund",
-     "cat": "Large Cap",
-     "aum": 83738.0
+     "id": "icici-prudential-nifty-sdl-sep-2027-index-fund",
+     "name": "ICICI Prudential Nifty SDL Sep 2027 Index Fund",
+     "cat": "Index Funds",
+     "aum": 1244.0
     },
     {
-     "id": "icici-prudential-aggressive-hybrid-fund",
-     "name": "ICICI Prudential Aggressive Hybrid Fund",
-     "cat": "Aggressive Hybrid",
-     "aum": 54557.0
+     "id": "icici-prudential-innovation-fund",
+     "name": "ICICI Prudential Innovation Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 8068.0
     },
     {
      "id": "icici-prudential-active-momentum-fund",
@@ -2109,28 +2206,220 @@
      "aum": 1851.0
     },
     {
-     "id": "icici-prudential-nifty200-quality-30-index-fund",
-     "name": "ICICI Prudential Nifty200 Quality 30 Index Fund",
+     "id": "icici-prudential-elss-tax-saver-fund",
+     "name": "ICICI Prudential ELSS - Tax Saver Fund",
+     "cat": "ELSS (Tax Saver)",
+     "aum": 14853.0
+    },
+    {
+     "id": "icici-prudential-contra-fund",
+     "name": "ICICI Prudential Contra Fund",
+     "cat": "Contra",
+     "aum": 1956.0
+    },
+    {
+     "id": "icici-prudential-nifty-sdl-dec-2028-index-fund",
+     "name": "ICICI Prudential Nifty SDL Dec 2028 Index Fund",
      "cat": "Index Funds",
-     "aum": 27.0
+     "aum": 814.0
     },
     {
-     "id": "icici-prudential-small-cap-fund",
-     "name": "ICICI Prudential Small Cap Fund",
-     "cat": "Small Cap",
-     "aum": 9741.0
-    },
-    {
-     "id": "icici-prudential-equity-minimum-variance-fund",
-     "name": "ICICI Prudential Equity Minimum Variance Fund",
+     "id": "icici-prudential-mnc-fund",
+     "name": "ICICI Prudential MNC Fund",
      "cat": "Sectoral & Thematic",
-     "aum": 2640.0
+     "aum": 1766.0
+    },
+    {
+     "id": "icici-prudential-transportation-and-logistics-fund",
+     "name": "ICICI Prudential Transportation And Logistics Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 4155.0
+    },
+    {
+     "id": "icici-prudential-nifty-smallcap-250-index-fund",
+     "name": "ICICI Prudential Nifty Smallcap 250 Index Fund",
+     "cat": "Index Funds",
+     "aum": 789.0
+    },
+    {
+     "id": "icici-prudential-commodities-fund",
+     "name": "ICICI Prudential Commodities Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 4050.0
+    },
+    {
+     "id": "icici-prudential-nifty-auto-index-fund",
+     "name": "ICICI Prudential Nifty Auto Index Fund",
+     "cat": "Index Funds",
+     "aum": 263.0
+    },
+    {
+     "id": "icici-prudential-energy-opportunities-fund",
+     "name": "ICICI Prudential Energy Opportunities Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 7628.0
+    },
+    {
+     "id": "icici-prudential-quant-fund",
+     "name": "ICICI Prudential QUANT FUND",
+     "cat": "Sectoral & Thematic",
+     "aum": 177.0
+    },
+    {
+     "id": "icici-prudential-nifty-g-sec-dec-2030-index-fund",
+     "name": "ICICI Prudential Nifty G-Sec Dec 2030 Index Fund",
+     "cat": "Index Funds",
+     "aum": 794.0
     },
     {
      "id": "icici-prudential-conglomerate-fund",
      "name": "ICICI Prudential Conglomerate Fund",
      "cat": "Sectoral & Thematic",
      "aum": 745.0
+    },
+    {
+     "id": "icici-prudential-nifty-largemidcap-250-index-fund",
+     "name": "ICICI Prudential Nifty LargeMidcap 250 Index Fund",
+     "cat": "Index Funds",
+     "aum": 328.0
+    },
+    {
+     "id": "icici-prudential-fmcg-fund",
+     "name": "ICICI Prudential FMCG Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1667.0
+    },
+    {
+     "id": "icici-prudential-balanced-hybrid-fund",
+     "name": "ICICI Prudential Balanced Hybrid Fund",
+     "cat": "Balanced Hybrid",
+     "aum": 234.0
+    },
+    {
+     "id": "icici-prudential-multi-cap-fund",
+     "name": "ICICI Prudential Multi Cap Fund",
+     "cat": "Multi Cap",
+     "aum": 19469.0
+    },
+    {
+     "id": "icici-prudential-nifty-it-index-fund",
+     "name": "ICICI Prudential Nifty IT Index Fund",
+     "cat": "Index Funds",
+     "aum": 499.0
+    },
+    {
+     "id": "icici-prudential-nifty200-quality-30-index-fund",
+     "name": "ICICI Prudential Nifty200 Quality 30 Index Fund",
+     "cat": "Index Funds",
+     "aum": 27.0
+    },
+    {
+     "id": "icici-prudential-bharat-consumption-fund",
+     "name": "ICICI Prudential Bharat Consumption Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 3258.0
+    },
+    {
+     "id": "icici-prudential-business-cycle-fund",
+     "name": "ICICI Prudential Business Cycle Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 16449.0
+    },
+    {
+     "id": "icici-prudential-exports-services-fund",
+     "name": "ICICI Prudential Exports & Services Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1601.0
+    },
+    {
+     "id": "icici-prudential-mid-cap-fund",
+     "name": "ICICI Prudential Mid Cap Fund",
+     "cat": "Mid Cap",
+     "aum": 8453.0
+    },
+    {
+     "id": "icici-prudential-us-bluechip-equity-fund",
+     "name": "ICICI Prudential US Bluechip Equity Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 3994.0
+    },
+    {
+     "id": "icici-prudential-nasdaq-100-index-fund",
+     "name": "ICICI Prudential NASDAQ 100 Index Fund",
+     "cat": "Index Funds",
+     "aum": 3229.0
+    },
+    {
+     "id": "icici-prudential-nifty50-value-20-index-fund",
+     "name": "ICICI Prudential Nifty50 Value 20 Index Fund",
+     "cat": "Index Funds",
+     "aum": 110.0
+    },
+    {
+     "id": "icici-prudential-value-fund-erstwhile-value-discovery-fund",
+     "name": "ICICI Prudential Value Fund",
+     "cat": "Value",
+     "aum": 64212.0
+    },
+    {
+     "id": "icici-prudential-housing-opportunities-fund",
+     "name": "ICICI Prudential Housing Opportunities Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 2816.0
+    },
+    {
+     "id": "icici-prudential-aggressive-hybrid-fund",
+     "name": "ICICI Prudential Aggressive Hybrid Fund",
+     "cat": "Aggressive Hybrid",
+     "aum": 54557.0
+    },
+    {
+     "id": "icici-prudential-nifty-psu-bond-plus-sdl-sep-2027-40-60-index-fund",
+     "name": "ICICI Prudential Nifty PSU Bond Plus SDL Sep 2027 40:60 Index Fund",
+     "cat": "Index Funds",
+     "aum": 6911.0
+    },
+    {
+     "id": "icici-prudential-large-cap-fund-erstwhile-bluechip-fund",
+     "name": "ICICI Prudential Large Cap Fund",
+     "cat": "Large Cap",
+     "aum": 83738.0
+    },
+    {
+     "id": "icici-prudential-banking-financial-services-fund",
+     "name": "ICICI Prudential Banking & Financial Services Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 11663.0
+    },
+    {
+     "id": "icici-prudential-infrastructure-fund",
+     "name": "ICICI Prudential Infrastructure Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 8206.0
+    },
+    {
+     "id": "icici-prudential-nifty-pharma-index-fund",
+     "name": "ICICI Prudential Nifty Pharma Index Fund",
+     "cat": "Index Funds",
+     "aum": 221.0
+    },
+    {
+     "id": "icici-prudential-nifty50-equal-weight-index-fund",
+     "name": "ICICI Prudential Nifty50 Equal Weight Index Fund",
+     "cat": "Index Funds",
+     "aum": 266.0
+    },
+    {
+     "id": "icici-prudential-quality-fund",
+     "name": "ICICI Prudential Quality Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 2157.0
+    },
+    {
+     "id": "icici-prudential-nifty-private-bank-index-fund",
+     "name": "ICICI Prudential Nifty Private Bank Index Fund",
+     "cat": "Index Funds",
+     "aum": 75.0
     }
    ]
   },
@@ -4815,6 +5104,121 @@
    ]
   },
   {
+   "id": "whiteoak-capital",
+   "name": "WhiteOak Capital Mutual Fund",
+   "month": "2026-11",
+   "schemes": [
+    {
+     "id": "whiteoak-capital-multi-cap-fund",
+     "name": "WhiteOak Capital Multi Cap Fund",
+     "cat": "Multi Cap",
+     "aum": 4377.0
+    },
+    {
+     "id": "whiteoak-capital-quality-equity-fund",
+     "name": "WhiteOak Capital Quality Equity Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 591.0
+    },
+    {
+     "id": "whiteoak-capital-large-cap-fund",
+     "name": "WhiteOak Capital Large Cap Fund",
+     "cat": "Large Cap",
+     "aum": 1439.0
+    },
+    {
+     "id": "whiteoak-capital-large-mid-cap-fund",
+     "name": "WhiteOak Capital Large & Mid Cap Fund",
+     "cat": "Large & Mid Cap",
+     "aum": 2405.0
+    },
+    {
+     "id": "whiteoak-capital-multi-asset-allocation-fund",
+     "name": "WhiteOak Capital Multi Asset Allocation Fund",
+     "cat": "Multi Asset Allocation",
+     "aum": 9294.0
+    },
+    {
+     "id": "whiteoak-capital-balanced-hybrid-fund",
+     "name": "WhiteOak Capital Balanced Hybrid Fund",
+     "cat": "Balanced Hybrid",
+     "aum": 295.0
+    },
+    {
+     "id": "whiteoak-capital-flexi-cap-fund",
+     "name": "WhiteOak Capital Flexi Cap Fund",
+     "cat": "Flexi Cap",
+     "aum": 10762.0
+    },
+    {
+     "id": "whiteoak-capital-balanced-advantage-fund",
+     "name": "WhiteOak Capital Balanced Advantage Fund",
+     "cat": "Balanced Advantage",
+     "aum": 2430.0
+    },
+    {
+     "id": "whiteoak-capital-aggressive-hybrid-fund",
+     "name": "WhiteOak Capital Aggressive Hybrid Fund",
+     "cat": "Aggressive Hybrid",
+     "aum": 752.0
+    },
+    {
+     "id": "whiteoak-capital-mid-cap-fund",
+     "name": "WhiteOak Capital Mid Cap Fund",
+     "cat": "Mid Cap",
+     "aum": 7786.0
+    },
+    {
+     "id": "whiteoak-capital-pharma-and-healthcare-fund",
+     "name": "WhiteOak Capital Pharma and Healthcare Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1071.0
+    },
+    {
+     "id": "whiteoak-capital-equity-savings-fund",
+     "name": "WhiteOak Capital Equity Savings Fund",
+     "cat": "Equity Savings",
+     "aum": 270.0
+    },
+    {
+     "id": "whiteoak-capital-esg-best-in-class-strategy-fund",
+     "name": "WhiteOak Capital ESG Best-In-Class Strategy Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 51.0
+    },
+    {
+     "id": "whiteoak-capital-banking-financial-services-fund",
+     "name": "WhiteOak Capital Banking & Financial Services Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 722.0
+    },
+    {
+     "id": "whiteoak-capital-special-opportunities-fund",
+     "name": "WhiteOak Capital Special Opportunities Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 2271.0
+    },
+    {
+     "id": "whiteoak-capital-digital-bharat-fund",
+     "name": "WhiteOak Capital Digital Bharat Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 536.0
+    },
+    {
+     "id": "whiteoak-capital-elss-tax-saver-fund",
+     "name": "WhiteOak Capital ELSS Tax Saver Fund",
+     "cat": "ELSS (Tax Saver)",
+     "aum": 480.0
+    },
+    {
+     "id": "whiteoak-capital-consumption-opportunities-fund",
+     "name": "WhiteOak Capital Consumption Opportunities Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 138.0
+    }
+   ]
+  },
+  {
    "id": "quant",
    "name": "quant Mutual Fund",
    "month": "2026-11",
@@ -4995,49 +5399,49 @@
    "name": "Large Cap",
    "slug": "large-cap",
    "group": "Equity",
-   "amcs": 26
+   "amcs": 28
   },
   {
    "name": "Mid Cap",
    "slug": "mid-cap",
    "group": "Equity",
-   "amcs": 25
+   "amcs": 27
   },
   {
    "name": "Small Cap",
    "slug": "small-cap",
    "group": "Equity",
-   "amcs": 29
+   "amcs": 30
   },
   {
    "name": "Large & Mid Cap",
    "slug": "large-mid-cap",
    "group": "Equity",
-   "amcs": 28
+   "amcs": 30
   },
   {
    "name": "Multi Cap",
    "slug": "multi-cap",
    "group": "Equity",
-   "amcs": 25
+   "amcs": 27
   },
   {
    "name": "Flexi Cap",
    "slug": "flexi-cap",
    "group": "Equity",
-   "amcs": 37
+   "amcs": 39
   },
   {
    "name": "Focused",
    "slug": "focused",
    "group": "Equity",
-   "amcs": 22
+   "amcs": 23
   },
   {
    "name": "Value",
    "slug": "value",
    "group": "Equity",
-   "amcs": 17
+   "amcs": 18
   },
   {
    "name": "Contra",
@@ -5049,55 +5453,55 @@
    "name": "ELSS (Tax Saver)",
    "slug": "elss-tax-saver",
    "group": "Equity",
-   "amcs": 29
+   "amcs": 31
   },
   {
    "name": "Sectoral & Thematic",
    "slug": "sectoral-thematic",
    "group": "Equity",
-   "amcs": 32
+   "amcs": 34
   },
   {
    "name": "Aggressive Hybrid",
    "slug": "aggressive-hybrid",
    "group": "Hybrid",
-   "amcs": 21
+   "amcs": 23
   },
   {
    "name": "Balanced Advantage",
    "slug": "balanced-advantage",
    "group": "Hybrid",
-   "amcs": 30
+   "amcs": 32
   },
   {
    "name": "Multi Asset Allocation",
    "slug": "multi-asset-allocation",
    "group": "Hybrid",
-   "amcs": 28
+   "amcs": 30
   },
   {
    "name": "Equity Savings",
    "slug": "equity-savings",
    "group": "Hybrid",
-   "amcs": 18
+   "amcs": 20
   },
   {
    "name": "Conservative Hybrid",
    "slug": "conservative-hybrid",
    "group": "Hybrid",
-   "amcs": 13
+   "amcs": 14
   },
   {
    "name": "Balanced Hybrid",
    "slug": "balanced-hybrid",
    "group": "Hybrid",
-   "amcs": 3
+   "amcs": 4
   },
   {
    "name": "Index Funds",
    "slug": "index-funds",
    "group": "Equity",
-   "amcs": 25
+   "amcs": 26
   }
  ],
  "problems": []
