@@ -1,0 +1,432 @@
+{
+ "built": "2026-12-12T11:32:31Z",
+ "latest": "2026-11",
+ "navAsOf": "2026-12-09",
+ "amcs": [
+  {
+   "id": "invesco",
+   "name": "Invesco Mutual Fund",
+   "month": "2026-11",
+   "schemes": [
+    {
+     "id": "invesco-india-elss-tax-saver-fund",
+     "name": "Invesco India ELSS Tax Saver Fund",
+     "cat": "ELSS (Tax Saver)"
+    },
+    {
+     "id": "invesco-india-contra-fund",
+     "name": "Invesco India Contra Fund",
+     "cat": "Contra"
+    },
+    {
+     "id": "invesco-india-mid-cap-fund",
+     "name": "Invesco India Mid Cap Fund",
+     "cat": "Mid Cap"
+    },
+    {
+     "id": "invesco-india-large-mid-cap-fund",
+     "name": "Invesco India Large & Mid Cap Fund",
+     "cat": "Large & Mid Cap"
+    },
+    {
+     "id": "invesco-india-financial-services-fund",
+     "name": "Invesco India Financial Services Fund",
+     "cat": "Sectoral & Thematic"
+    },
+    {
+     "id": "invesco-india-large-cap-fund",
+     "name": "Invesco India Large Cap Fund",
+     "cat": "Large Cap"
+    },
+    {
+     "id": "invesco-india-psu-equity-fund",
+     "name": "Invesco India PSU Equity Fund",
+     "cat": "Sectoral & Thematic"
+    },
+    {
+     "id": "invesco-india-multi-cap-fund",
+     "name": "Invesco India Multi Cap Fund",
+     "cat": "Multi Cap"
+    },
+    {
+     "id": "invesco-india-infrastructure-fund",
+     "name": "Invesco India Infrastructure Fund",
+     "cat": "Sectoral & Thematic"
+    },
+    {
+     "id": "invesco-india-small-cap-fund",
+     "name": "Invesco India Small Cap Fund",
+     "cat": "Small Cap"
+    },
+    {
+     "id": "invesco-india-focused-fund",
+     "name": "Invesco India Focused Fund",
+     "cat": "Focused"
+    },
+    {
+     "id": "invesco-india-esg-integration-strategy-fund",
+     "name": "Invesco India ESG Integration Strategy Fund",
+     "cat": "Sectoral & Thematic"
+    },
+    {
+     "id": "invesco-india-flexi-cap-fund",
+     "name": "Invesco India Flexi Cap Fund",
+     "cat": "Flexi Cap"
+    },
+    {
+     "id": "invesco-india-manufacturing-fund",
+     "name": "Invesco India Manufacturing Fund",
+     "cat": "Sectoral & Thematic"
+    },
+    {
+     "id": "invesco-india-technology-fund",
+     "name": "Invesco India Technology Fund",
+     "cat": "Sectoral & Thematic"
+    },
+    {
+     "id": "invesco-india-business-cycle-fund",
+     "name": "Invesco India Business Cycle Fund",
+     "cat": "Sectoral & Thematic"
+    },
+    {
+     "id": "invesco-india-consumption-fund",
+     "name": "Invesco India Consumption Fund",
+     "cat": "Sectoral & Thematic"
+    },
+    {
+     "id": "invesco-india-pharma-and-healthcare-fund",
+     "name": "Invesco India Pharma and Healthcare Fund",
+     "cat": "Sectoral & Thematic"
+    },
+    {
+     "id": "invesco-india-balanced-advantage-fund",
+     "name": "Invesco India Balanced Advantage Fund",
+     "cat": "Balanced Advantage"
+    },
+    {
+     "id": "invesco-india-aggressive-hybrid-fund",
+     "name": "Invesco India Aggressive Hybrid Fund",
+     "cat": "Aggressive Hybrid"
+    },
+    {
+     "id": "invesco-india-equity-savings-fund",
+     "name": "Invesco India Equity Savings Fund",
+     "cat": "Equity Savings"
+    },
+    {
+     "id": "invesco-india-multi-asset-allocation-fund",
+     "name": "Invesco India Multi Asset Allocation Fund",
+     "cat": "Multi Asset Allocation"
+    }
+   ]
+  },
+  {
+   "id": "motilal",
+   "name": "Motilal Oswal Mutual Fund",
+   "month": "2026-11",
+   "schemes": [
+    {
+     "id": "motilal-oswal-focused-fund",
+     "name": "Motilal Oswal Focused Fund",
+     "cat": "Focused"
+    },
+    {
+     "id": "motilal-oswal-flexi-cap-fund",
+     "name": "Motilal Oswal Flexi Cap Fund",
+     "cat": "Flexi Cap"
+    },
+    {
+     "id": "motilal-oswal-elss-tax-saver-fund",
+     "name": "Motilal Oswal ELSS Tax Saver Fund",
+     "cat": "ELSS (Tax Saver)"
+    },
+    {
+     "id": "motilal-oswal-balanced-advantage-fund",
+     "name": "Motilal Oswal Balanced Advantage Fund",
+     "cat": "Balanced Advantage"
+    },
+    {
+     "id": "motilal-oswal-nifty-midcap-150-index-fund",
+     "name": "Motilal Oswal Nifty Midcap 150 Index Fund",
+     "cat": "Index Funds"
+    },
+    {
+     "id": "motilal-oswal-nifty-smallcap-250-index-fund",
+     "name": "Motilal Oswal Nifty Smallcap 250 Index Fund",
+     "cat": "Index Funds"
+    },
+    {
+     "id": "motilal-oswal-nifty-500-index-fund",
+     "name": "Motilal Oswal Nifty 500 Index Fund",
+     "cat": "Index Funds"
+    },
+    {
+     "id": "motilal-oswal-nifty-bank-index-fund",
+     "name": "Motilal Oswal Nifty Bank Index Fund",
+     "cat": "Index Funds"
+    },
+    {
+     "id": "motilal-oswal-large-and-midcap-fund",
+     "name": "Motilal Oswal Large and Midcap Fund",
+     "cat": "Large & Mid Cap"
+    },
+    {
+     "id": "motilal-oswal-nifty-50-index-fund",
+     "name": "Motilal Oswal Nifty 50 Index Fund",
+     "cat": "Index Funds"
+    },
+    {
+     "id": "motilal-oswal-nifty-next-50-index-fund",
+     "name": "Motilal Oswal Nifty Next 50 Index Fund",
+     "cat": "Index Funds"
+    },
+    {
+     "id": "motilal-oswal-s-p-500-index-fund",
+     "name": "Motilal Oswal S&P 500 Index Fund",
+     "cat": "Index Funds"
+    },
+    {
+     "id": "motilal-oswal-nifty-microcap-250-index-fund",
+     "name": "Motilal Oswal Nifty Microcap 250 Index Fund",
+     "cat": "Index Funds"
+    },
+    {
+     "id": "motilal-oswal-small-cap-fund",
+     "name": "Motilal Oswal Small Cap Fund",
+     "cat": "Small Cap"
+    },
+    {
+     "id": "motilal-oswal-quant-fund",
+     "name": "Motilal Oswal Quant Fund",
+     "cat": "Sectoral & Thematic"
+    },
+    {
+     "id": "motilal-oswal-nifty-india-defence-index-fund",
+     "name": "Motilal Oswal Nifty India Defence Index Fund",
+     "cat": "Index Funds"
+    },
+    {
+     "id": "motilal-oswal-nifty-500-momentum-50-index-fund",
+     "name": "Motilal Oswal Nifty 500 Momentum 50 Index Fund",
+     "cat": "Index Funds"
+    },
+    {
+     "id": "motilal-oswal-digital-india-fund",
+     "name": "Motilal Oswal Digital India Fund",
+     "cat": "Sectoral & Thematic"
+    },
+    {
+     "id": "motilal-oswal-nifty-midsmall-financial-services-index-fund",
+     "name": "Motilal Oswal Nifty MidSmall Financial Services Index Fund",
+     "cat": "Index Funds"
+    },
+    {
+     "id": "motilal-oswal-nifty-midsmall-india-consumption-index-fund",
+     "name": "Motilal Oswal Nifty MidSmall India Consumption Index Fund",
+     "cat": "Index Funds"
+    },
+    {
+     "id": "motilal-oswal-nifty-midsmall-healthcare-index-fund",
+     "name": "Motilal Oswal Nifty MidSmall Healthcare Index Fund",
+     "cat": "Index Funds"
+    },
+    {
+     "id": "motilal-oswal-nifty-midsmall-it-and-telecom-index-fund",
+     "name": "Motilal Oswal Nifty MidSmall IT and Telecom Index Fund",
+     "cat": "Index Funds"
+    },
+    {
+     "id": "motilal-oswal-nifty-capital-market-index-fund",
+     "name": "Motilal Oswal Nifty Capital Market Index Fund",
+     "cat": "Index Funds"
+    },
+    {
+     "id": "motilal-oswal-innovation-opportunities-fund",
+     "name": "Motilal Oswal Innovation Opportunities Fund",
+     "cat": "Sectoral & Thematic"
+    },
+    {
+     "id": "motilal-oswal-active-momentum-fund",
+     "name": "Motilal Oswal Active Momentum Fund",
+     "cat": "Sectoral & Thematic"
+    },
+    {
+     "id": "motilal-oswal-infrastructure-fund",
+     "name": "Motilal Oswal Infrastructure Fund",
+     "cat": "Sectoral & Thematic"
+    },
+    {
+     "id": "motilal-oswal-services-fund",
+     "name": "Motilal Oswal Services Fund",
+     "cat": "Sectoral & Thematic"
+    },
+    {
+     "id": "motilal-oswal-bse-1000-index-fund",
+     "name": "Motilal Oswal BSE 1000 Index Fund",
+     "cat": "Index Funds"
+    },
+    {
+     "id": "motilal-oswal-special-opportunities-fund",
+     "name": "Motilal Oswal Special Opportunities Fund",
+     "cat": "Sectoral & Thematic"
+    },
+    {
+     "id": "motilal-oswal-consumption-fund",
+     "name": "Motilal Oswal Consumption Fund",
+     "cat": "Sectoral & Thematic"
+    },
+    {
+     "id": "motilal-oswal-financial-services-fund",
+     "name": "Motilal Oswal Financial Services Fund",
+     "cat": "Sectoral & Thematic"
+    },
+    {
+     "id": "motilal-oswal-contra-fund",
+     "name": "Motilal Oswal Contra Fund",
+     "cat": "Contra"
+    },
+    {
+     "id": "motilal-oswal-quality-fund",
+     "name": "Motilal Oswal Quality Fund",
+     "cat": "Sectoral & Thematic"
+    },
+    {
+     "id": "motilal-oswal-nifty-midcap150-plus-8-13-yr-g-sec-70-30-index-fund",
+     "name": "Motilal Oswal Nifty Midcap150 Plus 8-13 yr G-Sec 70:30 Index Fund",
+     "cat": "Index Funds"
+    }
+   ]
+  },
+  {
+   "id": "ppfas",
+   "name": "PPFAS Mutual Fund",
+   "month": "2026-11",
+   "schemes": [
+    {
+     "id": "parag-parikh-flexi-cap-fund",
+     "name": "Parag Parikh Flexi Cap Fund",
+     "cat": "Flexi Cap"
+    },
+    {
+     "id": "parag-parikh-elss-tax-saver-fund",
+     "name": "Parag Parikh ELSS Tax Saver Fund",
+     "cat": "ELSS (Tax Saver)"
+    },
+    {
+     "id": "parag-parikh-conservative-hybrid-fund",
+     "name": "Parag Parikh Conservative Hybrid Fund",
+     "cat": "Conservative Hybrid"
+    },
+    {
+     "id": "parag-parikh-dynamic-asset-allocation-fund",
+     "name": "Parag Parikh Dynamic Asset Allocation Fund",
+     "cat": "Balanced Advantage"
+    },
+    {
+     "id": "parag-parikh-large-cap-fund",
+     "name": "Parag Parikh Large Cap Fund",
+     "cat": "Large Cap"
+    }
+   ]
+  }
+ ],
+ "cats": [
+  {
+   "name": "Large Cap",
+   "slug": "large-cap",
+   "group": "Equity",
+   "amcs": 2
+  },
+  {
+   "name": "Mid Cap",
+   "slug": "mid-cap",
+   "group": "Equity",
+   "amcs": 1
+  },
+  {
+   "name": "Small Cap",
+   "slug": "small-cap",
+   "group": "Equity",
+   "amcs": 2
+  },
+  {
+   "name": "Large & Mid Cap",
+   "slug": "large-mid-cap",
+   "group": "Equity",
+   "amcs": 2
+  },
+  {
+   "name": "Multi Cap",
+   "slug": "multi-cap",
+   "group": "Equity",
+   "amcs": 1
+  },
+  {
+   "name": "Flexi Cap",
+   "slug": "flexi-cap",
+   "group": "Equity",
+   "amcs": 3
+  },
+  {
+   "name": "Focused",
+   "slug": "focused",
+   "group": "Equity",
+   "amcs": 2
+  },
+  {
+   "name": "Contra",
+   "slug": "contra",
+   "group": "Equity",
+   "amcs": 2
+  },
+  {
+   "name": "ELSS (Tax Saver)",
+   "slug": "elss-tax-saver",
+   "group": "Equity",
+   "amcs": 3
+  },
+  {
+   "name": "Sectoral & Thematic",
+   "slug": "sectoral-thematic",
+   "group": "Equity",
+   "amcs": 2
+  },
+  {
+   "name": "Aggressive Hybrid",
+   "slug": "aggressive-hybrid",
+   "group": "Hybrid",
+   "amcs": 1
+  },
+  {
+   "name": "Balanced Advantage",
+   "slug": "balanced-advantage",
+   "group": "Hybrid",
+   "amcs": 3
+  },
+  {
+   "name": "Multi Asset Allocation",
+   "slug": "multi-asset-allocation",
+   "group": "Hybrid",
+   "amcs": 1
+  },
+  {
+   "name": "Equity Savings",
+   "slug": "equity-savings",
+   "group": "Hybrid",
+   "amcs": 1
+  },
+  {
+   "name": "Conservative Hybrid",
+   "slug": "conservative-hybrid",
+   "group": "Hybrid",
+   "amcs": 1
+  },
+  {
+   "name": "Index Funds",
+   "slug": "index-funds",
+   "group": "Equity",
+   "amcs": 1
+  }
+ ],
+ "problems": []
+}

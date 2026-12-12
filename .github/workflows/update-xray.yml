@@ -1,0 +1,56 @@
+# Fund X-Ray: reads every AMC's monthly portfolio disclosure and rebuilds data/xray.
+# AMCs publish by the 10th of the month, so this runs every day from the 5th to the 15th.
+# It commits only when something changed. If an AMC's file could not be read, it opens a GitHub
+# issue (GitHub emails the repository owner) and keeps that AMC's previous month on the site.
+name: Update Fund X-Ray
+
+on:
+  schedule:
+    - cron: '40 4 5-15 * *'    # 10:10 am IST
+    - cron: '40 15 5-15 * *'   # 9:10 pm IST
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: site-data
+  cancel-in-progress: false
+
+jobs:
+  xray:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Excel readers
+        run: pip install pandas==2.2.3 openpyxl==3.1.5 xlrd==2.0.1
+      - name: Build Fund X-Ray from AMC portfolio disclosures
+        run: python3 scripts/build_xray.py --cache "$RUNNER_TEMP/xray-cache"
+      - name: Commit if anything changed
+        run: |
+          git config user.name "SAMRIV fund data bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/xray
+          if git diff --cached --quiet; then
+            echo "No change in Fund X-Ray"
+          else
+            git commit -m "Fund X-Ray: portfolios as of $(python3 -c "import json;print(json.load(open('data/xray/index.json'))['latest'])")"
+            git pull --rebase && git push
+          fi
+      - name: Report problems
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          f="$RUNNER_TEMP/xray-cache/problems.txt"
+          if [ -s "$f" ]; then
+            title="Fund X-Ray: some AMC files could not be read ($(date +%Y-%m))"
+            body="$(printf 'The monthly Fund X-Ray update had problems. These AMCs still show their previous month on samriv.in.\n\n'; sed 's/^/- /' "$f")"
+            n=$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number')
+            if [ -n "$n" ]; then gh issue comment "$n" --body "$body"; else gh issue create --title "$title" --body "$body"; fi
+          fi
