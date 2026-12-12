@@ -153,7 +153,7 @@ def parse_sheet(rows, hint=None, title_rows=None):
         'name': _col(low, 'name of the instrument', 'name of instrument', 'instrument', 'issuer', 'security', 'company'),
         'ind': _col(low, 'industry', 'rating', 'sector'),
         'qty': _col(low, 'quantity', exclude=('%',)),
-        'mv': _col(low, 'market', 'fair value', 'value'),
+        'mv': _col(low, 'market', 'fair value', 'value', 'mkt val', 'mkt. val'),
         'pct': _col(low, '% to', '% of', 'percentage to', 'percent to', '%to'),
     }
     if None in (ci['isin'], ci['qty'], ci['mv'], ci['pct']):
