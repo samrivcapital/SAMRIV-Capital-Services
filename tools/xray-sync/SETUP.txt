@@ -1,0 +1,25 @@
+SAMRIV Fund X-Ray - automatic upload from your computer (one-time setup, about 10 minutes)
+
+1. Install Git for Windows (free): https://git-scm.com/download/win
+   Click Next on every screen (the default options are fine).
+
+2. Copy these two files into  D:\SAMRIV X-RAY :
+      samriv-xray-sync.ps1
+      install-xray-sync.cmd
+
+3. Double-click  install-xray-sync.cmd
+   - It creates one folder per AMC inside D:\SAMRIV X-RAY (ICICI, HDFC, Kotak, Tata, Union, ...).
+   - A GitHub sign-in window opens once: sign in with the samrivcapital account and click Authorize.
+   - It schedules the upload to run every 2 hours.
+
+EVERY MONTH (after the 10th)
+   - Download each AMC's monthly portfolio Excel/zip in Chrome.
+   - Save it into that AMC's folder, e.g.  D:\SAMRIV X-RAY\ICICI\
+   - That's all. Within 2 hours it is uploaded; samriv.in updates about 10 minutes later.
+   - The first time, also save the previous month's file so buys and sells can be worked out.
+
+CHECK / TROUBLESHOOT
+   - D:\SAMRIV X-RAY\sync-log.txt shows every upload ("Uploaded 2 file(s)") or a problem.
+   - To upload at once instead of waiting: double-click install-xray-sync.cmd again.
+   - If a file cannot be read, GitHub emails you which AMC and why.
+   - The computer must be on (and you signed in) at some point after you save the files.
