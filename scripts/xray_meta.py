@@ -158,7 +158,26 @@ def main():
             o['p'], o['pn'] = p
         schemes[str(code)] = o
 
-    cats = {c: v['idx'] for c, v in funds.get('categories', {}).items() if v.get('idx')}
+    # month-end NAV for the performance chart (last 5 years), one small file per AMC plus one for benchmark funds
+    def series(code):
+        try:
+            return json.load(open(os.path.join(ROOT, 'data', 'nav', f'{code}.json')))['s'][-61:]
+        except Exception:
+            return None
+    pdir = os.path.join(XR, 'perf'); os.makedirs(pdir, exist_ok=True)
+    bench = {}
+    for fp in glob.glob(os.path.join(XR, '*', 'amc', '*.json')):
+        D = json.load(open(fp)); amc = os.path.basename(fp)[:-5]; navs = {}
+        for x in D.get('schemes', []):
+            c = x.get('code'); sr = series(c) if c else None
+            if sr: navs[str(c)] = sr
+            p = schemes.get(str(c), {}).get('p')
+            if p and str(p) not in bench:
+                b = series(p)
+                if b: bench[str(p)] = b
+        json.dump(navs, open(os.path.join(pdir, amc + '.json'), 'w'), separators=(',', ':'))
+    json.dump(bench, open(os.path.join(pdir, '_bench.json'), 'w'), separators=(',', ':'))
+    cats = {c: v['idx'][-61:] for c, v in funds.get('categories', {}).items() if v.get('idx')}
     out = {'built': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), 'capList': cap_date or old.get('capList'),
            'schemes': schemes, 'cats': cats}
     json.dump(out, open(mp, 'w'), separators=(',', ':'), ensure_ascii=False)

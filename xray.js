@@ -10,7 +10,7 @@
   var root = $('#xrApp'); if (!root) return;
   var BASE = 'data/xray/';
   var IDX = null, cache = {};
-  var S = { amc: '', cat: '', scheme: '' }, out = $('#xrOut'), amcFilter = '';
+  var S = { amc: '', cat: '', scheme: '' }, out = $('#xrOut'), amcFilter = '', amcOpen = false, TOPN = 7;
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
   /* ---------- formatting ---------- */
@@ -49,9 +49,26 @@
     var amcs = IDX.amcs.filter(function (a) { return !f || a.name.toLowerCase().indexOf(f) > -1; })
       .map(function (a) { a._aum = a.schemes.reduce(function (t, s) { return t + (s.aum || 0); }, 0); return a; })
       .sort(function (p, q) { return q._aum - p._aum; });
-    $('#xrAmcs').innerHTML = '<button type="button" class="xr-amc all' + (!S.amc ? ' on' : '') + '" data-amc=""><span class="mono">ALL</span><b>All fund houses</b><small>' + IDX.amcs.length + ' AMCs · compare by category</small></button>' +
-      amcs.map(function (a) { return '<button type="button" class="xr-amc' + (S.amc === a.id ? ' on' : '') + '" data-amc="' + a.id + '"' + (S.amc === a.id ? ' aria-pressed="true" title="Tap again to unselect">' + '<i class="xr-x" aria-hidden="true">×</i>' : '>') + '<span class="mono" style="--c:' + hue(a.name) + '">' + initials(a.name) + '</span><b>' + esc(shortAmc(a.name)) + '</b><small>' + (a.month !== IDX.latest ? '<em class="xr-old">' + mon(a.month) + ' data</em> · ' : '') + a.schemes.length + ' schemes · ' + lcr(a._aum) + '</small></button>'; }).join('') +
-      (amcs.length ? '' : '<p class="xr-none">No fund house matches “' + esc(amcFilter) + '”.</p>');
+    // tidy layout: the 8 largest fund houses as cards, the rest in an A–Z list behind "View all"
+    var listMode = amcOpen || !!f, el = $('#xrAmcs');
+    var card = function (a) { var on = S.amc === a.id;
+      return '<button type="button" class="xr-amc' + (on ? ' on' : '') + '" data-amc="' + a.id + '"' + (on ? ' aria-pressed="true" title="Tap again to unselect"><i class="xr-x" aria-hidden="true">×</i>' : '>') +
+        '<span class="mono" style="--c:' + hue(a.name) + '">' + initials(a.name) + '</span><b>' + esc(shortAmc(a.name)) + '</b><small>' + (a.month !== IDX.latest ? '<em class="xr-old">' + mon(a.month) + ' data</em> · ' : '') +
+        a.schemes.length + ' schemes<span class="aum"> · ' + lcr(a._aum) + '</span></small></button>'; };
+    var row = function (a) { var on = S.amc === a.id;
+      return '<button type="button" class="xr-amcl' + (on ? ' on' : '') + '" data-amc="' + a.id + '"' + (on ? ' aria-pressed="true" title="Tap again to unselect"' : '') + '><span class="mono" style="--c:' + hue(a.name) + '">' + initials(a.name) + '</span><b>' + esc(shortAmc(a.name)) + '</b><i>' + (on ? '×' : a.schemes.length) + '</i></button>'; };
+    var allBtn = '<button type="button" class="xr-amc all' + (!S.amc ? ' on' : '') + '" data-amc=""><span class="mono">ALL</span><b>All fund houses</b><small>' + IDX.amcs.length + ' AMCs · compare by category</small></button>';
+    if (listMode) {
+      var az = amcs.slice().sort(function (p, q) { return shortAmc(p.name).localeCompare(shortAmc(q.name)); });
+      el.className = 'xr-amcs list';
+      el.innerHTML = (amcs.length ? az.map(row).join('') : '<p class="xr-none">No fund house matches “' + esc(amcFilter) + '”.</p>') +
+        (f ? '' : '<button type="button" class="xr-amore" data-amcmore="0">Show top fund houses only ▴</button>');
+    } else {
+      var top = amcs.slice(0, TOPN), sel = amcs.filter(function (a) { return a.id === S.amc; })[0];
+      if (sel && top.indexOf(sel) < 0) top = top.slice(0, TOPN - 1).concat([sel]);
+      el.className = 'xr-amcs';
+      el.innerHTML = allBtn + top.map(card).join('') + '<button type="button" class="xr-amore" data-amcmore="1">View all ' + IDX.amcs.length + ' fund houses (A–Z) ▾</button>';
+    }
     // categories (counts for the chosen fund house)
     var cnt = {}; schemesIn(S.amc, '').forEach(function (x) { cnt[x.s.cat] = (cnt[x.s.cat] || 0) + 1; });
     var html = '<div class="xr-chips-row"><button type="button" class="xr-c' + (!S.cat ? ' on' : '') + '" data-cat="">' + (S.amc ? 'All categories' : 'Pick one') + '</button></div>', grp = '';
@@ -87,7 +104,8 @@
   }
   function bindPicker() {
     root.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-amc],[data-cat],[data-sch],[data-clear],[data-all],[data-pick]'); if (!b || !root.contains(b)) return;
+      var b = e.target.closest('[data-amcmore],[data-amc],[data-cat],[data-sch],[data-clear],[data-all],[data-pick]'); if (!b || !root.contains(b)) return;
+      if (b.hasAttribute('data-amcmore')) { amcOpen = b.getAttribute('data-amcmore') === '1'; drawPicker(); return; }
       if (b.hasAttribute('data-all')) { $('#xrSchemes').classList.add('all'); b.remove(); return; }
       if (b.hasAttribute('data-clear')) { var k = b.getAttribute('data-clear');
         if (k === 'all') { S.amc = ''; S.cat = ''; S.scheme = ''; S.noAuto = false; drawPicker(); render(); return; }
@@ -421,12 +439,13 @@
   // fund manager, benchmark and NAV history for the scheme report (missing pieces are simply left out)
   function extras(s) {
     var meta = load('meta.json').catch(function () { return { schemes: {}, cats: {} }; });
-    var nav = function (code) { return code ? load('../nav/' + code + '.json').catch(function () { return null; }) : Promise.resolve(null); };
+    var none = function () { return {}; };
     return meta.then(function (M) {
       var m = (M.schemes || {})[String(s.code)] || {};
-      return Promise.all([nav(s.code), nav(m.p)]).then(function (r) {
+      return Promise.all([load('perf/' + s.amc + '.json').catch(none), m.p ? load('perf/_bench.json').catch(none) : Promise.resolve({})]).then(function (r) {
         var ci = (M.cats || {})[s.cat] || (M.cats || {})[s.cat.replace(/ \(.*\)$/, '')] || null;
-        return { meta: m, nav: r[0], pnav: r[1], catIdx: ci };
+        var a = r[0][String(s.code)], b = m.p ? r[1][String(m.p)] : null;
+        return { meta: m, nav: a ? { s: a } : null, pnav: b ? { s: b } : null, catIdx: ci };
       });
     });
   }
