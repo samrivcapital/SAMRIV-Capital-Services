@@ -40,6 +40,7 @@ async function one(a, out) {
       try {
         if (st.click) await p.getByText(tok(st.click), { exact: !!st.exact }).first().click({ timeout: 5000 });
         if (st.select) await p.locator(st.select).first().selectOption({ label: tok(st.option) }, { timeout: 5000 });
+        if (st.reload) { await p.goto(a.page, { waitUntil: 'domcontentloaded', timeout: 60000 }); await p.waitForLoadState('networkidle', { timeout: 25000 }).catch(() => {}); }
         if (st.key) await p.keyboard.press(st.key);
         if (st.press) await p.locator(tok(st.press)).first().click({ timeout: 5000, force: !!st.force });
         // "grab": click every matching download button and note the Excel file it asks for (the file itself is not opened here)

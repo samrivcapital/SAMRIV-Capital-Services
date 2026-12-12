@@ -132,6 +132,10 @@
     "pause": 6000
    },
    {
+    "reload": true,
+    "wait": 3000
+   },
+   {
     "click": "$m1",
     "exact": true,
     "wait": 1200
