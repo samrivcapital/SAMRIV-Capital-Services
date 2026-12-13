@@ -41,6 +41,8 @@
     menu.classList.toggle('open', open);
     menu.setAttribute('aria-hidden', String(!open));
     document.body.style.overflow = open ? 'hidden' : '';
+    document.documentElement.classList.toggle('menu-open', open);   // solid top bar while the menu is open
+    if (open) { nav.classList.remove('hidden'); menu.scrollTop = 0; }
   }
   burger.addEventListener('click', function () { setMenu(burger.getAttribute('aria-expanded') !== 'true'); });
   $$('a', menu).forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
@@ -387,7 +389,7 @@
   var statement = $('.statement');
   var values = $('.values'), track = $('#valuesTrack');
   var path = $('.path'), pathMedia = $('#pathMedia'), pathImg = $('#pathMedia .scene'), layers = $$('#pathMedia .layer'), pathQuote = $('#pathQuote');
-  var vh = window.innerHeight, lastY = window.scrollY, ticking = false;
+  var vh = window.innerHeight, lastY = window.scrollY, ticking = false, navRun = 0;
   // Geometry is measured once (and on resize / load), never inside the scroll frame, so scrolling
   // does not force the browser to recalculate the layout on every frame.
   var geo = { docH: 1, sec: new Map(), groups: [] };
@@ -421,8 +423,14 @@
     bar.style.transform = 'scaleX(' + Math.min(1, y / geo.docH) + ')';
 
     nav.classList.toggle('scrolled', y > 30);
-    if (!menu.classList.contains('open')) nav.classList.toggle('hidden', y > vh * 1.2 && y > lastY + 4);
-    if (y < lastY - 4) nav.classList.remove('hidden');
+    // calm hide/show: hide after a real scroll down (60px), show again only after a clear scroll up (90px)
+    // or near the top, so the small bounce when a phone scroll stops does not bring the bar back
+    var dy = y - lastY;
+    if ((dy > 0) !== (navRun > 0)) navRun = 0;
+    navRun += dy;
+    if (menu.classList.contains('open') || y < vh * 0.6) nav.classList.remove('hidden');
+    else if (navRun > 60) nav.classList.add('hidden');
+    else if (navRun < -90) nav.classList.remove('hidden');
     lastY = y;
 
     // Values horizontal pin (values page)

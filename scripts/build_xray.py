@@ -461,10 +461,12 @@ def nice(name):
     name = re.sub(r'(?i)\btrustmf\b', 'TRUSTMF', name)
     name = re.sub(r'(?i)\bMahindraManulife\b', 'Mahindra Manulife', name)
     name = re.sub(r'(?i)\b360 one\b', '360 ONE', name)
+    name = re.sub(r'^BANDHAN\b', 'Bandhan', name)
     letters = [c for c in name if c.isalpha()]
     if not letters or sum(c.isupper() for c in letters) / len(letters) < 0.8:
         return name
     name = ' '.join(w if w in KEEP_UP else w.capitalize() if w.isalpha() else '-'.join(x if x in KEEP_UP else x.capitalize() for x in w.split('-')) for w in name.split(' '))
+    name = re.sub(r'^BANDHAN\b', 'Bandhan', name)                  # AMFI sometimes writes the AMC name in capitals
     return re.sub(r'(?i)\b360 one\b', '360 ONE', name)
 
 
