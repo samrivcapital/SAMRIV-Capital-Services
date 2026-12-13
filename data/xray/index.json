@@ -1,5 +1,5 @@
 {
- "built": "2026-12-13T03:40:14Z",
+ "built": "2026-12-13T10:21:38Z",
  "latest": "2026-11",
  "navAsOf": "2026-12-11",
  "amcs": [
@@ -927,6 +927,24 @@
      "name": "Bank Of India Value Fund",
      "cat": "Value",
      "aum": 363.0
+    },
+    {
+     "id": "bank-of-india-large-mid-cap-fund",
+     "name": "Bank Of India Large & Mid Cap Fund",
+     "cat": "Large & Mid Cap",
+     "aum": 576.0
+    },
+    {
+     "id": "bank-of-india-conservative-hybrid-fund",
+     "name": "Bank Of India Conservative Hybrid Fund",
+     "cat": "Conservative Hybrid",
+     "aum": 72.0
+    },
+    {
+     "id": "bank-of-india-elss-tax-saver-fund",
+     "name": "Bank Of India ELSS Tax Saver Fund",
+     "cat": "ELSS (Tax Saver)",
+     "aum": 1462.0
     }
    ]
   },
@@ -6183,5 +6201,19 @@
    "amcs": 27
   }
  ],
- "problems": []
+ "problems": [
+  "Aditya Birla Sun Life Mutual Fund: download failed \u2013 monthly portfolio files were found but could not be downloaded",
+  "Angel One Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "ASK MUTUAL FUND: no equity or hybrid schemes recognised in 2026-11",
+  "Bajaj Finserv Mutual Fund: download failed \u2013 no Excel or zip files found on the portfolio page (the page may need a click, or the files are PDFs)",
+  "Groww Mutual Fund: 41 file(s) could not be opened",
+  "HSBC Mutual Fund: download failed \u2013 no monthly portfolio file for the last 4 months could be recognised among 1631 file links",
+  "IL&FS Mutual Fund: no equity or hybrid scheme in AMFI NAV data, skipped",
+  "Lakshya Mutual Fund: download failed \u2013 page did not finish loading in 95 seconds",
+  "Marcellus Mutual Fund: no equity or hybrid scheme in AMFI NAV data, skipped",
+  "Monarch Mutual Fund: no equity or hybrid schemes recognised in 2026-11",
+  "Neo Mutual Fund: no equity or hybrid scheme in AMFI NAV data, skipped",
+  "Nuvama Mutual Fund: no equity or hybrid scheme in AMFI NAV data, skipped",
+  "Zerodha CASE Mutual Fund: no equity or hybrid scheme in AMFI NAV data, skipped"
+ ]
 }
