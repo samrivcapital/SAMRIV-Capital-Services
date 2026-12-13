@@ -1,5 +1,5 @@
 {
- "built": "2026-12-12T21:53:41Z",
+ "built": "2026-12-13T03:40:14Z",
  "latest": "2026-11",
  "navAsOf": "2026-12-11",
  "amcs": [
@@ -694,72 +694,6 @@
    "month": "2026-11",
    "schemes": [
     {
-     "id": "bandhan-large-mid-cap-fund",
-     "name": "Bandhan Large & Mid Cap Fund",
-     "cat": "Large & Mid Cap",
-     "aum": 23460.0
-    },
-    {
-     "id": "bandhan-aggressive-hybrid-fund",
-     "name": "Bandhan Aggressive Hybrid Fund",
-     "cat": "Aggressive Hybrid",
-     "aum": 3153.0
-    },
-    {
-     "id": "bandhan-conservative-hybrid-fund",
-     "name": "Bandhan CONSERVATIVE HYBRID FUND",
-     "cat": "Conservative Hybrid",
-     "aum": 85.0
-    },
-    {
-     "id": "bandhan-elss-tax-saver-fund",
-     "name": "Bandhan ELSS - Tax Saver Fund",
-     "cat": "ELSS (Tax Saver)",
-     "aum": 7326.0
-    },
-    {
-     "id": "bandhan-small-cap-fund",
-     "name": "Bandhan Small Cap Fund",
-     "cat": "Small Cap",
-     "aum": 38708.0
-    },
-    {
-     "id": "bandhan-mid-cap-fund",
-     "name": "Bandhan MID CAP FUND",
-     "cat": "Mid Cap",
-     "aum": 2806.0
-    },
-    {
-     "id": "bandhan-business-cycle-fund",
-     "name": "Bandhan Business Cycle Fund",
-     "cat": "Sectoral & Thematic",
-     "aum": 1052.0
-    },
-    {
-     "id": "bandhan-infrastructure-fund",
-     "name": "Bandhan Infrastructure Fund",
-     "cat": "Sectoral & Thematic",
-     "aum": 1397.0
-    },
-    {
-     "id": "bandhan-transportation-and-logistics-fund",
-     "name": "Bandhan Transportation And Logistics Fund",
-     "cat": "Sectoral & Thematic",
-     "aum": 775.0
-    },
-    {
-     "id": "bandhan-focused-fund",
-     "name": "Bandhan Focused Fund",
-     "cat": "Focused",
-     "aum": 2226.0
-    },
-    {
-     "id": "bandhan-multi-factor-fund",
-     "name": "Bandhan Multi-Factor Fund",
-     "cat": "Sectoral & Thematic",
-     "aum": 596.0
-    },
-    {
      "id": "bandhan-multi-cap-fund",
      "name": "Bandhan MULTI CAP FUND",
      "cat": "Multi Cap",
@@ -772,16 +706,10 @@
      "aum": 381.0
     },
     {
-     "id": "bandhan-value-fund",
-     "name": "Bandhan Value Fund",
-     "cat": "Value",
-     "aum": 10533.0
-    },
-    {
-     "id": "bandhan-multi-asset-allocation-fund",
-     "name": "Bandhan Multi Asset Allocation Fund",
-     "cat": "Multi Asset Allocation",
-     "aum": 3774.0
+     "id": "bandhan-balanced-advantage-fund",
+     "name": "Bandhan Balanced Advantage Fund",
+     "cat": "Balanced Advantage",
+     "aum": 2282.0
     },
     {
      "id": "bandhan-financial-services-fund",
@@ -790,22 +718,46 @@
      "aum": 1172.0
     },
     {
+     "id": "bandhan-small-cap-fund",
+     "name": "Bandhan Small Cap Fund",
+     "cat": "Small Cap",
+     "aum": 38708.0
+    },
+    {
+     "id": "bandhan-conservative-hybrid-fund",
+     "name": "Bandhan CONSERVATIVE HYBRID FUND",
+     "cat": "Conservative Hybrid",
+     "aum": 85.0
+    },
+    {
+     "id": "bandhan-business-cycle-fund",
+     "name": "Bandhan Business Cycle Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1052.0
+    },
+    {
      "id": "bandhan-flexi-cap-fund",
      "name": "Bandhan Flexi Cap Fund",
      "cat": "Flexi Cap",
      "aum": 7986.0
     },
     {
-     "id": "bandhan-innovation-fund",
-     "name": "Bandhan INNOVATION FUND",
-     "cat": "Sectoral & Thematic",
-     "aum": 3682.0
+     "id": "bandhan-aggressive-hybrid-fund",
+     "name": "Bandhan Aggressive Hybrid Fund",
+     "cat": "Aggressive Hybrid",
+     "aum": 3153.0
     },
     {
-     "id": "bandhan-healthcare-fund",
-     "name": "Bandhan Healthcare Fund",
-     "cat": "Sectoral & Thematic",
-     "aum": 357.0
+     "id": "bandhan-value-fund",
+     "name": "Bandhan Value Fund",
+     "cat": "Value",
+     "aum": 10533.0
+    },
+    {
+     "id": "bandhan-large-mid-cap-fund",
+     "name": "Bandhan Large & Mid Cap Fund",
+     "cat": "Large & Mid Cap",
+     "aum": 23460.0
     },
     {
      "id": "bandhan-contra-fund",
@@ -814,16 +766,64 @@
      "aum": 1922.0
     },
     {
-     "id": "bandhan-balanced-advantage-fund",
-     "name": "Bandhan Balanced Advantage Fund",
-     "cat": "Balanced Advantage",
-     "aum": 2282.0
+     "id": "bandhan-focused-fund",
+     "name": "Bandhan Focused Fund",
+     "cat": "Focused",
+     "aum": 2226.0
+    },
+    {
+     "id": "bandhan-infrastructure-fund",
+     "name": "Bandhan Infrastructure Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 1397.0
+    },
+    {
+     "id": "bandhan-elss-tax-saver-fund",
+     "name": "Bandhan ELSS - Tax Saver Fund",
+     "cat": "ELSS (Tax Saver)",
+     "aum": 7326.0
+    },
+    {
+     "id": "bandhan-transportation-and-logistics-fund",
+     "name": "Bandhan Transportation And Logistics Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 775.0
+    },
+    {
+     "id": "bandhan-mid-cap-fund",
+     "name": "Bandhan MID CAP FUND",
+     "cat": "Mid Cap",
+     "aum": 2806.0
+    },
+    {
+     "id": "bandhan-innovation-fund",
+     "name": "Bandhan INNOVATION FUND",
+     "cat": "Sectoral & Thematic",
+     "aum": 3682.0
+    },
+    {
+     "id": "bandhan-multi-asset-allocation-fund",
+     "name": "Bandhan Multi Asset Allocation Fund",
+     "cat": "Multi Asset Allocation",
+     "aum": 3774.0
+    },
+    {
+     "id": "bandhan-multi-factor-fund",
+     "name": "Bandhan Multi-Factor Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 596.0
     },
     {
      "id": "bandhan-large-cap-fund",
      "name": "Bandhan LARGE CAP FUND",
      "cat": "Large Cap",
      "aum": 2474.0
+    },
+    {
+     "id": "bandhan-healthcare-fund",
+     "name": "Bandhan Healthcare Fund",
+     "cat": "Sectoral & Thematic",
+     "aum": 357.0
     }
    ]
   },
