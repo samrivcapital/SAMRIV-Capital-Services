@@ -67,6 +67,24 @@
     if (!navP[iso]) navP[iso] = call('navon', { date: iso }).then(function (j) { return gunzip(j.gz); }, function (e) { delete navP[iso]; throw e; });
     return navP[iso];
   }
+  function base(n) {
+    return String(n || '').toLowerCase().replace(/\(.*?\)/g, ' ').replace(/&/g, ' and ')
+      .replace(/\b(direct|regular|plan|growth|option|idcw|dividend|payout|reinvestment|re-investment|fund|scheme|the|mf|mutual)\b/g, ' ')
+      .replace(/[^a-z0-9]+/g, '');
+  }
+  var siteP = null;
+  function siteData() {
+    if (!siteP) siteP = Promise.all([
+      fetch('data/funds.json').then(function (r) { return r.json(); }),
+      fetch('data/xray/meta.json').then(function (r) { return r.ok ? r.json() : { schemes: {} }; }).catch(function () { return { schemes: {} }; })
+    ]).then(function (d) {
+      var F = d[0], col = {}, funds = {};
+      F.cols.forEach(function (k, i) { col[k] = i; });
+      F.funds.forEach(function (r) { var k = base(r[col.name]); if (!funds[k]) funds[k] = { code: r[col.code], amc: r[col.amc], ter: r[col.ter] }; });
+      return { funds: funds, meta: d[1].schemes || {} };
+    }, function (e) { siteP = null; throw e; });
+    return siteP;
+  }
   var tools = {
     mf_search: async function (q) {
       var U = await universe();
@@ -86,7 +104,22 @@
       res.sort(function (a, b) { return b.relevance - a.relevance; });
       return { results: res.slice(0, Number(q.limit) || 25) };
     },
-    mf_details: async function () { return { data: [] }; },
+    // scheme details from the website's own nightly data: expense ratio (Regular plan) from data/funds.json,
+    // fund managers and benchmark from data/xray/meta.json; matched on the scheme's base name (plan words removed)
+    mf_details: async function (q) {
+      var codes = String(q.schemes || '').split(',').filter(Boolean);
+      var S = await siteData(), U = await universe(), by = {};
+      U.forEach(function (s) { by[s.code] = s; });
+      return { data: codes.map(function (c) {
+        var u = by[c] || by[Number(c)]; if (!u) return null;
+        var f = S.funds[base(u.name)]; if (!f) return null;
+        var m = S.meta[String(f.code)] || {}, direct = /\bdirect\b/i.test(u.name);
+        return { scheme_code: Number(c), amc: f.amc,
+          ter: { regular: f.ter, direct: null }, ter_note: direct ? 'Regular plan TER only' : '',
+          amfi_daily: { benchmark: m.b || null },
+          ssd: { fund_managers: (m.m || []).map(function (n) { return { name: n }; }) } };
+      }).filter(Boolean) };
+    },
     mf_nav: async function (q) {
       var codes = String(q.schemes || '').split(',');
       if (q.to) {
