@@ -66,17 +66,44 @@
       var b = e.target.closest('[data-isin]'); if (b && app.contains(b)) { pick(b.getAttribute('data-isin')); return; }
       if (!e.target.closest('.ex-search')) sug.hidden = true;
     });
-    $('#stOut').addEventListener('click', function (e) { var b = e.target.closest('[data-flt]'); if (b) { flt = b.getAttribute('data-flt'); all = false; draw(); } if (e.target.closest('[data-all]')) { all = true; draw(); } });
+    $('#stOut').addEventListener('click', function (e) { var b = e.target.closest('[data-flt]'); if (b) { flt = b.getAttribute('data-flt'); all = false; draw(); } if (e.target.closest('[data-all]')) { all = true; draw(); }
+      var r = e.target.closest('[data-amc]'); if (r) { var k = r.getAttribute('data-amc'); openAmc[k] = !openAmc[k]; draw(); } });
+    $('#stOut').addEventListener('keydown', function (e) { var r = e.target.closest('[data-amc]'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); var k = r.getAttribute('data-amc'); openAmc[k] = !openAmc[k]; draw(); var n = $('#stOut [data-amc="' + k.replace(/"/g, '\\"') + '"]'); if (n) n.focus(); } });
   }
   function pick(isin) {
     $('#stSug').hidden = true; $('#stSearch').value = '';
     fetch('data/exclusive/stk/' + isin + '.json' + V).then(function (r) { return r.json(); }).then(function (d) {
-      cur = d; flt = 'all'; all = false; draw();
+      cur = d; flt = 'all'; all = false; openAmc = {}; draw();
       try { history.replaceState(null, '', '?stock=' + isin + '#stocks'); } catch (e) {}
       $('#stOut').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }).catch(function () { $('#stOut').innerHTML = '<p class="ex-none">This stock could not be loaded.</p>'; });
   }
   var ST = { N: ['New buy', 'pos'], I: ['Bought more', 'pos'], D: ['Sold some', 'neg'], X: ['Sold fully', 'neg'], H: ['No change', ''] };
+  var openAmc = {};
+  function amcTable(list, d) {
+    var g = {};
+    list.forEach(function (x) {
+      var a = g[x[1]] || (g[x[1]] = { name: x[1], rows: [], hold: 0, flow: 0, n: 0, buy: 0, sell: 0 });
+      a.rows.push(x); a.flow += x[6] || 0;
+      if (x[7] !== 'X') { a.hold += x[4] || 0; a.n++; }
+      if (x[7] === 'N' || x[7] === 'I') a.buy++; if (x[7] === 'D' || x[7] === 'X') a.sell++;
+    });
+    var A = Object.keys(g).map(function (k) { return g[k]; }).sort(function (p, q) { return q.hold - p.hold || Math.abs(q.flow) - Math.abs(p.flow); });
+    var tot = A.reduce(function (t, a) { return t + a.hold; }, 0) || 1;
+    var shown = all ? A : A.slice(0, 20);
+    return '<div class="fl-scroll"><table class="fl-table st-table st-amc"><thead><tr><th>Fund house</th><th>Holding</th><th>Share of all MF holding</th><th>' + mon(d.month) + ' net change</th><th>Bought / sold</th></tr></thead><tbody>' +
+      shown.map(function (a) {
+        var on = !!openAmc[a.name];
+        var head = '<tr class="st-amc-row' + (on ? ' on' : '') + '" data-amc="' + esc(a.name) + '" tabindex="0" role="button" aria-expanded="' + on + '"><th><i class="st-caret" aria-hidden="true">▸</i><b>' + esc(a.name) + '</b><small>' + a.n + ' scheme' + (a.n === 1 ? '' : 's') + ' hold it</small></th>' +
+          '<td>' + (a.hold ? cr(a.hold) : '–') + '</td><td><span class="st-share"><i style="width:' + (a.hold / tot * 100).toFixed(1) + '%"></i></span>' + (a.hold / tot * 100).toFixed(1) + '%</td>' +
+          '<td><span class="st-chg ' + (a.flow > 0.005 ? 'pos' : a.flow < -0.005 ? 'neg' : '') + '">' + (Math.abs(a.flow) < 0.005 ? 'No change' : (a.flow > 0 ? '+' : '') + cr(a.flow)) + '</span></td><td>' + a.buy + ' / ' + a.sell + '</td></tr>';
+        if (!on) return head;
+        return head + a.rows.map(function (x) { var st = ST[x[7]] || ['', ''];
+          return '<tr class="st-sch"><th><b>' + esc(x[0]) + '</b><small>' + esc(x[2]) + ' · weight ' + (x[3] ? x[3].toFixed(2) + '%' : '–') + (x[5] ? ' · ' + qty(x[5]) + ' shares' : '') + '</small></th>' +
+            '<td>' + (x[4] ? cr(x[4]) : '–') + '</td><td>' + (x[3] ? x[3].toFixed(2) + '% of scheme' : '–') + '</td>' +
+            '<td colspan="2"><span class="st-chg ' + st[1] + '">' + st[0] + (x[6] ? ' ' + (x[6] > 0 ? '+' : '') + cr(x[6]) : '') + '</span></td></tr>'; }).join('');
+      }).join('') + '</tbody></table></div>' + (!all && A.length > 20 ? '<button type="button" class="st-all" data-all="1">Show all ' + A.length + ' fund houses</button>' : '');
+  }
   function draw() {
     var d = cur; if (!d) return;
     var f = d.funds, held = f.filter(function (x) { return x[7] !== 'X'; });
@@ -88,11 +115,7 @@
       '<div><b class="' + (d.flow >= 0 ? 'pos' : 'neg') + '">' + (d.flow >= 0 ? '+' : '') + cr(d.flow) + '</b><span>net bought in ' + mon(d.month) + '</span></div>' +
       '<div><b>' + buy.length + ' / ' + sell.length + '</b><span>funds bought / sold</span></div></div></div>' +
       '<div class="st-flt"><button type="button" data-flt="all" class="' + (flt === 'all' ? 'on' : '') + '">All ' + f.length + '</button><button type="button" data-flt="buy" class="' + (flt === 'buy' ? 'on' : '') + '">Bought ' + buy.length + '</button><button type="button" data-flt="sell" class="' + (flt === 'sell' ? 'on' : '') + '">Sold ' + sell.length + '</button></div>' +
-      '<div class="fl-scroll"><table class="fl-table st-table"><thead><tr><th>Scheme</th><th>Weight</th><th>Holding</th><th>Shares</th><th>' + mon(d.month) + ' change</th></tr></thead><tbody>' +
-      list.slice(0, all ? list.length : 25).map(function (x) { var s = ST[x[7]] || ['', ''];
-        return '<tr><th><b>' + esc(x[0]) + '</b><small>' + esc(x[1]) + ' · ' + esc(x[2]) + '</small></th><td>' + (x[3] ? x[3].toFixed(2) + '%' : '–') + '</td><td>' + (x[4] ? cr(x[4]) : '–') + '</td><td>' + (x[5] ? qty(x[5]) : '–') + '</td>' +
-          '<td><span class="st-chg ' + s[1] + '">' + s[0] + (x[6] ? ' ' + (x[6] > 0 ? '+' : '') + cr(x[6]) : '') + '</span></td></tr>'; }).join('') +
-      '</tbody></table></div>' + (!all && list.length > 25 ? '<button type="button" class="st-all" data-all="1">Show all ' + list.length + ' schemes</button>' : '') + '<p class="fl-note">Weight = share of the scheme’s portfolio. Bought / sold values are SAMRIV estimates: change in shares × month-end price. Source: monthly portfolio disclosures of the AMCs.</p>';
+      amcTable(list, d) + '<p class="fl-note">Tap a fund house to see its schemes. Weight = share of the scheme’s portfolio. Bought / sold values are SAMRIV estimates: change in shares × month-end price. Source: monthly portfolio disclosures of the AMCs.</p>';
   }
 
   /* ---------- 2) fund picks + 3) model portfolios + 4) goal baskets ---------- */

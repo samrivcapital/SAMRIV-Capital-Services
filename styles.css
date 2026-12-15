@@ -2662,3 +2662,30 @@ a.office:hover b { color: var(--gold); }
 .pk-score b.ev { color: #2F5DA8; font-size: 22px; }
 .pk-avoid { margin: 0; font-size: 12.5px; font-weight: 600; color: #C9503C; }
 .bt-t th[colspan] { text-align: center; } .bt-t thead th { white-space: normal; } .bt-avg th, .bt-avg td { font-weight: 700; border-top: 2px solid var(--line); }
+.st-amc-row { cursor: pointer; }
+.st-amc-row:hover th b, .st-amc-row:focus th b { color: var(--gold); }
+.st-amc-row th { padding-left: 34px !important; position: relative; }
+.st-caret { position: absolute; left: 10px; top: 14px; font-style: normal; color: var(--gold); transition: transform .2s; font-size: 12px; }
+.st-amc-row.on .st-caret { transform: rotate(90deg); }
+.st-amc-row.on th, .st-amc-row.on td { background: var(--gold-soft); }
+.st-sch th { padding-left: 34px !important; }
+.st-sch th b { font-weight: 500; font-size: 13.5px; }
+.st-sch th, .st-sch td { background: var(--bg); font-size: 13.5px; }
+.st-share { display: inline-block; width: 60px; height: 6px; border-radius: 4px; background: var(--line); margin-right: 8px; vertical-align: middle; overflow: hidden; }
+.st-share i { display: block; height: 100%; background: var(--gold); }
+@media (max-width: 640px) { .st-amc th:nth-child(1) { min-width: 170px; } .st-amc td:nth-child(3) .st-share { display: none; } .st-table th:nth-child(4), .st-table td:nth-child(4) { display: table-cell; } .st-amc td:nth-child(5), .st-amc th:nth-child(5) { display: none; } }
+@media (max-width: 640px) {
+  .st-amc thead { display: none; }
+  .st-amc, .st-amc tbody { display: block; width: 100%; }
+  .st-amc tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; border-bottom: 1px solid var(--line); padding: 10px 0; }
+  .st-amc th, .st-amc td { border: 0 !important; padding: 0 !important; white-space: normal; text-align: left; background: none !important; }
+  .st-amc tr > th { grid-column: 1; grid-row: 1 / 3; padding-left: 26px !important; min-width: 0 !important; }
+  .st-amc tr > td:nth-child(2) { grid-column: 2; grid-row: 1; text-align: right; }
+  .st-amc tr > td:nth-child(3) { display: none; }
+  .st-amc tr > td:nth-child(4) { display: block; grid-column: 2; grid-row: 2; text-align: right; }
+  .st-amc tr > td:nth-child(5) { display: none; }
+  .st-amc .st-caret { left: 6px; top: 3px; }
+  .st-amc tr.st-amc-row.on { background: var(--gold-soft); border-radius: 10px; padding: 10px 8px; }
+  .st-amc tr.st-sch { padding: 9px 0 9px 18px; background: none; }
+  .st-amc tr.st-sch > th { padding-left: 8px !important; border-left: 2px solid var(--gold) !important; }
+}
