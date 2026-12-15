@@ -2289,7 +2289,7 @@ a.office:hover b { color: var(--gold); }
 }
 
 /* ===== V7.2 home: three main tools (X-Ray, Risk profile, Portfolio review) ===== */
-.trio { padding: 40px 0 110px; }
+.trio { padding: 90px 0 110px; }
 .trio .sec-head { margin-bottom: 44px; }
 .trio-grid { display: grid; gap: 22px; }
 @media (min-width: 1060px) { .trio-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
