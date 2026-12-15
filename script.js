@@ -145,6 +145,24 @@
     v.addEventListener('pointerleave', function () { n.style.transform = ''; v.classList.remove('track'); });
   });
 
+  /* ---------- Home portfolio-review card: fills in when seen, score counts up, a highlight walks the funds ---------- */
+  $$('.prt-live').forEach(function (v) {
+    var rows = $$('.prt-row', v), sc = v.querySelector('.prt-score b'), st = v.querySelector('.prt-st'), timer = null, k = 0, user = false;
+    function count() { var to = +sc.getAttribute('data-to'), t0 = null;
+      (function step(t) { if (!t0) t0 = t; var f = Math.min(1, (t - t0) / 1800); sc.textContent = Math.round(to * (1 - Math.pow(1 - f, 3))); if (f < 1) requestAnimationFrame(step); else st.textContent = 'Review ready · tap a fund'; })(performance.now()); }
+    function walk() { if (user) return; rows.forEach(function (r, i) { r.classList.toggle('hot', i === k); }); k = (k + 1) % rows.length; }
+    function play() { v.classList.remove('go'); sc.textContent = '0'; st.textContent = 'Reviewing ' + rows.length + ' funds…'; void v.offsetWidth; v.classList.add('go'); count();
+      clearInterval(timer); k = 0; timer = setInterval(walk, 1400); }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) {
+      if (e.isIntersecting) play(); else { clearInterval(timer); rows.forEach(function (r) { r.classList.remove('hot', 'tip'); }); }
+    }); }, { threshold: 0.6 }).observe(v); else v.classList.add('go');
+    rows.forEach(function (r) {
+      function on(e) { if (e && e.type === 'click') { e.preventDefault(); e.stopPropagation(); } user = true; rows.forEach(function (x) { x.classList.toggle('hot', x === r); x.classList.toggle('tip', x === r); }); }
+      r.addEventListener('pointerenter', on); r.addEventListener('click', on);
+    });
+    v.addEventListener('pointerleave', function () { user = false; rows.forEach(function (x) { x.classList.remove('tip'); }); });
+  });
+
   /* ---------- Start your journey questionnaire (home page) ---------- */
   var jq = $('#journey');
   if (jq) {
