@@ -28,6 +28,8 @@ jobs:
         run: python3 scripts/update_fund_data.py
       - name: Build the daily Market update and Sector spotlight
         run: python3 scripts/update_market.py
+      - name: Build the NFO tracker (new fund launches)
+        run: python3 scripts/build_nfo.py
       - name: Commit if anything changed
         run: |
           git config user.name "SAMRIV fund data bot"

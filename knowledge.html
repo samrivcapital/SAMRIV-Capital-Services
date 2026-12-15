@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261215v72e">
+<link rel="stylesheet" href="styles.css?v=20261215v73">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#161513">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -70,7 +70,7 @@
       <button type="button" class="nav-drop-btn active" aria-expanded="false" aria-controls="knowMenu">Knowledge <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
       <div class="nav-drop-panel" id="knowMenu">
         <a href="market-update.html"><b>Market update</b><span>Today’s market and sector spotlight</span></a>
-        <a href="knowledge.html#news"><b>Today’s news</b><span>Mutual funds, economy, SEBI and RBI</span></a>
+        <a href="knowledge.html#news"><b>Today’s news</b><span>Mutual funds, economy, SEBI and RBI</span></a><a href="knowledge.html#nfo"><b>NFO tracker <i class="tl-new">New</i></b><span>Every new fund launch, explained</span></a>
         <a href="knowledge.html#basics"><b>Mutual fund basics</b><span>Start here, in four pictures</span></a>
         <a href="knowledge.html#fund-types"><b>Fund types</b><span>Equity, debt, hybrid, index</span></a>
         <a href="knowledge.html#ways"><b>Ways to invest</b><span>SIP, lumpsum, STP and SWP</span></a>
@@ -101,7 +101,7 @@
     <a href="tools.html">Tools</a>
     <div class="mm-tools"><a href="fund.html">Fund lookup</a><a href="compare.html">Compare funds</a><a href="compare.html?tab=cats">Compare categories</a><a href="xray.html">Fund X-Ray</a><a href="overlap.html">Portfolio overlap</a><a href="backtest.html">SIP backtest</a><a href="calculators.html">Calculators</a><a href="goal-planner.html">Goal planner</a><a href="risk-profile.html">Risk profile</a><a href="portfolio-review.html">Portfolio review</a><a href="investor-services.html">Investor services</a></div>
     <a href="knowledge.html" class="active" aria-current="page">Knowledge</a>
-    <div class="mm-tools"><a href="market-update.html">Market update</a><a href="knowledge.html#news">News</a><a href="knowledge.html#basics">Basics</a><a href="knowledge.html#fund-types">Fund types</a><a href="knowledge.html#tax">Tax guide</a><a href="knowledge.html#faqs">FAQs</a><a href="knowledge.html#newsletter">Newsletter</a></div>
+    <div class="mm-tools"><a href="market-update.html">Market update</a><a href="knowledge.html#news">News</a><a href="knowledge.html#nfo">NFO tracker</a><a href="knowledge.html#basics">Basics</a><a href="knowledge.html#fund-types">Fund types</a><a href="knowledge.html#tax">Tax guide</a><a href="knowledge.html#faqs">FAQs</a><a href="knowledge.html#newsletter">Newsletter</a></div>
     <a href="./#contact">Contact</a>
   </nav>
   <div class="mm-actions">
@@ -160,6 +160,7 @@
       <a class="topic reveal" href="#news"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 7h17v18H8a2 2 0 0 1-2-2z"/><path d="M23 12h3v11a2 2 0 0 1-2 2"/><path d="M10 12h9M10 16h9M10 20h6"/></svg><b>Today’s news</b><span>MF, economy, SEBI</span></a>
       <a class="topic reveal" href="#markets"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26V14M12 26V8M18 26V17M24 26V11"/></svg><b>Categories</b><span>How they have done</span></a>
       <a class="topic reveal" href="#updates"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 8h20v16H6z"/><path d="M10 13h12M10 17h12M10 21h7"/></svg><b>Industry updates</b><span>AMFI &amp; SEBI</span></a>
+      <a class="topic reveal" href="#nfo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg><b>NFO tracker</b><span>New fund launches</span></a>
       <a class="topic reveal" href="#newsletter"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="8" width="22" height="16" rx="2"/><path d="m6 10 10 7 10-7"/></svg><b>Newsletter</b><span>In your inbox</span></a>
         </div>
       </div>
@@ -268,9 +269,13 @@
   <div class="container">
     <div class="kc-split">
       <div class="kc-split-side">
-        <p class="eyebrow reveal">Industry news</p>
-        <h2 class="kc-h2 reveal">Latest <em>updates.</em></h2>
-        <p class="kc-sub reveal">Key news from AMFI and SEBI, explained simply.</p>
+        <p class="eyebrow reveal">Latest updates</p>
+        <h2 class="kc-h2 reveal">What’s <em>new.</em></h2>
+        <p class="kc-sub reveal">Industry news from AMFI and SEBI, and every new fund launched, explained simply.</p>
+        <div class="upd-tabs reveal" role="tablist" aria-label="Latest updates">
+          <button type="button" role="tab" class="upd-tab on" data-upd-tab="news" aria-selected="true">Industry updates</button>
+          <button type="button" role="tab" class="upd-tab" data-upd-tab="nfo" aria-selected="false">NFO tracker <i class="tl-new">New</i></button>
+        </div>
         <div class="sources reveal">
           <span>Official sources</span>
           <a href="https://www.amfiindia.com/" target="_blank" rel="noopener">AMFI</a>
@@ -278,7 +283,15 @@
           <a href="https://www.mutualfundssahihai.com/" target="_blank" rel="noopener">Mutual Funds Sahi Hai</a>
         </div>
       </div>
-      <div class="timeline" id="updatesList" aria-live="polite"></div>
+      <div class="upd-panes">
+        <div data-upd-pane="news"><div class="timeline" id="updatesList" aria-live="polite"></div></div>
+        <div data-upd-pane="nfo" id="nfo" hidden>
+          <p class="nfo-meta" id="nfoMeta">Loading new fund launches…</p>
+          <div class="nfo-chips" id="nfoChips"></div>
+          <div class="nfo-list" id="nfoList" aria-live="polite"></div>
+          <p class="nfo-note">An NFO (New Fund Offer) is the first sale of a new scheme. A new fund has no track record yet, so returns since launch are only a few weeks old. Talk to SAMRIV before investing in any NFO. Mutual fund investments are subject to market risks, read all scheme related documents carefully.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -700,7 +713,8 @@
 <script src="updates.js?v=20261126b"></script>
 <script src="review-config.js?v=20261207b"></script>
 <script src="market.js?v=20261207b"></script>
+<script src="nfo.js?v=20261215a" defer></script>
 <script src="knowledge-live.js?v=20261207b"></script>
-<script src="script.js?v=20261215v72d"></script>
+<script src="script.js?v=20261215v73"></script>
 </body>
 </html>
