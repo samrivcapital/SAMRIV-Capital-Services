@@ -2650,3 +2650,10 @@ a.office:hover b { color: var(--gold); }
 .ex-disc { margin: 30px 0 0; padding: 14px 18px; border-radius: 14px; background: var(--gold-soft); font-size: 13px; color: var(--ink-2); line-height: 1.6; }
 .st-all { margin: 12px 0 0; border: 1px dashed var(--gold); background: none; color: var(--gold); border-radius: 999px; padding: 9px 18px; font: 600 13.5px var(--sans); cursor: pointer; }
 @media (max-width: 640px) { .pk-h h4 { font-size: 19px; } .pk-h { gap: 10px; } .st-table th:nth-child(4), .st-table td:nth-child(4) { display: none; } .st-head h3 { font-size: 28px; } }
+.pk-grp { width: 100%; margin: 6px 0 0; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.md-hz { margin: -6px 0 0; font: 600 12.5px var(--sans); color: var(--gold); }
+.md-mix .c6, .md-picks .cp-dot.c6 { background: #C77A1E; }
+.pk-bt { margin-top: 26px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; }
+.pk-bt h4 { margin: 0 0 6px; font-family: var(--serif); font-weight: 500; font-size: 24px; }
+.pk-bt > p { margin: 0 0 10px; color: var(--ink-2); font-size: 14px; }
+.bt-t { margin-top: 6px; }

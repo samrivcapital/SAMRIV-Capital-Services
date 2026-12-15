@@ -40,7 +40,7 @@
   var started = false;
   function start() {
     if (started) return; started = true;
-    var h = location.hash.slice(1); tab(['stocks', 'picks', 'models'].indexOf(h) > -1 ? h : 'stocks');
+    var h = location.hash.slice(1); tab(['stocks', 'picks', 'goals', 'models'].indexOf(h) > -1 ? h : 'stocks');
     initStocks(); initPicks();
   }
 
@@ -95,54 +95,76 @@
       '</tbody></table></div>' + (!all && list.length > 25 ? '<button type="button" class="st-all" data-all="1">Show all ' + list.length + ' schemes</button>' : '') + '<p class="fl-note">Weight = share of the scheme’s portfolio. Bought / sold values are SAMRIV estimates: change in shares × month-end price. Source: monthly portfolio disclosures of the AMCs.</p>';
   }
 
-  /* ---------- 2) fund picks + 3) model portfolios ---------- */
+  /* ---------- 2) fund picks + 3) model portfolios + 4) goal baskets ---------- */
   var P = null, pc = null;
   function initPicks() {
     fetch('data/exclusive/picks.json' + V).then(function (r) { return r.json(); }).then(function (d) {
       P = d; pc = d.cats[0].cat;
       $('#pkMeta').textContent = d.cats.reduce(function (s, c) { return s + c.n; }, 0) + ' schemes scored in ' + d.cats.length + ' categories · NAVs as of ' + (d.navAsOf || '') + ' · refreshed every night';
-      drawPicks(); drawModels();
+      drawPicks(); drawBaskets('#mdList', d.models, 'model portfolio'); drawBaskets('#glList', d.goals || [], 'goal basket'); drawBacktest();
     });
     $('#pkCats').addEventListener('click', function (e) { var b = e.target.closest('[data-cat]'); if (b) { pc = b.getAttribute('data-cat'); drawPicks(); } });
     $('#pkList').addEventListener('click', function (e) { var b = e.target.closest('[data-more]'); if (b) { var r = b.closest('.pk-card'); r.classList.toggle('open'); b.textContent = r.classList.contains('open') ? 'Hide details' : 'Why this score?'; } });
   }
   function bar(v) { return '<i class="pk-bar"><em style="width:' + Math.round((v == null ? 0.5 : v) * 100) + '%"></em></i>'; }
   function f2(v, s) { return v == null ? '–' : (+v).toFixed(s == null ? 1 : s); }
+  function pc_(v, s) { return v == null ? '–' : (+v).toFixed(s == null ? 0 : s) + '%'; }
+  function row(k, v) { return '<div><dt>' + k + '</dt><dd>' + v + '</dd></div>'; }
   function drawPicks() {
-    $('#pkCats').innerHTML = P.cats.map(function (c) { var n = c.funds.filter(function (f) { return f.pass; }).length;
-      return '<button type="button" class="' + (c.cat === pc ? 'on' : '') + '" data-cat="' + esc(c.cat) + '">' + esc(c.cat) + ' <i>' + n + '</i></button>'; }).join('');
+    var chip = function (c) { var n = c.funds.filter(function (f) { return f.pass; }).length;
+      return '<button type="button" class="' + (c.cat === pc ? 'on' : '') + '" data-cat="' + esc(c.cat) + '">' + esc(c.cat) + ' <i>' + n + '</i></button>'; };
+    $('#pkCats').innerHTML = '<p class="pk-grp">Equity &amp; hybrid</p>' + P.cats.filter(function (c) { return !c.debt; }).map(chip).join('') +
+      '<p class="pk-grp">Debt &amp; parking</p>' + P.cats.filter(function (c) { return c.debt; }).map(chip).join('');
     var c = P.cats.filter(function (x) { return x.cat === pc; })[0]; if (!c) return;
+    var pills = c.pillars || P.pillars, np = pills.length;
     var pass = c.funds.filter(function (f) { return f.pass; }), rest = c.funds.filter(function (f) { return !f.pass; }).slice(0, 5);
     var card = function (f, i, top) {
-      return '<article class="pk-card' + (top ? ' top' : '') + '"><div class="pk-h"><span class="pk-rank">' + (i + 1) + '</span><div><h4>' + esc(f.name) + '</h4><p>' + esc(f.amcName) + ' · ' + (f.aum ? cr(f.aum) : '') + (f.ter != null ? ' · Expense ratio ' + f.ter.toFixed(2) + '%' : '') + '</p></div>' +
+      var lr = f.lr != null ? (f.lr * 100).toFixed(1) + '% a year (avg. rolling ' + (f.lrw || 5) + '-yr)' : '–';
+      var det = row('Beat benchmark, rolling 3-yr / 5-yr', pc_(f.beat3b) + ' / ' + pc_(f.beat5b) + ' of periods') +
+        row('Beat category, rolling 3-yr / 5-yr', pc_(f.beat3c) + ' / ' + pc_(f.beat5c)) +
+        row('Beat category: calendar years / quarters', pc_(f.ybeat) + ' / ' + pc_(f.qbeat)) +
+        row('Downside / upside capture (5 yrs)', f2(f.dnc, 0) + '% / ' + f2(f.upc, 0) + '%') +
+        row('Max fall · average drawdown (5 yrs)', f2(f.mdd) + '% · ' + f2(f.avgdd) + '%') +
+        row('Ulcer index · longest time under water', f2(f.ulcer) + ' · ' + (f.recov == null ? '–' : f.recov + ' months')) +
+        row('Sortino · Information ratio', f2(f.sortino, 2) + ' · ' + f2(f.ir, 2)) +
+        row('Positive alpha in rolling 3-yr windows', pc_(f.alphaok) + (f.botqp != null ? ' · bottom quarter ' + pc_(f.botqp) + ' of the time' : '')) +
+        row('Long-term return', lr) +
+        row('Returns 1 / 3 / 5 yr', f2(f.r1) + '% / ' + f2(f.r3) + '% / ' + f2(f.r5) + '%') +
+        (c.debt ? '' :
+          row('Active share vs benchmark', pc_(f.active)) +
+          row('Stocks · Top-10 · Cash', (f.stocks || '–') + ' · ' + f2(f.top10) + '% · ' + f2(f.cash) + '%') +
+          row('Turnover (est., yearly) · Net buying last month', pc_(f.turnover) + ' · ' + (f.flow == null ? '–' : (f.flow > 0 ? '+' : '') + f.flow.toFixed(2) + '% of equity')) +
+          row('Market-cap drift · Biggest sector', pc_(f.drift, 1) + ' · ' + pc_(f.topsec, 1))) +
+        row('Fund size' + (f.aumg != null ? ' · 12-month growth' : ''), (f.aum ? cr(f.aum) : '–') + (f.aumg != null ? ' · ' + (f.aumg > 0 ? '+' : '') + f.aumg + '%' : '')) +
+        row('Fund managers', esc((f.mgrs || []).join(', ') || '–') + (f.tenure ? ' (' + f.tenure + ' yrs)' : '')) +
+        row('Track record · Riskometer', f2(f.age) + ' yrs · ' + esc(f.risk || '–'));
+      return '<article class="pk-card' + (top ? ' top' : '') + '"><div class="pk-h"><span class="pk-rank">' + (i + 1) + '</span><div><h4>' + esc(f.name) + '</h4><p>' + esc(f.amcName || '') + (f.aum ? ' · ' + cr(f.aum) : '') + (f.ter != null ? ' · Expense ratio ' + f.ter.toFixed(2) + '%' : '') + '</p></div>' +
         '<div class="pk-score"><b>' + f.score.toFixed(0) + '</b><small>/100</small></div></div>' +
-        (top ? '<p class="pk-badge">★ SAMRIV shortlist · strong on ' + f.strong + ' of 7 pillars, no weak pillar</p>' : (f.weak.length ? '<p class="pk-warn">Weak on: ' + esc(f.weak.join(', ')) + '</p>' : '') + (f.flags.length ? '<p class="pk-warn">' + esc(f.flags.join(' · ')) + '</p>' : '')) +
-        '<div class="pk-pills">' + P.pillars.map(function (p) { return '<div><span>' + esc(p.label) + '</span>' + bar(f.p[p.key]) + '</div>'; }).join('') + '</div>' +
-        '<button type="button" class="pk-more" data-more="1">Why this score?</button>' +
-        '<dl class="pk-det">' +
-          '<div><dt>Beat category, rolling 3-yr</dt><dd>' + (f.beat3 == null ? '–' : f.beat3 + '% of periods') + '</dd></div>' +
-          '<div><dt>Beat category, rolling 1-yr</dt><dd>' + (f.beat1 == null ? '–' : f.beat1 + '% of periods') + '</dd></div>' +
-          '<div><dt>Downside / upside capture</dt><dd>' + f2(f.dnc, 0) + '% / ' + f2(f.upc, 0) + '%</dd></div>' +
-          '<div><dt>Max fall (3 yrs)</dt><dd>' + f2(f.mdd) + '%</dd></div>' +
-          '<div><dt>Average drawdown · Ulcer index</dt><dd>' + f2(f.avgdd) + '% · ' + f2(f.ulcer) + '</dd></div>' +
-          '<div><dt>Information ratio · Alpha</dt><dd>' + f2(f.ir, 2) + ' · ' + f2(f.alpha) + '</dd></div>' +
-          '<div><dt>Returns 3 / 5 yr</dt><dd>' + f2(f.r3) + '% / ' + f2(f.r5) + '%</dd></div>' +
-          '<div><dt>Stocks · Top-10 · Cash</dt><dd>' + (f.stocks || '–') + ' · ' + f2(f.top10) + '% · ' + f2(f.cash) + '%</dd></div>' +
-          '<div><dt>Fund managers</dt><dd>' + esc((f.mgrs || []).join(', ') || '–') + (f.tenure ? ' (' + f.tenure + ' yrs)' : '') + '</dd></div>' +
-        '</dl><p class="pk-act"><a class="link-arrow" href="xray.html?amc=' + esc(f.amc) + '&scheme=' + esc(f.id) + '">Fund X-Ray <span aria-hidden="true">→</span></a><a class="link-arrow" href="fund.html?code=' + f.code + '">Fund details <span aria-hidden="true">→</span></a></p></article>';
+        (top ? '<p class="pk-badge">★ SAMRIV shortlist · strong on ' + f.strong + ' of ' + np + ' pillars, no weak pillar</p>' : (f.weak.length ? '<p class="pk-warn">Weak on: ' + esc(f.weak.join(', ')) + '</p>' : '') + (f.flags.length ? '<p class="pk-warn">' + esc(f.flags.join(' · ')) + '</p>' : '')) +
+        '<div class="pk-pills">' + pills.map(function (p) { return '<div><span>' + esc(p.label) + '</span>' + bar(f.p[p.key]) + '</div>'; }).join('') + '</div>' +
+        '<button type="button" class="pk-more" data-more="1">Why this score?</button><dl class="pk-det">' + det + '</dl>' +
+        '<p class="pk-act">' + (f.id ? '<a class="link-arrow" href="xray.html?amc=' + esc(f.amc) + '&scheme=' + esc(f.id) + '">Fund X-Ray <span aria-hidden="true">→</span></a>' : '') + '<a class="link-arrow" href="fund.html?code=' + f.code + '">Fund details <span aria-hidden="true">→</span></a></p></article>';
     };
     $('#pkList').innerHTML = '<p class="pk-sum">' + c.n + ' ' + esc(c.cat) + ' schemes scored. <b>' + pass.length + '</b> pass every check' + (pass.length ? '' : ': none this month, so the highest scores are shown with their weak spots') + '.</p>' +
       (pass.length ? pass.slice(0, 5).map(function (f, i) { return card(f, i, true); }).join('') : '') +
       (rest.length ? '<h4 class="pk-sub">' + (pass.length ? 'High scores that miss a check' : 'Highest scores') + '</h4>' + rest.map(function (f, i) { return card(f, i + Math.min(pass.length, 5), false); }).join('') : '');
   }
-  function drawModels() {
-    $('#mdList').innerHTML = P.models.map(function (m) {
+  function drawBaskets(sel, list, word) {
+    var el = $(sel); if (!el) return;
+    el.innerHTML = list.map(function (m) {
       var codes = m.picks.map(function (p) { return p.code; }).join(',');
-      return '<article class="md-card"><h3>' + esc(m.name) + '</h3><p class="md-note">' + esc(m.note) + '</p>' +
-        '<div class="md-mix">' + m.picks.map(function (p, i) { return '<em class="c' + (i + 1) + '" style="width:' + p.w + '%" title="' + esc(p.cat) + ' ' + p.w + '%"></em>'; }).join('') + '</div>' +
-        '<ol class="md-picks">' + m.picks.map(function (p, i) { return '<li><i class="cp-dot c' + (i + 1) + '"></i><span><b>' + esc(p.name) + '</b><small>' + esc(p.cat) + (p.pass ? ' · ★ shortlist' : '') + '</small></span><strong>' + p.w + '%</strong></li>'; }).join('') + '</ol>' +
-        '<p class="md-ov">Highest overlap between any two funds: <b>' + (m.maxOverlap == null ? '–' : m.maxOverlap + '%') + '</b> · <a href="overlap.html?f=' + codes + '">check overlap</a></p>' +
-        '<a class="btn btn-gold" target="_blank" rel="noopener" href="https://wa.me/918690442078?text=' + encodeURIComponent('Hi SAMRIV, I would like to discuss the ' + m.name + ' model portfolio from SAMRIV Exclusive.') + '">Discuss this portfolio</a></article>';
+      return '<article class="md-card"><h3>' + esc(m.name) + '</h3>' + (m.horizon ? '<p class="md-hz">' + esc(m.horizon) + '</p>' : '') + '<p class="md-note">' + esc(m.note) + '</p>' +
+        '<div class="md-mix">' + m.picks.map(function (p, i) { return '<em class="c' + (i % 6 + 1) + '" style="width:' + p.w + '%" title="' + esc(p.cat) + ' ' + p.w + '%"></em>'; }).join('') + '</div>' +
+        '<ol class="md-picks">' + m.picks.map(function (p, i) { return '<li><i class="cp-dot c' + (i % 6 + 1) + '"></i><span><b>' + esc(p.name) + '</b><small>' + esc(p.cat) + (p.pass ? ' · ★ shortlist' : '') + '</small></span><strong>' + p.w + '%</strong></li>'; }).join('') + '</ol>' +
+        (m.maxOverlap != null ? '<p class="md-ov">Highest overlap between any two equity funds: <b>' + m.maxOverlap + '%</b> · <a href="overlap.html?f=' + codes + '">check overlap</a></p>' : '') +
+        '<a class="btn btn-gold" target="_blank" rel="noopener" href="https://wa.me/918690442078?text=' + encodeURIComponent('Hi SAMRIV, I would like to discuss the "' + m.name + '" ' + word + ' from SAMRIV Exclusive.') + '">Discuss with SAMRIV</a></article>';
     }).join('');
+  }
+  function drawBacktest() {
+    var el = $('#pkBt'); if (!el || !P.backtest || !P.backtest.length) return;
+    el.innerHTML = '<h4>Did this method work in the past?</h4><p>We ran the NAV-based part of the score (downside, consistency, long-term return) as it would have looked on each date, took the top 30% of each equity category, and checked the next 3 years.</p>' +
+      '<table class="fl-table bt-t"><thead><tr><th>Scored on</th><th>Funds picked</th><th>Beat category median</th><th>Average extra return</th></tr></thead><tbody>' +
+      P.backtest.map(function (b) { return '<tr><th>' + mon(b.asof) + '</th><td>' + b.picks + '</td><td>' + b.hit + '%</td><td class="' + (b.excess >= 0 ? 'pos' : 'neg') + '">' + (b.excess >= 0 ? '+' : '') + b.excess.toFixed(2) + '% a year</td></tr>'; }).join('') +
+      '</tbody></table><p class="fl-note">A hit rate above 50% means the picks did better than a random fund in the same category. Funds that closed or merged since are not in the data, which flatters every result a little. Past results do not guarantee future results.</p>';
   }
 })();

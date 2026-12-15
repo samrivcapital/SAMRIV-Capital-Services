@@ -147,6 +147,7 @@
       <div class="ex-tabs" role="tablist" aria-label="SAMRIV Exclusive">
         <button type="button" role="tab" data-ex-tab="stocks" class="on" aria-selected="true">Stock → Funds</button>
         <button type="button" role="tab" data-ex-tab="picks" aria-selected="false">Fund picks</button>
+        <button type="button" role="tab" data-ex-tab="goals" aria-selected="false">By goal</button>
         <button type="button" role="tab" data-ex-tab="models" aria-selected="false">Model portfolios</button>
       </div>
 
@@ -162,19 +163,26 @@
         <p class="ex-meta" id="pkMeta">Loading…</p>
         <div class="pk-cats" id="pkCats"></div>
         <div class="pk-list" id="pkList"></div>
+        <div class="pk-bt" id="pkBt"></div>
         <details class="pk-method"><summary>How SAMRIV scores funds (7 pillars)</summary>
           <ul>
-            <li><b>Cost &amp; structure (10):</b> expense ratio vs the category, years of track record.</li>
-            <li><b>Downside &amp; risk (22):</b> downside capture, upside/downside capture ratio, average and maximum fall, recovery time, Sortino ratio, Ulcer index. Volatility alone is not penalised.</li>
-            <li><b>Consistency (22):</b> share of rolling 3-year and 1-year periods beating the category, steadiness of yearly excess return, information ratio, alpha, how often it fell into the bottom quarter.</li>
-            <li><b>Long-term return (3):</b> 10-year (else 5-year) return only. 1-year return is ignored.</li>
-            <li><b>Size (10):</b> fund size against category limits (mid cap ₹40,000 Cr, small cap ₹30,000 Cr) and very small funds.</li>
-            <li><b>Portfolio quality (13):</b> number of stocks, top-10 weight, cash, market-cap drift month on month, biggest sector weight.</li>
+            <li><b>Cost &amp; structure (10):</b> expense ratio vs the category, years of track record, estimated portfolio turnover.</li>
+            <li><b>Downside &amp; risk (22):</b> downside capture, upside/downside capture ratio, average and maximum fall, longest time under water, Sortino ratio, Ulcer index (last 5 years). Volatility alone is not penalised.</li>
+            <li><b>Consistency (22):</b> share of rolling 3- and 5-year periods beating the benchmark (via its index fund) and the category, calendar-year and quarterly beat rate, steadiness of yearly excess return, information ratio, positive alpha in rolling 3-year windows, how often it sat in the bottom quarter.</li>
+            <li><b>Long-term return (3):</b> average rolling 7-year return (5-year if the fund is younger). 1-year return is ignored.</li>
+            <li><b>Size &amp; flows (10):</b> fund size against category limits (mid cap ₹40,000 Cr, small cap ₹30,000 Cr), very small funds, net buying last month; 12-month growth once a year of data is collected.</li>
+            <li><b>Portfolio quality (13):</b> active share vs the benchmark, number of stocks, top-10 weight, cash, market-cap drift, biggest sector weight.</li>
             <li><b>People &amp; process (20):</b> fund manager team and tenure where disclosed, fund house equity assets of at least ₹1,000 Cr.</li>
-            <li><b>No weak pillar:</b> the shortlist needs the top 40% of its category on at least 5 of 7 pillars and must not be in the bottom 30% on any pillar, plus category checks (large cap downside capture under 95%, focused funds 30 stocks or fewer, flexi cap and ELSS cash under 10%, at least 3 years of history).</li>
-            <li><b>Data:</b> official AMFI NAVs and the AMCs’ monthly portfolio disclosures, rebuilt every night. Rolling periods use the last 5 years of month-end NAVs. Portfolio turnover, fund flows, liquidity and valuation (P/E) are not yet included.</li>
+            <li><b>No weak pillar:</b> the shortlist needs the top 40% of its category on at least 5 of 7 pillars and must not be in the bottom 30% on any, plus category checks (large cap: downside capture under 95% and beating the benchmark in 70% of rolling 3-year periods; focused: 30 stocks or fewer; flexi cap and ELSS: cash under 10% and no sharp market-cap swing; never in the bottom quarter more than 40% of the time; at least 3 years of history).</li>
+            <li><b>Debt and parking funds</b> are scored on cost, stability, consistency, return and size (5 pillars).</li>
+            <li><b>Data:</b> full AMFI NAV history since launch, the AMCs’ monthly portfolio disclosures and AMFI scheme details, rebuilt every night. Not yet included: liquidity (days to sell), portfolio P/E and ROE.</li>
           </ul>
         </details>
+      </div>
+
+      <div data-ex-pane="goals" hidden>
+        <p class="ex-meta">Ready baskets for common goals, filled each night with the best-scoring funds of each category (low overlap between them).</p>
+        <div class="md-list" id="glList"></div>
       </div>
 
       <div data-ex-pane="models" hidden>

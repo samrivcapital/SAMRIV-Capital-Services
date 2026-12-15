@@ -9,7 +9,7 @@
 
 Inputs: data/funds.json (returns, TER, 3-year risk ratios vs category), data/xray/* (holdings, AUM, monthly NAVs,
 category index, managers), fund-manager start dates from api.tigzig.com (AMFI scheme documents).
-Not available, so not used: turnover, net flows, liquidity days, portfolio P/E and ROE, active share.
+The scorecard itself is in exclusive_score.py.
 """
 import datetime as dt, glob, json, math, os, statistics as stt, sys, urllib.request, urllib.parse
 
@@ -293,7 +293,9 @@ if __name__ == '__main__':
     except Exception as e:
         print('stock list not updated:', e, file=sys.stderr)
     try:
-        build_picks(amcs)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import exclusive_score          # 7-pillar scorecard v2: full NAV history, benchmark, back-test, goal baskets
+        exclusive_score.run(amcs)
     except Exception as e:
         import traceback; traceback.print_exc()
         print('scorecard not updated:', e, file=sys.stderr)
