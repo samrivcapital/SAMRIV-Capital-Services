@@ -592,12 +592,12 @@
   // short cards are shrunk a little to fit one page; small footer with page numbers on every page
   function pdfOf(cvs) {
     var J = window.jspdf && window.jspdf.jsPDF; if (!J) throw new Error('lib');
-    var doc = new J({ unit: 'mm', format: 'a4', compress: true }), W = 210, H = 297, M = 10, TOP = 12, BOT = 14, first = true, labels = [];
+    var doc = new J({ unit: 'mm', format: 'a4', compress: true }), W = 210, H = 297, M = 10, TOP = 12, BOT = 14, first = false, labels = [''], starts = [];
     var pw = W - 2 * M, ph = H - TOP - BOT;
     var img = function (cv, y, h) { var c = document.createElement('canvas'); c.width = cv.width; c.height = h; c.getContext('2d').drawImage(cv, 0, y, cv.width, h, 0, 0, cv.width, h); return c.toDataURL('image/jpeg', 0.9); };
     cvs.forEach(function (cv) {
       var k = cv.width / pw, pageH = ph * k;          // canvas px per page
-      if (!first) doc.addPage(); first = false;
+      if (!first) doc.addPage(); first = false; starts.push(doc.getNumberOfPages());
       if (cv.height <= pageH * 1.32) {                 // fits (or nearly fits) one page: shrink slightly
         var sc = Math.min(1, pageH / cv.height), w = pw * sc;
         doc.addImage(img(cv, 0, cv.height), 'JPEG', M + (pw - w) / 2, TOP, w, cv.height / k * sc); labels.push(''); return;
@@ -620,6 +620,7 @@
         y = end; n++;
       }
     });
+    cover(doc, cvs, starts, W, H, M, pw);
     if (window.samrivWatermark) window.samrivWatermark(doc);
     var N = doc.getNumberOfPages();
     for (var i = 1; i <= N; i++) {
@@ -630,6 +631,45 @@
       doc.text('Page ' + i + ' of ' + N, W - M, H - 6, { align: 'right' });
     }
     return doc;
+  }
+
+
+  // PDF cover: logo strip, report title, data month, contents with page numbers, how to read it
+  function pdfText(t) { return String(t == null ? '' : t).replace(/₹/g, 'Rs ').replace(/[–—]/g, '-').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/→/g, 'to').replace(/…/g, '...').replace(/[^\x20-\x7E\xA0-\xFF]/g, ''); }
+  function cover(doc, cvs, starts, W, H, M, pw) {
+    doc.setPage(1);
+    var c0 = cvs[0], y = 14;
+    if (c0 && c0._head) { var k = c0.width / pw, hh = c0._head[1] - c0._head[0], cc = document.createElement('canvas'); cc.width = c0.width; cc.height = hh;
+      cc.getContext('2d').drawImage(c0, 0, c0._head[0], c0.width, hh, 0, 0, c0.width, hh); doc.addImage(cc.toDataURL('image/jpeg', 0.92), 'JPEG', M, y, pw, hh / k); y += hh / k + 18; }
+    doc.setTextColor(162, 122, 58); doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.text('FUND X-RAY REPORT', M, y); y += 11;
+    doc.setTextColor(28, 28, 28); doc.setFont('times', 'normal'); doc.setFontSize(28);
+    doc.splitTextToSize(pdfText(c0 ? c0._title : 'Fund X-Ray'), pw).slice(0, 3).forEach(function (ln) { doc.text(ln, M, y); y += 11; });
+    y += 2; doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(112, 108, 102);
+    var made = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+    doc.text(pdfText('Portfolio data: ' + mon(IDX.latest) + ' disclosures   |   Prepared ' + made + '   |   samriv.in'), M, y); y += 14;
+    doc.setDrawColor(226, 220, 208); doc.setLineWidth(0.3); doc.line(M, y, W - M, y); y += 10;
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.setTextColor(162, 122, 58); doc.text('CONTENTS', M, y); y += 8;
+    cvs.forEach(function (cv, i) {
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(11); doc.setTextColor(28, 28, 28);
+      var t = pdfText(cv._kind + (cv._title && i ? ' - ' + cv._title : '')), pg = 'Page ' + starts[i];
+      t = doc.splitTextToSize(t, pw - 30)[0];
+      doc.text(t, M, y); doc.setTextColor(112, 108, 102); doc.text(pg, W - M, y, { align: 'right' });
+      doc.setDrawColor(236, 231, 222); doc.setLineDashPattern && doc.setLineDashPattern([0.6, 1.2], 0);
+      doc.line(M + doc.getTextWidth(t) + 3, y - 1, W - M - doc.getTextWidth(pg) - 3, y - 1); doc.setLineDashPattern && doc.setLineDashPattern([], 0); y += 9;
+    });
+    y += 8; doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.setTextColor(162, 122, 58); doc.text('HOW TO READ THIS REPORT', M, y); y += 7;
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); doc.setTextColor(60, 58, 54);
+    ['Holdings and weights are taken from the monthly portfolio each fund house publishes under SEBI rules.',
+     'Buys and sells compare two month-ends: fresh buy = new stock, exit = stock fully sold, increased / decreased = quantity changed.',
+     'Rupee values of buys and sells are SAMRIV estimates (change in quantity x month-end price); actual trade prices differ.',
+     'Returns are for the Regular plan, growth option, from AMFI NAVs, compared with the category average.',
+     'Market cap (large / mid / small) follows the AMFI list; sectors follow the fund house disclosure.'].forEach(function (b) {
+      doc.splitTextToSize(b, pw - 6).forEach(function (ln, j) { if (!j) doc.text('-', M, y); doc.text(ln, M + 5, y); y += 5; }); y += 1.5;
+    });
+    y = Math.max(y + 8, H - 62);
+    doc.setFillColor(246, 242, 235); doc.roundedRect(M, y, pw, 34, 3, 3, 'F');
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(8.2); doc.setTextColor(96, 92, 86);
+    doc.text(doc.splitTextToSize('Important: this report is generated through SAMRIV\'s AI-assisted process from public portfolio disclosures and may contain errors; please check the AMC\'s official disclosure before acting on any number. It is for information and education only and is not investment advice or a recommendation to buy, sell or hold any security or scheme. Mutual fund investments are subject to market risks, read all scheme related documents carefully.', pw - 10), M + 5, y + 7);
   }
 
   function bindTools() {

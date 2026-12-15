@@ -147,7 +147,9 @@ table.perf { min-width: 600px; }
 .ring b { font-family: var(--serif); font-size: 44px; font-weight: 500; line-height: 1; }
 .ring small { display: block; max-width: 72%; margin: 2px auto 0; font-size: 10px; line-height: 1.25; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-@media (min-width: 720px) { .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 720px) { .kpis { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.kpis .kpi:last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (min-width: 720px) { .kpis .kpi:last-child:nth-child(odd) { grid-column: auto; } }
 .kpi { background: var(--bg2); border-radius: 16px; padding: 14px 16px; }
 .kpi small { display: block; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .kpi b { font-family: var(--serif); font-size: 26px; font-weight: 500; font-variant-numeric: tabular-nums; }
@@ -432,6 +434,7 @@ html.embed, html.embed body { background: transparent; }
         <div class="kpi"><small>Schemes</small><b id="kSch">–</b></div>
         <div class="kpi"><small>Fund houses</small><b id="kAmc">–</b></div>
         <div class="kpi"><small>Equity share</small><b id="kEq">–</b></div>
+        <div class="kpi"><small>Yearly cost (TER)</small><b id="kCost">–</b></div>
       </div>
     </div>
 
@@ -971,6 +974,7 @@ html.embed, html.embed body { background: transparent; }
     return res;
   }
   function monName(m) { var p = str(m).split('-'); return p.length === 2 ? ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+p[1] - 1] + ' ' + p[0] : str(m); }
+  function terOf(d, name) { var t = (d && d.ter) || {}, v = /\bdirect\b/i.test(str(name)) ? t.direct : t.regular; v = num(v); return v != null && v > 0 && v < 5 ? v : null; }
   function uniqArr(a) { var o = {}; return a.filter(function (x) { return x && !o[x] && (o[x] = 1); }); }
   function ovText(o) {
     if (!o || o.score == null) return '';
@@ -1081,6 +1085,10 @@ html.embed, html.embed body { background: transparent; }
       var an = await sample.json(analysisPrompt(prof, holdings, total, perfInfo, $('#cNotes').value.trim(), ex, ovl), { signal: ctl.signal, modelTier: 'default', effort: 'medium', onText: function (u) { var n = (u.text.match(/"verdict"/g) || []).length; work(n ? 'Writing scheme-wise analysis (' + Math.min(n, holdings.length) + ' of ' + holdings.length + ' schemes)…' : 'Writing key insights…'); } });
       last = { prof: prof, r: clean(an, holdings, total, ex, perfInfo), date: new Date(), dropped: dropped };
       last.r.overlap = ovl;
+      (function (r) { var v = 0, c = 0; r.schemes.forEach(function (x) { if (x.ter != null && x.value) { v += x.value; c += x.value * x.ter / 100; } });
+        r.cost = v ? { pct: c / v * 100, yearly: r.total ? c / v * r.total : c, cover: r.total ? v / r.total * 100 : null } : null;
+        var big = r.schemes.filter(function (x) { return x.weight; }).sort(function (a, b) { return b.weight - a.weight; })[0];
+        r.top = big ? { name: big.name, w: big.weight } : null; })(last.r);
       showReport(last);
     } catch (err) {
       go(3);
@@ -1124,7 +1132,7 @@ html.embed, html.embed body { background: transparent; }
         group: d.category_group_clean || null, value_rs: h.value, weight_pct: total && h.value ? pct(h.value / total * 100) : null,
         invested_rs: h.invested,
         fund_aum_cr: ad.fund_aum_cr_all_plans || null, riskometer: ad.riskometer || null, benchmark: ad.benchmark || null,
-        launch: ssd.allotment_date || null, lead_manager: mgr ? mgr.name + (mgr.since ? ' (since ' + mgr.since.slice(0, 4) + ')' : '') : null,
+        expense_ratio_pct: terOf(d, h.match ? h.match.scheme_name : h.scheme), launch: ssd.allotment_date || null, lead_manager: mgr ? mgr.name + (mgr.since ? ' (since ' + mgr.since.slice(0, 4) + ')' : '') : null,
         returns: h.perf ? {
           '1y': { fund: pct(h.perf[1].r), category_avg: pct(h.perf[1].avg), rank: h.perf[1].rank, of: h.perf[1].of },
           '3y_cagr': { fund: pct(h.perf[3].r), category_avg: pct(h.perf[3].avg), rank: h.perf[3].rank, of: h.perf[3].of },
@@ -1153,6 +1161,7 @@ html.embed, html.embed body { background: transparent; }
       '- One weak year alone is not a reason to exit; weigh 3y and 5y more. Mention when a scheme is too new for 3y/5y data.',
       '- Plain English, short sentences, specific to each scheme. Amounts in lakhs (L) or crores (Cr), e.g. "Rs 2.4 L".',
       '- Treat hybrid funds by approximate equity/debt split when computing allocation.',
+      '- Expense ratio (expense_ratio_pct) is the yearly cost already inside the NAV; mention it only when it is clearly high for the category, and never as a reason to change plan type.',
       '- Use the overlap data: a pair over 50% overlap is a strong reason to consider "Consolidate" for the weaker fund; mention high overlap in "role" and in key insights. Low overlap supports keeping both.',
       '- Look for: too many schemes (over 8-10) or fund houses, two funds of the same category, very small holdings (under 3% weight) that do not move the needle, and concentration in a single sector theme.',
       '- Do not predict future returns.',
@@ -1181,7 +1190,7 @@ html.embed, html.embed body { background: transparent; }
       return {
         name: h.match ? h.match.scheme_name : h.scheme, cat: h.cat || (h.match && h.match.category_sub) || '', amc: d.amc || h.amc,
         value: h.value, weight: total && h.value ? h.value / total * 100 : null, perf: h.perf || null,
-        aum: num(ad.fund_aum_cr_all_plans), risk: str(ad.riskometer), bench: str(ad.benchmark), launch: str(ssd.allotment_date),
+        aum: num(ad.fund_aum_cr_all_plans), risk: str(ad.riskometer), bench: str(ad.benchmark), launch: str(ssd.allotment_date), ter: terOf(d, h.match ? h.match.scheme_name : h.scheme),
         mgr: mgr ? str(mgr.name) + (mgr.since ? ' (since ' + String(mgr.since).slice(0, 4) + ')' : '') : '',
         verdict: /^(Continue|Monitor|Review|Consolidate|Reduce|Exit)$/.test(s.verdict) ? s.verdict : 'Review',
         performance: str(s.performance), consistency: str(s.consistency), role: str(s.role), fit: str(s.risk_fit),
@@ -1337,6 +1346,8 @@ html.embed, html.embed body { background: transparent; }
     $('#rScore').textContent = r.score;
     var C = 2 * Math.PI * 52; $('#ringArc').setAttribute('stroke-dasharray', (r.score / 100 * C).toFixed(1) + ' ' + C.toFixed(1));
     $('#kVal').textContent = inr(r.total); $('#kSch').textContent = r.schemes.length || '–'; $('#kAmc').textContent = r.num_amcs || '–'; $('#kEq').textContent = Math.round(r.alloc.Equity) + '%';
+    $('#kCost').textContent = r.cost ? r.cost.pct.toFixed(2) + '% · ' + inr(r.cost.yearly) : '–';
+    $('#kCost').title = r.cost ? 'Value-weighted expense ratio of your schemes, already taken out of the NAV (covers ' + Math.round(r.cost.cover || 100) + '% of the portfolio)' : '';
 
     var ins = $('#rIns'); ins.innerHTML = ''; r.insights.forEach(function (t) { ins.appendChild(el('li', '', t)); });
 
@@ -1408,7 +1419,7 @@ html.embed, html.embed body { background: transparent; }
         m.appendChild(b);
       });
       c.appendChild(m);
-      var facts = [s.aum != null ? 'Fund size ' + crore(s.aum) : '', s.mgr ? 'Manager ' + s.mgr : '', s.launch ? 'Launched ' + s.launch.slice(0, 4) : '', s.bench ? 'Benchmark ' + s.bench : ''].filter(Boolean);
+      var facts = [s.aum != null ? 'Fund size ' + crore(s.aum) : '', s.ter != null ? 'Expense ratio ' + s.ter.toFixed(2) + '%' : '', s.mgr ? 'Manager ' + s.mgr : '', s.launch ? 'Launched ' + s.launch.slice(0, 4) : '', s.bench ? 'Benchmark ' + s.bench : ''].filter(Boolean);
       if (facts.length) c.appendChild(el('p', 'sc-facts', facts.join(' · ')));
       var txt = el('div', 'sc-txt');
       [['Performance', s.performance], ['Consistency', s.consistency], ['Role in your portfolio', s.role], ['Fit with your profile', s.fit]].forEach(function (pair) {
@@ -1615,7 +1626,12 @@ html.embed, html.embed body { background: transparent; }
     d.setFont('helvetica', 'normal'); d.setFontSize(6.2); ink(GREY); d.text('HEALTH SCORE', gx, gy + 46, { align: 'center' });
     var kw = (W - 2 * M - 110 - 18) / 4;
     kpi(M, kw, 'Portfolio value', inr(r.total, 'Rs '), ''); kpi(M + (kw + 6), kw, 'Risk profile', p.name, ''); kpi(M + 2 * (kw + 6), kw, 'Schemes', String(r.schemes.length), (r.num_amcs || '-') + ' fund houses'); kpi(M + 3 * (kw + 6), kw, 'Equity share', Math.round(r.alloc.Equity) + '%', 'Suggested ' + p.mix.Equity + '%');
-    y += 78;
+    y += 86;
+    var extra = [];
+    if (r.cost) extra.push('Cost: your schemes charge ' + r.cost.pct.toFixed(2) + '% a year on average (expense ratio, already inside the NAV), about ' + ascii(inr(r.cost.yearly, 'Rs ')) + ' a year on this portfolio.');
+    if (r.top && r.top.w >= 30) extra.push('Concentration: ' + ascii(shortName(r.top.name)) + ' is ' + r.top.w.toFixed(0) + '% of the portfolio.');
+    if (r.overlap && r.overlap.score != null) extra.push('Overlap: ' + r.overlap.score.toFixed(1) + '% (' + r.overlap.level.toLowerCase() + ') between your equity funds. Details on page 2.');
+    if (extra.length) { extra.forEach(function (t) { para(t, 8.6, GREY); }); y += 4; }
     h2('Key insights'); bullets(r.insights); y += 6;
     h2('Asset allocation', 'Your current mix compared with the mix suggested for a ' + p.name + ' investor.');
     legendRow(['Equity', 'Debt', 'Gold'].concat(r.alloc.Other ? ['Other'] : []).map(function (k) { return [k, PC[k]]; }), M + 92, y); y += 12;
@@ -1743,7 +1759,7 @@ html.embed, html.embed body { background: transparent; }
         d.setFont('helvetica', 'normal'); d.setFontSize(6.5); ink(GREY); d.text(ascii(t[2]), xx + 8, y + 35);
       });
       y += 52;
-      if (s.mgr || s.launch || s.bench) { para([s.mgr ? 'Manager ' + s.mgr : '', s.launch ? 'Launched ' + s.launch.slice(0, 4) : '', s.bench ? 'Benchmark ' + s.bench : ''].filter(Boolean).join('   |   '), 7.6, GREY); y += 2; }
+      if (s.mgr || s.launch || s.bench || s.ter != null) { para([s.ter != null ? 'Expense ratio ' + s.ter.toFixed(2) + '%' : '', s.mgr ? 'Manager ' + s.mgr : '', s.launch ? 'Launched ' + s.launch.slice(0, 4) : '', s.bench ? 'Benchmark ' + s.bench : ''].filter(Boolean).join('   |   '), 7.6, GREY); y += 2; }
       [['Performance', s.performance], ['Consistency', s.consistency], ['Role', s.role], ['Profile fit', s.fit]].forEach(function (pr) {
         if (!pr[1]) return; d.setFont('helvetica', 'bold'); d.setFontSize(8.8); var lw = d.getTextWidth(pr[0] + ':') + 6;
         var lines = d.splitTextToSize(ascii(pr[1]), W - 2 * M - lw); need(lines.length * 12 + 2);
