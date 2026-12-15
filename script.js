@@ -698,6 +698,7 @@
     var text = 'Hi SAMRIV Capital Services,\n\nName: ' + name + '\nMobile: ' + phone + '\nCity: ' + d.get('city') +
       '\nInterested in: ' + d.get('interest') + (d.get('msg') ? '\nMessage: ' + String(d.get('msg')).trim() : '');
     var url = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text);
+    if (window.samrivLead) window.samrivLead({ source: 'Call-back form', name: name, phone: phone, details: 'City: ' + d.get('city') + ', interested in: ' + d.get('interest') + (d.get('msg') ? ', message: ' + String(d.get('msg')).trim().slice(0, 300) : '') });
     var win = null;
     try { win = window.open(url, '_blank'); } catch (x) {}
     if (!win) {

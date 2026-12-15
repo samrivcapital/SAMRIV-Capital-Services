@@ -32,3 +32,22 @@ I put the URL in the website and push. The review goes live right away.
 - Gmail sends about 100 emails a day from a free account.
 - If the script code changes later: **Deploy → Manage deployments → ✎ Edit → Version: New version → Deploy**. The URL stays the same.
 - Optional WhatsApp alert: script properties `WA_TOKEN`, `WA_PHONE_ID`, `WA_TO`, `WA_TEMPLATE` (WhatsApp Cloud API).
+
+## Lead follow-up (Leads tab, WhatsApp alert, follow-up emails) – added 15 Dec 2026
+
+1. Open the Apps Script project → replace all of **Code.gs** with the new backend/Code.gs → **Save**.
+2. **Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy** (the web app link stays the same).
+3. In the editor choose the function **setupFollowUpTrigger** → **Run** → allow the permissions.
+   - This creates the **Leads** tab in your Google Sheet and turns on the follow-up emails (every morning, about 10 am IST).
+4. WhatsApp alert on your own phone (free, optional):
+   - Save **+34 644 51 95 23** in your phone as "CallMeBot".
+   - From your WhatsApp number send it: `I allow callmebot to send me messages`
+   - It replies with an **apikey**.
+   - In **Project Settings → Script properties** add `CALLMEBOT_PHONE` = `918690442078` (your number with 91) and `CALLMEBOT_KEY` = the apikey.
+
+How it works
+- Every portfolio review, risk profile, goal plan and website call-back request is added to **Leads** with Status **New**.
+- You get an email alert at once (and a WhatsApp alert if step 4 is done).
+- Clients who gave an email get a short, polite email on **day 2** and **day 7**, only while their Status is **New**.
+- Change Status to Contacted / Meeting fixed / Became client / Not interested / Stop emails and the emails stop for that person.
+- To pause all follow-up emails: add the Script property `FOLLOWUPS` = `off`.

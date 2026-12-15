@@ -10,6 +10,13 @@
  *   action "submit"  – emails the PDF to the client from SAMRIV Gmail, sends a lead alert
  *                      to SAMRIV, logs the review in a Google Sheet, optional WhatsApp alert
  *   action "subscribe" – newsletter sign-up from the Knowledge Centre (sheet tab "Subscribers")
+ *   action "lead"    – call-back form on the website (sheet tab "Leads")
+ *
+ * Leads: every review, risk profile, goal plan and call-back request is also added to the sheet tab "Leads"
+ * (one list for follow-up, with a Status column you fill in). You get an email alert at once and, if set up,
+ * a WhatsApp alert on your own phone (free CallMeBot service: CALLMEBOT_PHONE + CALLMEBOT_KEY).
+ * Run setupFollowUpTrigger() once: every morning followUps() emails clients who left an email
+ * (day 2 and day 7 after their request) until you change their Status from "New".
  *
  * Newsletter: sendNewsletter() emails the latest Market update from samriv.in to every subscriber.
  * Run setupNewsletterTrigger() once to send it automatically every morning (weekly subscribers: Saturdays).
@@ -21,6 +28,8 @@
  *   NOTIFY_EMAIL        where lead alerts go (default: samrivcapital@gmail.com)
  *   MAX_REVIEWS_PER_DAY safety cap on Claude calls per day (default 60 → about 30 reviews)
  *   WA_TOKEN, WA_PHONE_ID, WA_TO, WA_TEMPLATE   (optional) WhatsApp Cloud API alert
+ *   CALLMEBOT_PHONE, CALLMEBOT_KEY   (optional) free WhatsApp alert to your own phone (see SETUP.md)
+ *   FOLLOWUPS           set to "off" to pause the client follow-up emails
  */
 
 var SENDER_NAME = 'SAMRIV Capital Services';
@@ -43,6 +52,7 @@ function doPost(e) {
       case 'navon': return out(navOn(String(data.date || '')));
       case 'submit': return out(submit(props, data));
       case 'subscribe': return out(subscribe(props, data));
+      case 'lead': return out(lead(props, data));
       case 'ping': return out({ ok: true });
       default: return out({ ok: false, error: 'unknown action' });
     }
@@ -218,12 +228,14 @@ function submit(props, data) {
     GmailApp.sendEmail(notify, 'New risk profile: ' + name + ' (' + phone + ') – ' + clean(s.riskProfile, 40),
       clean(data.leadText, 4000) || ('Name: ' + name + '\nMobile: ' + phone), { name: 'SAMRIV Website', attachments: pdf ? [pdf.copyBlob()] : [] });
     riskSheet(props).appendRow([new Date(), name, "'" + phone, clean(s.riskProfile, 40), num(s.capacity), num(s.attitude), num(s.knowledge), clean(s.ref, 30)]);
+    addLead(props, 'Risk profile', name, phone, email, 'Profile: ' + clean(s.riskProfile, 40));
     return { ok: true, clientMailed: false };
   }
   if (data.kind === 'goal') {                     // goal plan from goal-planner.html
     GmailApp.sendEmail(notify, 'New goal plan: ' + name + ' (' + phone + ') – ' + num(s.goals) + ' goals, SIP Rs ' + num(s.totalSip) + '/month',
       clean(data.leadText, 4000) || ('Name: ' + name + '\nMobile: ' + phone), { name: 'SAMRIV Website', attachments: pdf ? [pdf.copyBlob()] : [] });
     goalSheet(props).appendRow([new Date(), name, "'" + phone, email, num(s.goals), clean(s.goalList, 500), num(s.totalSip), num(s.oneTime), clean(s.ref, 30)]);
+    addLead(props, 'Goal plan', name, phone, email, num(s.goals) + ' goals, SIP Rs ' + num(s.totalSip) + '/month');
     return { ok: true, clientMailed: false };
   }
   if (data.notifySamriv !== false) {
@@ -232,6 +244,7 @@ function submit(props, data) {
     sheet(props).appendRow([new Date(), name, "'" + phone, email, clean(s.riskProfile, 40), num(s.portfolioValue), num(s.schemes),
       num(s.equityPct), num(s.healthScore), clean(s.actions, 500), clean(s.topInsight, 500), clientMailed ? 'Yes' : 'No']);
     try { whatsapp(props, name, phone, s); } catch (err) {}
+    addLead(props, 'Portfolio review', name, phone, email, 'Value Rs ' + num(s.portfolioValue) + ', ' + num(s.schemes) + ' schemes, health ' + num(s.healthScore) + (clean(s.actions, 200) ? '; action: ' + clean(s.actions, 200) : ''));
   } else if (clientMailed) {
     GmailApp.sendEmail(notify, 'Report emailed to ' + name + ' (' + phone + ')', 'The portfolio review report was emailed to ' + email + '.', { name: 'SAMRIV Website' });
   }
@@ -295,6 +308,91 @@ function whatsapp(props, name, phone, s) {
       { type: 'text', text: name }, { type: 'text', text: phone }, { type: 'text', text: String(s.riskProfile || '-') }, { type: 'text', text: String(s.healthScore || '-') }] }] } })
   });
   return res.getResponseCode() < 300 ? 'sent' : 'failed: ' + res.getResponseCode();
+}
+
+
+/* ======================= Leads + follow-up ======================= */
+// Call-back form on the website
+function lead(props, d) {
+  var name = clean(d.name, 80), phone = String(d.phone || '').replace(/\D/g, '').slice(-10), email = clean(d.email, 120);
+  if (!name || !/^[6-9]\d{9}$/.test(phone)) return { ok: false, error: 'invalid details' };
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) email = '';
+  if (!rateOk(phone)) return { ok: false, error: 'too many requests' };
+  var src = clean(d.source, 40) || 'Website', details = clean(d.details, 600);
+  var notify = props.getProperty('NOTIFY_EMAIL') || 'samrivcapital@gmail.com';
+  GmailApp.sendEmail(notify, 'New call-back request: ' + name + ' (' + phone + ')', 'Name: ' + name + '\nMobile: ' + phone + (email ? '\nEmail: ' + email : '') + '\nFrom: ' + src + '\n' + details +
+    '\n\nCall or WhatsApp: https://wa.me/91' + phone, { name: 'SAMRIV Website' });
+  addLead(props, src, name, phone, email, details);
+  return { ok: true };
+}
+function leadsSheet(props) {
+  sheet(props);  // makes sure the spreadsheet exists
+  var ss = SpreadsheetApp.openById(props.getProperty('SHEET_ID')), sh = ss.getSheetByName('Leads');
+  if (!sh) {
+    sh = ss.insertSheet('Leads', 0);
+    sh.appendRow(['Date', 'Source', 'Name', 'Mobile', 'Email', 'Details', 'Status', 'Follow-up email 1', 'Follow-up email 2', 'Notes', 'WhatsApp link']);
+    sh.setFrozenRows(1);
+    sh.getRange('G2:G').setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(['New', 'Contacted', 'Meeting fixed', 'Became client', 'Not interested', 'Stop emails'], true).build());
+  }
+  return sh;
+}
+// one row per lead in "Leads" + WhatsApp alert to SAMRIV's own phone
+function addLead(props, source, name, phone, email, details) {
+  try {
+    leadsSheet(props).appendRow([new Date(), source, name, "'" + phone, email || '', clean(details, 600), 'New', '', '', '', 'https://wa.me/91' + phone]);
+  } catch (err) {}
+  try { waAlert(props, 'New lead (' + source + '): ' + name + ', ' + phone + (details ? ' - ' + clean(details, 200) : '') + ' | wa.me/91' + phone); } catch (err) {}
+}
+// free WhatsApp message to your own number through CallMeBot (https://www.callmebot.com/blog/free-api-whatsapp-messages/)
+function waAlert(props, text) {
+  var to = props.getProperty('CALLMEBOT_PHONE'), key = props.getProperty('CALLMEBOT_KEY');
+  if (!to || !key) return 'skipped';
+  var r = UrlFetchApp.fetch('https://api.callmebot.com/whatsapp.php?phone=' + encodeURIComponent(to) + '&text=' + encodeURIComponent(text) + '&apikey=' + encodeURIComponent(key), { muteHttpExceptions: true });
+  return r.getResponseCode() < 300 ? 'sent' : 'failed: ' + r.getResponseCode();
+}
+// every morning: day-2 and day-7 emails to leads with an email whose Status is still "New"
+function followUps() {
+  var props = PropertiesService.getScriptProperties();
+  if (String(props.getProperty('FOLLOWUPS') || '').toLowerCase() === 'off') return 'paused';
+  var sh = leadsSheet(props), rows = sh.getDataRange().getValues(), now = new Date(), sent = 0, notify = props.getProperty('NOTIFY_EMAIL') || 'samrivcapital@gmail.com';
+  for (var i = 1; i < rows.length; i++) {
+    var r = rows[i], email = String(r[4] || '').trim(), status = String(r[6] || 'New');
+    if (!email || status !== 'New' || !(r[0] instanceof Date)) continue;
+    var days = (now - r[0]) / 86400000, first = String(r[2] || '').split(' ')[0] || 'there';
+    if (days >= 2 && !r[7]) {
+      GmailApp.sendEmail(email, 'Any questions about your ' + String(r[1]).toLowerCase() + '?', fu1(first, r[1]), { name: SENDER_NAME, replyTo: notify, htmlBody: fuHtml(fu1(first, r[1])) });
+      sh.getRange(i + 1, 8).setValue(new Date()); sent++;
+    } else if (days >= 7 && r[7] && !r[8]) {
+      GmailApp.sendEmail(email, 'A free 15-minute call with SAMRIV', fu2(first), { name: SENDER_NAME, replyTo: notify, htmlBody: fuHtml(fu2(first)) });
+      sh.getRange(i + 1, 9).setValue(new Date()); sent++;
+    }
+    if (sent >= 40) break;
+  }
+  return sent + ' follow-up emails sent';
+}
+function fu1(first, source) {
+  return 'Dear ' + first + ',\n\nThank you for using the SAMRIV ' + String(source).toLowerCase() + ' on samriv.in.\n\n' +
+    'If anything in it was unclear, or you would like us to walk you through it, simply reply to this email or WhatsApp us on +91 86904 42078. ' +
+    'Our Chartered Accountant team will be happy to help, free of charge.\n\n' + FU_SIGN;
+}
+function fu2(first) {
+  return 'Dear ' + first + ',\n\nA short note to say we are here when you are ready.\n\n' +
+    'In a free 15-minute call we can look at your goals, your current funds and the next steps, with no obligation. ' +
+    'Reply with a convenient time, or WhatsApp us on +91 86904 42078.\n\n' + FU_SIGN;
+}
+var FU_SIGN = 'Warm regards,\nTeam SAMRIV Capital Services\nAMFI Registered Mutual Fund Distributor | ARN-327357\n' + 'https://samriv.in\n\n' +
+  'Mutual fund investments are subject to market risks, read all scheme related documents carefully.\nTo stop these emails, just reply "stop".';
+function fuHtml(text) {
+  return '<div style="font-family:Arial,sans-serif;color:#1d1d1f;max-width:560px;line-height:1.55">' +
+    '<p style="font-family:Georgia,serif;font-size:22px;letter-spacing:4px;margin:0">SAMRIV</p><p style="font-size:10px;letter-spacing:3px;color:#A27A3A;margin:0 0 18px">CAPITAL SERVICES</p>' +
+    esc(text).replace(/\n\n/g, '</p><p>').replace(/\n/g, '<br>').replace(/^/, '<p>') + '</p></div>';
+}
+// run once from the editor: follow-up emails every morning around 10 am
+function setupFollowUpTrigger() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'followUps') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('followUps').timeBased().everyDays(1).atHour(10).inTimezone('Asia/Kolkata').create();
+  leadsSheet(PropertiesService.getScriptProperties());
+  return 'Follow-up emails will run every morning at about 10 am IST. The "Leads" tab is ready.';
 }
 
 /* ======================= Newsletter ======================= */
