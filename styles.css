@@ -2690,3 +2690,11 @@ a.office:hover b { color: var(--gold); }
   .st-amc tr.st-sch > th { padding-left: 8px !important; border-left: 2px solid var(--gold) !important; }
 }
 .md-tag { margin: 0 0 -4px; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+/* Exclusive tabs: neat 2 x 2 grid on phones instead of a wrapping pill */
+@media (max-width: 640px) {
+  .ex-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; border-radius: 18px; padding: 6px; }
+  .ex-tabs button { border-radius: 12px; padding: 11px 8px; font-size: 13.5px; line-height: 1.25; text-align: center; }
+}
+.ex-tabs button small { display: block; font-size: 10.5px; font-weight: 500; letter-spacing: .06em; opacity: .7; margin-top: 1px; }
+.ex-tabs button { line-height: 1.2; }
+@media (max-width: 640px) { .ex-tabs button { min-height: 50px; display: flex; flex-direction: column; justify-content: center; align-items: center; } }
