@@ -73,15 +73,18 @@
       if (!e.target.closest('.ex-search')) sug.hidden = true;
     });
     $('#stOut').addEventListener('click', function (e) { var b = e.target.closest('[data-flt]'); if (b) { flt = b.getAttribute('data-flt'); all = false; draw(); } if (e.target.closest('[data-all]')) { all = true; draw(); }
+      if (e.target.closest('[data-back]')) { cur = null; $('#stOut').innerHTML = ''; $('#stTop').hidden = false; $('#stSearch').value = ''; try { history.replaceState(null, '', location.pathname + '#stocks'); } catch (x) {} $('#stSearch').focus(); return; }
       var r = e.target.closest('[data-amc]'); if (r) { var k = r.getAttribute('data-amc'); openAmc[k] = !openAmc[k]; draw(); } });
     $('#stOut').addEventListener('keydown', function (e) { var r = e.target.closest('[data-amc]'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); var k = r.getAttribute('data-amc'); openAmc[k] = !openAmc[k]; draw(); var n = $('#stOut [data-amc="' + k.replace(/"/g, '\\"') + '"]'); if (n) n.focus(); } });
   }
   function pick(isin) {
-    $('#stSug').hidden = true; $('#stSearch').value = '';
+    $('#stSug').hidden = true;
+    var row = S && S.stocks.filter(function (x) { return x[0] === isin; })[0]; $('#stSearch').value = row ? row[1] : '';
+    $('#stTop').hidden = true;
     var sh = 0; for (var i = 0; i < isin.length; i++) sh += isin.charCodeAt(i);
     $('#stOut').innerHTML = '<p class="ex-none">Loading…</p>'; $('#stOut').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    fetch('data/exclusive/stk/s' + ('0' + (sh % 64)).slice(-2) + '.json' + V).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (all) {
-      var d = all[isin]; if (!d) throw 0;
+    fetch('data/exclusive/stk/s' + ('0' + (sh % 64)).slice(-2) + '.json' + V).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (sd) {
+      var d = sd[isin]; if (!d) throw 0;
       cur = d; flt = 'all'; all = false; openAmc = {}; draw();
       try { history.replaceState(null, '', '?stock=' + isin + '#stocks'); } catch (e) {}
       $('#stOut').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -119,7 +122,7 @@
     var buy = f.filter(function (x) { return x[7] === 'N' || x[7] === 'I'; }), sell = f.filter(function (x) { return x[7] === 'D' || x[7] === 'X'; });
     var list = flt === 'buy' ? buy : flt === 'sell' ? sell : f;
     var capN = { L: 'Large cap', M: 'Mid cap', S: 'Small cap' }[d.cap] || '';
-    $('#stOut').innerHTML = '<div class="st-head"><div><p class="eyebrow">' + esc(d.sector) + (capN ? ' · ' + capN : '') + '</p><h3>' + esc(d.name) + '</h3></div>' +
+    $('#stOut').innerHTML = '<button type="button" class="st-back" data-back="1">← Most bought / sold by funds</button><div class="st-head"><div><p class="eyebrow">' + esc(d.sector) + (capN ? ' · ' + capN : '') + '</p><h3>' + esc(d.name) + '</h3></div>' +
       '<div class="st-kpis"><div><b>' + held.length + '</b><span>schemes hold it</span></div><div><b>' + cr(d.total) + '</b><span>held by these schemes</span></div>' +
       '<div><b class="' + (d.flow >= 0 ? 'pos' : 'neg') + '">' + (d.flow >= 0 ? '+' : '') + cr(d.flow) + '</b><span>net bought in ' + mon(d.month) + '</span></div>' +
       '<div><b>' + buy.length + ' / ' + sell.length + '</b><span>funds bought / sold</span></div></div></div>' +
