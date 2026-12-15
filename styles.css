@@ -2361,3 +2361,34 @@ a.office:hover b { color: var(--gold); }
 .trio-card .rpt-vis.go .rpt-needle { animation: rptOnce 2.4s ease-in-out 1 forwards; }
 .trio-card .rpt-vis.track .rpt-needle { animation: none; }
 @media (prefers-reduced-motion: reduce) { .trio-card .rpt-vis.go .rpt-needle { animation: none; } }
+
+/* ===== Services page (services.html) ===== */
+.svd-grid { display: grid; gap: 34px; }
+@media (min-width: 960px) { .svd-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 70px; align-items: start; } .svd-head { position: sticky; top: 120px; } }
+.svd-n { font: 600 14px 'Manrope', var(--sans); color: var(--gold); letter-spacing: .2em; }
+.svd-head .kc-h2 { margin: 10px 0 8px; font-size: clamp(38px, 4.6vw, 58px); }
+.svd-tag { margin: 0; color: var(--ink-2); font-size: 18px; }
+.svd-for { margin: 22px 0 0; font-size: 15px; color: var(--ink-2); display: grid; gap: 4px; }
+.svd-for span { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+.svd-stat { margin-top: 26px; padding: 20px 22px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); display: grid; gap: 6px; max-width: 360px; }
+.svd-stat b { font: 600 32px 'Manrope', var(--sans); color: var(--gold); line-height: 1.1; }
+.svd-stat span { font-size: 13.5px; color: var(--ink-2); }
+.svd-what { margin: 0 0 8px; font-size: 18px; line-height: 1.6; color: var(--ink); }
+.svd-body h3 { font-family: var(--serif); font-weight: 500; font-size: 26px; margin: 28px 0 12px; }
+.svd-list, .svd-know { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.svd-list li, .svd-know li { position: relative; padding-left: 28px; color: var(--ink-2); line-height: 1.55; }
+.svd-list li::before { content: ""; position: absolute; left: 2px; top: .45em; width: 14px; height: 8px; border-left: 2px solid var(--gold); border-bottom: 2px solid var(--gold); transform: rotate(-45deg); }
+.svd-know li::before { content: ""; position: absolute; left: 4px; top: .6em; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); opacity: .6; }
+.svd-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.svd-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+@media (min-width: 760px) { .svd-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.svd-steps li { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 24px; display: grid; gap: 8px; align-content: start; }
+.svd-steps b { font: 600 14px 'Manrope', var(--sans); color: var(--gold); letter-spacing: .2em; }
+.svd-steps h3 { font-family: var(--serif); font-weight: 500; font-size: 26px; margin: 0; }
+.svd-steps p { margin: 0; color: var(--ink-2); font-size: 15px; }
+.svd-paid { margin-top: 40px; padding: 26px 28px; border-radius: 22px; border: 1px solid var(--gold); background: var(--gold-soft); max-width: 860px; }
+.svd-paid h3 { font-family: var(--serif); font-weight: 500; font-size: 26px; margin: 0 0 8px; }
+.svd-paid p { margin: 8px 0 0; color: var(--ink-2); line-height: 1.6; }
+.svd-paid a { color: var(--gold); }
+.svd-disc { margin: 34px auto 0; max-width: 640px; font-size: 12.5px; color: rgba(243,239,230,.6); }
+.sx-more { margin: 14px 0 0; }
