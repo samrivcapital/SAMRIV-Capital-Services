@@ -1,5 +1,5 @@
 /* SAMRIV Exclusive (exclusive.html): unlock with name, mobile and email (saved to the SAMRIV Leads sheet),
-   then 1) Stock -> funds, 2) Fund picks by category (7-pillar scorecard), 3) Model portfolios.
+   then 1) Stock -> funds, 2) Fund scorecard by category (7 pillars + evidence score), 3) illustrative allocations by goal and risk level.
    Data: data/exclusive/stocks.json, data/exclusive/stk/<ISIN>.json, data/exclusive/picks.json (built nightly). */
 (function () {
   var $ = function (s, c) { return (c || document).querySelector(s); }, $$ = function (s, c) { return [].slice.call((c || document).querySelectorAll(s)); };
@@ -23,7 +23,7 @@
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return (err.textContent = 'Please enter a valid email address.');
     if (!f.get('ok')) return (err.textContent = 'Please tick the box to agree to be contacted.');
     err.textContent = '';
-    if (window.samrivLead) window.samrivLead({ source: 'SAMRIV Exclusive', name: name, phone: phone, email: email, details: 'Unlocked SAMRIV Exclusive (stock search, fund picks, model portfolios)' });
+    if (window.samrivLead) window.samrivLead({ source: 'SAMRIV Exclusive', name: name, phone: phone, email: email, details: 'Unlocked SAMRIV Exclusive (stock search, fund scorecard, sample allocations)' });
     try { localStorage.setItem(KEY, JSON.stringify({ name: name, at: Date.now() })); } catch (x) {}
     if (window.gtag) gtag('event', 'exclusive_unlock');
     open(); window.scrollTo({ top: app.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' });
@@ -118,13 +118,13 @@
       amcTable(list, d) + '<p class="fl-note">Tap a fund house to see its schemes. Weight = share of the scheme’s portfolio. Bought / sold values are SAMRIV estimates: change in shares × month-end price. Source: monthly portfolio disclosures of the AMCs.</p>';
   }
 
-  /* ---------- 2) fund picks + 3) model portfolios + 4) goal baskets ---------- */
+  /* ---------- 2) fund scorecard + 3) illustrative allocations (risk level, goal) ---------- */
   var P = null, pc = null;
   function initPicks() {
     fetch('data/exclusive/picks.json' + V).then(function (r) { return r.json(); }).then(function (d) {
       P = d; pc = d.cats[0].cat;
       $('#pkMeta').textContent = d.cats.reduce(function (s, c) { return s + c.n; }, 0) + ' schemes scored in ' + d.cats.length + ' categories · NAVs as of ' + (d.navAsOf || '') + ' · refreshed every night';
-      drawPicks(); drawBaskets('#mdList', d.models, 'model portfolio'); drawBaskets('#glList', d.goals || [], 'goal basket'); drawBacktest();
+      drawPicks(); drawMixes('#mdList', d.models, 'sample allocation'); drawMixes('#glList', d.goals || [], 'goal-wise sample allocation'); drawBacktest();
     });
     $('#pkCats').addEventListener('click', function (e) { var b = e.target.closest('[data-cat]'); if (b) { pc = b.getAttribute('data-cat'); drawPicks(); } });
     $('#pkList').addEventListener('click', function (e) { var b = e.target.closest('[data-more]'); if (b) { var r = b.closest('.pk-card'); r.classList.toggle('open'); b.textContent = r.classList.contains('open') ? 'Hide details' : 'Why this score?'; } });
@@ -163,7 +163,7 @@
         row('Track record · Riskometer', f2(f.age) + ' yrs · ' + esc(f.risk || '–'));
       return '<article class="pk-card' + (top ? ' top' : '') + '"><div class="pk-h"><span class="pk-rank">' + (i + 1) + '</span><div><h4>' + esc(f.name) + '</h4><p>' + esc(f.amcName || '') + (f.aum ? ' · ' + cr(f.aum) : '') + (f.ter != null ? ' · Expense ratio ' + f.ter.toFixed(2) + '%' : '') + '</p></div>' +
         '<div class="pk-score"><b>' + f.score.toFixed(0) + '</b><small>/100</small><span>7-pillar</span><b class="ev">' + (f.ev != null ? f.ev.toFixed(0) : '–') + '</b><small>/100</small><span>Evidence</span></div></div>' +
-        (top ? '<p class="pk-badge">★ SAMRIV shortlist · strong on ' + f.strong + ' of ' + np + ' pillars, no weak pillar, and in the top half on the evidence score</p>' :
+        (top ? '<p class="pk-badge">✓ Clears all SAMRIV checks · strong on ' + f.strong + ' of ' + np + ' pillars, no weak pillar, top half on the evidence score</p>' :
           (f.avoid ? '<p class="pk-avoid">Evidence score in the bottom 30% of its category (in past tests, such funds usually trailed the category)</p>' : '') +
           (f.own && !f.avoid ? '<p class="pk-warn">Passes the 7-pillar rules but is in the lower half on the evidence score</p>' : '') +
           (f.weak.length ? '<p class="pk-warn">Weak on: ' + esc(f.weak.join(', ')) + '</p>' : '') + (f.flags.length ? '<p class="pk-warn">' + esc(f.flags.join(' · ')) + '</p>' : '')) +
@@ -171,17 +171,17 @@
         '<button type="button" class="pk-more" data-more="1">Why this score?</button><dl class="pk-det">' + det + '</dl>' +
         '<p class="pk-act">' + (f.id ? '<a class="link-arrow" href="xray.html?amc=' + esc(f.amc) + '&scheme=' + esc(f.id) + '">Fund X-Ray <span aria-hidden="true">→</span></a>' : '') + '<a class="link-arrow" href="fund.html?code=' + f.code + '">Fund details <span aria-hidden="true">→</span></a></p></article>';
     };
-    $('#pkList').innerHTML = '<p class="pk-sum">' + c.n + ' ' + esc(c.cat) + ' schemes scored. <b>' + pass.length + '</b> pass every check' + (pass.length ? '' : ': none this month, so the highest scores are shown with their weak spots') + '.</p>' +
+    $('#pkList').innerHTML = '<p class="pk-sum">' + c.n + ' ' + esc(c.cat) + ' schemes scored. <b>' + pass.length + '</b> clear every check' + (pass.length ? '' : ': none this month, so the highest scores are shown with their weak spots') + '. Scores rank funds inside one category only.</p>' +
       (pass.length ? pass.slice(0, 5).map(function (f, i) { return card(f, i, true); }).join('') : '') +
-      (rest.length ? '<h4 class="pk-sub">' + (pass.length ? 'High scores that miss a check' : 'Highest scores') + '</h4>' + rest.map(function (f, i) { return card(f, i + Math.min(pass.length, 5), false); }).join('') : '');
+      (rest.length ? '<h4 class="pk-sub">' + (pass.length ? 'High scores that miss a check' : 'Highest scores (none clears every check)') + '</h4>' + rest.map(function (f, i) { return card(f, i + Math.min(pass.length, 5), false); }).join('') : '');
   }
-  function drawBaskets(sel, list, word) {
+  function drawMixes(sel, list, word) {
     var el = $(sel); if (!el) return;
     el.innerHTML = list.map(function (m) {
       var codes = m.picks.map(function (p) { return p.code; }).join(',');
-      return '<article class="md-card"><h3>' + esc(m.name) + '</h3>' + (m.horizon ? '<p class="md-hz">' + esc(m.horizon) + '</p>' : '') + '<p class="md-note">' + esc(m.note) + '</p>' +
+      return '<article class="md-card"><p class="md-tag">Illustration · not a recommendation</p><h3>' + esc(m.name) + '</h3>' + (m.horizon ? '<p class="md-hz">' + esc(m.horizon) + '</p>' : '') + '<p class="md-note">' + esc(m.note) + '</p>' +
         '<div class="md-mix">' + m.picks.map(function (p, i) { return '<em class="c' + (i % 6 + 1) + '" style="width:' + p.w + '%" title="' + esc(p.cat) + ' ' + p.w + '%"></em>'; }).join('') + '</div>' +
-        '<ol class="md-picks">' + m.picks.map(function (p, i) { return '<li><i class="cp-dot c' + (i % 6 + 1) + '"></i><span><b>' + esc(p.name) + '</b><small>' + esc(p.cat) + (p.pass ? ' · ★ shortlist' : '') + '</small></span><strong>' + p.w + '%</strong></li>'; }).join('') + '</ol>' +
+        '<ol class="md-picks">' + m.picks.map(function (p, i) { return '<li><i class="cp-dot c' + (i % 6 + 1) + '"></i><span><b>' + esc(p.name) + '</b><small>' + esc(p.cat) + (p.pass ? ' · ✓ clears checks' : '') + '</small></span><strong>' + p.w + '%</strong></li>'; }).join('') + '</ol>' +
         (m.maxOverlap != null ? '<p class="md-ov">Highest overlap between any two equity funds: <b>' + m.maxOverlap + '%</b> · <a href="overlap.html?f=' + codes + '">check overlap</a></p>' : '') +
         '<a class="btn btn-gold" target="_blank" rel="noopener" href="https://wa.me/918690442078?text=' + encodeURIComponent('Hi SAMRIV, I would like to discuss the "' + m.name + '" ' + word + ' from SAMRIV Exclusive.') + '">Discuss with SAMRIV</a></article>';
     }).join('');
@@ -190,10 +190,10 @@
     var el = $('#pkBt'); if (!el || !P.backtest || !P.backtest.length) return;
     var avg = function (k, f) { var xs = P.backtest.map(function (b) { return b[k] && b[k][f]; }).filter(function (x) { return x != null; }); return xs.length ? xs.reduce(function (a, b) { return a + b; }, 0) / xs.length : null; };
     var cell = function (o) { return o ? '<td>' + o.hit + '%</td><td class="' + (o.excess >= 0 ? 'pos' : 'neg') + '">' + (o.excess >= 0 ? '+' : '') + o.excess.toFixed(2) + '%</td><td>' + (o.avoidHit == null ? '–' : o.avoidHit + '%') + '</td>' : '<td>–</td><td>–</td><td>–</td>'; };
-    el.innerHTML = '<h4>Did these scores work in the past?</h4><p>We scored every equity fund as it looked on each date below, using only data available then, and checked the next 3 years against the category median. Two methods: SAMRIV’s 7-pillar weights (the NAV-based part) and the evidence score.</p>' +
+    el.innerHTML = '<h4>Back-test: how these scores did in the past (hypothetical)</h4><p>We scored every equity fund as it looked on each date below, using only data available then, and checked the next 3 years against the category median. Two methods: SAMRIV’s 7-pillar weights (the NAV-based part) and the evidence score.</p>' +
       '<div class="fl-scroll"><table class="fl-table bt-t"><thead><tr><th rowspan="2">Scored on</th><th colspan="3">7-pillar score</th><th colspan="3">Evidence score</th></tr><tr><th>Top 30% beat category</th><th>Extra return a year</th><th>Bottom 30% beat category</th><th>Top 30% beat category</th><th>Extra return a year</th><th>Bottom 30% beat category</th></tr></thead><tbody>' +
       P.backtest.map(function (b) { return '<tr><th>' + mon(b.asof) + '</th>' + cell(b.own) + cell(b.ev) + '</tr>'; }).join('') +
       '<tr class="bt-avg"><th>Average</th><td>' + f2(avg('own', 'hit'), 0) + '%</td><td>' + f2(avg('own', 'excess'), 2) + '%</td><td>' + f2(avg('own', 'avoidHit'), 0) + '%</td><td>' + f2(avg('ev', 'hit'), 0) + '%</td><td>' + f2(avg('ev', 'excess'), 2) + '%</td><td>' + f2(avg('ev', 'avoidHit'), 0) + '%</td></tr>' +
-      '</tbody></table></div><p class="fl-note">50% = no better than a random fund in the same category. What we learnt: no score built on past returns and risk reliably picks next year’s winners; low cost was the steadiest sign of better future returns, and a low evidence score was a useful warning. That is why the shortlist needs both scores to be good. Funds that closed or merged are not in the data, and today’s expense ratios are used for past dates. Past results do not guarantee future results.</p>';
+      '</tbody></table></div><p class="fl-note">50% = no better than a random fund in the same category. What we learnt: no score built on past returns and risk reliably picks next year’s winners; low cost was the steadiest sign of better future returns, and a low evidence score was a useful warning. That is why a fund must do well on both scores to clear the checks. Funds that closed or merged are not in the data, and today’s expense ratios are used for past dates. Past results do not guarantee future results.</p>';
   }
 })();

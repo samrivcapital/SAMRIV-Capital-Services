@@ -8,7 +8,7 @@ Every scheme is scored out of 100 inside its own category on 7 pillars (SAMRIV r
   * the scheme's benchmark, through the index fund that tracks it (data/xray/meta.json "p")
   * AMC monthly portfolios (Fund X-Ray): holdings, cash, buying and selling, market-cap tags
   * scheme details (AUM, expense ratio, managers) from AMFI via api.tigzig.com
-Outputs data/exclusive/picks.json (scorecard, shortlist, model portfolios, goal baskets, back-test).
+Outputs data/exclusive/picks.json (scorecard, funds that clear every check, illustrative allocations by risk level and goal, back-test).
 """
 import datetime as dt, json, math, os, statistics as stt, sys, time, urllib.parse, urllib.request
 

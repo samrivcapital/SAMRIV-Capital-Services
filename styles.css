@@ -2689,3 +2689,4 @@ a.office:hover b { color: var(--gold); }
   .st-amc tr.st-sch { padding: 9px 0 9px 18px; background: none; }
   .st-amc tr.st-sch > th { padding-left: 8px !important; border-left: 2px solid var(--gold) !important; }
 }
+.md-tag { margin: 0 0 -4px; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }

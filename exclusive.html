@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SAMRIV Exclusive | SAMRIV Capital Services</title>
-<meta name="description" content="SAMRIV Exclusive: see which mutual funds hold any stock and what they bought or sold, SAMRIV fund picks in every category from a 7-pillar scorecard, and model portfolios.">
+<meta name="description" content="SAMRIV Exclusive: see which mutual funds hold any stock and what they bought or sold, a 7-pillar fund scorecard for every category, and sample allocations for common goals.">
 <meta property="og:title" content="SAMRIV Exclusive | SAMRIV Capital Services">
 <meta property="og:description" content="Where purpose meets prosperity. AMFI registered Mutual Fund Distributor, ARN-327357.">
 <meta property="og:image" content="https://samriv.in/assets/og-banner.jpg">
@@ -119,11 +119,11 @@
   <div class="container">
     <p class="eyebrow load-in" style="--d:.05s">SAMRIV’s exclusive</p>
     <h1 class="kc-h1 load-in" style="--d:.15s">Research the way<br><em>we do.</em></h1>
-    <p class="kc-lead load-in" style="--d:.3s">Three members-only tools from SAMRIV’s research desk, free for you: who owns which stock, our fund picks in every category, and ready model portfolios.</p>
+    <p class="kc-lead load-in" style="--d:.3s">Three members-only tools from SAMRIV’s research desk, free for you: who owns which stock, a fund scorecard for every category, and sample allocations for common goals.</p>
     <ul class="ex-feats load-in" style="--d:.45s">
       <li><b>Stock → Funds</b><span>Search any stock: every fund that holds it, how much, and what they bought or sold last month</span></li>
-      <li><b>Fund picks</b><span>Every scheme scored out of 100 on 7 pillars inside its category, with a shortlist that has no weak pillar</span></li>
-      <li><b>Model portfolios</b><span>Conservative, Moderate and Aggressive mixes built from the shortlist, with low overlap</span></li>
+      <li><b>Fund scorecard</b><span>Every scheme scored out of 100 on 7 pillars inside its category, with the funds that clear every check marked</span></li>
+      <li><b>Sample allocations</b><span>Illustrative mixes by risk level and by goal, built from funds that clear the checks, with low overlap</span></li>
     </ul>
   </div>
 </section>
@@ -146,9 +146,9 @@
     <div class="ex-app" id="exApp" hidden>
       <div class="ex-tabs" role="tablist" aria-label="SAMRIV Exclusive">
         <button type="button" role="tab" data-ex-tab="stocks" class="on" aria-selected="true">Stock → Funds</button>
-        <button type="button" role="tab" data-ex-tab="picks" aria-selected="false">Fund picks</button>
-        <button type="button" role="tab" data-ex-tab="goals" aria-selected="false">By goal</button>
-        <button type="button" role="tab" data-ex-tab="models" aria-selected="false">Model portfolios</button>
+        <button type="button" role="tab" data-ex-tab="picks" aria-selected="false">Fund scorecard</button>
+        <button type="button" role="tab" data-ex-tab="goals" aria-selected="false">By goal (illustrative)</button>
+        <button type="button" role="tab" data-ex-tab="models" aria-selected="false">By risk level (illustrative)</button>
       </div>
 
       <div data-ex-pane="stocks">
@@ -173,25 +173,25 @@
             <li><b>Size &amp; flows (10):</b> fund size against category limits (mid cap ₹40,000 Cr, small cap ₹30,000 Cr), very small funds, net buying last month; 12-month growth once a year of data is collected.</li>
             <li><b>Portfolio quality (13):</b> active share vs the benchmark, number of stocks, top-10 weight, cash, market-cap drift, biggest sector weight.</li>
             <li><b>People &amp; process (20):</b> fund manager team and tenure where disclosed, fund house equity assets of at least ₹1,000 Cr.</li>
-            <li><b>No weak pillar:</b> the shortlist needs the top 40% of its category on at least 5 of 7 pillars and must not be in the bottom 30% on any, plus category checks (large cap: downside capture under 95% and beating the benchmark in 70% of rolling 3-year periods; focused: 30 stocks or fewer; flexi cap and ELSS: cash under 10% and no sharp market-cap swing; never in the bottom quarter more than 40% of the time; at least 3 years of history).</li>
+            <li><b>No weak pillar:</b> to clear the checks, a fund needs the top 40% of its category on at least 5 of 7 pillars and must not be in the bottom 30% on any, plus category checks (large cap: downside capture under 95% and beating the benchmark in 70% of rolling 3-year periods; focused: 30 stocks or fewer; flexi cap and ELSS: cash under 10% and no sharp market-cap swing; never in the bottom quarter more than 40% of the time; at least 3 years of history).</li>
             <li><b>Debt and parking funds</b> are scored on cost, stability, consistency, return and size (5 pillars).</li>
-            <li><b>Evidence score:</b> a second score weighted by what worked in SAMRIV’s back-test: expense ratio 35, 5-year consistency vs category 20, rolling 3-year beat vs benchmark 10, information ratio 10, downside capture 10, Ulcer index 5, long-term return 10. The shortlist needs a pass on the 7-pillar rules <i>and</i> the top half on the evidence score. The bottom 30% on evidence is marked as a warning.</li>
+            <li><b>Evidence score:</b> a second score weighted by what worked in SAMRIV’s back-test: expense ratio 35, 5-year consistency vs category 20, rolling 3-year beat vs benchmark 10, information ratio 10, downside capture 10, Ulcer index 5, long-term return 10. A fund is marked as clearing the checks only with a pass on the 7-pillar rules <i>and</i> the top half on the evidence score. The bottom 30% on evidence is marked as a warning.</li>
             <li><b>Data:</b> full AMFI NAV history since launch, the AMCs’ monthly portfolio disclosures and AMFI scheme details, rebuilt every night. Not yet included: liquidity (days to sell), portfolio P/E and ROE.</li>
           </ul>
         </details>
       </div>
 
       <div data-ex-pane="goals" hidden>
-        <p class="ex-meta">Ready baskets for common goals, filled each night with the best-scoring funds of each category (low overlap between them).</p>
+        <p class="ex-meta">Illustrative allocations for common goals, filled each night with funds that clear the SAMRIV checks (low overlap between them). They are examples to discuss, not a recommendation for you.</p>
         <div class="md-list" id="glList"></div>
       </div>
 
       <div data-ex-pane="models" hidden>
-        <p class="ex-meta">Built from the SAMRIV shortlist each night. Funds are chosen so no two overlap by 40% or more where possible.</p>
+        <p class="ex-meta">Illustrative allocations by risk level, filled each night with funds that clear the SAMRIV checks. Funds are chosen so no two overlap by 40% or more where possible. Examples to discuss, not a recommendation for you.</p>
         <div class="md-list" id="mdList"></div>
       </div>
 
-      <p class="ex-disc"><b>Please note:</b> SAMRIV Exclusive is research generated through SAMRIV’s scoring process from public AMFI and AMC data, for information and education. It is not personal investment advice: a fund that scores well may not suit your goals or risk profile. Past performance may or may not be sustained in future. Discuss with the SAMRIV expert before investing. Mutual fund investments are subject to market risks, read all scheme related documents carefully. SAMRIV Capital Services is an AMFI-registered Mutual Fund Distributor (ARN-327357).</p>
+      <p class="ex-disc"><b>Please note:</b> SAMRIV Exclusive is research generated by a fixed, published scoring method from public AMFI and AMC data, for information and education. It is not investment advice or a recommendation to buy, sell or hold any scheme, and the sample allocations are illustrations only: a fund or mix that scores well may not suit your goals, time frame or risk profile. Scores, back-test figures and past returns may or may not be sustained in future and are not a promise of returns. SAMRIV Capital Services is an AMFI-registered Mutual Fund Distributor (ARN-327357), not a SEBI-registered investment adviser; we offer Regular plans and receive commission from fund houses on investments made through us (<a href="commission-disclosure.html">commission disclosure</a>). The same method is applied to every fund house. Please discuss with the SAMRIV expert and read the scheme documents before investing. Mutual fund investments are subject to market risks, read all scheme related documents carefully.</p>
     </div>
   </div>
 </section>
@@ -253,7 +253,7 @@
 
 <script src="review-config.js?v=20261207b"></script>
 <script src="lead.js?v=20261215a"></script>
-<script src="exclusive.js?v=20261215c" defer></script>
+<script src="exclusive.js?v=20261215d" defer></script>
 <script src="script.js?v=20261215v73"></script>
 </body>
 </html>
