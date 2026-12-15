@@ -36,11 +36,17 @@
     try { history.replaceState(null, '', '#' + t); } catch (e) {}
   }
   $$('[data-ex-tab]').forEach(function (b) { b.addEventListener('click', function () { tab(b.getAttribute('data-ex-tab')); }); });
+  $$('[data-go]').forEach(function (a) { a.addEventListener('click', function (e) {
+    e.preventDefault(); var k = a.getAttribute('data-go');
+    if (!app.hidden) { tab(k); app.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    else { try { history.replaceState(null, '', '#' + k); } catch (x) {} gate.scrollIntoView({ behavior: 'smooth', block: 'start' }); var n = gate.querySelector('input'); if (n) setTimeout(function () { n.focus(); }, 500); }
+  }); });
 
   var started = false;
   function start() {
     if (started) return; started = true;
     var h = location.hash.slice(1); tab(['stocks', 'picks', 'goals', 'models'].indexOf(h) > -1 ? h : 'stocks');
+    window.addEventListener('hashchange', function () { var k = location.hash.slice(1); if (['stocks', 'picks', 'goals', 'models'].indexOf(k) > -1) { tab(k); app.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
     initStocks(); initPicks();
   }
 
@@ -72,11 +78,14 @@
   }
   function pick(isin) {
     $('#stSug').hidden = true; $('#stSearch').value = '';
-    fetch('data/exclusive/stk/' + isin + '.json' + V).then(function (r) { return r.json(); }).then(function (d) {
+    var sh = 0; for (var i = 0; i < isin.length; i++) sh += isin.charCodeAt(i);
+    $('#stOut').innerHTML = '<p class="ex-none">Loading…</p>'; $('#stOut').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    fetch('data/exclusive/stk/s' + ('0' + (sh % 64)).slice(-2) + '.json' + V).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (all) {
+      var d = all[isin]; if (!d) throw 0;
       cur = d; flt = 'all'; all = false; openAmc = {}; draw();
       try { history.replaceState(null, '', '?stock=' + isin + '#stocks'); } catch (e) {}
       $('#stOut').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }).catch(function () { $('#stOut').innerHTML = '<p class="ex-none">This stock could not be loaded.</p>'; });
+    }).catch(function () { $('#stOut').innerHTML = '<p class="ex-none ex-err">This stock could not be loaded. Please check your connection and try again.</p>'; });
   }
   var ST = { N: ['New buy', 'pos'], I: ['Bought more', 'pos'], D: ['Sold some', 'neg'], X: ['Sold fully', 'neg'], H: ['No change', ''] };
   var openAmc = {};

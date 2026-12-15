@@ -65,19 +65,22 @@ def build_stocks(amcs):
                     continue
                 e = by.setdefault(isin, {'n': r[0], 'sec': r[1], 'cap': r[11] if len(r) > 11 else '', 'f': []})
                 e['f'].append([s['name'], a['name'].replace(' Mutual Fund', ''), s['cat'], r[3] or 0, r[5] or 0, r[7] or 0, r[9] or 0, r[10], s['id'], a['id'], r[4] or 0, r[8] or 0])
+    # 64 shard files (stk/sNN.json, NN = sum of the ISIN's character codes % 64) instead of one file per stock
     sdir = os.path.join(OUT, 'stk'); os.makedirs(sdir, exist_ok=True)
-    keep, search = set(), []
+    shards, search = {}, []
     for isin, e in by.items():
         f = sorted(e['f'], key=lambda x: -x[4])
         held = [x for x in f if x[7] != 'X']
         tot = round(sum(x[4] for x in held), 2); flow = round(sum(x[6] for x in f), 2)
         buyers = sum(1 for x in f if x[7] in ('N', 'I')); sellers = sum(1 for x in f if x[7] in ('D', 'X'))
-        json.dump({'isin': isin, 'name': e['n'], 'sector': e['sec'], 'cap': e['cap'], 'month': month, 'prev': prev, 'total': tot, 'flow': flow,
-                   'funds': [x[:8] + x[10:12] for x in f]}, open(os.path.join(sdir, isin + '.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
-        keep.add(isin + '.json')
+        k = 's%02d.json' % (sum(ord(ch) for ch in isin) % 64)
+        shards.setdefault(k, {})[isin] = {'isin': isin, 'name': e['n'], 'sector': e['sec'], 'cap': e['cap'], 'month': month, 'prev': prev, 'total': tot, 'flow': flow,
+                                          'funds': [x[:8] + x[10:12] for x in f]}
         search.append([isin, e['n'], e['sec'], e['cap'], len(held), tot, flow, buyers, sellers])
+    for k, v in shards.items():
+        json.dump(v, open(os.path.join(sdir, k), 'w'), separators=(',', ':'), ensure_ascii=False)
     for fn in os.listdir(sdir):
-        if fn not in keep:
+        if fn not in shards:
             os.remove(os.path.join(sdir, fn))
     search.sort(key=lambda x: -x[5])
     json.dump({'month': month, 'prev': prev, 'stocks': search}, open(os.path.join(OUT, 'stocks.json'), 'w'), separators=(',', ':'), ensure_ascii=False)

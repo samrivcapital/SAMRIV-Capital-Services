@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261215v77">
+<link rel="stylesheet" href="styles.css?v=20261215v79">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#161513">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -67,7 +67,7 @@
       </div>
     </div>
     <div class="nav-drop">
-      <button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="knowMenu">Knowledge <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
+      <button type="button" class="nav-drop-btn" aria-expanded="false" aria-controls="knowMenu">Knowledge &amp; Updates <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
       <div class="nav-drop-panel" id="knowMenu">
         <a href="market-update.html"><b>Market update</b><span>Today’s market and sector spotlight</span></a>
         <a href="knowledge.html#news"><b>Today’s news</b><span>Mutual funds, economy, SEBI and RBI</span></a><a href="knowledge.html#nfo"><b>NFO tracker <i class="tl-new">New</i></b><span>Every new fund launch, explained</span></a>
@@ -77,10 +77,19 @@
         <a href="knowledge.html#tax"><b>Tax guide</b><span>How mutual fund gains are taxed</span></a>
         <a href="knowledge.html#faqs"><b>FAQs & glossary</b><span>Quick answers, words made simple</span></a>
         <a href="knowledge.html#newsletter"><b>Newsletter</b><span>The market in your inbox</span></a>
-        <a class="nav-drop-all" href="knowledge.html">Knowledge Centre <span aria-hidden="true">→</span></a>
+        <a class="nav-drop-all" href="knowledge.html">Knowledge Centre &amp; Updates <span aria-hidden="true">→</span></a>
       </div>
     </div>
-    <a class="nav-ex active" href="exclusive.html" aria-current="page">Exclusive ★</a>
+    <div class="nav-drop">
+      <button type="button" class="nav-drop-btn nav-ex active" aria-expanded="false" aria-controls="exMenu">Exclusive ★ <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
+      <div class="nav-drop-panel" id="exMenu">
+        <a href="exclusive.html#stocks"><b>Stock → Funds</b><span>Which funds hold any stock, and what they bought or sold</span></a>
+        <a href="exclusive.html#picks"><b>Fund scorecard</b><span>Every scheme scored on 7 pillars inside its category</span></a>
+        <a href="exclusive.html#goals"><b>By goal <i class="tl-new">Illustrative</i></b><span>Child education, retirement, wealth, tax and more</span></a>
+        <a href="exclusive.html#models"><b>By risk level <i class="tl-new">Illustrative</i></b><span>Conservative, moderate and aggressive mixes</span></a>
+        <a class="nav-drop-all" href="exclusive.html">SAMRIV Exclusive <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
     <a href="./#contact">Contact</a>
   </nav>
   <div class="nav-actions">
@@ -101,9 +110,10 @@
     <a href="services.html">Services</a>
     <a href="tools.html">Tools</a>
     <div class="mm-tools"><a href="fund.html">Fund lookup</a><a href="compare.html">Compare funds</a><a href="compare.html?tab=cats">Compare categories</a><a href="xray.html">Fund X-Ray</a><a href="overlap.html">Portfolio overlap</a><a href="backtest.html">SIP backtest</a><a href="calculators.html">Calculators</a><a href="goal-planner.html">Goal planner</a><a href="risk-profile.html">Risk profile</a><a href="portfolio-review.html">Portfolio review</a><a href="investor-services.html">Investor services</a></div>
-    <a href="knowledge.html">Knowledge</a>
+    <a href="knowledge.html">Knowledge &amp; Updates</a>
     <div class="mm-tools"><a href="market-update.html">Market update</a><a href="knowledge.html#news">News</a><a href="knowledge.html#nfo">NFO tracker</a><a href="knowledge.html#basics">Basics</a><a href="knowledge.html#fund-types">Fund types</a><a href="knowledge.html#tax">Tax guide</a><a href="knowledge.html#faqs">FAQs</a><a href="knowledge.html#newsletter">Newsletter</a></div>
     <a class="nav-ex" href="exclusive.html">SAMRIV Exclusive ★</a>
+    <div class="mm-tools"><a href="exclusive.html#stocks">Stock → Funds</a><a href="exclusive.html#picks">Fund scorecard</a><a href="exclusive.html#goals">By goal</a><a href="exclusive.html#models">By risk level</a></div>
     <a href="./#contact">Contact</a>
   </nav>
   <div class="mm-actions">
@@ -115,32 +125,45 @@
 
 <main class="kc ex-page">
 
-<section class="kc-hero ex-hero">
-  <div class="container">
-    <p class="eyebrow load-in" style="--d:.05s">SAMRIV’s exclusive</p>
-    <h1 class="kc-h1 load-in" style="--d:.15s">Research the way<br><em>we do.</em></h1>
-    <p class="kc-lead load-in" style="--d:.3s">Three members-only tools from SAMRIV’s research desk, free for you: who owns which stock, a fund scorecard for every category, and sample allocations for common goals.</p>
-    <ul class="ex-feats load-in" style="--d:.45s">
-      <li><b>Stock → Funds</b><span>Search any stock: every fund that holds it, how much, and what they bought or sold last month</span></li>
-      <li><b>Fund scorecard</b><span>Every scheme scored out of 100 on 7 pillars inside its category, with the funds that clear every check marked</span></li>
-      <li><b>Sample allocations</b><span>Illustrative mixes by risk level and by goal, built from funds that clear the checks, with low overlap</span></li>
-    </ul>
+<section class="exh">
+  <div class="container exh-grid">
+    <div class="exh-copy">
+      <p class="exh-badge load-in" style="--d:.05s">★ SAMRIV Exclusive · Members only · Free</p>
+      <h1 class="load-in" style="--d:.15s">Research the way<br><em>we do.</em></h1>
+      <p class="exh-lead load-in" style="--d:.3s">Tools from SAMRIV’s research desk, built every night from AMFI and fund-house data: see who owns which stock, how every scheme scores inside its category, and sample allocations for common goals.</p>
+      <ul class="exh-stats load-in" style="--d:.4s"><li><b>1,700</b>stocks tracked</li><li><b>590</b>schemes scored</li><li><b>51</b>fund houses</li><li><b>Daily</b>updates</li></ul>
+    </div>
+    <div class="exh-tiles load-in" style="--d:.45s">
+      <a class="exh-tile" href="#stocks" data-go="stocks"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="13" r="8"/><path d="m19 19 8 8M9 15l3-3 2 2 4-4"/></svg><b>Stock → Funds</b><span>Which funds hold a stock, and what they bought or sold</span></a>
+      <a class="exh-tile" href="#picks" data-go="picks"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26V14M13 26V8M20 26V17M27 26V11"/></svg><b>Fund scorecard</b><span>7 pillars plus an evidence score, inside each category</span></a>
+      <a class="exh-tile" href="#goals" data-go="goals"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="6"/><circle cx="16" cy="16" r="1.5"/></svg><b>By goal <i>Illustrative</i></b><span>Child education, retirement, wealth, tax and more</span></a>
+      <a class="exh-tile" href="#models" data-go="models"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5a11 11 0 1 0 11 11H16z"/><path d="M19 3v10h10A10 10 0 0 0 19 3z"/></svg><b>By risk level <i>Illustrative</i></b><span>Conservative, moderate and aggressive mixes</span></a>
+    </div>
   </div>
 </section>
 
-<section class="kc-sec ex-sec">
+<section class="kc-sec ex-sec" id="exStart">
   <div class="container">
     <form class="ex-gate" id="exGate" novalidate>
-      <h2>Unlock SAMRIV Exclusive</h2>
-      <p>Free, one time on this device. We use your details to share updates and to help you with these tools.</p>
-      <div class="ex-fields">
+      <div class="ex-gate-l">
+        <p class="eyebrow">One step, free</p>
+        <h2>Unlock SAMRIV Exclusive</h2>
+        <ul class="ex-gl">
+          <li>Search any of 1,700 stocks across all mutual funds</li>
+          <li>See how every scheme scores in its category</li>
+          <li>Sample allocations for 8 goals and 3 risk levels</li>
+          <li>Refreshed every night, free, no spam</li>
+        </ul>
+      </div>
+      <div class="ex-gate-r">
         <label>Your name<input name="name" autocomplete="name" placeholder="Full name" required></label>
         <label>Mobile number<input name="phone" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile" required></label>
         <label>Email<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label class="ex-ok"><input type="checkbox" name="ok" value="1"> I agree that SAMRIV Capital Services may contact me by phone, WhatsApp or email.</label>
+        <p class="form-err" id="exErr" role="alert"></p>
+        <button class="btn btn-gold" type="submit">Unlock now <span aria-hidden="true">→</span></button>
+        <p class="ex-small">One time on this device. See our <a href="privacy.html">privacy policy</a>.</p>
       </div>
-      <label class="ex-ok"><input type="checkbox" name="ok" value="1"> I agree that SAMRIV Capital Services may contact me by phone, WhatsApp or email.</label>
-      <p class="form-err" id="exErr" role="alert"></p>
-      <button class="btn btn-gold" type="submit">Unlock now</button>
     </form>
 
     <div class="ex-app" id="exApp" hidden>
@@ -152,14 +175,16 @@
       </div>
 
       <div data-ex-pane="stocks">
+        <div class="ex-ph"><h2>Stock → Funds</h2><p>Type a stock. See every fund house and scheme that owns it, and what they did last month.</p></div>
         <p class="ex-meta" id="stMeta">Loading…</p>
         <div class="ex-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-          <input id="stSearch" type="search" autocomplete="off" placeholder="Search a stock, e.g. HDFC Bank, Reliance, Zomato" aria-label="Search a stock"><ul class="ex-sug" id="stSug" hidden></ul></div>
+          <input id="stSearch" type="search" autocomplete="off" placeholder="Search a stock, e.g. HDFC Bank, Reliance, Infosys" aria-label="Search a stock"><ul class="ex-sug" id="stSug" hidden></ul></div>
         <div class="st-top" id="stTop"></div>
         <div class="st-out" id="stOut"></div>
       </div>
 
       <div data-ex-pane="picks" hidden>
+        <div class="ex-ph"><h2>Fund scorecard</h2><p>Pick a category. Funds that clear every SAMRIV check come first; tap “Why this score?” for the numbers.</p></div>
         <p class="ex-meta" id="pkMeta">Loading…</p>
         <div class="pk-cats" id="pkCats"></div>
         <div class="pk-list" id="pkList"></div>
@@ -182,11 +207,13 @@
       </div>
 
       <div data-ex-pane="goals" hidden>
+        <div class="ex-ph"><h2>By goal <i>Illustrative</i></h2><p>Example mixes for common goals, to discuss with SAMRIV.</p></div>
         <p class="ex-meta">Illustrative allocations for common goals, filled each night with funds that clear the SAMRIV checks (low overlap between them). They are examples to discuss, not a recommendation for you.</p>
         <div class="md-list" id="glList"></div>
       </div>
 
       <div data-ex-pane="models" hidden>
+        <div class="ex-ph"><h2>By risk level <i>Illustrative</i></h2><p>Example mixes for three comfort levels with market ups and downs.</p></div>
         <p class="ex-meta">Illustrative allocations by risk level, filled each night with funds that clear the SAMRIV checks. Funds are chosen so no two overlap by 40% or more where possible. Examples to discuss, not a recommendation for you.</p>
         <div class="md-list" id="mdList"></div>
       </div>
@@ -215,7 +242,7 @@
       <div class="foot-cols">
         <div>
           <h4>Explore</h4>
-          <a href="./#about">About</a><a href="values.html">Story &amp; Values</a><a href="services.html">Services</a><a href="knowledge.html">Knowledge</a><a href="./#contact">Contact</a>
+          <a href="./#about">About</a><a href="values.html">Story &amp; Values</a><a href="services.html">Services</a><a href="knowledge.html">Knowledge &amp; Updates</a><a href="./#contact">Contact</a>
         </div>
         <div>
           <h4>Free tools</h4>
@@ -253,7 +280,7 @@
 
 <script src="review-config.js?v=20261207b"></script>
 <script src="lead.js?v=20261215a"></script>
-<script src="exclusive.js?v=20261215d" defer></script>
+<script src="exclusive.js?v=20261215e" defer></script>
 <script src="script.js?v=20261215v73"></script>
 </body>
 </html>
