@@ -130,6 +130,21 @@
     $$('.hero, .scroll-cue, .rpt-vis, .xr-scan').forEach(function (el) { animIO.observe(el); });
   }
 
+  /* ---------- Home risk dial: sweep when it comes into view, follow the pointer ---------- */
+  $$('.trio-card .rpt-vis').forEach(function (v) {
+    var n = v.querySelector('.rpt-needle'), svgEl = v.querySelector('svg'); if (!n || !svgEl) return;
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) {
+      if (e.isIntersecting && !v.classList.contains('track')) { v.classList.remove('go'); void v.offsetWidth; v.classList.add('go'); }
+    }); }, { threshold: 0.6 }).observe(v);
+    function aim(e) {
+      var r = svgEl.getBoundingClientRect(), cx = r.left + r.width * 110 / 220, cy = r.top + r.height * 110 / 128;
+      var a = Math.atan2(e.clientX - cx, cy - e.clientY) * 180 / Math.PI;
+      v.classList.add('track'); v.classList.remove('go'); n.style.transform = 'rotate(' + Math.max(-72, Math.min(72, a)) + 'deg)';
+    }
+    v.addEventListener('pointermove', aim); v.addEventListener('pointerdown', aim);
+    v.addEventListener('pointerleave', function () { n.style.transform = ''; v.classList.remove('track'); });
+  });
+
   /* ---------- Start your journey questionnaire (home page) ---------- */
   var jq = $('#journey');
   if (jq) {

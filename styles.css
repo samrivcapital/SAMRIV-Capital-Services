@@ -2355,3 +2355,9 @@ a.office:hover b { color: var(--gold); }
 .xr-scan::before { content: ""; position: absolute; inset: 16px 18px; background:
   linear-gradient(rgba(160,210,225,.16), rgba(160,210,225,.16)) 0 3px / 42% 9px no-repeat,
   repeating-linear-gradient(180deg, transparent 0 28px, rgba(160,210,225,.10) 28px 36px, transparent 36px 43px) 0 0 / 100% 190px no-repeat; }
+
+/* risk dial on the home tools card: sweeps each time it comes into view (phones too) and follows the pointer / finger */
+.trio-card .rpt-needle { animation: none; transform: rotate(18deg); transition: transform .5s cubic-bezier(.3, 1.4, .5, 1); }
+.trio-card .rpt-vis.go .rpt-needle { animation: rptOnce 2.4s ease-in-out 1 forwards; }
+.trio-card .rpt-vis.track .rpt-needle { animation: none; }
+@media (prefers-reduced-motion: reduce) { .trio-card .rpt-vis.go .rpt-needle { animation: none; } }
