@@ -1205,7 +1205,7 @@ html.embed, html.embed body { background: transparent; }
         pos: arr(s.positives).map(noExit).filter(Boolean).slice(0, 3), con: arr(s.concerns).map(noExit).filter(Boolean).slice(0, 3), view: noExit(s.view)
       };
     });
-    var gaps = arr(ex && ex.data_gaps).concat(arr(r.data_gaps)).map(str).filter(Boolean);
+    var gaps = arr(ex && ex.data_gaps).concat(arr(r.data_gaps)).map(noExit).filter(Boolean);
     if (perfInfo.note) gaps.push(perfInfo.note);
     var unmatched = H.filter(function (h) { return !h.match; }).map(function (h) { return h.scheme; });
     if (unmatched.length && perfInfo.asOf) gaps.push('No AMFI match found for: ' + unmatched.join(', ') + '.');
