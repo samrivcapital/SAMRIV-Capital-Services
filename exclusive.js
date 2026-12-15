@@ -13,7 +13,14 @@
   /* ---------- gate ---------- */
   var gate = $('#exGate'), app = $('#exApp');
   function unlocked() { try { return !!JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return false; } }
-  function open() { gate.hidden = true; app.hidden = false; start(); }
+  function open() {
+    gate.hidden = true; app.hidden = false; document.body.classList.add('ex-on');
+    var u = null; try { u = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+    $('#exWho').innerHTML = 'Welcome' + (u && u.name ? ', ' + esc(u.name.split(' ')[0]) : '') + ' · <button type="button" id="exOut">Not you?</button>';
+    $('#exOut').addEventListener('click', function () { try { localStorage.removeItem(KEY); } catch (e) {} location.href = location.pathname; });
+    start();
+  }
+  if (!unlocked()) document.body.classList.add('ex-locked');
   if (unlocked()) open();
   gate.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -26,7 +33,7 @@
     if (window.samrivLead) window.samrivLead({ source: 'SAMRIV Exclusive', name: name, phone: phone, email: email, details: 'Unlocked SAMRIV Exclusive (stock search, fund scorecard, sample allocations)' });
     try { localStorage.setItem(KEY, JSON.stringify({ name: name, at: Date.now() })); } catch (x) {}
     if (window.gtag) gtag('event', 'exclusive_unlock');
-    open(); window.scrollTo({ top: app.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' });
+    document.body.classList.remove('ex-locked'); open(); window.scrollTo({ top: app.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' });
   });
 
   /* ---------- tabs ---------- */
