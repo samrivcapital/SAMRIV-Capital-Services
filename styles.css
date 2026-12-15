@@ -2489,3 +2489,38 @@ a.office:hover b { color: var(--gold); }
 
 /* ARN number: Manrope (number font) so the dash sits straight, not the slanted serif hyphen */
 .offices .v-num { font: 600 19px/1.3 "Manrope", var(--sans); letter-spacing: .06em; }
+
+/* ===== Home: second row of live tool cards (Compare, Overlap, Goal planner) ===== */
+.trio-2 { margin-top: 22px; }
+.live-vis { height: 190px; width: 100%; max-width: 340px; margin: 0 auto; display: grid; align-content: center; gap: 10px; }
+.cmp-tabs { display: flex; gap: 6px; justify-content: center; }
+.cmp-tabs span { font: 600 12px 'Manrope', var(--sans); padding: 5px 14px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-2); cursor: pointer; transition: background-color .3s, color .3s; }
+.cmp-tabs span.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.cmp-row { display: grid; grid-template-columns: 86px minmax(0, 1fr) 70px; align-items: center; gap: 10px; font-size: 13px; color: var(--ink-2); }
+.cmp-row i { height: 12px; border-radius: 7px; background: var(--line); position: relative; overflow: hidden; }
+.cmp-row i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w, 0%); border-radius: 7px; background: linear-gradient(90deg, #2F5DA8, #5B8BD6); transition: width .9s cubic-bezier(.3, 1, .4, 1); }
+.cmp-row.best i::after { background: linear-gradient(90deg, var(--gold), #D9B26A); }
+.cmp-row b { font: 700 13px 'Manrope', var(--sans); text-align: right; color: var(--ink); }
+.cmp-row.best b::before { content: "★ "; color: var(--gold); }
+.cmp-note { margin: 2px 0 0; text-align: center; font-size: 11.5px; color: var(--muted); }
+.ovl-vis svg { width: 100%; max-width: 280px; margin: 0 auto; display: block; cursor: pointer; }
+.ovl-vis .ovl-a { fill: rgba(47, 93, 168, .18); stroke: #2F5DA8; stroke-width: 1.5; transition: transform 1.2s cubic-bezier(.3, 1, .4, 1); }
+.ovl-vis .ovl-b { fill: rgba(181, 121, 26, .18); stroke: var(--gold); stroke-width: 1.5; transition: transform 1.2s cubic-bezier(.3, 1, .4, 1); }
+.ovl-vis .ovl-mid { fill: rgba(201, 80, 60, .45); stroke: none; }
+.ovl-vis:not(.go) .ovl-a { transform: translateX(-34px); } .ovl-vis:not(.go) .ovl-b { transform: translateX(34px); }
+.ovl-vis text { font: 600 11px var(--sans); fill: var(--ink-2); }
+.ovl-read { margin: 0; text-align: center; font-size: 13.5px; color: var(--ink-2); }
+.ovl-read b { font: 700 22px 'Manrope', var(--sans); color: #C9503C; }
+.gl-vis { gap: 9px; }
+.gl-row { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+.gl-row svg { width: 34px; height: 34px; transform: rotate(-90deg); }
+.gl-row circle { fill: none; stroke-width: 4; }
+.gl-row .bg { stroke: var(--line); }
+.gl-row .fg { stroke: var(--gold); stroke-linecap: round; stroke-dasharray: 0 100; transition: stroke-dasharray 1.4s cubic-bezier(.3, 1, .4, 1); }
+.gl-row span { display: grid; min-width: 0; }
+.gl-row span b { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.gl-row span small { font-size: 11.5px; color: var(--muted); }
+.gl-row em { font: 700 13px 'Manrope', var(--sans); font-style: normal; color: var(--ink); }
+.gl-tot { margin: 4px 0 0; display: flex; align-items: baseline; gap: 6px; justify-content: center; font-size: 12.5px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 8px; }
+.gl-tot b { font: 700 20px 'Manrope', var(--sans); color: var(--gold); }
+@media (prefers-reduced-motion: reduce) { .cmp-row i::after, .ovl-vis .ovl-a, .ovl-vis .ovl-b, .gl-row .fg { transition: none; } }

@@ -163,6 +163,44 @@
     v.addEventListener('pointerleave', function () { user = false; rows.forEach(function (x) { x.classList.remove('tip'); }); });
   });
 
+  /* ---------- Home live cards: compare bars, overlap circles, goal rings ---------- */
+  function seen(el, cb) { if (!el) return; if (!('IntersectionObserver' in window)) return cb(); new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) cb(); }); }, { threshold: 0.5 }).observe(el); }
+  function countUp(el, to, fmt, ms) { var t0 = null; (function step(t) { if (!t0) t0 = t; var f = Math.min(1, (t - t0) / (ms || 1400)); el.textContent = fmt(to * (1 - Math.pow(1 - f, 3))); if (f < 1) requestAnimationFrame(step); })(performance.now()); }
+  (function () {
+    var v = $('.cmp-vis'); if (!v) return;
+    var rows = $$('.cmp-row', v), tabs = $$('.cmp-tabs span', v), per = 0, timer = null;
+    function show(p) {
+      per = p; tabs.forEach(function (t, i) { t.classList.toggle('on', i === p); });
+      var vals = rows.map(function (r) { return +r.getAttribute('data-v').split(',')[p]; }), mx = Math.max.apply(null, vals);
+      rows.forEach(function (r, i) { r.querySelector('i').style.setProperty('--w', (vals[i] / 26 * 100).toFixed(1) + '%'); r.querySelector('b').textContent = vals[i].toFixed(1) + '%'; r.classList.toggle('best', vals[i] === mx); });
+    }
+    tabs.forEach(function (t, i) { t.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); clearInterval(timer); show(i); }); });
+    seen(v, function () { rows.forEach(function (r) { r.querySelector('i').style.setProperty('--w', '0%'); }); setTimeout(function () { show(0); }, 80); clearInterval(timer); timer = setInterval(function () { show((per + 1) % 3); }, 2600); });
+  })();
+  (function () {
+    var v = $('.ovl-vis'); if (!v) return;
+    var P = [[49.5, 34, 'Fund A', 'Fund B'], [56.4, 34, 'Large cap 1', 'Large cap 2'], [12.8, 9, 'Flexi cap', 'Small cap'], [94.2, 50, 'Index fund 1', 'Index fund 2']], k = 0;
+    var a = $$('.ovl-a', v), b = $$('.ovl-b', v), n = $('.ovl-n', v), cs = $('.ovl-k', v), t1 = $('.ovl-t1', v), t2 = $('.ovl-t2', v);
+    function show(i) {
+      var p = P[i], d = 46 - p[0] * 0.36;   // more overlap = circles closer
+      a.forEach(function (c) { c.style.transform = 'translateX(' + (-d + 25) + 'px)'; }); b.forEach(function (c) { c.style.transform = 'translateX(' + (d - 25) + 'px)'; });
+      countUp(n, p[0], function (x) { return x.toFixed(1) + '%'; }, 1200); cs.textContent = p[1] + ' common stocks';
+      n.style.color = p[0] >= 50 ? '#C9503C' : p[0] >= 20 ? '#C77A1E' : '#2E7D5B'; t1.textContent = p[2]; t2.textContent = p[3];
+    }
+    v.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); k = (k + 1) % P.length; show(k); });
+    seen(v, function () { v.classList.remove('go'); void v.offsetWidth; setTimeout(function () { v.classList.add('go'); show(k); }, 60); });
+  })();
+  (function () {
+    var v = $('.gl-vis'); if (!v) return;
+    var rows = $$('.gl-row', v), sum = $('.gl-sum', v);
+    rows.forEach(function (r) { r.addEventListener('mouseenter', function () { r.querySelector('.fg').style.strokeDasharray = '94.2 100'; }); r.addEventListener('mouseleave', function () { r.querySelector('.fg').style.strokeDasharray = (+r.getAttribute('data-p') * 0.942).toFixed(1) + ' 100'; }); });
+    seen(v, function () {
+      rows.forEach(function (r) { r.querySelector('.fg').style.strokeDasharray = '0 100'; });
+      setTimeout(function () { rows.forEach(function (r) { r.querySelector('.fg').style.strokeDasharray = (+r.getAttribute('data-p') * 0.942).toFixed(1) + ' 100'; }); }, 80);
+      countUp(sum, +sum.getAttribute('data-to'), function (x) { return '₹' + (Math.round(x / 100) * 100).toLocaleString('en-IN'); }, 1600);
+    });
+  })();
+
   /* ---------- Start your journey questionnaire (home page) ---------- */
   var jq = $('#journey');
   if (jq) {
