@@ -127,7 +127,7 @@
   /* ---------- Pause looping animations when they are off screen (smoother scrolling on phones) ---------- */
   if ('IntersectionObserver' in window) {
     var animIO = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('anim-off', !e.isIntersecting); }); }, { rootMargin: '80px 0px' });
-    $$('.hero, .scroll-cue, .rpt-vis').forEach(function (el) { animIO.observe(el); });
+    $$('.hero, .scroll-cue, .rpt-vis, .xr-scan').forEach(function (el) { animIO.observe(el); });
   }
 
   /* ---------- Start your journey questionnaire (home page) ---------- */

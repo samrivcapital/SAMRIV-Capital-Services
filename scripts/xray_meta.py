@@ -190,6 +190,24 @@ def main():
             rows.sort(key=lambda r: -r[2])
             json.dump({'m': x.get('month'), 'amc': x.get('amc'), 'id': x.get('id'), 'h': rows}, open(os.path.join(hdir, f'{c}.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
             keep_h.add(f'{c}.json')
+    # code -> [amc id, scheme name, category] so the portfolio review can find holdings for any plan of a scheme
+    names = {}
+    try:
+        for a in json.load(open(os.path.join(XR, 'index.json'))).get('amcs', []):
+            for sc in a.get('schemes', []):
+                names[sc['id']] = (a['id'], sc.get('name', ''), sc.get('cat', ''))
+    except Exception:
+        pass
+    hidx = {}
+    for f in keep_h:
+        try:
+            h = json.load(open(os.path.join(hdir, f)))
+            nm = names.get(h.get('id'), (h.get('amc'), h.get('id'), ''))
+            hidx[f[:-5]] = [nm[0], nm[1], nm[2]]
+        except Exception:
+            pass
+    json.dump(hidx, open(os.path.join(hdir, '_index.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
+    keep_h.add('_index.json')
     for f in os.listdir(hdir):
         if f not in keep_h:
             os.remove(os.path.join(hdir, f))

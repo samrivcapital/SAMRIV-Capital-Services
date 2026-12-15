@@ -179,6 +179,28 @@ td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowra
 .ob p { margin: 0; color: var(--ink2); font-size: 14.5px; }
 ol.plan { margin: 0; padding-left: 22px; display: grid; gap: 8px; color: var(--ink2); }
 ol.plan li::marker { color: var(--gold); font-weight: 600; }
+.ai-disc { margin: 0; padding: 14px 18px; border-radius: 14px; border: 1px solid var(--gold); background: var(--goldsoft); font-size: 14px; line-height: 1.5; }
+.ai-disc b { color: var(--gold); }
+.ov-top { display: grid; gap: 18px; align-items: center; margin-top: 6px; }
+@media (min-width: 640px) { .ov-top { grid-template-columns: 170px 1fr; } }
+.ov-score { display: grid; justify-items: center; gap: 2px; padding: 16px 10px; border-radius: 16px; background: var(--goldsoft); text-align: center; }
+.ov-score b { font: 700 34px 'Manrope', 'Inter', sans-serif; line-height: 1.1; }
+.ov-score small { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.ov-lv { margin-top: 6px; font-size: 12px; font-weight: 600; padding: 3px 12px; border-radius: 999px; color: #fff; background: #2e8b57; }
+.ov-lv.md { background: #d08a1c; } .ov-lv.hi { background: #c9503c; }
+.ov-cols { display: grid; gap: 22px; margin-top: 22px; }
+@media (min-width: 720px) { .ov-cols { grid-template-columns: 1fr 1fr; } }
+.ov-pairs, .ov-stk { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 9px; font-size: 13.5px; }
+.ov-pairs li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; }
+.ov-pairs li span { min-width: 0; }
+.ov-pairs li b { font-family: 'Manrope', 'Inter', sans-serif; }
+.ov-pairs li i { grid-column: 1 / -1; height: 6px; border-radius: 4px; background: var(--line); position: relative; overflow: hidden; }
+.ov-pairs li i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); background: var(--c, var(--gold)); border-radius: 4px; }
+.ov-pairs small { color: var(--muted); font-size: 11.5px; }
+.ov-stk li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 7px; }
+.ov-stk li span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ov-stk li b { font-family: 'Manrope', 'Inter', sans-serif; }
+.ov-stk li small { color: var(--muted); font-size: 11.5px; }
 .disc { font-size: 12.5px; color: var(--muted); text-align: center; margin: 4px 0 0; }
 .bar-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .toast { font-size: 14px; color: var(--ink2); }
@@ -413,6 +435,8 @@ html.embed, html.embed body { background: transparent; }
       </div>
     </div>
 
+    <p class="ai-disc" role="note"><b>Please note:</b> This is an AI analysis based on the limited information about you and your other investments. Discuss with the expert before investing.</p>
+
     <div class="card">
       <p class="eyebrow">At a glance</p>
       <h3>Key <em>insights</em></h3>
@@ -436,8 +460,22 @@ html.embed, html.embed body { background: transparent; }
       </div>
     </div>
 
+    <div class="card" id="ovCard">
+      <p class="eyebrow">03 · Portfolio overlap</p>
+      <h3>Do your funds hold the <em>same stocks?</em></h3>
+      <div class="ov-top">
+        <div class="ov-score"><b id="ovScore">–</b><small>Overlap score</small><span class="ov-lv" id="ovLevel"></span></div>
+        <p class="sub" id="ovView"></p>
+      </div>
+      <div class="ov-cols">
+        <div><h4 class="ch">Most similar fund pairs</h4><ul class="ov-pairs" id="ovPairs"></ul></div>
+        <div><h4 class="ch">Your biggest stocks, across all funds</h4><ul class="ov-stk" id="ovTop"></ul></div>
+      </div>
+      <p class="note" id="ovNote" style="margin:14px 0 0"></p>
+    </div>
+
     <div class="card">
-      <p class="eyebrow">03 · Performance</p>
+      <p class="eyebrow">04 · Performance</p>
       <div class="perf-head">
         <h3>Performance vs <em>category average</em></h3>
         <div class="seg" role="group" aria-label="Return period"><button type="button" data-y="1">1Y</button><button type="button" data-y="3" aria-pressed="true">3Y</button><button type="button" data-y="5">5Y</button></div>
@@ -454,20 +492,20 @@ html.embed, html.embed body { background: transparent; }
     </div>
 
     <div class="card">
-      <p class="eyebrow">04 · Scheme-wise analysis</p>
+      <p class="eyebrow">05 · Scheme-wise analysis</p>
       <h3>A closer look at <em>each scheme</em></h3>
       <div class="scs" id="rSchemes"></div>
       <p class="note" id="rGaps" style="margin:14px 0 0"></p>
     </div>
 
     <div class="card">
-      <p class="eyebrow">05 · Action plan</p>
+      <p class="eyebrow">06 · Action plan</p>
       <h3>Suggested <em>next steps</em></h3>
       <ol class="plan" id="rPlan"></ol>
     </div>
 
     <div class="card share" id="shareCard">
-      <p class="eyebrow">06 · Share report</p>
+      <p class="eyebrow">07 · Share report</p>
       <h3>Send this <em>report</em></h3>
       <div class="tabs2" role="tablist" aria-label="Share options">
         <button type="button" role="tab" id="tb-email" aria-selected="true" aria-controls="tp-email">Email report</button>
@@ -512,7 +550,7 @@ html.embed, html.embed body { background: transparent; }
         <p class="toast" id="pdfMsg" role="status"></p>
       </div>
     </div>
-    <p class="disc">This review is for information only and is not investment advice. It is based on the documents shared and AMFI NAV data. Past performance does not guarantee future returns. Mutual fund investments are subject to market risks, read all scheme related documents carefully. SAMRIV Capital Services · AMFI Registered Mutual Fund Distributor · ARN-327357.</p>
+    <p class="disc">This is an AI analysis based on the limited information about you and your other investments. Discuss with the expert before investing. This review is for information only and is not investment advice. It is based on the documents shared and AMFI NAV data. Past performance does not guarantee future returns. Mutual fund investments are subject to market risks, read all scheme related documents carefully. SAMRIV Capital Services · AMFI Registered Mutual Fund Distributor · ARN-327357.</p>
   </section>
 </div>
 
@@ -884,6 +922,63 @@ html.embed, html.embed body { background: transparent; }
     return out;
   }
 
+  /* ---------------- Portfolio overlap (equity holdings from Fund X-Ray) ---------------- */
+  var HOLD_V = '?v=' + new Date().toISOString().slice(0, 10);
+  function onorm(s) {
+    return str(s).toLowerCase().replace(/\(.*?\)/g, ' ').replace(/&/g, ' and ')
+      .replace(/\b(direct|regular|plan|growth|option|idcw|dividend|payout|reinvestment|re-investment|fund|scheme|the|mf|mutual|series|an open ended.*)\b/g, ' ')
+      .replace(/[^a-z0-9]+/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  async function overlap(H, total) {
+    var idx = await fetch('data/xray/hold/_index.json' + HOLD_V).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    if (!idx) return null;
+    var byName = {}; Object.keys(idx).forEach(function (c) { var k = onorm(idx[c][1]); (byName[k] = byName[k] || []).push(c); });
+    var picks = H.map(function (h) {
+      if (!h.match) return null;
+      var code = String(h.match.scheme_code);
+      if (idx[code]) return code;
+      var hit = byName[onorm(h.match.scheme_name)] || byName[onorm(h.scheme)];
+      return hit ? hit[0] : null;
+    });
+    var funds = [];
+    await Promise.all(H.map(function (h, i) {
+      if (!picks[i] || !h.value) return null;
+      return fetch('data/xray/hold/' + picks[i] + '.json' + HOLD_V).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+        if (d && d.h && d.h.length) funds.push({ i: i, name: shortName(h.match.scheme_name), v: h.value, m: d.m, h: d.h });
+      }).catch(function () {});
+    }));
+    funds.sort(function (a, b) { return a.i - b.i; });
+    var V = funds.reduce(function (s, f) { return s + f.v; }, 0);
+    var res = { funds: funds.length, cover: total ? Math.min(100, V / total * 100) : null, months: uniqArr(funds.map(function (f) { return f.m; })).sort(), pairs: [], top: [], multi: 0, score: null };
+    if (funds.length < 2) return res;
+    var num = 0, den = 0;
+    funds.forEach(function (a, x) { funds.forEach(function (b, y) {
+      if (y <= x) return;
+      var wb = {}, ov = 0, n = 0; b.h.forEach(function (r) { wb[r[0]] = r[2]; });
+      a.h.forEach(function (r) { if (wb[r[0]] != null) { ov += Math.min(r[2], wb[r[0]]); n++; } });
+      res.pairs.push({ a: a.name, b: b.name, pct: ov, n: n });
+      num += a.v * b.v * ov; den += a.v * b.v;
+    }); });
+    res.pairs.sort(function (p, q) { return q.pct - p.pct; });
+    res.score = den ? num / den : 0;
+    var ex = {};
+    funds.forEach(function (f) { f.h.forEach(function (r) { var e = ex[r[0]] || (ex[r[0]] = { name: r[1], w: 0, n: 0 }); e.w += f.v / V * r[2]; e.n++; }); });
+    var all = Object.keys(ex).map(function (k) { return ex[k]; });
+    res.multi = all.filter(function (e) { return e.n > 1; }).length;
+    res.top = all.sort(function (p, q) { return q.w - p.w; }).slice(0, 10);
+    res.top10 = res.top.reduce(function (s, e) { return s + e.w; }, 0);
+    res.level = res.score >= 50 ? 'High' : res.score >= 20 ? 'Moderate' : 'Low';
+    return res;
+  }
+  function monName(m) { var p = str(m).split('-'); return p.length === 2 ? ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+p[1] - 1] + ' ' + p[0] : str(m); }
+  function uniqArr(a) { var o = {}; return a.filter(function (x) { return x && !o[x] && (o[x] = 1); }); }
+  function ovText(o) {
+    if (!o || o.score == null) return '';
+    return o.level === 'High' ? 'Your equity funds hold many of the same stocks. Owning several of them adds little diversification; consolidating could make the portfolio simpler without losing much.'
+      : o.level === 'Moderate' ? 'Some stocks are common across your funds. The portfolio is still reasonably spread, but watch the pairs with the highest overlap before adding new funds.'
+      : 'Your equity funds mostly hold different stocks, so each fund adds real diversification.';
+  }
+
   async function performance(holdings) {
     var matched = [], doneN = 0, fatal = null;
     work('Matching ' + holdings.length + ' schemes with AMFI records…');
@@ -977,12 +1072,15 @@ html.embed, html.embed body { background: transparent; }
       try { perfInfo = await performance(holdings); }
       catch (pe) { perfInfo = { asOf: null, note: pe && pe.code === 'server_not_connected' ? 'Performance data needs the Mutual Fund Research connector.' : pe && (pe.code === 'not_in_manifest' || pe.code === 'not_granted') ? 'Performance data was not allowed for this review.' : 'Performance data could not be fetched just now.' }; }
       if (ctl.signal.aborted) throw { code: 'cancelled' };
+      work('Checking how much your funds overlap…');
+      var ovl = null; try { ovl = await overlap(holdings, total); } catch (oe) { ovl = null; }
 
       // 3) analysis
       stage = 'analyse';
       work('Writing your scheme-by-scheme analysis…');
-      var an = await sample.json(analysisPrompt(prof, holdings, total, perfInfo, $('#cNotes').value.trim(), ex), { signal: ctl.signal, modelTier: 'default', effort: 'medium', onText: function (u) { var n = (u.text.match(/"verdict"/g) || []).length; work(n ? 'Writing scheme-wise analysis (' + Math.min(n, holdings.length) + ' of ' + holdings.length + ' schemes)…' : 'Writing key insights…'); } });
+      var an = await sample.json(analysisPrompt(prof, holdings, total, perfInfo, $('#cNotes').value.trim(), ex, ovl), { signal: ctl.signal, modelTier: 'default', effort: 'medium', onText: function (u) { var n = (u.text.match(/"verdict"/g) || []).length; work(n ? 'Writing scheme-wise analysis (' + Math.min(n, holdings.length) + ' of ' + holdings.length + ' schemes)…' : 'Writing key insights…'); } });
       last = { prof: prof, r: clean(an, holdings, total, ex, perfInfo), date: new Date(), dropped: dropped };
+      last.r.overlap = ovl;
       showReport(last);
     } catch (err) {
       go(3);
@@ -1018,7 +1116,7 @@ html.embed, html.embed body { background: transparent; }
   }
 
   function pct(v) { return v == null ? null : Math.round(v * 10) / 10; }
-  function analysisPrompt(p, H, total, perfInfo, notes, ex) {
+  function analysisPrompt(p, H, total, perfInfo, notes, ex, ovl) {
     var data = H.map(function (h, i) {
       var d = h.details || {}, ad = d.amfi_daily || {}, ssd = d.ssd || {}, mgr = (ssd.fund_managers || [])[0];
       return {
@@ -1046,6 +1144,7 @@ html.embed, html.embed body { background: transparent; }
       '',
       'SCHEME DATA (JSON):',
       JSON.stringify(data),
+      ovl && ovl.score != null ? 'PORTFOLIO OVERLAP (equity holdings from the AMCs\' monthly disclosures, ' + ovl.funds + ' funds covering ' + Math.round(ovl.cover || 0) + '% of the portfolio): value-weighted overlap score ' + ovl.score.toFixed(1) + '% (' + ovl.level + '; under 20% low, 20-50% moderate, over 50% high). Highest pairs: ' + ovl.pairs.slice(0, 5).map(function (x) { return x.a + ' + ' + x.b + ' ' + x.pct.toFixed(1) + '% (' + x.n + ' common stocks)'; }).join('; ') + '. ' + ovl.multi + ' stocks are held by more than one fund. Biggest look-through stocks: ' + ovl.top.slice(0, 6).map(function (e) { return e.name + ' ' + e.w.toFixed(1) + '%'; }).join(', ') + '.' : 'PORTFOLIO OVERLAP: not available (holdings data covers fewer than two of these funds).',
       '',
       'STRICT RULES:',
       '- Never suggest switching from Regular plans to Direct plans. Never mention commissions, distributor fees or Direct-plan cost savings.',
@@ -1054,6 +1153,8 @@ html.embed, html.embed body { background: transparent; }
       '- One weak year alone is not a reason to exit; weigh 3y and 5y more. Mention when a scheme is too new for 3y/5y data.',
       '- Plain English, short sentences, specific to each scheme. Amounts in lakhs (L) or crores (Cr), e.g. "Rs 2.4 L".',
       '- Treat hybrid funds by approximate equity/debt split when computing allocation.',
+      '- Use the overlap data: a pair over 50% overlap is a strong reason to consider "Consolidate" for the weaker fund; mention high overlap in "role" and in key insights. Low overlap supports keeping both.',
+      '- Look for: too many schemes (over 8-10) or fund houses, two funds of the same category, very small holdings (under 3% weight) that do not move the needle, and concentration in a single sector theme.',
       '- Do not predict future returns.',
       '',
       'JSON SHAPE (keep every key):',
@@ -1248,6 +1349,27 @@ html.embed, html.embed body { background: transparent; }
     drawDonut($('#catChart'), catMix(r.schemes, r.total));
     drawWeights($('#schChart'), r.schemes);
     drawPerf(r); drawQuartiles(r);
+    // overlap
+    var o = r.overlap, oc = $('#ovCard');
+    if (!o || o.score == null) {
+      oc.hidden = !o;  // hidden when the holdings data could not be loaded at all
+      if (o) { $('#ovScore').textContent = '–'; $('#ovLevel').textContent = ''; $('#ovLevel').className = 'ov-lv'; $('#ovView').textContent = 'Overlap needs at least two equity or hybrid funds with disclosed holdings. ' + (o.funds ? 'Only one of your funds is covered by Fund X-Ray right now.' : 'None of your funds is covered by Fund X-Ray yet.'); $('#ovPairs').innerHTML = ''; $('#ovTop').innerHTML = ''; $('#ovNote').textContent = ''; }
+    } else {
+      oc.hidden = false;
+      $('#ovScore').textContent = o.score.toFixed(1) + '%';
+      var lv = $('#ovLevel'); lv.textContent = o.level + ' overlap'; lv.className = 'ov-lv ' + (o.level === 'High' ? 'hi' : o.level === 'Moderate' ? 'md' : 'lo');
+      $('#ovView').textContent = ovText(o) + ' ' + o.multi + ' stocks appear in more than one of your funds, and your 10 biggest stocks make up ' + o.top10.toFixed(1) + '% of your equity money.';
+      var pl = $('#ovPairs'); pl.innerHTML = '';
+      o.pairs.slice(0, 5).forEach(function (x) {
+        var li = el('li'); var sp = el('span'); sp.appendChild(document.createTextNode(x.a + ' + ' + x.b + ' ')); sp.appendChild(el('small', '', x.n + ' common stocks'));
+        li.appendChild(sp); li.appendChild(el('b', '', x.pct.toFixed(1) + '%'));
+        var bar = el('i'); bar.style.setProperty('--w', Math.min(100, x.pct) + '%'); bar.style.setProperty('--c', x.pct >= 50 ? '#c9503c' : x.pct >= 20 ? '#d08a1c' : '#2e8b57'); li.appendChild(bar); pl.appendChild(li);
+      });
+      var tl = $('#ovTop'); tl.innerHTML = '';
+      o.top.forEach(function (e) { var li = el('li'); li.appendChild(el('span', '', e.name)); li.appendChild(el('small', '', e.n > 1 ? 'in ' + e.n + ' funds' : '1 fund')); li.appendChild(el('b', '', e.w.toFixed(1) + '%')); tl.appendChild(li); });
+      $('#ovNote').textContent = 'Overlap score = the average share of the portfolio that any two of your funds hold in the same stocks, weighted by how much you hold in each fund (under 20% low, 20–50% moderate, over 50% high). Based on equity holdings the fund houses disclosed for ' + o.months.map(monName).join(' / ') + ', covering ' + o.funds + ' funds (' + Math.round(o.cover || 0) + '% of your portfolio). Debt, cash and foreign holdings are not counted.';
+    }
+
 
     // numbers table
     var tb = $('#rPerf'); tb.innerHTML = '';
@@ -1414,6 +1536,7 @@ html.embed, html.embed body { background: transparent; }
     cat: [[37, 125, 224], [244, 114, 48], [0, 184, 148], [242, 166, 0], [238, 127, 172], [0, 138, 23]], catOther: [150, 146, 140],
     pos: [37, 125, 224], neg: [236, 70, 71], q: { 1: [23, 87, 172], 2: [35, 112, 205], 3: [81, 156, 237], 4: [132, 185, 243] }
   };
+  var AI_DISC = 'This is an AI analysis based on the limited information about you and your other investments. Discuss with the expert before investing.';
   function buildPdf(L) {
     var J = window.jspdf.jsPDF, d = new J({ unit: 'pt', format: 'a4', compress: true });
     var W = d.internal.pageSize.getWidth(), H = d.internal.pageSize.getHeight(), M = 40, y = 0, r = L.r, p = L.prof, section = '';
@@ -1434,7 +1557,7 @@ html.embed, html.embed body { background: transparent; }
       for (var i = 1; i <= n; i++) {
         d.setPage(i); stroke(LINE); d.setLineWidth(0.5); d.line(M, H - 44, W - M, H - 44);
         d.setFont('helvetica', 'normal'); d.setFontSize(6.6); ink(GREY);
-        d.text(d.splitTextToSize('For information only, not investment advice. Past performance does not guarantee future returns. Mutual fund investments are subject to market risks, read all scheme related documents carefully. SAMRIV Capital Services | AMFI Registered Mutual Fund Distributor | ARN-327357 | +91 86904 42078', W - 2 * M - 50), M, H - 32);
+        d.text(d.splitTextToSize('AI analysis on limited information; discuss with the expert before investing. For information only, not investment advice. Past performance does not guarantee future returns. Mutual fund investments are subject to market risks, read all scheme related documents carefully. SAMRIV Capital Services | AMFI Registered Mutual Fund Distributor | ARN-327357 | +91 86904 42078', W - 2 * M - 50), M, H - 32);
         d.text(i + ' / ' + n, W - M, H - 32, { align: 'right' });
       }
     }
@@ -1481,6 +1604,9 @@ html.embed, html.embed body { background: transparent; }
     d.setFont('times', 'normal'); d.setFontSize(24); ink(INK); d.text(ascii('Portfolio of ' + client.name), M, y); y += 15;
     para('Prepared ' + L.date.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) + (r.as_of ? '   |   Statement as of ' + r.as_of : '') + (r.navAsOf ? '   |   Returns as of ' + r.navAsOf : ''), 8.2, GREY);
     y += 8;
+    (function () { d.setFont('helvetica', 'bold'); d.setFontSize(8.4); var t = d.splitTextToSize(ascii('Please note: ' + AI_DISC), W - 2 * M - 24); var bh = t.length * 11 + 14;
+      fill([250, 244, 232]); stroke(GOLD); d.setLineWidth(0.6); d.roundedRect(M, y - 4, W - 2 * M, bh, 4, 4, 'FD');
+      d.setFont('helvetica', 'bold'); d.setFontSize(8.4); ink([120, 86, 30]); t.forEach(function (ln, i) { d.text(ln, M + 12, y + 8 + i * 11); }); y += bh + 10; })();
     // score gauge
     var gx = W - M - 46, gy = y + 26; d.setLineWidth(7); stroke(LINE); d.circle(gx, gy, 30, 'S');
     var sc = r.score / 100, steps = Math.max(1, Math.round(sc * 60)); stroke(GOLD); d.setLineCap && d.setLineCap('round');
@@ -1509,9 +1635,35 @@ html.embed, html.embed body { background: transparent; }
       d.setFont('helvetica', 'bold'); d.text(c.p.toFixed(1) + '%  (' + ascii(inr(c.v, 'Rs ')) + ')', xx + bw / 2 - 14, yy, { align: 'right' });
     });
     y += Math.ceil(cm.length / 2) * 15 + 6;
-
     /* ---- Page 2: holdings + performance charts ---- */
-    newPage('Performance');
+    newPage('Overlap & performance');
+    var ov = r.overlap;
+    if (ov && ov.score != null) {
+      h2('Portfolio overlap', 'How much of your equity funds sit in the same stocks. Holdings as disclosed by the fund houses for ' + ov.months.map(monName).join(' / ') + ' (' + ov.funds + ' funds, ' + Math.round(ov.cover || 0) + '% of your portfolio).');
+      need(64); var oc = ov.score >= 50 ? [201, 80, 60] : ov.score >= 20 ? [208, 138, 28] : [46, 139, 87];
+      fill(SOFT); d.roundedRect(M, y, 110, 52, 5, 5, 'F');
+      d.setFont('helvetica', 'bold'); d.setFontSize(20); ink(INK); d.text(ov.score.toFixed(1) + '%', M + 55, y + 26, { align: 'center' });
+      fill(oc); d.roundedRect(M + 10, y + 34, 90, 12, 6, 6, 'F'); d.setFontSize(7); ink([255, 255, 255]); d.text(ov.level.toUpperCase() + ' OVERLAP', M + 55, y + 42.5, { align: 'center' });
+      var y0 = y; y += 10; para(ovText(ov) + ' ' + ov.multi + ' stocks appear in more than one fund; your 10 biggest stocks are ' + ov.top10.toFixed(1) + '% of your equity money.', 8.8, INK, M + 124, W - 2 * M - 124);
+      y = Math.max(y, y0 + 62);
+      var half = (W - 2 * M - 20) / 2;
+      need(16 * Math.max(5, ov.top.length) + 30); var yA = y, yB = y;
+      d.setFont('helvetica', 'bold'); d.setFontSize(8); ink(GOLD); d.text('MOST SIMILAR FUND PAIRS', M, yA); d.text('BIGGEST STOCKS ACROSS ALL FUNDS', M + half + 20, yB); yA += 14; yB += 14;
+      ov.pairs.slice(0, 5).forEach(function (x) {
+        d.setFont('helvetica', 'normal'); d.setFontSize(7.8); ink(INK); d.text(d.splitTextToSize(ascii(x.a + ' + ' + x.b), half - 50)[0], M, yA);
+        d.setFont('helvetica', 'bold'); d.text(x.pct.toFixed(1) + '%', M + half, yA, { align: 'right' });
+        fill([238, 233, 224]); d.rect(M, yA + 3, half, 3, 'F'); fill(x.pct >= 50 ? [201, 80, 60] : x.pct >= 20 ? [208, 138, 28] : [46, 139, 87]); d.rect(M, yA + 3, half * Math.min(100, x.pct) / 100, 3, 'F');
+        yA += 18;
+      });
+      ov.top.forEach(function (e) {
+        var xb = M + half + 20; d.setFont('helvetica', 'normal'); d.setFontSize(7.8); ink(INK); d.text(d.splitTextToSize(ascii(e.name), half - 80)[0], xb, yB);
+        ink(GREY); d.setFontSize(7); d.text(e.n > 1 ? 'in ' + e.n + ' funds' : '1 fund', xb + half - 40, yB, { align: 'right' });
+        d.setFont('helvetica', 'bold'); d.setFontSize(7.8); ink(INK); d.text(e.w.toFixed(1) + '%', xb + half, yB, { align: 'right' }); yB += 14;
+      });
+      y = Math.max(yA, yB) + 4;
+      para('Overlap score = average share of the portfolio any two of your funds hold in the same stocks, weighted by your holding in each (under 20% low, 20-50% moderate, over 50% high). Debt, cash and foreign holdings not counted.', 7.4, GREY);
+    }
+
     h2('Holdings by scheme', 'Each scheme as a share of your portfolio.');
     var wl = r.schemes.filter(function (s) { return s.weight; }).slice().sort(function (a, b) { return b.weight - a.weight; });
     var wmax = wl.length ? wl[0].weight : 1, nameW = 190, barX = M + nameW + 8, barW = W - 2 * M - nameW - 112;

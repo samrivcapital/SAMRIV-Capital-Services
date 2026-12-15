@@ -10,7 +10,7 @@
   var root = $('#xrApp'); if (!root) return;
   var BASE = 'data/xray/';
   var IDX = null, cache = {};
-  var S = { amc: '', cat: '', scheme: '' }, out = $('#xrOut'), amcFilter = '', amcOpen = false, TOPN = 7;
+  var S = { amc: '', cat: '', theme: '', scheme: '' }, out = $('#xrOut'), amcFilter = '', amcOpen = false, TOPN = 6;
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
   /* ---------- formatting ---------- */
@@ -42,7 +42,17 @@
   function initials(n) { var w = shortAmc(n).replace(/[^A-Za-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean); return (w.length > 1 ? w[0][0] + w[1][0] : w[0].slice(0, 2)).toUpperCase(); }
   function lcr(v) { return v >= 100000 ? '₹' + (v / 100000).toFixed(2) + ' L Cr' : '₹' + Math.round(v).toLocaleString('en-IN') + ' Cr'; }
   function amcById(id) { return IDX.amcs.filter(function (x) { return x.id === id; })[0]; }
-  function schemesIn(amc, cat) { var l = []; IDX.amcs.forEach(function (x) { if (amc && x.id !== amc) return; x.schemes.forEach(function (s) { if (!cat || s.cat === cat) l.push({ amc: x, s: s }); }); }); return l; }
+  // Sectoral & Thematic is split into themes by scheme name (Banking, Manufacturing, MNC …)
+  var TH = 'Sectoral & Thematic';
+  var THEMES = [['Banking & Financial', /\b(bank|banking|financial|bfsi)\b/], ['Technology & Innovation', /technolog|\btech\b|teck|digital|innovat/], ['Healthcare & Pharma', /pharma|health/],
+    ['Consumption', /consum|fmcg|rural/], ['Manufacturing & Defence', /manufactur|defence/], ['Infrastructure & Housing', /infra|housing|build india|\bpower\b|economic reform/],
+    ['Transport & Auto', /transport|logistic|automotive/], ['PSU', /\bpsu\b/], ['Energy & Commodities', /energy|commodit|resources/], ['MNC', /\bmnc\b/],
+    ['Services & Exports', /services|export/], ['ESG & Ethical', /\besg\b|ethical/], ['International', /international|\bus\b|japan|taiwan|asian|global|nasdaq|world|china/],
+    ['Quant & Factor', /quant|momentum|factor|minimum variance|quality|low vol/], ['Business Cycle & Special Situations', /business cycle|rotation|special opportunit|conglomerate|opportunit|pioneer|\bipo\b|comma/]];
+  function themeOf(name) { var n = String(name || '').toLowerCase(); for (var i = 0; i < THEMES.length; i++) if (THEMES[i][1].test(n)) return THEMES[i][0]; return 'Other themes'; }
+  function inTheme(s, cat) { return cat !== TH || !S.theme || themeOf(s.name) === S.theme; }
+  function catTitle(c) { return c === TH && S.theme ? 'Thematic · ' + S.theme : c; }
+  function schemesIn(amc, cat) { var l = []; IDX.amcs.forEach(function (x) { if (amc && x.id !== amc) return; x.schemes.forEach(function (s) { if ((!cat || s.cat === cat) && inTheme(s, cat)) l.push({ amc: x, s: s }); }); }); return l; }
   function drawPicker() {
     // fund houses
     var f = amcFilter.toLowerCase();
@@ -54,20 +64,22 @@
     var card = function (a) { var on = S.amc === a.id;
       return '<button type="button" class="xr-amc' + (on ? ' on' : '') + '" data-amc="' + a.id + '"' + (on ? ' aria-pressed="true" title="Tap again to unselect"><i class="xr-x" aria-hidden="true">×</i>' : '>') +
         '<span class="mono" style="--c:' + hue(a.name) + '">' + initials(a.name) + '</span><b>' + esc(shortAmc(a.name)) + '</b><small>' + (a.month !== IDX.latest ? '<em class="xr-old">' + mon(a.month) + ' data</em> · ' : '') +
-        a.schemes.length + ' schemes<span class="aum"> · ' + lcr(a._aum) + '</span></small></button>'; };
+        '<span class="n">' + a.schemes.length + '</span> schemes<span class="aum"> · <span class="n">' + lcr(a._aum) + '</span></span></small></button>'; };
     var row = function (a) { var on = S.amc === a.id;
       return '<button type="button" class="xr-amcl' + (on ? ' on' : '') + '" data-amc="' + a.id + '"' + (on ? ' aria-pressed="true" title="Tap again to unselect"' : '') + '><span class="mono" style="--c:' + hue(a.name) + '">' + initials(a.name) + '</span><b>' + esc(shortAmc(a.name)) + '</b><i>' + (on ? '×' : a.schemes.length) + '</i></button>'; };
     var allBtn = '<button type="button" class="xr-amc all' + (!S.amc ? ' on' : '') + '" data-amc=""><span class="mono">ALL</span><b>All fund houses</b><small>' + IDX.amcs.length + ' AMCs · compare by category</small></button>';
     if (listMode) {
       var az = amcs.slice().sort(function (p, q) { return shortAmc(p.name).localeCompare(shortAmc(q.name)); });
       el.className = 'xr-amcs list';
-      el.innerHTML = (amcs.length ? az.map(row).join('') : '<p class="xr-none">No fund house matches “' + esc(amcFilter) + '”.</p>') +
-        (f ? '' : '<button type="button" class="xr-amore" data-amcmore="0">Show top fund houses only ▴</button>');
+      el.innerHTML = (f ? '' : '<button type="button" class="xr-amore top" data-amcmore="0">▴ Back to top fund houses</button>') +
+        (amcs.length ? az.map(row).join('') : '<p class="xr-none">No fund house matches “' + esc(amcFilter) + '”.</p>');
     } else {
       var top = amcs.slice(0, TOPN), sel = amcs.filter(function (a) { return a.id === S.amc; })[0];
       if (sel && top.indexOf(sel) < 0) top = top.slice(0, TOPN - 1).concat([sel]);
       el.className = 'xr-amcs';
-      el.innerHTML = allBtn + top.map(card).join('') + '<button type="button" class="xr-amore" data-amcmore="1">View all ' + IDX.amcs.length + ' fund houses (A–Z) ▾</button>';
+      var rest = IDX.amcs.length - top.length;
+      el.innerHTML = allBtn + top.map(card).join('') +
+        '<button type="button" class="xr-amc more" data-amcmore="1"><span class="mono">+' + rest + '</span><b>View all ' + IDX.amcs.length + '</b><small>A–Z list</small></button>';
     }
     // categories (counts for the chosen fund house)
     var cnt = {}; schemesIn(S.amc, '').forEach(function (x) { cnt[x.s.cat] = (cnt[x.s.cat] || 0) + 1; });
@@ -77,6 +89,12 @@
       var n = cnt[c.name] || 0;
       html += '<button type="button" class="xr-c' + (S.cat === c.name ? ' on' : '') + (n ? '' : ' off') + '" data-cat="' + esc(c.name) + '"' + (n ? '' : ' disabled') + (S.cat === c.name ? ' aria-pressed="true" title="Tap again to unselect"' : '') + '>' + esc(c.name) + (S.cat === c.name ? '<i class="xr-cx">×</i>' : '<i>' + n + '</i>') + '</button>';
     });
+    if (S.cat === TH) {   // theme chips
+      var tc = {}; IDX.amcs.forEach(function (x) { if (S.amc && x.id !== S.amc) return; x.schemes.forEach(function (s) { if (s.cat === TH) { var t = themeOf(s.name); tc[t] = (tc[t] || 0) + 1; } }); });
+      html += '</div><p class="xr-cg">Themes in Sectoral &amp; Thematic</p><div class="xr-chips-row xr-themes"><button type="button" class="xr-c' + (!S.theme ? ' on' : '') + '" data-theme="">All themes</button>' +
+        THEMES.map(function (t) { return t[0]; }).concat(['Other themes']).filter(function (t) { return tc[t]; }).map(function (t) {
+          return '<button type="button" class="xr-c' + (S.theme === t ? ' on' : '') + '" data-theme="' + esc(t) + '"' + (S.theme === t ? ' aria-pressed="true"' : '') + '>' + esc(t) + (S.theme === t ? '<i class="xr-cx">×</i>' : '<i>' + tc[t] + '</i>') + '</button>'; }).join('');
+    }
     $('#xrCats').innerHTML = html + '</div>';
     // schemes
     var list = (S.amc || S.cat) ? schemesIn(S.amc, S.cat).sort(function (p, q) { return (q.s.aum || 0) - (p.s.aum || 0); }) : [];
@@ -89,7 +107,7 @@
     var a = S.amc && amcById(S.amc), sc = S.scheme && schemesIn(S.scheme.split('|')[0], '').filter(function (x) { return x.s.id === S.scheme.split('|')[1]; })[0];
     var parts = [];
     parts.push('<span class="cr">' + (a ? esc(shortAmc(a.name)) : 'All fund houses') + (a ? '<button type="button" data-clear="amc" aria-label="Clear fund house">×</button>' : '') + '</span>');
-    parts.push('<span class="cr">' + (S.cat ? esc(S.cat) : 'All categories') + (S.cat ? '<button type="button" data-clear="cat" aria-label="Clear category">×</button>' : '') + '</span>');
+    parts.push('<span class="cr">' + (S.cat ? esc(catTitle(S.cat)) : 'All categories') + (S.cat ? '<button type="button" data-clear="cat" aria-label="Clear category">×</button>' : '') + '</span>');
     if (sc) parts.push('<span class="cr on">' + esc(sc.s.name) + '<button type="button" data-clear="scheme" aria-label="Clear scheme">×</button></span>');
     var mode = sc ? 'Scheme one-pager, full holdings and changes' : a ? 'What ' + esc(shortAmc(a.name)) + ' bought and sold' : S.cat ? 'Inflow and outflow across fund houses' : 'Choose where to start';
     $('#xrCrumbs').innerHTML = '<div class="xr-crumb">' + parts.join('<i>›</i>') + '</div><p class="xr-mode">' + mode + ((S.amc || S.cat || S.scheme) ? ' <button type="button" class="xr-clearall" data-clear="all">Clear all ×</button>' : '') + '</p>';
@@ -99,19 +117,22 @@
     S[k] = v;
     if (k === 'amc') { if (S.cat && !schemesIn(v, S.cat).length) S.cat = ''; if (!keep) S.scheme = ''; }
     if (k === 'cat' && !keep) S.scheme = '';
+    if (k === 'cat') S.theme = '';
+    if (k === 'theme' && !keep) S.scheme = '';
     drawPicker(); render();
     if (k === 'scheme' && v) { var t = $('#xrOut'); if (t && t.scrollIntoView) setTimeout(function () { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); }
   }
   function bindPicker() {
     root.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-amcmore],[data-amc],[data-cat],[data-sch],[data-clear],[data-all],[data-pick]'); if (!b || !root.contains(b)) return;
+      var b = e.target.closest('[data-amcmore],[data-amc],[data-cat],[data-theme],[data-sch],[data-clear],[data-all],[data-pick]'); if (!b || !root.contains(b)) return;
       if (b.hasAttribute('data-amcmore')) { amcOpen = b.getAttribute('data-amcmore') === '1'; drawPicker(); return; }
       if (b.hasAttribute('data-all')) { $('#xrSchemes').classList.add('all'); b.remove(); return; }
       if (b.hasAttribute('data-clear')) { var k = b.getAttribute('data-clear');
-        if (k === 'all') { S.amc = ''; S.cat = ''; S.scheme = ''; S.noAuto = false; drawPicker(); render(); return; }
+        if (k === 'all') { S.amc = ''; S.cat = ''; S.theme = ''; S.scheme = ''; S.noAuto = false; drawPicker(); render(); return; }
         if (k === 'scheme') { S.noAuto = true; setState('scheme', ''); } else { S.noAuto = false; setState(k, ''); } return; }
-      if (b.hasAttribute('data-pick')) { var v = b.getAttribute('data-pick').split('~'); S.amc = v[0]; S.cat = v[1]; S.scheme = v[2] || ''; $('#xrSearch').value = ''; $('#xrSuggest').hidden = true; drawPicker(); render(); return; }
+      if (b.hasAttribute('data-pick')) { var v = b.getAttribute('data-pick').split('~'); S.amc = v[0]; S.cat = v[1]; S.scheme = v[2] || ''; S.theme = v[3] || ''; $('#xrSearch').value = ''; $('#xrSuggest').hidden = true; drawPicker(); render(); return; }
       if (b.hasAttribute('data-amc')) { var va = b.getAttribute('data-amc'); S.noAuto = false; setState('amc', S.amc === va ? '' : va); }
+      else if (b.hasAttribute('data-theme')) { var vt = b.getAttribute('data-theme'); S.noAuto = false; setState('theme', S.theme === vt ? '' : vt); }
       else if (b.hasAttribute('data-cat')) { var vc = b.getAttribute('data-cat'); S.noAuto = false; setState('cat', S.cat === vc ? '' : vc); }
       else if (b.hasAttribute('data-sch')) { var x = b.getAttribute('data-sch'); S.amc = x.split('|')[0]; S.noAuto = S.scheme === x; setState('scheme', S.scheme === x ? '' : x, true); }
     });
@@ -125,6 +146,7 @@
         a.schemes.forEach(function (s) { var hay = (s.name + ' ' + s.cat).toLowerCase(); if (words.every(function (w) { return hay.indexOf(w) > -1; })) hits.push({ t: s.cat, n: s.name, v: a.id + '~' + s.cat + '~' + a.id + '|' + s.id, score: 1 + (s.name.toLowerCase().indexOf(words[0]) === 0 ? 0 : 1) }); });
       });
       IDX.cats.forEach(function (c) { if (words.every(function (w) { return c.name.toLowerCase().indexOf(w) > -1; })) hits.push({ t: 'Category', n: c.name + ' – all fund houses', v: '~' + c.name + '~', score: 0 }); });
+      THEMES.forEach(function (t) { if (words.every(function (w) { return t[0].toLowerCase().indexOf(w) > -1; })) hits.push({ t: 'Theme', n: t[0] + ' funds – all fund houses', v: '~' + TH + '~~' + t[0], score: 0 }); });
       hits.sort(function (p, q) { return p.score - q.score; });
       sug.innerHTML = hits.slice(0, 9).map(function (h) { return '<li><button type="button" data-pick="' + esc(h.v) + '"><b>' + esc(h.n) + '</b><small>' + esc(h.t) + '</small></button></li>'; }).join('') || '<li class="xr-none">No match. Try a fund house or category name.</li>';
       sug.hidden = false;
@@ -132,7 +154,7 @@
     document.addEventListener('click', function (e) { if (!e.target.closest('.xr-search')) sug.hidden = true; });
   }
   function syncUrl() {
-    var q = new URLSearchParams(); if (S.amc) q.set('amc', S.amc); if (S.cat) q.set('cat', S.cat); if (S.scheme) q.set('scheme', S.scheme.split('|')[1]);
+    var q = new URLSearchParams(); if (S.amc) q.set('amc', S.amc); if (S.cat) q.set('cat', S.cat); if (S.theme) q.set('theme', S.theme); if (S.scheme) q.set('scheme', S.scheme.split('|')[1]);
     try { history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '')); } catch (e) {}
   }
 
@@ -467,29 +489,30 @@
       });
     } else if (a) {
       job = load(amcMonth(a) + '/amc/' + a + '.json').then(function (d) {
-        var list = d.schemes.filter(function (s) { return !c || s.cat === c; });
+        var list = d.schemes.filter(function (s) { return (!c || s.cat === c) && inTheme(s, c); });
         if (c && list.length === 1 && !S.noAuto) {   // one scheme in this fund house + category: open it straight away
           S.scheme = a + '|' + list[0].id; drawPicker(); syncUrl();
           var cat1 = IDX.cats.filter(function (x) { return x.name === c; })[0];
           return (cat1 ? load(list[0].month + '/cat/' + cat1.slug + '.json').catch(function () { return { schemes: [] }; }) : Promise.resolve({ schemes: [] }))
             .then(function (cd) { return extras(list[0]).then(function (ex) { return viewScheme(list[0], cd.schemes, ex); }); });
         }
-        var label = c || 'All equity & hybrid schemes';
+        var label = c ? catTitle(c) : 'All equity & hybrid schemes';
         return '<nav class="xr-jump"><a href="#xr-a1">Fund house activity</a><a href="#xr-a2">Combined portfolio</a></nav>' +
           viewAmc(d.name, list, label, d.month, d.prevMonth).replace('<article class="xr-poster"', '<article id="xr-a1" class="xr-poster"') +
-          viewCombined(esc(shortAmc(d.name)) + (c ? ' · ' + esc(c) : ''), 'Combined portfolio of ' + list.length + ' schemes', list, d.month, d.prevMonth).replace('<article class="xr-poster"', '<article id="xr-a2" class="xr-poster"');
+          viewCombined(esc(shortAmc(d.name)) + (c ? ' · ' + esc(catTitle(c)) : ''), 'Combined portfolio of ' + list.length + ' schemes', list, d.month, d.prevMonth).replace('<article class="xr-poster"', '<article id="xr-a2" class="xr-poster"');
       });
     } else {
       var cat = IDX.cats.filter(function (x) { return x.name === c; })[0];
       var months = uniq(IDX.amcs.filter(function (x) { return x.schemes.some(function (s) { return s.cat === c; }); }).map(function (x) { return x.month; })).sort();
       job = Promise.all(months.map(function (m) { return load(m + '/cat/' + cat.slug + '.json').catch(function () { return { schemes: [] }; }); })).then(function (ds) {
-        var list = [].concat.apply([], ds.map(function (d) { return d.schemes; }));
+        var list = [].concat.apply([], ds.map(function (d) { return d.schemes; })).filter(function (s) { return inTheme(s, c); });
+        var ct = catTitle(c);
         var m = months[months.length - 1], pm = list.length ? list[0].prevMonth : null;
         var older = uniq(list.filter(function (x) { return x.month !== m; }).map(function (x) { return shortAmc(x.amcName) + ' (' + mon(x.month) + ')'; }));
         var note = older.length ? '<p class="xr-mixed">Some fund houses have not published ' + mon(m) + ' yet, so their latest month is used: ' + esc(older.join(', ')) + '.</p>' : '';
         return note + '<nav class="xr-jump"><a href="#xr-c1">Inflow / outflow</a><a href="#xr-c2">Combined portfolio</a></nav>' +
-          viewCat(c, list, m, pm).replace('<article class="xr-poster"', '<article id="xr-c1" class="xr-poster"') +
-          viewCombined(esc(c) + ' funds', 'Combined portfolio of all ' + list.length + ' ' + esc(c) + ' schemes covered', list, m, pm).replace('<article class="xr-poster"', '<article id="xr-c2" class="xr-poster"');
+          viewCat(ct, list, m, pm).replace('<article class="xr-poster"', '<article id="xr-c1" class="xr-poster"') +
+          viewCombined(esc(ct) + ' funds', 'Combined portfolio of all ' + list.length + ' ' + esc(ct) + ' schemes covered', list, m, pm).replace('<article class="xr-poster"', '<article id="xr-c2" class="xr-poster"');
       });
     }
     job.then(function (html) { out.innerHTML = html + tools(); bindTools(); }).catch(function () { out.innerHTML = '<p class="xr-wait">The data could not be loaded. Please check your connection and try again.</p>'; });
@@ -501,7 +524,7 @@
       '<button type="button" class="btn btn-ghost" data-x="share">Share on WhatsApp</button><p class="xr-tmsg" role="status"></p></div>';
   }
   function fileBase() { var sc = S.scheme ? schemesIn(S.scheme.split('|')[0], '').filter(function (x) { return x.s.id === S.scheme.split('|')[1]; })[0] : null;
-    var t = sc ? sc.s.name : (S.amc ? amcById(S.amc).name : '') + ' ' + (S.cat || '');
+    var t = sc ? sc.s.name : (S.amc ? amcById(S.amc).name : '') + ' ' + (S.cat ? catTitle(S.cat) : '');
     return 'SAMRIV-Fund-XRay-' + t.replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '') + '-' + (IDX.latest || ''); }
   function snap() {
     var H = window.htmlToImage; if (!H) return Promise.reject(new Error('lib'));
@@ -510,21 +533,37 @@
     var go = function () { return cards.reduce(function (p, el) { return p.then(function (acc) {
       var info = layoutOf(el);
       return H.toCanvas(el, { pixelRatio: 2, backgroundColor: '#ffffff', width: el.offsetWidth, height: el.offsetHeight, style: { margin: '0', boxShadow: 'none' } }).then(function (cv) {
-        var k = cv.width / el.offsetWidth; cv._breaks = info.breaks.map(function (b) { return Math.round(b * k); });
+        var k = cv.width / el.offsetWidth; cv._atoms = info.atoms.map(function (a) { return [a[0] * k, a[1] * k]; });
+        cv._head = info.head ? info.head.map(function (v) { return Math.round(v * k); }) : null;
         cv._tables = info.tables.map(function (t) { return t.map(function (v) { return Math.round(v * k); }); });
         cv._title = info.title; cv._kind = info.kind; acc.push(cv); return acc; }); }); }, Promise.resolve([])); };
-    return new Promise(function (r) { requestAnimationFrame(function () { requestAnimationFrame(r); }); }).then(go)
+    var imgs = [].concat.apply([], cards.map(function (c) { return [].slice.call(c.querySelectorAll('img')); }));
+    var ready = Promise.all(imgs.map(function (im) { return (im.complete && im.naturalWidth) ? (im.decode ? im.decode().catch(function () {}) : 0) : new Promise(function (r) { im.onload = im.onerror = r; }); }));
+    return ready.then(function () { return new Promise(function (r) { requestAnimationFrame(function () { requestAnimationFrame(r); }); }); }).then(go)
       .finally(function () { document.documentElement.classList.remove('xr-exporting'); });
   }
-  // where a PDF page may end without cutting through text: bottoms of rows, sections and paragraphs (in CSS px from the card top)
+  // what must never be split across two PDF pages (rows, paragraphs, charts, stat tiles…), in CSS px from the card top
   function layoutOf(el) {
-    var top = el.getBoundingClientRect().top, b = [], t = [];
-    el.querySelectorAll('.xr-ph, .xr-title, .xr-mgr, .xr-stats, .xr-perf, .xr-line, .xr-note, h3, h4, .xr-cols, .xr-cols > section, .xr-donut, .xr-hb .row, .xr-dv .row, .xr-ins li, .xr-hold li, .xr-conc, tr, .xr-pf p, .xr-small, .xr-mixed, .xr-twin, .xr-vbars, .xr-pad')
-      .forEach(function (n) { var r = n.getBoundingClientRect(); b.push(r.top - top); b.push(r.bottom - top); });
+    var top = el.getBoundingClientRect().top, atoms = [], t = [];
+    var ATOM = /^(TR|LI|P|H1|H2|H3|H4|H5|SVG|IMG|CANVAS|FIGURE|svg|THEAD)$/;
+    el.querySelectorAll('*').forEach(function (n) {
+      if (n.closest('svg') && n.tagName.toLowerCase() !== 'svg') return;
+      var r = n.getBoundingClientRect(); if (r.height < 2 || r.height > 900) return;
+      var leaf = !n.firstElementChild || ATOM.test(n.tagName) || /(^| )(row|xr-stats|xr-split|xr-mgr|xr-donut|xr-conc|xr-perf|xr-cap|xr-twin|xr-vbars|xr-key|xr-ph|xr-title)( |$)/.test(n.className && n.className.baseVal === undefined ? n.className : '');
+      if (leaf) atoms.push([r.top - top, r.bottom - top + (/^(H3|H4|THEAD)$/.test(n.tagName) || /xr-key/.test(n.className) ? 90 : 0)]);   // keep a heading with what follows it
+    });
     el.querySelectorAll('table').forEach(function (tb) { var r = tb.getBoundingClientRect(), th = tb.querySelector('thead');
       if (th) { var h = th.getBoundingClientRect(); t.push([r.top - top, r.bottom - top, h.top - top, h.bottom - top]); } });
+    var hd = el.querySelector('.xr-ph'), hr = hd ? hd.getBoundingClientRect() : null;
     var h2 = el.querySelector('.xr-title h2');
-    return { breaks: b.filter(function (v) { return v > 0; }).sort(function (p, q) { return p - q; }), tables: t, title: h2 ? h2.textContent.trim() : '', kind: el.getAttribute('data-kind') || '' };
+    return { atoms: atoms, tables: t, head: hr ? [hr.top - top, hr.bottom - top] : null, title: h2 ? h2.textContent.trim() : '', kind: el.getAttribute('data-kind') || '' };
+  }
+  // latest y at or before `want` that does not fall inside any atom (falls back to `want` if nothing sensible)
+  function safeCut(atoms, from, want, min) {
+    var c = want, moved = true, guard = 0;
+    while (moved && guard++ < 400) { moved = false;
+      for (var i = 0; i < atoms.length; i++) { var a = atoms[i]; if (a[0] < c - 0.5 && a[1] > c + 0.5 && a[0] > from + 1) { c = a[0] - 1; moved = true; } } }
+    return c > min ? c : want;
   }
   function say(t, bad) { var m = out.querySelector('.xr-tmsg'); if (m) { m.textContent = t; m.className = 'xr-tmsg' + (bad ? ' bad' : ''); } }
   function toBlob(cv) { return new Promise(function (res) { cv.toBlob(res, 'image/png'); }); }
@@ -549,19 +588,19 @@
         var sc = Math.min(1, pageH / cv.height), w = pw * sc;
         doc.addImage(img(cv, 0, cv.height), 'JPEG', M + (pw - w) / 2, TOP, w, cv.height / k * sc); labels.push(''); return;
       }
-      var y = 0, n = 0;
+      var y = 0, n = 0, hd = cv._head, hdH = hd ? hd[1] - hd[0] : 0;
       while (y < cv.height - 2) {
         if (n) doc.addPage();
         var room = pageH, at = TOP;
+        if (n && hd) {                                    // SAMRIV logo strip on every continued page
+          doc.addImage(img(cv, hd[0], hdH), 'JPEG', M, at, pw, hdH / k); at += hdH / k + 3; room -= hdH + 3 * k;
+        }
         var tb = (cv._tables || []).filter(function (t) { return y > t[3] + 2 && y < t[1] - 4; })[0];
         if (n && tb) {                                    // continuing a table: repeat its column headings
           var hh = tb[3] - tb[2]; doc.addImage(img(cv, tb[2], hh), 'JPEG', M, at, pw, hh / k); at += hh / k; room -= hh;
         }
         var end = Math.min(cv.height, y + room);
-        if (end < cv.height) {
-          var ok = (cv._breaks || []).filter(function (b) { return b > y + room * 0.55 && b <= y + room; });
-          if (ok.length) end = ok[ok.length - 1];
-        }
+        if (end < cv.height) end = safeCut(cv._atoms || [], y, end, y + room * 0.3);
         doc.addImage(img(cv, y, end - y), 'JPEG', M, at, pw, (end - y) / k);
         labels.push(n ? (cv._title + ' · ' + cv._kind + ' (continued)') : '');
         y = end; n++;
@@ -607,6 +646,7 @@
     var q = new URLSearchParams(location.search);
     if (q.get('amc') && amcById(q.get('amc'))) S.amc = q.get('amc');
     if (q.get('cat')) S.cat = q.get('cat');
+    if (q.get('theme') && S.cat === TH) S.theme = q.get('theme');
     if (q.get('scheme')) { var hit = schemesIn(S.amc, '').filter(function (x) { return x.s.id === q.get('scheme'); })[0]; if (hit) { S.amc = hit.amc.id; S.scheme = hit.amc.id + '|' + hit.s.id; } }
     bindPicker(); drawPicker();
     render();
