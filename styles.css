@@ -2781,3 +2781,14 @@ html.nav-hidden .ex-tabs, .nav.hide ~ main .ex-tabs { top: 12px; }
  .page-exclusive .exh-stats b{font-size:20px}
  .page-exclusive .exh-stats li{font-size:11.5px}
 }
+
+/* Exclusive: tool cards in place of tabs (same look as the Tools page) */
+.ex-cards{margin:0 0 34px}
+@media (min-width:1000px){.ex-cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ex-card{font:inherit;text-align:left;cursor:pointer;width:100%}
+.ex-card h3{font-size:24px;flex-wrap:wrap}
+.ex-card.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.ex-card.on .link-arrow{color:var(--gold)}
+.ex-card em{font-style:normal}
+@media (max-width:639px){.ex-cards{grid-template-columns:1fr 1fr;gap:10px}.ex-card{padding:16px;border-radius:18px}.ex-card h3{font-size:19px;gap:6px}.ex-card p{font-size:13px}.ex-card svg{width:30px;height:30px}.ex-card .tl-new{font-size:9.5px}}
+.page-exclusive.ex-on .exh-stats{display:none!important}

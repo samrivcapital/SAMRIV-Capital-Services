@@ -38,11 +38,11 @@
 
   /* ---------- tabs ---------- */
   function tab(t) {
-    $$('[data-ex-tab]').forEach(function (b) { var on = b.getAttribute('data-ex-tab') === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
+    $$('[data-ex-tab]').forEach(function (b) { var on = b.getAttribute('data-ex-tab') === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); var em = b.querySelector('.link-arrow em'); if (em) em.textContent = on ? 'Viewing' : 'Open'; });
     $$('[data-ex-pane]').forEach(function (p) { p.hidden = p.getAttribute('data-ex-pane') !== t; });
     try { history.replaceState(null, '', '#' + t); } catch (e) {}
   }
-  $$('[data-ex-tab]').forEach(function (b) { b.addEventListener('click', function () { tab(b.getAttribute('data-ex-tab')); }); });
+  $$('[data-ex-tab]').forEach(function (b) { b.addEventListener('click', function () { tab(b.getAttribute('data-ex-tab')); var p = $('[data-ex-pane="' + b.getAttribute('data-ex-tab') + '"]'); if (p) window.scrollTo({ top: p.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' }); }); });
   $$('[data-go]').forEach(function (a) { a.addEventListener('click', function (e) {
     e.preventDefault(); var k = a.getAttribute('data-go');
     if (!app.hidden) { tab(k); app.scrollIntoView({ behavior: 'smooth', block: 'start' }); }

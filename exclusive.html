@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Noto+Serif+Devanagari:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261215v82">
+<link rel="stylesheet" href="styles.css?v=20261215v83">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#161513">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -162,11 +162,11 @@
 
     <div class="ex-app" id="exApp" hidden>
       <p class="ex-who" id="exWho"></p>
-      <div class="ex-tabs" role="tablist" aria-label="SAMRIV Exclusive">
-        <button type="button" role="tab" data-ex-tab="stocks" class="on" aria-selected="true">Stock → Funds</button>
-        <button type="button" role="tab" data-ex-tab="picks" aria-selected="false">Fund scorecard</button>
-        <button type="button" role="tab" data-ex-tab="goals" aria-selected="false">By goal<small>illustrative</small></button>
-        <button type="button" role="tab" data-ex-tab="models" aria-selected="false">By risk level<small>illustrative</small></button>
+      <div class="tl-grid ex-cards" role="tablist" aria-label="SAMRIV Exclusive">
+        <button type="button" class="tl-card ex-card" role="tab" data-ex-tab="stocks" aria-selected="false"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="17" r="10"/><path d="m25 25 9 9M12 19l4-4 3 3 5-5"/></svg><h3>Stock → Funds</h3><p>Which funds hold a stock, and what they bought or sold last month</p><span class="link-arrow"><em>Open</em> <span aria-hidden="true">→</span></span></button>
+        <button type="button" class="tl-card ex-card" role="tab" data-ex-tab="picks" aria-selected="false"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32V16M16 32V9M24 32V20M32 32V13"/></svg><h3>Fund scorecard</h3><p>7 pillars plus an evidence score, inside each category</p><span class="link-arrow"><em>Open</em> <span aria-hidden="true">→</span></span></button>
+        <button type="button" class="tl-card ex-card" role="tab" data-ex-tab="goals" aria-selected="false"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13"/><circle cx="20" cy="20" r="7"/><circle cx="20" cy="20" r="1.5"/></svg><h3>By goal <i class="tl-new">Illustrative</i></h3><p>Child education, retirement, wealth, tax and more</p><span class="link-arrow"><em>Open</em> <span aria-hidden="true">→</span></span></button>
+        <button type="button" class="tl-card ex-card" role="tab" data-ex-tab="models" aria-selected="false"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 7a13 13 0 1 0 13 13H20z"/><path d="M24 4v12h12A12 12 0 0 0 24 4z"/></svg><h3>By risk level <i class="tl-new">Illustrative</i></h3><p>Conservative, moderate and aggressive mixes</p><span class="link-arrow"><em>Open</em> <span aria-hidden="true">→</span></span></button>
       </div>
 
       <div data-ex-pane="stocks">
@@ -275,7 +275,7 @@
 
 <script src="review-config.js?v=20261207b"></script>
 <script src="lead.js?v=20261215a"></script>
-<script src="exclusive.js?v=20261215h" defer></script>
+<script src="exclusive.js?v=20261215i" defer></script>
 <script src="script.js?v=20261215v73"></script>
 </body>
 </html>
