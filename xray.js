@@ -49,9 +49,17 @@
     ['Transport & Auto', /transport|logistic|automotive/], ['PSU', /\bpsu\b/], ['Energy & Commodities', /energy|commodit|resources/], ['MNC', /\bmnc\b/],
     ['Services & Exports', /services|export/], ['ESG & Ethical', /\besg\b|ethical/], ['International', /international|\bus\b|japan|taiwan|asian|global|nasdaq|world|china/],
     ['Quant & Factor', /quant|momentum|factor|minimum variance|quality|low vol/], ['Business Cycle & Special Situations', /business cycle|rotation|special opportunit|conglomerate|opportunit|pioneer|\bipo\b|comma/]];
-  function themeOf(name) { var n = String(name || '').toLowerCase(); for (var i = 0; i < THEMES.length; i++) if (THEMES[i][1].test(n)) return THEMES[i][0]; return 'Other themes'; }
-  function inTheme(s, cat) { return cat !== TH || !S.theme || themeOf(s.name) === S.theme; }
-  function catTitle(c) { return c === TH && S.theme ? 'Thematic · ' + S.theme : c; }
+  var IXF = 'Index Funds';
+  var IDXG = [['Debt index (SDL / G-Sec)', /\bsdl\b|g-sec|gilt|crisil/], ['Nifty 50 & Sensex', /nifty ?50 index|nifty 50 plan|\bsensex index|bse sensex\b(?! next)|elss tax saver nifty50|^sbi nifty index/],
+    ['International', /\bus\b|nasdaq|s&p 500|hang seng|global|world|international|japan|china/], ['Factor & smart beta', /momentum|quality|value|alpha|low vol|equal weight|dividend|quant|enhanced|shariah/],
+    ['Sector & theme', /bank|financ|\bit\b|niftyit|digital|tech|internet|pharma|health|auto|realty|metal|fmcg|consum|psu|defence|energy|infra|manufactur|commodit|chemical|railway|tourism|capital market|cpse|\bev\b|new age|innovation|mnc|housing|sector leaders|business groups/],
+    ['Next 50 & Large-Midcap', /next ?50|nifty ?100\b|large ?midcap|large ?& ?mid|nifty ?200 index|sensex next|top 100/], ['Midcap', /mid ?cap/], ['Smallcap', /small ?cap|microcap/],
+    ['Broad market', /500|total market|midsmall|multicap|flexicap|1000/]];
+  var GROUPS = {}; GROUPS[TH] = { list: THEMES, other: 'Other themes', short: 'Thematic', label: 'Themes in Sectoral &amp; Thematic', word: 'Theme' };
+  GROUPS[IXF] = { list: IDXG, other: 'Other index funds', short: 'Index', label: 'Types of index funds', word: 'Index type' };
+  function themeOf(name, cat) { var g = GROUPS[cat || TH], n = String(name || '').toLowerCase(); for (var i = 0; i < g.list.length; i++) if (g.list[i][1].test(n)) return g.list[i][0]; return g.other; }
+  function inTheme(s, cat) { return !GROUPS[cat] || !S.theme || themeOf(s.name, cat) === S.theme; }
+  function catTitle(c) { return GROUPS[c] && S.theme ? GROUPS[c].short + ' · ' + S.theme : c; }
   function schemesIn(amc, cat) { var l = []; IDX.amcs.forEach(function (x) { if (amc && x.id !== amc) return; x.schemes.forEach(function (s) { if ((!cat || s.cat === cat) && inTheme(s, cat)) l.push({ amc: x, s: s }); }); }); return l; }
   function drawPicker() {
     // fund houses
@@ -83,25 +91,31 @@
     }
     // categories (counts for the chosen fund house)
     var cnt = {}; schemesIn(S.amc, '').forEach(function (x) { cnt[x.s.cat] = (cnt[x.s.cat] || 0) + 1; });
-    var html = '<div class="xr-chips-row"><button type="button" class="xr-c' + (!S.cat ? ' on' : '') + '" data-cat="">' + (S.amc ? 'All categories' : 'Pick one') + '</button></div>', grp = '';
+    var html = S.amc ? '<div class="xr-chips-row"><button type="button" class="xr-c' + (!S.cat ? ' on' : '') + '" data-cat="">All categories</button></div>' : '', grp = '';
     IDX.cats.slice().sort(function (p, q) { return (p.group === 'Equity' ? 0 : 1) - (q.group === 'Equity' ? 0 : 1); }).forEach(function (c) {
       if (c.group !== grp) { html += (grp ? '</div>' : '') + '<p class="xr-cg">' + c.group + '</p><div class="xr-chips-row">'; grp = c.group; }
       var n = cnt[c.name] || 0;
       html += '<button type="button" class="xr-c' + (S.cat === c.name ? ' on' : '') + (n ? '' : ' off') + '" data-cat="' + esc(c.name) + '"' + (n ? '' : ' disabled') + (S.cat === c.name ? ' aria-pressed="true" title="Tap again to unselect"' : '') + '>' + esc(c.name) + (S.cat === c.name ? '<i class="xr-cx">×</i>' : '<i>' + n + '</i>') + '</button>';
     });
-    if (S.cat === TH) {   // theme chips
-      var tc = {}; IDX.amcs.forEach(function (x) { if (S.amc && x.id !== S.amc) return; x.schemes.forEach(function (s) { if (s.cat === TH) { var t = themeOf(s.name); tc[t] = (tc[t] || 0) + 1; } }); });
-      html += '</div><p class="xr-cg">Themes in Sectoral &amp; Thematic</p><div class="xr-chips-row xr-themes"><button type="button" class="xr-c' + (!S.theme ? ' on' : '') + '" data-theme="">All themes</button>' +
-        THEMES.map(function (t) { return t[0]; }).concat(['Other themes']).filter(function (t) { return tc[t]; }).map(function (t) {
-          return '<button type="button" class="xr-c' + (S.theme === t ? ' on' : '') + '" data-theme="' + esc(t) + '"' + (S.theme === t ? ' aria-pressed="true"' : '') + '>' + esc(t) + (S.theme === t ? '<i class="xr-cx">×</i>' : '<i>' + tc[t] + '</i>') + '</button>'; }).join('');
+    if (GROUPS[S.cat]) {   // theme / index-type chips
+      var G = GROUPS[S.cat], tc = {}; IDX.amcs.forEach(function (x) { if (S.amc && x.id !== S.amc) return; x.schemes.forEach(function (s) { if (s.cat === S.cat) { var t = themeOf(s.name, S.cat); tc[t] = (tc[t] || 0) + 1; } }); });
+      html += '</div><p class="xr-cg">' + G.label + '</p><div class="xr-chips-row xr-themes"><button type="button" class="xr-c' + (!S.theme ? ' on' : '') + '" data-th="">All</button>' +
+        G.list.map(function (t) { return t[0]; }).concat([G.other]).filter(function (t) { return tc[t]; }).map(function (t) {
+          return '<button type="button" class="xr-c' + (S.theme === t ? ' on' : '') + '" data-th="' + esc(t) + '"' + (S.theme === t ? ' aria-pressed="true"' : '') + '>' + esc(t) + (S.theme === t ? '<i class="xr-cx">×</i>' : '<i>' + tc[t] + '</i>') + '</button>'; }).join('');
     }
     $('#xrCats').innerHTML = html + '</div>';
     // schemes
     var list = (S.amc || S.cat) ? schemesIn(S.amc, S.cat).sort(function (p, q) { return (q.s.aum || 0) - (p.s.aum || 0); }) : [];
-    var box = $('#xrSchemes');
+    var box = $('#xrSchemes'), popular = !S.amc && !S.cat;
+    if (popular) list = schemesIn('', '').filter(function (x) { return x.s.cat !== 'Index Funds'; }).sort(function (p, q) { return (q.s.aum || 0) - (p.s.aum || 0); }).slice(0, 8);
+    var sh = $('#xrSchH'); if (sh) sh.textContent = popular ? 'Most popular schemes · or pick a fund house / category above' : list.length + ' scheme' + (list.length === 1 ? '' : 's') + ' · tap one for its one-pager';
+    var a0 = S.amc && amcById(S.amc);
+    var p1 = $('#xrPick1'), p2 = $('#xrPick2');
+    if (p1) { p1.textContent = a0 ? '✓ ' + shortAmc(a0.name) : ''; p1.closest('.xr-step').classList.toggle('done', !!a0); }
+    if (p2) { p2.textContent = S.cat ? '✓ ' + catTitle(S.cat) : ''; p2.closest('.xr-step').classList.toggle('done', !!S.cat); }
     if (!list.length) box.innerHTML = '<p class="xr-none">Choose a fund house or a category to see its schemes.</p>';
     else box.innerHTML = list.map(function (x, i) { var v = x.amc.id + '|' + x.s.id;
-      return '<button type="button" class="xr-sc' + (S.scheme === v ? ' on' : '') + (i >= 12 && S.scheme !== v ? ' more' : '') + '" data-sch="' + v + '"' + (S.scheme === v ? ' aria-pressed="true" title="Tap again to unselect">' + '<i class="xr-x" aria-hidden="true">×</i>' : '>') + '<span class="mono sm" style="--c:' + hue(x.amc.name) + '">' + initials(x.amc.name) + '</span><b>' + esc(x.s.name) + '</b><small>' + esc(x.s.cat) + ' · ' + (x.s.aum ? lcr(x.s.aum) : '') + '</small></button>'; }).join('') +
+      return '<button type="button" class="xr-sc' + (S.scheme === v ? ' on' : '') + (i >= 12 && S.scheme !== v ? ' more' : '') + '" data-sch="' + v + '"' + (S.scheme === v ? ' aria-pressed="true" title="Tap again to unselect">' + '<i class="xr-x" aria-hidden="true">×</i>' : '>') + '<span class="mono sm" style="--c:' + hue(x.amc.name) + '">' + initials(x.amc.name) + '</span><b>' + esc(x.s.name) + '</b><small>' + esc(GROUPS[x.s.cat] ? (x.s.cat === IXF ? 'Index · ' : '') + themeOf(x.s.name, x.s.cat) : x.s.cat) + ' · ' + (x.s.aum ? lcr(x.s.aum) : '') + '</small></button>'; }).join('') +
       (list.length > 12 ? '<button type="button" class="xr-showall" data-all>Show all ' + list.length + ' schemes</button>' : '');
     // breadcrumb
     var a = S.amc && amcById(S.amc), sc = S.scheme && schemesIn(S.scheme.split('|')[0], '').filter(function (x) { return x.s.id === S.scheme.split('|')[1]; })[0];
@@ -124,7 +138,7 @@
   }
   function bindPicker() {
     root.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-amcmore],[data-amc],[data-cat],[data-theme],[data-sch],[data-clear],[data-all],[data-pick]'); if (!b || !root.contains(b)) return;
+      var b = e.target.closest('[data-amcmore],[data-amc],[data-cat],[data-th],[data-sch],[data-clear],[data-all],[data-pick]'); if (!b || !root.contains(b)) return;
       if (b.hasAttribute('data-amcmore')) { amcOpen = b.getAttribute('data-amcmore') === '1'; drawPicker(); return; }
       if (b.hasAttribute('data-all')) { $('#xrSchemes').classList.add('all'); b.remove(); return; }
       if (b.hasAttribute('data-clear')) { var k = b.getAttribute('data-clear');
@@ -132,7 +146,7 @@
         if (k === 'scheme') { S.noAuto = true; setState('scheme', ''); } else { S.noAuto = false; setState(k, ''); } return; }
       if (b.hasAttribute('data-pick')) { var v = b.getAttribute('data-pick').split('~'); S.amc = v[0]; S.cat = v[1]; S.scheme = v[2] || ''; S.theme = v[3] || ''; $('#xrSearch').value = ''; $('#xrSuggest').hidden = true; drawPicker(); render(); return; }
       if (b.hasAttribute('data-amc')) { var va = b.getAttribute('data-amc'); S.noAuto = false; setState('amc', S.amc === va ? '' : va); }
-      else if (b.hasAttribute('data-theme')) { var vt = b.getAttribute('data-theme'); S.noAuto = false; setState('theme', S.theme === vt ? '' : vt); }
+      else if (b.hasAttribute('data-th')) { var vt = b.getAttribute('data-th'); S.noAuto = false; setState('theme', S.theme === vt ? '' : vt); }
       else if (b.hasAttribute('data-cat')) { var vc = b.getAttribute('data-cat'); S.noAuto = false; setState('cat', S.cat === vc ? '' : vc); }
       else if (b.hasAttribute('data-sch')) { var x = b.getAttribute('data-sch'); S.amc = x.split('|')[0]; S.noAuto = S.scheme === x; setState('scheme', S.scheme === x ? '' : x, true); }
     });
@@ -146,7 +160,7 @@
         a.schemes.forEach(function (s) { var hay = (s.name + ' ' + s.cat).toLowerCase(); if (words.every(function (w) { return hay.indexOf(w) > -1; })) hits.push({ t: s.cat, n: s.name, v: a.id + '~' + s.cat + '~' + a.id + '|' + s.id, score: 1 + (s.name.toLowerCase().indexOf(words[0]) === 0 ? 0 : 1) }); });
       });
       IDX.cats.forEach(function (c) { if (words.every(function (w) { return c.name.toLowerCase().indexOf(w) > -1; })) hits.push({ t: 'Category', n: c.name + ' – all fund houses', v: '~' + c.name + '~', score: 0 }); });
-      THEMES.forEach(function (t) { if (words.every(function (w) { return t[0].toLowerCase().indexOf(w) > -1; })) hits.push({ t: 'Theme', n: t[0] + ' funds – all fund houses', v: '~' + TH + '~~' + t[0], score: 0 }); });
+      Object.keys(GROUPS).forEach(function (c) { GROUPS[c].list.forEach(function (t) { if (words.every(function (w) { return (t[0] + ' ' + c).toLowerCase().indexOf(w) > -1; })) hits.push({ t: GROUPS[c].word, n: t[0] + (c === IXF ? ' index funds' : ' funds') + ' – all fund houses', v: '~' + c + '~~' + t[0], score: 0 }); }); });
       hits.sort(function (p, q) { return p.score - q.score; });
       sug.innerHTML = hits.slice(0, 9).map(function (h) { return '<li><button type="button" data-pick="' + esc(h.v) + '"><b>' + esc(h.n) + '</b><small>' + esc(h.t) + '</small></button></li>'; }).join('') || '<li class="xr-none">No match. Try a fund house or category name.</li>';
       sug.hidden = false;
@@ -646,7 +660,7 @@
     var q = new URLSearchParams(location.search);
     if (q.get('amc') && amcById(q.get('amc'))) S.amc = q.get('amc');
     if (q.get('cat')) S.cat = q.get('cat');
-    if (q.get('theme') && S.cat === TH) S.theme = q.get('theme');
+    if (q.get('theme') && GROUPS[S.cat]) S.theme = q.get('theme');
     if (q.get('scheme')) { var hit = schemesIn(S.amc, '').filter(function (x) { return x.s.id === q.get('scheme'); })[0]; if (hit) { S.amc = hit.amc.id; S.scheme = hit.amc.id + '|' + hit.s.id; } }
     bindPicker(); drawPicker();
     render();
