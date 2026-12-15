@@ -139,8 +139,11 @@
         row('Fund managers', esc((f.mgrs || []).join(', ') || '–') + (f.tenure ? ' (' + f.tenure + ' yrs)' : '')) +
         row('Track record · Riskometer', f2(f.age) + ' yrs · ' + esc(f.risk || '–'));
       return '<article class="pk-card' + (top ? ' top' : '') + '"><div class="pk-h"><span class="pk-rank">' + (i + 1) + '</span><div><h4>' + esc(f.name) + '</h4><p>' + esc(f.amcName || '') + (f.aum ? ' · ' + cr(f.aum) : '') + (f.ter != null ? ' · Expense ratio ' + f.ter.toFixed(2) + '%' : '') + '</p></div>' +
-        '<div class="pk-score"><b>' + f.score.toFixed(0) + '</b><small>/100</small></div></div>' +
-        (top ? '<p class="pk-badge">★ SAMRIV shortlist · strong on ' + f.strong + ' of ' + np + ' pillars, no weak pillar</p>' : (f.weak.length ? '<p class="pk-warn">Weak on: ' + esc(f.weak.join(', ')) + '</p>' : '') + (f.flags.length ? '<p class="pk-warn">' + esc(f.flags.join(' · ')) + '</p>' : '')) +
+        '<div class="pk-score"><b>' + f.score.toFixed(0) + '</b><small>/100</small><span>7-pillar</span><b class="ev">' + (f.ev != null ? f.ev.toFixed(0) : '–') + '</b><small>/100</small><span>Evidence</span></div></div>' +
+        (top ? '<p class="pk-badge">★ SAMRIV shortlist · strong on ' + f.strong + ' of ' + np + ' pillars, no weak pillar, and in the top half on the evidence score</p>' :
+          (f.avoid ? '<p class="pk-avoid">Evidence score in the bottom 30% of its category (in past tests, such funds usually trailed the category)</p>' : '') +
+          (f.own && !f.avoid ? '<p class="pk-warn">Passes the 7-pillar rules but is in the lower half on the evidence score</p>' : '') +
+          (f.weak.length ? '<p class="pk-warn">Weak on: ' + esc(f.weak.join(', ')) + '</p>' : '') + (f.flags.length ? '<p class="pk-warn">' + esc(f.flags.join(' · ')) + '</p>' : '')) +
         '<div class="pk-pills">' + pills.map(function (p) { return '<div><span>' + esc(p.label) + '</span>' + bar(f.p[p.key]) + '</div>'; }).join('') + '</div>' +
         '<button type="button" class="pk-more" data-more="1">Why this score?</button><dl class="pk-det">' + det + '</dl>' +
         '<p class="pk-act">' + (f.id ? '<a class="link-arrow" href="xray.html?amc=' + esc(f.amc) + '&scheme=' + esc(f.id) + '">Fund X-Ray <span aria-hidden="true">→</span></a>' : '') + '<a class="link-arrow" href="fund.html?code=' + f.code + '">Fund details <span aria-hidden="true">→</span></a></p></article>';
@@ -162,9 +165,12 @@
   }
   function drawBacktest() {
     var el = $('#pkBt'); if (!el || !P.backtest || !P.backtest.length) return;
-    el.innerHTML = '<h4>Did this method work in the past?</h4><p>We ran the NAV-based part of the score (downside, consistency, long-term return) as it would have looked on each date, took the top 30% of each equity category, and checked the next 3 years.</p>' +
-      '<table class="fl-table bt-t"><thead><tr><th>Scored on</th><th>Funds picked</th><th>Beat category median</th><th>Average extra return</th></tr></thead><tbody>' +
-      P.backtest.map(function (b) { return '<tr><th>' + mon(b.asof) + '</th><td>' + b.picks + '</td><td>' + b.hit + '%</td><td class="' + (b.excess >= 0 ? 'pos' : 'neg') + '">' + (b.excess >= 0 ? '+' : '') + b.excess.toFixed(2) + '% a year</td></tr>'; }).join('') +
-      '</tbody></table><p class="fl-note">A hit rate above 50% means the picks did better than a random fund in the same category. Funds that closed or merged since are not in the data, which flatters every result a little. Past results do not guarantee future results.</p>';
+    var avg = function (k, f) { var xs = P.backtest.map(function (b) { return b[k] && b[k][f]; }).filter(function (x) { return x != null; }); return xs.length ? xs.reduce(function (a, b) { return a + b; }, 0) / xs.length : null; };
+    var cell = function (o) { return o ? '<td>' + o.hit + '%</td><td class="' + (o.excess >= 0 ? 'pos' : 'neg') + '">' + (o.excess >= 0 ? '+' : '') + o.excess.toFixed(2) + '%</td><td>' + (o.avoidHit == null ? '–' : o.avoidHit + '%') + '</td>' : '<td>–</td><td>–</td><td>–</td>'; };
+    el.innerHTML = '<h4>Did these scores work in the past?</h4><p>We scored every equity fund as it looked on each date below, using only data available then, and checked the next 3 years against the category median. Two methods: SAMRIV’s 7-pillar weights (the NAV-based part) and the evidence score.</p>' +
+      '<div class="fl-scroll"><table class="fl-table bt-t"><thead><tr><th rowspan="2">Scored on</th><th colspan="3">7-pillar score</th><th colspan="3">Evidence score</th></tr><tr><th>Top 30% beat category</th><th>Extra return a year</th><th>Bottom 30% beat category</th><th>Top 30% beat category</th><th>Extra return a year</th><th>Bottom 30% beat category</th></tr></thead><tbody>' +
+      P.backtest.map(function (b) { return '<tr><th>' + mon(b.asof) + '</th>' + cell(b.own) + cell(b.ev) + '</tr>'; }).join('') +
+      '<tr class="bt-avg"><th>Average</th><td>' + f2(avg('own', 'hit'), 0) + '%</td><td>' + f2(avg('own', 'excess'), 2) + '%</td><td>' + f2(avg('own', 'avoidHit'), 0) + '%</td><td>' + f2(avg('ev', 'hit'), 0) + '%</td><td>' + f2(avg('ev', 'excess'), 2) + '%</td><td>' + f2(avg('ev', 'avoidHit'), 0) + '%</td></tr>' +
+      '</tbody></table></div><p class="fl-note">50% = no better than a random fund in the same category. What we learnt: no score built on past returns and risk reliably picks next year’s winners; low cost was the steadiest sign of better future returns, and a low evidence score was a useful warning. That is why the shortlist needs both scores to be good. Funds that closed or merged are not in the data, and today’s expense ratios are used for past dates. Past results do not guarantee future results.</p>';
   }
 })();

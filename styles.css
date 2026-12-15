@@ -2657,3 +2657,8 @@ a.office:hover b { color: var(--gold); }
 .pk-bt h4 { margin: 0 0 6px; font-family: var(--serif); font-weight: 500; font-size: 24px; }
 .pk-bt > p { margin: 0 0 10px; color: var(--ink-2); font-size: 14px; }
 .bt-t { margin-top: 6px; }
+.pk-score { display: grid; grid-template-columns: auto auto; align-items: baseline; column-gap: 2px; justify-content: end; }
+.pk-score span { grid-column: 1 / -1; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-align: right; margin: -4px 0 4px; }
+.pk-score b.ev { color: #2F5DA8; font-size: 22px; }
+.pk-avoid { margin: 0; font-size: 12.5px; font-weight: 600; color: #C9503C; }
+.bt-t th[colspan] { text-align: center; } .bt-t thead th { white-space: normal; } .bt-avg th, .bt-avg td { font-weight: 700; border-top: 2px solid var(--line); }

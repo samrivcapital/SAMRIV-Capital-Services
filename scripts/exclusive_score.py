@@ -24,6 +24,18 @@ PILLARS = [('cost', 'Cost & structure', 10), ('down', 'Downside & risk', 22), ('
            ('size', 'Size & flows', 10), ('port', 'Portfolio quality', 13), ('people', 'People & process', 20)]
 DEBT_PILLARS = [('cost', 'Cost', 20), ('down', 'Stability', 30), ('cons', 'Consistency', 30), ('ret', 'Return', 10), ('size', 'Size', 10)]
 AUM_CAP = {'Mid Cap': 40000, 'Small Cap': 30000}
+# Evidence score: weights chosen from SAMRIV's own back-test (7 dates, 2016-2022, next 3 years): expense ratio was the only
+# steady predictor of future returns; 5-year consistency and information ratio helped a little; the risk checks are kept small.
+EVIDENCE = [('ter', False, 35), ('beat5c', True, 20), ('beat3b', True, 10), ('ir', True, 10), ('dnc', False, 10), ('ulcer', False, 5), ('lr', True, 10)]
+EVIDENCE_DEBT = [('ter', False, 50), ('beat5c', True, 25), ('ir', True, 15), ('lr', True, 10)]
+OWN_NAV = [('dnc', False, 5), ('avgdd', False, 4), ('mdd', True, 4), ('sortino', True, 4), ('ulcer', False, 5), ('beat3b', True, 4), ('beat3c', True, 3),
+           ('ybeat', True, 3), ('qbeat', True, 3), ('exsd', False, 3), ('ir', True, 3), ('alphaok', True, 3), ('lr', True, 3)]
+
+
+def weighted(R, vs):
+    ranks = [(pct_rank([r.get(v) for r in R], hb), w) for v, hb, w in vs]
+    tot = sum(w for _, _, w in vs)
+    return [sum((rk[i] if rk[i] is not None else 0.5) * w for rk, w in ranks) / tot * 100 for i in range(len(R))]
 
 
 def get(path, **q):
@@ -255,6 +267,10 @@ def score_category(R, cat, debt):
         for r, q in zip(R, pct_rank([r['p'][k] for r in R])):
             r.setdefault('pp', {})[k] = q
     need = 5 if not debt else 4
+    for r, e in zip(R, weighted(R, EVIDENCE_DEBT if debt else EVIDENCE)):
+        r['ev'] = round(e, 1)
+    for r, q in zip(R, pct_rank([r['ev'] for r in R])):
+        r['evp'] = q
     for r in R:
         strong = sum(1 for k, _, _ in P if (r['pp'][k] or 0) >= 0.6)
         weak = [lbl for k, lbl, _ in P if r['pp'][k] is not None and r['pp'][k] < 0.3]
@@ -268,9 +284,12 @@ def score_category(R, cat, debt):
         if cat in ('Flexi Cap', 'ELSS (Tax Saver)', 'Large & Mid Cap', 'Multi Cap') and (r.get('drift') or 0) > 8: fl.append('Market-cap mix changed sharply last month')
         if r.get('amcEq') is not None and not debt and r['amcEq'] < 1000: fl.append('Fund house equity AUM under ₹1,000 Cr')
         if r.get('botqp') is not None and r['botqp'] > 40: fl.append('Often in the bottom quarter of its category')
+        r['avoid'] = r['evp'] is not None and r['evp'] < 0.3
         r['strong'] = strong; r['weak'] = weak; r['flags'] = fl
-        r['pass'] = strong >= need and not weak and not fl
-    R.sort(key=lambda r: (-r['pass'], -r['score']))
+        r['own'] = strong >= need and not weak and not fl            # passes SAMRIV's 7-pillar rules
+        r['pass'] = r['own'] and (r['evp'] or 0) >= 0.5              # shortlist: good on both scores
+        r['both'] = round((r['score'] + r['ev']) / 2, 1)
+    R.sort(key=lambda r: (-r['pass'], -r['both']))
     return P
 
 
@@ -344,6 +363,20 @@ def build(amcs):
                       'topsec': round(max(sec.values()), 2) if sec else None, 'active': act, 'amcEq': round(amc_eq.get(a['id'], 0))})
         recs.append(r)
 
+    # one row per scheme: AMFI sometimes lists two regular-growth codes for the same fund (keep the one with the longest history)
+    def tidy(n):
+        n = str(n or '').strip()
+        if n.isupper():
+            n = ' '.join(w if (len(w) <= 4 and w.isalpha() and w not in ('FUND', 'BANK', 'GILT', 'PLAN', 'CAP', 'FLEXI', 'MULTI', 'LONG', 'TERM', 'DEBT', 'BOND', 'OF', 'AND', 'THE', 'FOR')) else w.capitalize() for w in n.split())
+            n = n.replace(' Of ', ' of ').replace(' And ', ' and ').replace(' The ', ' the ')
+        return n
+    seen = {}
+    for r in recs:
+        r['name'] = tidy(r['name'])
+        k = (r['cat'], ''.join(ch for ch in r['name'].lower() if ch.isalnum()))
+        if k not in seen or (r.get('age') or 0) > (seen[k].get('age') or 0):
+            seen[k] = r
+    recs = list(seen.values())
     cats_out, P_by = [], {}
     for cat in EQ_CATS + DEBT_CATS:
         R = [r for r in recs if r['cat'] == cat]
@@ -353,35 +386,32 @@ def build(amcs):
         cats_out.append({'cat': cat, 'debt': cat in DEBT_CATS, 'n': len(R), 'pillars': [{'key': k, 'label': l, 'pts': p} for k, l, p in P],
                          'funds': [{k: (round(v, 3) if isinstance(v, float) else v) for k, v in r.items() if not k.startswith('_') and k not in ('capr', 'sizefit', 'stocksfit', 'agefit', 'botq')} for r in R]})
 
-    # ---- back-test: NAV-only score (downside + consistency + return) as of past dates; did the top 30% beat the category median over the next 3 years?
+    # ---- back-test: score each fund as it looked on a past date, then check the next 3 years against the category median.
+    # Both methods: SAMRIV's 7-pillar weights (NAV-based part) and the evidence score. TER uses today's value (no history).
     bt = []
-    for asof in ['2016-12', '2018-12', '2020-12', '2021-12', '2022-12']:
-        hits = n = 0; exs = []
+    for asof in ['2016-12', '2017-12', '2018-12', '2019-12', '2020-12', '2021-12', '2022-12']:
+        acc = {'own': [0, 0, [], 0, 0], 'ev': [0, 0, [], 0, 0]}
         for cat in EQ_CATS:
-            pool = [c for c in xs if fund[c][cols['cat']] == cat]
             R = []
-            for c in pool:
+            for c in [c for c in xs if fund[c][cols['cat']] == cat]:
                 s_ = stats(navs.get(str(c), []), catidx.get(cat, []), navs.get(str(bench.get(c))) if bench.get(c) else None, end=asof)
                 fr = fwd(navs.get(str(c), []), asof)
                 if s_ and fr is not None and s_['age'] >= 3:
-                    s_['_fwd'] = fr; R.append(s_)
+                    s_['_fwd'] = fr; s_['ter'] = fund[c][cols['ter']]; R.append(s_)
             if len(R) < 6:
                 continue
-            for key, vs in (('down', [('dnc', False), ('avgdd', False), ('mdd', True), ('sortino', True), ('ulcer', False)]),
-                            ('cons', [('beat3b', True), ('beat3c', True), ('ybeat', True), ('qbeat', True), ('exsd', False), ('ir', True), ('alphaok', True)]),
-                            ('ret', [('lr', True)])):
-                parts = [pct_rank([r.get(v) for r in R], hb) for v, hb in vs]
-                for i, r in enumerate(R):
-                    r[key] = mean([p[i] for p in parts]) or 0.5
-            for r in R:
-                r['s'] = r['down'] * 22 + r['cons'] * 22 + r['ret'] * 3
-            R.sort(key=lambda r: -r['s'])
-            med = stt.median([r['_fwd'] for r in R])
-            top = R[:max(1, round(len(R) * 0.3))]
-            for r in top:
-                n += 1; hits += r['_fwd'] > med; exs.append((r['_fwd'] - med) * 100)
-        if n:
-            bt.append({'asof': asof, 'picks': n, 'hit': round(hits / n * 100, 1), 'excess': round(mean(exs), 2)})
+            med = stt.median([r['_fwd'] for r in R]); k = max(1, round(len(R) * 0.3))
+            for key, vs in (('own', OWN_NAV), ('ev', EVIDENCE)):
+                sc = weighted(R, vs); order = sorted(range(len(R)), key=lambda i: -sc[i])
+                for i in order[:k]:
+                    acc[key][0] += 1; acc[key][1] += R[i]['_fwd'] > med; acc[key][2].append((R[i]['_fwd'] - med) * 100)
+                for i in order[-k:]:
+                    acc[key][3] += 1; acc[key][4] += R[i]['_fwd'] > med
+        row = {'asof': asof}
+        for key, (n, h, ex, nb, hb) in acc.items():
+            if n:
+                row[key] = {'picks': n, 'hit': round(h / n * 100, 1), 'excess': round(mean(ex), 2), 'avoidHit': round(hb / nb * 100, 1) if nb else None}
+        bt.append(row)
     return cats_out, P_by, bt, hold
 
 
@@ -424,7 +454,7 @@ def baskets(cats_out, hold):
             c = by.get(cat)
             if not c:
                 continue
-            cands = [f for f in c['funds'] if f['pass']] or c['funds'][:5]
+            cands = [f for f in c['funds'] if f['pass']] or [f for f in c['funds'] if not f.get('avoid')][:5] or c['funds'][:5]
             choice = next((f for f in cands if all(f['code'] != p['code'] for p in picks) and all(ov(f['code'], p['code']) < 40 for p in picks)), None)
             choice = choice or next((f for f in c['funds'] if all(f['code'] != p['code'] for p in picks)), cands[0])
             picks.append({'cat': cat, 'w': w, 'code': choice['code'], 'name': choice['name'], 'amc': choice.get('amcName'), 'score': choice['score'], 'pass': choice['pass']})
