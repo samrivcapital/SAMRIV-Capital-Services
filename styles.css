@@ -2486,3 +2486,6 @@ a.office:hover b { color: var(--gold); }
   .link-arrow { display: inline-flex; align-items: center; min-height: 40px; }
   .gp-reset { padding: 12px 4px; }
 }
+
+/* ARN number: Manrope (number font) so the dash sits straight, not the slanted serif hyphen */
+.offices .v-num { font: 600 19px/1.3 "Manrope", var(--sans); letter-spacing: .06em; }
