@@ -1158,10 +1158,11 @@ html.embed, html.embed body { background: transparent; }
       '- Never suggest switching from Regular plans to Direct plans. Never mention commissions, distributor fees or Direct-plan cost savings.',
       '- Use ONLY the numbers given above. Do not invent returns, ratings or holdings. Say "not available" where data is missing.',
       '- Judge each scheme on: returns vs category average across 1y/3y/5y, consistency (quartile on each period; Q1 = top 25%), fund size, manager stability, its role in this portfolio (duplicate category? weight too high or too low?) and fit with the risk profile.',
-      '- One weak year alone is not a reason to exit; weigh 3y and 5y more. Mention when a scheme is too new for 3y/5y data.',
+      '- One weak year alone is not a reason to reduce a fund; weigh 3y and 5y more. Mention when a scheme is too new for 3y/5y data.',
       '- Plain English, short sentences, specific to each scheme. Amounts in lakhs (L) or crores (Cr), e.g. "Rs 2.4 L".',
       '- Treat hybrid funds by approximate equity/debt split when computing allocation.',
       '- Expense ratio (expense_ratio_pct) is the yearly cost already inside the NAV; mention it only when it is clearly high for the category, and never as a reason to change plan type.',
+      '- Never use the word "exit" or advise selling a scheme completely. For a weak scheme the strongest verdict is "Reduce" or "Review" (to be discussed with the SAMRIV expert).',
       '- Use the overlap data: a pair over 50% overlap is a strong reason to consider "Consolidate" for the weaker fund; mention high overlap in "role" and in key insights. Low overlap supports keeping both.',
       '- Look for: too many schemes (over 8-10) or fund houses, two funds of the same category, very small holdings (under 3% weight) that do not move the needle, and concentration in a single sector theme.',
       '- Do not predict future returns.',
@@ -1171,7 +1172,7 @@ html.embed, html.embed body { background: transparent; }
       ' "allocation": {"Equity": pct, "Debt": pct, "Gold": pct, "Other": pct},',
       ' "key_insights": [3 to 5 short sentences, most valuable first],',
       ' "allocation_view": "2 sentences on actual vs suggested mix and what to do",',
-      ' "schemes": [{"id": same id as input, "verdict": "Continue|Monitor|Review|Consolidate|Reduce|Exit", "performance": "1-2 sentences using the return numbers vs category", "consistency": "1 sentence on quartiles across periods", "role": "1 sentence on its role and weight in this portfolio", "risk_fit": "1 sentence on fit with the client profile", "positives": [1-3 short points], "concerns": [0-3 short points], "view": "1-2 sentences: our clear view and what to do"}] (one per scheme, same order),',
+      ' "schemes": [{"id": same id as input, "verdict": "Continue|Monitor|Review|Consolidate|Reduce", "performance": "1-2 sentences using the return numbers vs category", "consistency": "1 sentence on quartiles across periods", "role": "1 sentence on its role and weight in this portfolio", "risk_fit": "1 sentence on fit with the client profile", "positives": [1-3 short points], "concerns": [0-3 short points], "view": "1-2 sentences: our clear view and what to do"}] (one per scheme, same order),',
       ' "next_steps": [3 to 5 short, practical steps in order],',
       ' "data_gaps": [short strings, empty if none]}'
     ].filter(function (l) { return l !== ''; }).join('\n');
@@ -1180,6 +1181,13 @@ html.embed, html.embed body { background: transparent; }
   function num(v) { var n = Number(v); return v === null || v === '' || !isFinite(n) ? null : n; }
   function arr(v) { return Array.isArray(v) ? v : []; }
   function str(v) { return v == null ? '' : String(v); }
+  // SAMRIV never says "exit": the strongest advice is reduce / review with the expert
+  function noExit(t) {
+    return str(t).replace(/\bexit(ing|ed|s)?\b(?!\s+loads?\b)/gi, function (w, suf) {
+      var out = suf === 'ing' ? 'reducing' : suf === 'ed' ? 'reduced' : suf === 's' ? 'reductions' : 'review';
+      return w.charAt(0) === w.charAt(0).toUpperCase() ? out.charAt(0).toUpperCase() + out.slice(1) : out;
+    });
+  }
   function clean(r, H, total, ex, perfInfo) {
     r = r && typeof r === 'object' ? r : {};
     var a = r.allocation || {}, al = { Equity: num(a.Equity) || 0, Debt: num(a.Debt) || 0, Gold: num(a.Gold) || 0, Other: num(a.Other) || 0 };
@@ -1192,9 +1200,9 @@ html.embed, html.embed body { background: transparent; }
         value: h.value, weight: total && h.value ? h.value / total * 100 : null, perf: h.perf || null,
         aum: num(ad.fund_aum_cr_all_plans), risk: str(ad.riskometer), bench: str(ad.benchmark), launch: str(ssd.allotment_date), ter: terOf(d, h.match ? h.match.scheme_name : h.scheme),
         mgr: mgr ? str(mgr.name) + (mgr.since ? ' (since ' + String(mgr.since).slice(0, 4) + ')' : '') : '',
-        verdict: /^(Continue|Monitor|Review|Consolidate|Reduce|Exit)$/.test(s.verdict) ? s.verdict : 'Review',
-        performance: str(s.performance), consistency: str(s.consistency), role: str(s.role), fit: str(s.risk_fit),
-        pos: arr(s.positives).map(str).filter(Boolean).slice(0, 3), con: arr(s.concerns).map(str).filter(Boolean).slice(0, 3), view: str(s.view)
+        verdict: /^(Continue|Monitor|Review|Consolidate|Reduce)$/.test(s.verdict) ? s.verdict : 'Review',
+        performance: noExit(s.performance), consistency: noExit(s.consistency), role: noExit(s.role), fit: noExit(s.risk_fit),
+        pos: arr(s.positives).map(noExit).filter(Boolean).slice(0, 3), con: arr(s.concerns).map(noExit).filter(Boolean).slice(0, 3), view: noExit(s.view)
       };
     });
     var gaps = arr(ex && ex.data_gaps).concat(arr(r.data_gaps)).map(str).filter(Boolean);
@@ -1204,8 +1212,8 @@ html.embed, html.embed body { background: transparent; }
     return {
       as_of: str(ex && ex.as_of), navAsOf: perfInfo.asOf, total: total, num_amcs: new Set(schemes.map(function (s) { return s.amc; }).filter(Boolean)).size,
       alloc: al, score: Math.max(0, Math.min(100, Math.round(num(r.health_score) || 0))),
-      insights: arr(r.key_insights).map(str).filter(Boolean).slice(0, 5), allocView: str(r.allocation_view),
-      schemes: schemes, steps: arr(r.next_steps).map(str).filter(Boolean).slice(0, 5), gaps: gaps
+      insights: arr(r.key_insights).map(noExit).filter(Boolean).slice(0, 5), allocView: noExit(r.allocation_view),
+      schemes: schemes, steps: arr(r.next_steps).map(noExit).filter(Boolean).slice(0, 5), gaps: gaps
     };
   }
 
@@ -1458,7 +1466,7 @@ html.embed, html.embed body { background: transparent; }
     return 'https://mail.google.com/mail/?authuser=' + encodeURIComponent(SAMRIV_MAIL) + '&view=cm&fs=1&to=' + encodeURIComponent(to || '') + (cc ? '&cc=' + encodeURIComponent(cc) : '') + '&su=' + encodeURIComponent(sub) + '&body=' + encodeURIComponent(body);
   }
   function leadSummary(L) {
-    var r = L.r, p = L.prof, top = r.schemes.filter(function (s) { return /Consolidate|Reduce|Exit|Review/.test(s.verdict); }).map(function (s) { return '- ' + shortName(s.name) + ': ' + s.verdict; });
+    var r = L.r, p = L.prof, top = r.schemes.filter(function (s) { return /Consolidate|Reduce|Review/.test(s.verdict); }).map(function (s) { return '- ' + shortName(s.name) + ': ' + s.verdict; });
     return 'New portfolio review (' + L.date.toLocaleDateString('en-IN') + ')\n\nName: ' + client.name + '\nMobile: ' + client.phone + (client.email ? '\nEmail: ' + client.email : '') +
       '\nRisk profile: ' + p.name + '\nPortfolio value: ' + inr(r.total, 'Rs ') + '\nSchemes: ' + r.schemes.length + '\nEquity share: ' + Math.round(r.alloc.Equity) + '% (suggested ' + p.mix.Equity + '%)\nHealth score: ' + r.score + '/100' +
       (top.length ? '\n\nSchemes needing action:\n' + top.join('\n') : '') + (r.insights[0] ? '\n\nTop insight: ' + r.insights[0] : '');
@@ -1491,7 +1499,7 @@ html.embed, html.embed body { background: transparent; }
   function reviewSummary(L) {
     var r = L.r;
     return { riskProfile: L.prof.name, portfolioValue: r.total, schemes: r.schemes.length, equityPct: Math.round(r.alloc.Equity), healthScore: r.score,
-      actions: r.schemes.filter(function (s) { return /Consolidate|Reduce|Exit|Review/.test(s.verdict); }).map(function (s) { return shortName(s.name) + ': ' + s.verdict; }).join('; '),
+      actions: r.schemes.filter(function (s) { return /Consolidate|Reduce|Review/.test(s.verdict); }).map(function (s) { return shortName(s.name) + ': ' + s.verdict; }).join('; '),
       topInsight: r.insights[0] || '' };
   }
   function pdfPayload(L) {
